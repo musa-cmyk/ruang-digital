@@ -1,8 +1,9 @@
 /** @type {import('next').NextConfig} */
-const isExport = process.env.NEXT_EXPORT === 'true';
+if (process.env.NEXT_EXPORT === 'true') {
+  throw new Error('Owner App FT2 requires a Next.js server runtime; static export cannot run authenticated Server Actions.');
+}
 
 const nextConfig = {
-  ...(isExport ? { output: 'export' } : {}),
   reactStrictMode: true,
   transpilePackages: [
     '@ruang-digital/ui',

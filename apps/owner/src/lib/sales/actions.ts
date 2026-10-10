@@ -30,6 +30,7 @@ import {
 } from './services-service';
 import {
   createQuotation,
+  issueQuotationVersion,
   createNewQuotationVersion,
   updateDraftQuotationVersion,
   addQuotationItem,
@@ -250,6 +251,18 @@ export async function deleteQuotationItemAction(
   if (result.success) {
     revalidatePath('/sales/quotations');
     revalidatePath(`/sales/quotations/${quotationId}`);
+  }
+  return result;
+}
+
+/** Revalidation derives the quotation ID from the trusted RPC response. */
+export async function issueQuotationVersionAction(
+  versionId: string
+): Promise<CrmResult<{ quotation: QuotationRead; version: QuotationVersionRead }>> {
+  const result = await issueQuotationVersion(versionId);
+  if (result.success) {
+    revalidatePath('/sales/quotations');
+    revalidatePath(`/sales/quotations/${result.data.quotation.id}`);
   }
   return result;
 }

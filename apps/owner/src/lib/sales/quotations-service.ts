@@ -208,6 +208,89 @@ export async function updateDraftQuotationVersion(
   return { success: true, data: data as QuotationVersionRead };
 }
 
+/**
+ * Official issuance boundary. PostgreSQL assigns the number and status atomically,
+ * validates active OWNER/workspace, and appends immutable audit evidence.
+ * This action must never use a client-side status UPDATE or MAX()+1 number.
+ */
+export async function issueQuotationVersion(
+  versionId: string
+): Promise<CrmResult<{ quotation: QuotationRead; version: QuotationVersionRead }>> {
+  const supabase = await createServerClient();
+  const owner = await getAuthorizedWorkspace(supabase);
+  if (!owner.success) return owner;
+
+  if (!/^[a-f0-9]{8}-[a-f0-9]{4}-[1-8][a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i.test(versionId)) {
+    return { success: false, error: createSalesError('VALIDATION_ERROR', 'ID versi penawaran tidak valid.') };
+  }
+
+  const { data, error } = await supabase.rpc('issue_quotation_version', {
+    p_version_id: versionId,
+  });
+
+  if (error || !data || typeof data !== 'object' || Array.isArray(data)) {
+    // Do not send privileged SQL/PLpgSQL exception details into the client UI.
+    const message = error?.message?.toLowerCase() ?? '';
+    if (message.includes('only draft')) {
+      return { success: false, error: createSalesError('CONFLICT', 'Hanya versi DRAFT yang bisa diterbitkan.') };
+    }
+    if (message.includes('active owner') || message.includes('authentication required')) {
+      return { success: false, error: createSalesError('UNAUTHORIZED', 'Akses OWNER aktif diperlukan.') };
+    }
+    if (message.includes('not found') || message.includes('cross-workspace')) {
+      return { success: false, error: createSalesError('NOT_FOUND', 'Versi penawaran tidak ditemukan atau tidak dapat diakses.') };
+    }
+    // A network failure after commit may produce an error response even if the
+    // transaction succeeded. Never claim that the database was left unchanged.
+    return { success: false, error: createSalesError('DATABASE_ERROR', 'Status penerbitan belum dapat dikonfirmasi. Segarkan halaman dan periksa nomor/status sebelum mencoba kembali.') };
+  }
+
+  const payload = data as unknown as { quotation?: QuotationRead; version?: QuotationVersionRead };
+  if (!payload.quotation?.id || !payload.version?.id ||
+      payload.version.status !== 'ISSUED' || !payload.quotation.quotation_number) {
+    return { success: false, error: createSalesError('DATABASE_ERROR', 'Respons penerbitan tidak lengkap. Segarkan halaman untuk memeriksa status.') };
+  }
+  return {
+    success: true,
+    data: { quotation: payload.quotation, version: payload.version },
+  };
+}
+
+/** Single-workspace list with latest version; avoids N+1 quotation status queries. */
+export async function listQuotationSummaries(): Promise<CrmResult<Array<{
+  quotation: QuotationRead;
+  latestVersion: QuotationVersionRead | null;
+}>>> {
+  const supabase = await createServerClient();
+  const owner = await getAuthorizedWorkspace(supabase);
+  if (!owner.success) return owner;
+
+  const quotesResult = await supabase
+    .from('quotations')
+    .select('*')
+    .eq('workspace_id', owner.data.workspaceId)
+    .order('created_at', { ascending: false });
+  if (quotesResult.error) return { success: false, error: mapDatabaseOrAuthError(quotesResult.error) };
+
+  const quotes = (quotesResult.data ?? []) as QuotationRead[];
+  if (!quotes.length) return { success: true, data: [] };
+  const versionsResult = await supabase
+    .from('quotation_versions')
+    .select('*')
+    .in('quotation_id', quotes.map((q) => q.id))
+    .order('version_number', { ascending: false });
+  if (versionsResult.error) return { success: false, error: mapDatabaseOrAuthError(versionsResult.error) };
+
+  const latest = new Map<string, QuotationVersionRead>();
+  for (const version of (versionsResult.data ?? []) as QuotationVersionRead[]) {
+    if (!latest.has(version.quotation_id)) latest.set(version.quotation_id, version);
+  }
+  return { success: true, data: quotes.map((quotation) => ({
+    quotation,
+    latestVersion: latest.get(quotation.id) ?? null,
+  })) };
+}
+
 // =============================================================================
 // QUOTATION ITEMS
 // =============================================================================

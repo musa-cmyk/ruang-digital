@@ -3251,3 +3251,10 @@ If implementation reveals a genuine need to change approved behavior, use the ch
 
 
 
+
+## Batch 3.FT2 — Quotation Issuance RPC & Owner UI (9 Oktober 2026)
+
+- **Database:** Migration `20261009161500_quotation_issuance_rpc.sql` APPLIED to Supabase Ruang Digital Dev. 13 total migrations; SHA-256 matches source. Owner-only issuance, DB-managed numbering, append-only ISSUE audit, version immutability, and V2 number reuse verified via rollback smoke test.
+- **Source UI:** Quotation list/detail/editor/actions implemented. Full UI deployment not yet performed; this is a patched exported source snapshot, not a live AI Studio workspace.
+- **Tests:** 151 business tests PASS; TypeScript/TSX parsing 0 errors. Full typecheck, Next build, and browser E2E remain NOT VERIFIED because runtime dependencies are incomplete. See `docs/Batch_3_FT2_Execution_Report.md`.
+- **Guardrail:** FT1 migration remains unchanged; do not reapply FT1 or FT2.

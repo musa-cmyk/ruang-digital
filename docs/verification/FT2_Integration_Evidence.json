@@ -1,0 +1,115 @@
+{
+  "verification_date": "2026-10-10",
+  "timezone": "Asia/Jakarta",
+  "repository": "musa-cmyk/ruang-digital",
+  "target_branch": "main",
+  "baseline_commit": "b87738afb03adcba736dc05289b0f85e110520a1",
+  "baseline_tree": "fd3a249d7cb5e46401d364cb37c90aff920b1b03",
+  "source_archive_sha256": "8ab03bbe8369a72537048e2f3d2b073493b9dbc410b193bd2ffa6a8201c50bd6",
+  "patch_archive_sha256": "73e8d150e31bcce3c627f4c7468e1e4d1ef6e7cb7395a87215d855691862e00c",
+  "runtime": {
+    "node": "24.19.0",
+    "npm": "11.9.0",
+    "next": "15.5.26",
+    "react": "19.3.0",
+    "typescript": "5.9.3"
+  },
+  "checks": {
+    "dependency_install": {
+      "command": "npm ci --no-audit --no-fund --fetch-retries=0 --fetch-timeout=10000",
+      "exit_code": 0,
+      "seconds": 13.35
+    },
+    "regression": {
+      "command": "npm test",
+      "exit_code": 0,
+      "seconds": 0.56,
+      "tests": 155,
+      "suites": 36,
+      "passed": 155,
+      "failed": 0
+    },
+    "render_regression": {
+      "command": "npm run test:ft2-ui --workspace=@ruang-digital/business",
+      "exit_code": 0,
+      "tests": 2,
+      "original_hardened_exit_code": 1
+    },
+    "typecheck": {
+      "command": "npm run typecheck",
+      "exit_code": 0,
+      "seconds": 5.02,
+      "includes": "generated Next.js route types after production build"
+    },
+    "owner_production_build": {
+      "command": "npm run build --workspace=@ruang-digital/owner",
+      "exit_code": 0,
+      "seconds": 19.92,
+      "NEXT_EXPORT": "unset",
+      "Supabase_environment": "Ruang Digital Dev public URL + active anon key, never committed"
+    },
+    "website_production_build": {
+      "command": "npm run build --workspace=@ruang-digital/website",
+      "exit_code": 0,
+      "seconds": 12.51
+    },
+    "source_audit": {
+      "secret_pattern_findings": [],
+      "unexpected_artifacts": [],
+      "excluded_false_positive": "Synthetic credential in settings redaction test; Android debug passwords are standard non-production android; no signing material present",
+      "removed_generated_webview_files": 233,
+      "removed_cli_cache_files": 1,
+      "original_migrations_unchanged": 12,
+      "ft2_migration_matches_hardened": true,
+      "candidate_files_before_report": 271
+    },
+    "unauthenticated_http_smoke": {
+      "environment": "production, real Supabase Dev public configuration; no authentication session, no data writes",
+      "rows": [
+        {
+          "method": "GET",
+          "path": "/login",
+          "status": 200,
+          "location": null,
+          "pass": true
+        },
+        {
+          "method": "GET",
+          "path": "/sales/quotations",
+          "status": 307,
+          "location": "http://localhost:3103/login",
+          "pass": true
+        },
+        {
+          "method": "GET",
+          "path": "/sales/quotations/00000000-0000-4000-8000-000000000000",
+          "status": 307,
+          "location": "http://localhost:3103/login",
+          "pass": true
+        },
+        {
+          "method": "POST",
+          "path": "/sales/quotations",
+          "status": 307,
+          "location": "http://localhost:3103/login",
+          "pass": true
+        }
+      ]
+    }
+  },
+  "database": {
+    "project": "Ruang Digital Dev",
+    "remote_migrations": 13,
+    "ft1": "20261007033000",
+    "ft2": "20261009161500",
+    "both_present_in_remote_history": true,
+    "sql_or_migrations_executed_in_session": false
+  },
+  "gate": {
+    "source_compile_gate": "PASS",
+    "authenticated_owner_browser_e2e": "NOT_VERIFIED",
+    "overall_ft2_integration": "BLOCKED_PENDING_AUTHENTICATED_E2E",
+    "ft3": "CLOSED",
+    "production_deployment": "NOT_PERFORMED"
+  }
+}

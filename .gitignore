@@ -15,10 +15,24 @@
 .cxx
 local.properties
 .env
-.env.local
-.env.*.local
+.env.*
 !.env.example
 debug.keystore
+
+# Credentials and signing material
+*.keystore
+*.jks
+*.p12
+*.pfx
+*.pem
+*.key
+.npmrc
+
+# Generated Android WebView export and Supabase CLI state
+/app/src/main/assets/*
+!/app/src/main/assets/.gitkeep
+/supabase/.temp/
+/supabase/.branches/
 
 # Node & Monorepo
 node_modules

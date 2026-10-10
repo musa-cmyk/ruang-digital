@@ -1174,6 +1174,12 @@ export type Database = {
         };
         Returns: Json;
       };
+      issue_quotation_version: {
+        Args: {
+          p_version_id: string;
+        };
+        Returns: Json;
+      };
     };
     Enums: {
       [_ in never]: never;

@@ -1,0 +1,317 @@
+'use client';
+
+import * as React from 'react';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import { Button } from '@ruang-digital/ui/components/button';
+import type { QuotationRead, QuotationVersionRead, QuotationItemRead } from '@ruang-digital/types';
+import {
+  updateDraftQuotationVersionAction,
+  addQuotationItemAction,
+  updateQuotationItemAction,
+  deleteQuotationItemAction,
+  issueQuotationVersionAction,
+  createNewQuotationVersionAction,
+} from '@/lib/sales/actions';
+
+interface Props {
+  quotation: QuotationRead;
+  selected: QuotationVersionRead;
+  versions: QuotationVersionRead[];
+  items: QuotationItemRead[];
+  referenceName: string;
+}
+
+const idr = (amount: number) => new Intl.NumberFormat('id-ID', {
+  style: 'currency', currency: 'IDR', minimumFractionDigits: 0, maximumFractionDigits: 2,
+}).format(amount);
+
+const fieldStyle = 'mt-1 block w-full rounded-md border border-border bg-background px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary/50';
+
+export function QuotationDetailClient({ quotation, selected, versions, items, referenceName }: Props) {
+  const router = useRouter();
+  const isDraft = selected.status === 'DRAFT';
+  const [pending, startTransition] = React.useTransition();
+  const [error, setError] = React.useState('');
+  const [notice, setNotice] = React.useState('');
+  const [scope, setScope] = React.useState(selected.scope ?? '');
+  const [timeline, setTimeline] = React.useState(selected.timeline ?? '');
+  const [terms, setTerms] = React.useState(selected.payment_terms ?? '');
+  const [revisions, setRevisions] = React.useState(selected.revision_terms ?? '');
+  const [validUntil, setValidUntil] = React.useState(selected.valid_until ?? '');
+  const [discount, setDiscount] = React.useState(String(selected.discount));
+  const [tax, setTax] = React.useState(String(selected.tax));
+  const [description, setDescription] = React.useState('');
+  const [quantity, setQuantity] = React.useState('1');
+  const [unit, setUnit] = React.useState('item');
+  const [unitPrice, setUnitPrice] = React.useState('0');
+  const [itemDiscount, setItemDiscount] = React.useState('0');
+  const [editingItemId, setEditingItemId] = React.useState<string | null>(null);
+
+  // Issuance locks the persisted database version, not unsaved browser inputs.
+  // Guard against issuing a stale commercial snapshot that looks up-to-date onscreen.
+  const hasUnsavedDetails = isDraft && (
+    scope !== (selected.scope ?? '') ||
+    timeline !== (selected.timeline ?? '') ||
+    terms !== (selected.payment_terms ?? '') ||
+    revisions !== (selected.revision_terms ?? '') ||
+    validUntil !== (selected.valid_until ?? '') ||
+    discount !== String(selected.discount) ||
+    tax !== String(selected.tax)
+  );
+  const hasUnsubmittedItem = isDraft && (
+    editingItemId !== null || description.trim() !== '' || quantity !== '1' ||
+    unit !== 'item' || unitPrice !== '0' || itemDiscount !== '0'
+  );
+  const hasUnsavedChanges = hasUnsavedDetails || hasUnsubmittedItem;
+
+  function confirmDiscardChanges(): boolean {
+    return !hasUnsavedChanges || window.confirm(
+      'Masih ada perubahan draft yang belum disimpan. Tinggalkan halaman dan abaikan perubahan tersebut?'
+    );
+  }
+
+  // A fresh server response switches the selected version, so reset the editor.
+  React.useEffect(() => {
+    setScope(selected.scope ?? '');
+    setTimeline(selected.timeline ?? '');
+    setTerms(selected.payment_terms ?? '');
+    setRevisions(selected.revision_terms ?? '');
+    setValidUntil(selected.valid_until ?? '');
+    setDiscount(String(selected.discount));
+    setTax(String(selected.tax));
+    setError('');
+    setNotice('');
+    resetItem();
+  }, [selected.id, selected.scope, selected.timeline, selected.payment_terms, selected.revision_terms, selected.valid_until, selected.discount, selected.tax]);
+
+  function run(operation: () => Promise<{ success: boolean; error?: { message: string } }>, successText: string) {
+    setError(''); setNotice('');
+    startTransition(async () => {
+      try {
+        const result = await operation();
+        if (!result.success) {
+          setError(result.error?.message ?? 'Operasi gagal.');
+          return;
+        }
+        setNotice(successText);
+        router.refresh();
+      } catch {
+        setError('Koneksi gagal. Segarkan halaman dan periksa hasil terakhir sebelum mencoba lagi.');
+      }
+    });
+  }
+
+  function saveVersion(event: React.FormEvent) {
+    event.preventDefault();
+    if (!isDraft) return;
+    run(() => updateDraftQuotationVersionAction(selected.id, quotation.id, {
+      scope, timeline, payment_terms: terms, revision_terms: revisions,
+      valid_until: validUntil || null, discount: Number(discount), tax: Number(tax),
+    }), 'Detail draft berhasil diperbarui.');
+  }
+
+  function resetItem() {
+    setEditingItemId(null);
+    setDescription('');
+    setQuantity('1');
+    setUnit('item');
+    setUnitPrice('0');
+    setItemDiscount('0');
+  }
+
+  function editItem(item: QuotationItemRead) {
+    if (!isDraft) return;
+    setEditingItemId(item.id);
+    setDescription(item.description);
+    setQuantity(String(item.quantity));
+    setUnit(item.unit);
+    setUnitPrice(String(item.unit_price));
+    setItemDiscount(String(item.discount));
+    setError('');
+    setNotice('');
+  }
+
+  function addItem(event: React.FormEvent) {
+    event.preventDefault();
+    if (!isDraft) return;
+    run(async () => {
+      const input = {
+        description,
+        quantity: Number(quantity), unit,
+        unit_price: Number(unitPrice), discount: Number(itemDiscount),
+      };
+      const result = editingItemId
+        ? await updateQuotationItemAction(editingItemId, quotation.id, input)
+        : await addQuotationItemAction(selected.id, quotation.id, input);
+      if (result.success) resetItem();
+      return result;
+    }, editingItemId ? 'Item diperbarui.' : 'Item ditambahkan; subtotal dihitung ulang oleh database.');
+  }
+
+  function issue() {
+    if (!isDraft) return;
+    if (hasUnsavedChanges) {
+      setError('Ada perubahan draft atau item yang belum disimpan. Simpan perubahan atau batalkan isian sebelum menerbitkan dokumen.');
+      setNotice('');
+      return;
+    }
+    if (!window.confirm('Terbitkan versi ini sebagai dokumen resmi? Nomor akan dialokasikan otomatis, dan isi komersial versi ini tidak dapat diedit setelah diterbitkan.')) return;
+    run(() => issueQuotationVersionAction(selected.id), 'Penawaran resmi diterbitkan. Nomor dan status tersimpan secara atomik.');
+  }
+
+  function createVersion() {
+    if (!confirmDiscardChanges()) return;
+    if (!window.confirm('Buat versi DRAFT baru dari versi yang sedang dibuka? Versi lama tetap tersimpan.')) return;
+    setError(''); setNotice('');
+    startTransition(async () => {
+      try {
+        const result = await createNewQuotationVersionAction(quotation.id, selected.id);
+        if (!result.success) { setError(result.error.message); return; }
+        router.push(`/sales/quotations/${quotation.id}?version=${result.data.id}`);
+        router.refresh();
+      } catch {
+        setError('Tidak dapat membuat versi baru. Periksa jaringan kemudian segarkan halaman.');
+      }
+    });
+  }
+
+  return (
+    <div className="space-y-6">
+      <div className="flex flex-wrap items-center justify-between gap-3 print:hidden">
+        <Link className="text-sm text-muted-foreground hover:text-foreground" href="/sales/quotations"
+          onClick={(event) => { if (!confirmDiscardChanges()) event.preventDefault(); }}>
+          ← Kembali ke penawaran
+        </Link>
+        <div className="flex flex-wrap gap-2">
+          <Button variant="outline" disabled={pending} onClick={createVersion}>+ Versi baru</Button>
+          <Button variant="outline" onClick={() => window.print()}>
+            {isDraft ? 'Cetak pratinjau draft' : 'Cetak / Simpan PDF'}
+          </Button>
+          {isDraft && <Button disabled={pending} onClick={issue}>{pending ? 'Memproses...' : 'Terbitkan resmi'}</Button>}
+        </div>
+      </div>
+
+      <div className="rounded-lg border border-border bg-surface p-5 sm:p-6 print:border-0 print:p-0">
+        <div className="flex flex-wrap justify-between gap-3 border-b border-border pb-4">
+          <div>
+            <span className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">Ruang Digital / Quotation</span>
+            <h1 className="mt-2 text-xl font-semibold text-foreground sm:text-2xl">
+              {quotation.quotation_number || 'Draft — belum memiliki nomor resmi'}
+            </h1>
+            <p className="mt-1 text-sm text-muted-foreground">Versi {selected.version_number} · Status {selected.status} · Dibuat {new Date(selected.created_at).toLocaleDateString('id-ID')}</p>
+            <p className="mt-2 text-sm text-foreground">Ditujukan kepada: <strong>{referenceName}</strong></p>
+            {isDraft && <p className="mt-2 text-sm font-bold uppercase tracking-wide text-amber-600">
+              DRAFT — BELUM DITERBITKAN RESMI
+            </p>}
+          </div>
+          <div className="rounded-md border border-border px-4 py-2 text-sm">
+            <p className="text-muted-foreground">Nilai penawaran</p>
+            <p className="mt-1 text-xl font-bold text-foreground">{idr(selected.total)}</p>
+          </div>
+        </div>
+
+        {(error || notice) && <div role={error ? 'alert' : 'status'} className={`mt-4 rounded-md border p-3 text-sm ${error ? 'border-rose-500/40 text-rose-500' : 'border-emerald-500/40 text-emerald-500'}`}>{error || notice}</div>}
+
+        <div className="mt-5 grid gap-5 lg:grid-cols-[minmax(0,1.8fr)_minmax(220px,0.8fr)]">
+          <div className="space-y-5">
+            <form onSubmit={saveVersion} className="space-y-4 rounded-lg border border-border p-4 print:border-0 print:p-0">
+              <h2 className="font-semibold text-foreground">Syarat dan ruang lingkup</h2>
+              <label className="block text-sm text-muted-foreground">Ruang lingkup
+                <textarea rows={3} value={scope} onChange={(e) => setScope(e.target.value)} disabled={!isDraft || pending} className={fieldStyle}/>
+              </label>
+              <label className="block text-sm text-muted-foreground">Timeline
+                <textarea rows={2} value={timeline} onChange={(e) => setTimeline(e.target.value)} disabled={!isDraft || pending} className={fieldStyle}/>
+              </label>
+              <div className="grid gap-3 sm:grid-cols-2">
+                <label className="block text-sm text-muted-foreground">Syarat pembayaran
+                  <textarea rows={3} value={terms} onChange={(e) => setTerms(e.target.value)} disabled={!isDraft || pending} className={fieldStyle}/>
+                </label>
+                <label className="block text-sm text-muted-foreground">Syarat revisi
+                  <textarea rows={3} value={revisions} onChange={(e) => setRevisions(e.target.value)} disabled={!isDraft || pending} className={fieldStyle}/>
+                </label>
+              </div>
+              <div className="grid gap-3 sm:grid-cols-3">
+                <label className="text-sm text-muted-foreground">Berlaku sampai
+                  <input type="date" value={validUntil} onChange={(e) => setValidUntil(e.target.value)} disabled={!isDraft || pending} className={fieldStyle}/>
+                </label>
+                <label className="text-sm text-muted-foreground">Diskon dokumen (Rp)
+                  <input type="number" min="0" step="0.01" required value={discount} onChange={(e) => setDiscount(e.target.value)} disabled={!isDraft || pending} className={fieldStyle}/>
+                </label>
+                <label className="text-sm text-muted-foreground">Pajak nominal (Rp)
+                  <input type="number" min="0" step="0.01" required value={tax} onChange={(e) => setTax(e.target.value)} disabled={!isDraft || pending} className={fieldStyle}/>
+                </label>
+              </div>
+              {isDraft ? <Button type="submit" disabled={pending} className="print:hidden">Simpan detail draft</Button> :
+                <p className="text-sm text-muted-foreground print:hidden">Versi sudah terkunci. Buat versi baru untuk mengubah isi komersial.</p>}
+            </form>
+
+            <section className="space-y-3 rounded-lg border border-border p-4 print:border-0 print:p-0">
+              <h2 className="font-semibold text-foreground">Rincian item</h2>
+              {items.length === 0 ? <p className="text-sm text-muted-foreground">Belum ada item pada versi ini.</p> : (
+                <div className="overflow-x-auto">
+                  <table className="w-full text-sm"><thead><tr className="border-b border-border text-left text-xs text-muted-foreground">
+                    <th className="py-2 pr-3">Deskripsi</th><th className="py-2 pr-3 text-right">Qty</th><th className="py-2 pr-3 text-right">Harga</th><th className="py-2 pr-3 text-right">Diskon</th><th className="py-2 text-right">Total</th>{isDraft && <th className="py-2 text-right print:hidden">Aksi</th>}
+                  </tr></thead><tbody>{items.map((item) => <tr key={item.id} className="border-b border-border/70">
+                    <td className="min-w-[180px] py-3 pr-3 text-foreground">{item.description}</td>
+                    <td className="py-3 pr-3 text-right">{item.quantity} {item.unit}</td>
+                    <td className="py-3 pr-3 text-right">{idr(item.unit_price)}</td>
+                    <td className="py-3 pr-3 text-right">{idr(item.discount)}</td>
+                    <td className="py-3 text-right font-medium text-foreground">{idr(item.total)}</td>
+                    {isDraft && <td className="py-3 text-right print:hidden"><div className="flex items-center justify-end gap-3">
+                    <button type="button" disabled={pending} className="text-xs text-primary disabled:opacity-50" onClick={() => editItem(item)}>Ubah</button>
+                    <button type="button" disabled={pending}
+                      className="text-xs text-rose-500 disabled:opacity-50" onClick={() => {
+                        if (window.confirm('Hapus item dari draft ini?')) run(() => deleteQuotationItemAction(item.id, quotation.id), 'Item dihapus.');
+                      }}>Hapus</button></div></td>}
+                  </tr>)}</tbody></table>
+                </div>
+              )}
+              {isDraft && <form id="item-editor" onSubmit={addItem} className="grid gap-3 border-t border-border pt-4 sm:grid-cols-2 print:hidden">
+                {editingItemId && <p className="sm:col-span-2 text-sm font-semibold text-primary">Mengubah item terpilih</p>}
+                <label className="text-sm text-muted-foreground sm:col-span-2">Deskripsi item
+                  <input required maxLength={500} value={description} onChange={(e) => setDescription(e.target.value)} className={fieldStyle}/></label>
+                <label className="text-sm text-muted-foreground">Kuantitas
+                  <input required type="number" min="0.01" step="0.01" value={quantity} onChange={(e) => setQuantity(e.target.value)} className={fieldStyle}/></label>
+                <label className="text-sm text-muted-foreground">Satuan
+                  <input required value={unit} onChange={(e) => setUnit(e.target.value)} className={fieldStyle}/></label>
+                <label className="text-sm text-muted-foreground">Harga satuan (Rp)
+                  <input required type="number" min="0" step="0.01" value={unitPrice} onChange={(e) => setUnitPrice(e.target.value)} className={fieldStyle}/></label>
+                <label className="text-sm text-muted-foreground">Diskon item (Rp)
+                  <input required type="number" min="0" step="0.01" value={itemDiscount} onChange={(e) => setItemDiscount(e.target.value)} className={fieldStyle}/></label>
+                <div className="flex flex-wrap gap-2 sm:col-span-2"><Button type="submit" disabled={pending}>{editingItemId ? 'Simpan perubahan item' : '+ Tambah item'}</Button>
+                  {editingItemId && <Button type="button" variant="outline" disabled={pending} onClick={resetItem}>Batal ubah</Button>}</div>
+              </form>}
+            </section>
+          </div>
+
+          <aside className="space-y-4">
+            <div className="rounded-lg border border-border p-4">
+              <h2 className="mb-3 font-semibold text-foreground">Ringkasan nominal</h2>
+              <dl className="space-y-2 text-sm">
+                <div className="flex justify-between"><dt className="text-muted-foreground">Subtotal</dt><dd>{idr(selected.subtotal)}</dd></div>
+                <div className="flex justify-between"><dt className="text-muted-foreground">Diskon dokumen</dt><dd>−{idr(selected.discount)}</dd></div>
+                <div className="flex justify-between"><dt className="text-muted-foreground">Pajak</dt><dd>+{idr(selected.tax)}</dd></div>
+                <div className="flex justify-between border-t border-border pt-3 font-bold"><dt>Total</dt><dd>{idr(selected.total)}</dd></div>
+              </dl>
+              <p className="mt-3 text-xs text-muted-foreground print:hidden">Nilai dihitung PostgreSQL; belum termasuk pembayaran atau invoice.</p>
+            </div>
+            <div className="rounded-lg border border-border p-4 print:hidden">
+              <h2 className="mb-3 font-semibold text-foreground">Riwayat versi</h2>
+              <ol className="space-y-2">{versions.map((version) =>
+                <li key={version.id}><Link
+                  href={`/sales/quotations/${quotation.id}?version=${version.id}`}
+                  aria-current={selected.id === version.id ? 'page' : undefined}
+                  onClick={(event) => { if (!confirmDiscardChanges()) event.preventDefault(); }}
+                  className={`flex justify-between rounded-md border p-3 text-sm ${selected.id === version.id ? 'border-primary bg-primary/5' : 'border-border hover:bg-background'}`}>
+                  <span className="font-medium">V{version.version_number} · {version.status}</span>
+                  <span className="text-muted-foreground">{idr(version.total)}</span>
+                </Link></li>)}</ol>
+              <p className="mt-3 text-xs text-muted-foreground">Penerbitan tidak menghapus atau menimpa versi sebelumnya.</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  );
+}
