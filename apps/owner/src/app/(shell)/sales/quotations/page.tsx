@@ -7,8 +7,8 @@ import { QuotationListClient } from '@/components/sales/QuotationListClient';
 export default async function QuotationsPage() {
   const [quotes, clients, leads] = await Promise.all([
     listQuotationSummaries(),
-    listClients({ includeArchived: false }),
-    listLeads({ includeArchived: false }),
+    listClients({ includeArchived: true }),
+    listLeads({ includeArchived: true }),
   ]);
 
   return (

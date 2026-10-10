@@ -23,7 +23,8 @@ test('FT2 UI: issuing a quotation refuses to silently discard unsaved inputs', (
   assert.match(detailClient, /const hasUnsubmittedItem = isDraft &&/);
   assert.match(detailClient, /function issue\(\)[\s\S]*if \(hasUnsavedChanges\)[\s\S]*issueQuotationVersionAction\(selected\.id\)/);
   assert.match(detailClient, /function createVersion\(\)[\s\S]*confirmDiscardChanges\(\)/);
-  assert.match(detailClient, /onClick=\{\(event\) => \{ if \(!confirmDiscardChanges\(\)\) event\.preventDefault\(\); \}\}/);
+  // Navigation/reload behavior is exercised by the real event guard in
+  // apps/owner/test/mfa-boundaries.test.mjs, including sidebar navigation.
 });
 
 test('FT2 UI: printed draft is visibly a draft and recipient is source-backed', () => {

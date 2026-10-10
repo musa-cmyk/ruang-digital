@@ -23,7 +23,11 @@ export function QuotationListClient({ rows, clients, leads, clientsLoaded, leads
   const [error, setError] = React.useState('');
   const [search, setSearch] = React.useState('');
 
-  const options = source === 'CLIENT' ? clients : leads;
+  // Historical names remain searchable after CRM archival. Only eligible
+  // sources appear in the draft creation selector.
+  const options = source === 'CLIENT'
+    ? clients.filter((client) => client.status === 'ACTIVE')
+    : leads.filter((lead) => !lead.archived_at);
   // A temporary lead-list failure must not block creating a quotation for a client,
   // and vice versa. Keep the two CRM dependencies isolated.
   const canCreate = source === 'CLIENT' ? clientsLoaded : leadsLoaded;

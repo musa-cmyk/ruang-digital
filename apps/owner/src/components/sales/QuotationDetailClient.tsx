@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Button } from '@ruang-digital/ui/components/button';
 import type { QuotationRead, QuotationVersionRead, QuotationItemRead } from '@ruang-digital/types';
+import { installUnsavedNavigationGuard } from '@/lib/sales/unsaved-navigation';
 import {
   updateDraftQuotationVersionAction,
   addQuotationItemAction,
@@ -64,6 +65,11 @@ export function QuotationDetailClient({ quotation, selected, versions, items, re
     unit !== 'item' || unitPrice !== '0' || itemDiscount !== '0'
   );
   const hasUnsavedChanges = hasUnsavedDetails || hasUnsubmittedItem;
+
+  React.useEffect(() => {
+    if (!hasUnsavedChanges) return;
+    return installUnsavedNavigationGuard();
+  }, [hasUnsavedChanges]);
 
   function confirmDiscardChanges(): boolean {
     return !hasUnsavedChanges || window.confirm(
@@ -179,8 +185,7 @@ export function QuotationDetailClient({ quotation, selected, versions, items, re
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3 print:hidden">
-        <Link className="text-sm text-muted-foreground hover:text-foreground" href="/sales/quotations"
-          onClick={(event) => { if (!confirmDiscardChanges()) event.preventDefault(); }}>
+        <Link className="text-sm text-muted-foreground hover:text-foreground" href="/sales/quotations">
           ← Kembali ke penawaran
         </Link>
         <div className="flex flex-wrap gap-2">
@@ -302,7 +307,6 @@ export function QuotationDetailClient({ quotation, selected, versions, items, re
                 <li key={version.id}><Link
                   href={`/sales/quotations/${quotation.id}?version=${version.id}`}
                   aria-current={selected.id === version.id ? 'page' : undefined}
-                  onClick={(event) => { if (!confirmDiscardChanges()) event.preventDefault(); }}
                   className={`flex justify-between rounded-md border p-3 text-sm ${selected.id === version.id ? 'border-primary bg-primary/5' : 'border-border hover:bg-background'}`}>
                   <span className="font-medium">V{version.version_number} · {version.status}</span>
                   <span className="text-muted-foreground">{idr(version.total)}</span>

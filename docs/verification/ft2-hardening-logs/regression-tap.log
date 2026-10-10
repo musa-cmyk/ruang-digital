@@ -1,0 +1,1220 @@
+TAP version 13
+# (node:12) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///workspace/scratch/07cc61ec6c86/ruang-digital/packages/business/test/client-validation.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /workspace/scratch/07cc61ec6c86/ruang-digital/packages/business/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Client Validation
+    # Subtest: accepts all canonical client types
+    ok 1 - accepts all canonical client types
+      ---
+      duration_ms: 0.795495
+      type: 'test'
+      ...
+    # Subtest: rejects invalid client type
+    ok 2 - rejects invalid client type
+      ---
+      duration_ms: 0.188291
+      type: 'test'
+      ...
+    # Subtest: rejects blank or whitespace-only name
+    ok 3 - rejects blank or whitespace-only name
+      ---
+      duration_ms: 0.964027
+      type: 'test'
+      ...
+    # Subtest: rejects blank optional email when supplied
+    ok 4 - rejects blank optional email when supplied
+      ---
+      duration_ms: 0.902084
+      type: 'test'
+      ...
+    # Subtest: rejects blank optional phone when supplied
+    ok 5 - rejects blank optional phone when supplied
+      ---
+      duration_ms: 0.148742
+      type: 'test'
+      ...
+    # Subtest: rejects website field as fabricated non-canonical field
+    ok 6 - rejects website field as fabricated non-canonical field
+      ---
+      duration_ms: 4.343042
+      type: 'test'
+      ...
+    # Subtest: rejects non-string optional fields on client input
+    ok 7 - rejects non-string optional fields on client input
+      ---
+      duration_ms: 0.211786
+      type: 'test'
+      ...
+    # Subtest: rejects unknown fields on create
+    ok 8 - rejects unknown fields on create
+      ---
+      duration_ms: 0.123594
+      type: 'test'
+      ...
+    # Subtest: rejects DB-managed fields on create and update
+    ok 9 - rejects DB-managed fields on create and update
+      ---
+      duration_ms: 0.238736
+      type: 'test'
+      ...
+    1..9
+ok 1 - Client Validation
+  ---
+  duration_ms: 9.214694
+  type: 'suite'
+  ...
+# Subtest: Client Contact Validation
+    # Subtest: rejects blank or whitespace-only contact name
+    ok 1 - rejects blank or whitespace-only contact name
+      ---
+      duration_ms: 0.453086
+      type: 'test'
+      ...
+    # Subtest: accepts valid contact with optional fields
+    ok 2 - accepts valid contact with optional fields
+      ---
+      duration_ms: 0.153859
+      type: 'test'
+      ...
+    # Subtest: validates is_primary is a boolean
+    ok 3 - validates is_primary is a boolean
+      ---
+      duration_ms: 0.217384
+      type: 'test'
+      ...
+    # Subtest: rejects non-string position or notes on contact
+    ok 4 - rejects non-string position or notes on contact
+      ---
+      duration_ms: 0.216002
+      type: 'test'
+      ...
+    # Subtest: rejects unknown fields on contact input
+    ok 5 - rejects unknown fields on contact input
+      ---
+      duration_ms: 0.122642
+      type: 'test'
+      ...
+    1..5
+ok 2 - Client Contact Validation
+  ---
+  duration_ms: 1.444854
+  type: 'suite'
+  ...
+# Subtest: Client Communication Validation
+    # Subtest: accepts canonical communication types INBOUND and OUTBOUND
+    ok 1 - accepts canonical communication types INBOUND and OUTBOUND
+      ---
+      duration_ms: 0.306867
+      type: 'test'
+      ...
+    # Subtest: rejects invalid communication type
+    ok 2 - rejects invalid communication type
+      ---
+      duration_ms: 0.089573
+      type: 'test'
+      ...
+    # Subtest: rejects blank channel or summary
+    ok 3 - rejects blank channel or summary
+      ---
+      duration_ms: 0.076765
+      type: 'test'
+      ...
+    # Subtest: rejects invalid project_id and lead_id UUIDs
+    ok 4 - rejects invalid project_id and lead_id UUIDs
+      ---
+      duration_ms: 0.312426
+      type: 'test'
+      ...
+    # Subtest: rejects impossible follow_up_date on communication
+    ok 5 - rejects impossible follow_up_date on communication
+      ---
+      duration_ms: 0.182031
+      type: 'test'
+      ...
+    # Subtest: rejects DB-managed fields on communication input
+    ok 6 - rejects DB-managed fields on communication input
+      ---
+      duration_ms: 0.084435
+      type: 'test'
+      ...
+    1..6
+ok 3 - Client Communication Validation
+  ---
+  duration_ms: 1.23445
+  type: 'suite'
+  ...
+# (node:13) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///workspace/scratch/07cc61ec6c86/ruang-digital/packages/business/test/crm-service-integrity.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /workspace/scratch/07cc61ec6c86/ruang-digital/packages/business/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: CRM Service Architecture & Contract Guarantees
+    # Subtest: guarantees clients and leads tables disallow hard delete in contracts
+    ok 1 - guarantees clients and leads tables disallow hard delete in contracts
+      ---
+      duration_ms: 0.656609
+      type: 'test'
+      ...
+    # Subtest: guarantees inbound requests disallow direct client-side conversion mutations
+    ok 2 - guarantees inbound requests disallow direct client-side conversion mutations
+      ---
+      duration_ms: 0.126919
+      type: 'test'
+      ...
+    # Subtest: enforces status transition validations on leads pipeline
+    ok 3 - enforces status transition validations on leads pipeline
+      ---
+      duration_ms: 0.230293
+      type: 'test'
+      ...
+    # Subtest: guarantees lead creation disallows status, lost_reason, and inbound_request_id injection
+    ok 4 - guarantees lead creation disallows status, lost_reason, and inbound_request_id injection
+      ---
+      duration_ms: 0.236702
+      type: 'test'
+      ...
+    # Subtest: enforces inbound status CAS conditional update contract (CONFLICT on concurrent modification)
+    ok 5 - enforces inbound status CAS conditional update contract (CONFLICT on concurrent modification)
+      ---
+      duration_ms: 0.202632
+      type: 'test'
+      ...
+    # Subtest: enforces concurrent status transition conditional update contract (CONFLICT on status mismatch)
+    ok 6 - enforces concurrent status transition conditional update contract (CONFLICT on status mismatch)
+      ---
+      duration_ms: 0.16735
+      type: 'test'
+      ...
+    # Subtest: enforces atomic convertInboundToLead RPC input validation and state contracts
+    ok 7 - enforces atomic convertInboundToLead RPC input validation and state contracts
+      ---
+      duration_ms: 0.520686
+      type: 'test'
+      ...
+    1..7
+ok 4 - CRM Service Architecture & Contract Guarantees
+  ---
+  duration_ms: 3.273519
+  type: 'suite'
+  ...
+# (node:14) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///workspace/scratch/07cc61ec6c86/ruang-digital/packages/business/test/inbound-validation.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /workspace/scratch/07cc61ec6c86/ruang-digital/packages/business/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Inbound Request Validation
+    # Subtest: accepts all canonical sources
+    ok 1 - accepts all canonical sources
+      ---
+      duration_ms: 0.955314
+      type: 'test'
+      ...
+    # Subtest: accepts all canonical statuses
+    ok 2 - accepts all canonical statuses
+      ---
+      duration_ms: 0.164626
+      type: 'test'
+      ...
+    # Subtest: rejects invalid source
+    ok 3 - rejects invalid source
+      ---
+      duration_ms: 0.154921
+      type: 'test'
+      ...
+    # Subtest: rejects blank sender_name
+    ok 4 - rejects blank sender_name
+      ---
+      duration_ms: 0.115512
+      type: 'test'
+      ...
+    # Subtest: rejects blank message
+    ok 5 - rejects blank message
+      ---
+      duration_ms: 0.103243
+      type: 'test'
+      ...
+    # Subtest: rejects DB-managed review fields on create and update
+    ok 6 - rejects DB-managed review fields on create and update
+      ---
+      duration_ms: 0.213568
+      type: 'test'
+      ...
+    # Subtest: rejects conversion fields through generic update
+    ok 7 - rejects conversion fields through generic update
+      ---
+      duration_ms: 0.106589
+      type: 'test'
+      ...
+    # Subtest: rejects invalid service_id or service_package_id UUIDs
+    ok 8 - rejects invalid service_id or service_package_id UUIDs
+      ---
+      duration_ms: 1.339115
+      type: 'test'
+      ...
+    # Subtest: rejects non-string company_name or budget_range
+    ok 9 - rejects non-string company_name or budget_range
+      ---
+      duration_ms: 0.27475
+      type: 'test'
+      ...
+    # Subtest: rejects unknown fields on atomic convert inbound to lead input
+    ok 10 - rejects unknown fields on atomic convert inbound to lead input
+      ---
+      duration_ms: 0.267719
+      type: 'test'
+      ...
+    # Subtest: rejects DB-managed workspace_id on atomic convert inbound to lead input
+    ok 11 - rejects DB-managed workspace_id on atomic convert inbound to lead input
+      ---
+      duration_ms: 0.14076
+      type: 'test'
+      ...
+    1..11
+ok 5 - Inbound Request Validation
+  ---
+  duration_ms: 14.051522
+  type: 'suite'
+  ...
+# (node:20) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///workspace/scratch/07cc61ec6c86/ruang-digital/packages/business/test/lead-validation.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /workspace/scratch/07cc61ec6c86/ruang-digital/packages/business/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Leads Business Validation
+    # Subtest: Canonical Sources and Statuses
+        # Subtest: accepts all canonical sources
+        ok 1 - accepts all canonical sources
+          ---
+          duration_ms: 0.736348
+          type: 'test'
+          ...
+        # Subtest: rejects invalid source
+        ok 2 - rejects invalid source
+          ---
+          duration_ms: 0.133088
+          type: 'test'
+          ...
+        # Subtest: accepts all canonical statuses in isCanonicalLeadStatus
+        ok 3 - accepts all canonical statuses in isCanonicalLeadStatus
+          ---
+          duration_ms: 0.430261
+          type: 'test'
+          ...
+        # Subtest: rejects invalid status in isCanonicalLeadStatus
+        ok 4 - rejects invalid status in isCanonicalLeadStatus
+          ---
+          duration_ms: 0.202271
+          type: 'test'
+          ...
+        1..4
+    ok 1 - Canonical Sources and Statuses
+      ---
+      duration_ms: 2.278095
+      type: 'suite'
+      ...
+    # Subtest: Payload Allowlist & Unknown/Fabricated Fields
+        # Subtest: rejects create payload containing fake_field
+        ok 1 - rejects create payload containing fake_field
+          ---
+          duration_ms: 0.285936
+          type: 'test'
+          ...
+        # Subtest: rejects create payload containing DB-managed workspace_id
+        ok 2 - rejects create payload containing DB-managed workspace_id
+          ---
+          duration_ms: 0.137836
+          type: 'test'
+          ...
+        # Subtest: rejects create payload containing status (disallowed on creation)
+        ok 3 - rejects create payload containing status (disallowed on creation)
+          ---
+          duration_ms: 0.219988
+          type: 'test'
+          ...
+        # Subtest: rejects create payload containing lost_reason (disallowed on creation)
+        ok 4 - rejects create payload containing lost_reason (disallowed on creation)
+          ---
+          duration_ms: 0.17421
+          type: 'test'
+          ...
+        # Subtest: rejects create payload containing inbound_request_id (must use atomic convert_inbound_to_lead RPC)
+        ok 5 - rejects create payload containing inbound_request_id (must use atomic convert_inbound_to_lead RPC)
+          ---
+          duration_ms: 0.161451
+          type: 'test'
+          ...
+        # Subtest: rejects update payload containing immutable inbound_request_id
+        ok 6 - rejects update payload containing immutable inbound_request_id
+          ---
+          duration_ms: 0.257684
+          type: 'test'
+          ...
+        # Subtest: rejects update payload containing DB-managed created_by
+        ok 7 - rejects update payload containing DB-managed created_by
+          ---
+          duration_ms: 0.137394
+          type: 'test'
+          ...
+        # Subtest: rejects generic update payload containing status (must use changeLeadStatus)
+        ok 8 - rejects generic update payload containing status (must use changeLeadStatus)
+          ---
+          duration_ms: 0.254369
+          type: 'test'
+          ...
+        # Subtest: rejects generic update payload containing archived_at (must use archiveLead)
+        ok 9 - rejects generic update payload containing archived_at (must use archiveLead)
+          ---
+          duration_ms: 0.119177
+          type: 'test'
+          ...
+        1..9
+    ok 2 - Payload Allowlist & Unknown/Fabricated Fields
+      ---
+      duration_ms: 2.132518
+      type: 'suite'
+      ...
+    # Subtest: Required Fields & String Formatting
+        # Subtest: rejects blank or whitespace-only title
+        ok 1 - rejects blank or whitespace-only title
+          ---
+          duration_ms: 0.152407
+          type: 'test'
+          ...
+        # Subtest: rejects blank or whitespace-only contact_name
+        ok 2 - rejects blank or whitespace-only contact_name
+          ---
+          duration_ms: 0.082954
+          type: 'test'
+          ...
+        # Subtest: rejects blank optional email when supplied
+        ok 3 - rejects blank optional email when supplied
+          ---
+          duration_ms: 0.071727
+          type: 'test'
+          ...
+        # Subtest: rejects blank optional phone when supplied
+        ok 4 - rejects blank optional phone when supplied
+          ---
+          duration_ms: 0.070896
+          type: 'test'
+          ...
+        # Subtest: accepts valid email and phone when supplied
+        ok 5 - accepts valid email and phone when supplied
+          ---
+          duration_ms: 0.118276
+          type: 'test'
+          ...
+        # Subtest: rejects non-string company_name or notes
+        ok 6 - rejects non-string company_name or notes
+          ---
+          duration_ms: 0.103344
+          type: 'test'
+          ...
+        1..6
+    ok 3 - Required Fields & String Formatting
+      ---
+      duration_ms: 0.762817
+      type: 'suite'
+      ...
+    # Subtest: LOST Invariant
+        # Subtest: rejects LOST status transition without lost_reason
+        ok 1 - rejects LOST status transition without lost_reason
+          ---
+          duration_ms: 0.165356
+          type: 'test'
+          ...
+        # Subtest: accepts LOST status transition with non-empty lost_reason from allowed stages
+        ok 2 - accepts LOST status transition with non-empty lost_reason from allowed stages
+          ---
+          duration_ms: 0.076083
+          type: 'test'
+          ...
+        # Subtest: accepts non-LOST status transitions without lost_reason
+        ok 3 - accepts non-LOST status transitions without lost_reason
+          ---
+          duration_ms: 0.111607
+          type: 'test'
+          ...
+        1..3
+    ok 4 - LOST Invariant
+      ---
+      duration_ms: 0.459554
+      type: 'suite'
+      ...
+    # Subtest: Optional Relationships & Edge Cases
+        # Subtest: accepts manual lead without inbound_request_id
+        ok 1 - accepts manual lead without inbound_request_id
+          ---
+          duration_ms: 0.136704
+          type: 'test'
+          ...
+        # Subtest: accepts optional client_id linkage with valid UUID
+        ok 2 - accepts optional client_id linkage with valid UUID
+          ---
+          duration_ms: 0.216683
+          type: 'test'
+          ...
+        # Subtest: rejects invalid client_id UUID format
+        ok 3 - rejects invalid client_id UUID format
+          ---
+          duration_ms: 0.120469
+          type: 'test'
+          ...
+        # Subtest: validates estimated_value and follow_up_date calendar formats
+        ok 4 - validates estimated_value and follow_up_date calendar formats
+          ---
+          duration_ms: 0.232366
+          type: 'test'
+          ...
+        1..4
+    ok 5 - Optional Relationships & Edge Cases
+      ---
+      duration_ms: 0.849847
+      type: 'suite'
+      ...
+    # Subtest: Pipeline Status Transitions
+        # Subtest: allows identical status transition (no-op)
+        ok 1 - allows identical status transition (no-op)
+          ---
+          duration_ms: 0.112077
+          type: 'test'
+          ...
+        # Subtest: allows sequential forward canonical pipeline transitions
+        ok 2 - allows sequential forward canonical pipeline transitions
+          ---
+          duration_ms: 0.065919
+          type: 'test'
+          ...
+        # Subtest: rejects skip-stage transitions in forward pipeline
+        ok 3 - rejects skip-stage transitions in forward pipeline
+          ---
+          duration_ms: 0.067991
+          type: 'test'
+          ...
+        # Subtest: rejects backwards regression in pipeline
+        ok 4 - rejects backwards regression in pipeline
+          ---
+          duration_ms: 0.062163
+          type: 'test'
+          ...
+        # Subtest: allows branching to NOT_QUALIFIED from early stages only
+        ok 5 - allows branching to NOT_QUALIFIED from early stages only
+          ---
+          duration_ms: 0.077365
+          type: 'test'
+          ...
+        # Subtest: allows branching to LOST from active evaluation stages
+        ok 6 - allows branching to LOST from active evaluation stages
+          ---
+          duration_ms: 0.069033
+          type: 'test'
+          ...
+        # Subtest: prohibits any transitions out of terminal states
+        ok 7 - prohibits any transitions out of terminal states
+          ---
+          duration_ms: 0.08749
+          type: 'test'
+          ...
+        1..7
+    ok 6 - Pipeline Status Transitions
+      ---
+      duration_ms: 1.747955
+      type: 'suite'
+      ...
+    1..6
+ok 6 - Leads Business Validation
+  ---
+  duration_ms: 9.038521
+  type: 'suite'
+  ...
+# (node:21) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///workspace/scratch/07cc61ec6c86/ruang-digital/packages/business/test/quotation-issuance-ft2.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /workspace/scratch/07cc61ec6c86/ruang-digital/packages/business/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: FT2 issuance is ONE trusted atomic RPC, no separate status or number API
+ok 7 - FT2 issuance is ONE trusted atomic RPC, no separate status or number API
+  ---
+  duration_ms: 0.969345
+  type: 'test'
+  ...
+# Subtest: FT2 issuance fails closed for missing identity, inactive or non-owner and cross-workspace quotation
+ok 8 - FT2 issuance fails closed for missing identity, inactive or non-owner and cross-workspace quotation
+  ---
+  duration_ms: 0.237414
+  type: 'test'
+  ...
+# Subtest: FT2 issuance controls concurrency, numbers, audit and idempotent retries
+ok 9 - FT2 issuance controls concurrency, numbers, audit and idempotent retries
+  ---
+  duration_ms: 0.264444
+  type: 'test'
+  ...
+# (node:27) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///workspace/scratch/07cc61ec6c86/ruang-digital/packages/business/test/quotation-ui-integration-ft2.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /workspace/scratch/07cc61ec6c86/ruang-digital/packages/business/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: FT2 UI: create draft only requires the selected CRM source to load
+ok 10 - FT2 UI: create draft only requires the selected CRM source to load
+  ---
+  duration_ms: 0.876717
+  type: 'test'
+  ...
+# Subtest: FT2 UI: issuing a quotation refuses to silently discard unsaved inputs
+ok 11 - FT2 UI: issuing a quotation refuses to silently discard unsaved inputs
+  ---
+  duration_ms: 0.23502
+  type: 'test'
+  ...
+# Subtest: FT2 UI: printed draft is visibly a draft and recipient is source-backed
+ok 12 - FT2 UI: printed draft is visibly a draft and recipient is source-backed
+  ---
+  duration_ms: 0.128982
+  type: 'test'
+  ...
+# Subtest: FT2: client RPC and server action preserve uncertain commit state on network errors
+ok 13 - FT2: client RPC and server action preserve uncertain commit state on network errors
+  ---
+  duration_ms: 0.112918
+  type: 'test'
+  ...
+# (node:28) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///workspace/scratch/07cc61ec6c86/ruang-digital/packages/business/test/services-quotations-foundation.test.ts is not specified and it doesn't parse as CommonJS.
+# Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+# To eliminate this warning, add "type": "module" to /workspace/scratch/07cc61ec6c86/ruang-digital/packages/business/package.json.
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: Services & Packages Business Validation
+    # Subtest: Canonical Pricing Types
+        # Subtest: accepts all canonical pricing types
+        ok 1 - accepts all canonical pricing types
+          ---
+          duration_ms: 1.033701
+          type: 'test'
+          ...
+        # Subtest: rejects non-canonical pricing types
+        ok 2 - rejects non-canonical pricing types
+          ---
+          duration_ms: 0.136223
+          type: 'test'
+          ...
+        1..2
+    ok 1 - Canonical Pricing Types
+      ---
+      duration_ms: 1.828315
+      type: 'suite'
+      ...
+    # Subtest: Service Creation Invariants
+        # Subtest: accepts valid FIXED service with starting_price
+        ok 1 - accepts valid FIXED service with starting_price
+          ---
+          duration_ms: 0.528217
+          type: 'test'
+          ...
+        # Subtest: accepts valid REQUEST_QUOTATION service with null starting_price
+        ok 2 - accepts valid REQUEST_QUOTATION service with null starting_price
+          ---
+          duration_ms: 0.169323
+          type: 'test'
+          ...
+        # Subtest: rejects FIXED pricing without starting_price
+        ok 3 - rejects FIXED pricing without starting_price
+          ---
+          duration_ms: 0.159708
+          type: 'test'
+          ...
+        # Subtest: rejects STARTING_FROM pricing without starting_price
+        ok 4 - rejects STARTING_FROM pricing without starting_price
+          ---
+          duration_ms: 0.109113
+          type: 'test'
+          ...
+        # Subtest: rejects negative starting_price
+        ok 5 - rejects negative starting_price
+          ---
+          duration_ms: 0.140139
+          type: 'test'
+          ...
+        # Subtest: rejects invalid or negative revision cycles
+        ok 6 - rejects invalid or negative revision cycles
+          ---
+          duration_ms: 0.173399
+          type: 'test'
+          ...
+        # Subtest: rejects unknown or DB-managed fields on creation
+        ok 7 - rejects unknown or DB-managed fields on creation
+          ---
+          duration_ms: 0.146328
+          type: 'test'
+          ...
+        1..7
+    ok 2 - Service Creation Invariants
+      ---
+      duration_ms: 1.801966
+      type: 'suite'
+      ...
+    # Subtest: Service Packages & Features Invariants
+        # Subtest: accepts valid package with valid service UUID and price
+        ok 1 - accepts valid package with valid service UUID and price
+          ---
+          duration_ms: 0.75178
+          type: 'test'
+          ...
+        # Subtest: rejects package with invalid service_id format
+        ok 2 - rejects package with invalid service_id format
+          ---
+          duration_ms: 1.190704
+          type: 'test'
+          ...
+        # Subtest: accepts valid feature with non-negative sort_order
+        ok 3 - accepts valid feature with non-negative sort_order
+          ---
+          duration_ms: 0.159878
+          type: 'test'
+          ...
+        # Subtest: rejects empty feature text or negative sort_order
+        ok 4 - rejects empty feature text or negative sort_order
+          ---
+          duration_ms: 0.255701
+          type: 'test'
+          ...
+        1..4
+    ok 3 - Service Packages & Features Invariants
+      ---
+      duration_ms: 2.540746
+      type: 'suite'
+      ...
+    1..3
+ok 14 - Services & Packages Business Validation
+  ---
+  duration_ms: 6.764151
+  type: 'suite'
+  ...
+# Subtest: Quotations Business Validation & Math Invariants
+    # Subtest: Quotation Creation Rules
+        # Subtest: requires at least one of client_id or lead_id
+        ok 1 - requires at least one of client_id or lead_id
+          ---
+          duration_ms: 0.313838
+          type: 'test'
+          ...
+        # Subtest: rejects quotation_number in creation input (numbering is trusted DB-managed)
+        ok 2 - rejects quotation_number in creation input (numbering is trusted DB-managed)
+          ---
+          duration_ms: 0.084757
+          type: 'test'
+          ...
+        1..2
+    ok 1 - Quotation Creation Rules
+      ---
+      duration_ms: 0.499034
+      type: 'suite'
+      ...
+    # Subtest: Quotation Statuses
+        # Subtest: accepts all canonical quotation statuses
+        ok 1 - accepts all canonical quotation statuses
+          ---
+          duration_ms: 0.115622
+          type: 'test'
+          ...
+        1..1
+    ok 2 - Quotation Statuses
+      ---
+      duration_ms: 0.170634
+      type: 'suite'
+      ...
+    # Subtest: Item & Version Money Invariants
+        # Subtest: calculates item total = (quantity * unit_price) - discount
+        ok 1 - calculates item total = (quantity * unit_price) - discount
+          ---
+          duration_ms: 0.16146
+          type: 'test'
+          ...
+        # Subtest: throws if item discount exceeds gross (quantity * unit_price)
+        ok 2 - throws if item discount exceeds gross (quantity * unit_price)
+          ---
+          duration_ms: 0.323302
+          type: 'test'
+          ...
+        # Subtest: calculates version total = subtotal - discount + tax
+        ok 3 - calculates version total = subtotal - discount + tax
+          ---
+          duration_ms: 0.097495
+          type: 'test'
+          ...
+        # Subtest: throws if version discount exceeds subtotal
+        ok 4 - throws if version discount exceeds subtotal
+          ---
+          duration_ms: 0.082493
+          type: 'test'
+          ...
+        1..4
+    ok 3 - Item & Version Money Invariants
+      ---
+      duration_ms: 0.78515
+      type: 'suite'
+      ...
+    # Subtest: Quotation Items Validation
+        # Subtest: accepts valid item with positive quantity and unit_price
+        ok 1 - accepts valid item with positive quantity and unit_price
+          ---
+          duration_ms: 1.048763
+          type: 'test'
+          ...
+        # Subtest: rejects item with quantity <= 0
+        ok 2 - rejects item with quantity <= 0
+          ---
+          duration_ms: 0.10727
+          type: 'test'
+          ...
+        # Subtest: rejects item with negative unit_price
+        ok 3 - rejects item with negative unit_price
+          ---
+          duration_ms: 0.071917
+          type: 'test'
+          ...
+        # Subtest: rejects item where discount > quantity * unit_price
+        ok 4 - rejects item where discount > quantity * unit_price
+          ---
+          duration_ms: 0.153189
+          type: 'test'
+          ...
+        # Subtest: rejects unknown or total fields in item creation input (total is DB-managed)
+        ok 5 - rejects unknown or total fields in item creation input (total is DB-managed)
+          ---
+          duration_ms: 0.08017
+          type: 'test'
+          ...
+        1..5
+    ok 4 - Quotation Items Validation
+      ---
+      duration_ms: 1.599364
+      type: 'suite'
+      ...
+    # Subtest: Batch 3.FT1B Database Runtime & Integrity Regression
+        # Subtest: 1. private sync execution boundary is SECURITY DEFINER with search_path and revoked public execute
+        ok 1 - 1. private sync execution boundary is SECURITY DEFINER with search_path and revoked public execute
+          ---
+          duration_ms: 0.589218
+          type: 'test'
+          ...
+        # Subtest: 2. explicit ACTIVE OWNER and workspace boundary checks in sync trigger
+        ok 2 - 2. explicit ACTIVE OWNER and workspace boundary checks in sync trigger
+          ---
+          duration_ms: 0.377412
+          type: 'test'
+          ...
+        # Subtest: 3. subtotal cannot be client-injected in draft version or item inputs
+        ok 3 - 3. subtotal cannot be client-injected in draft version or item inputs
+          ---
+          duration_ms: 0.50965
+          type: 'test'
+          ...
+        # Subtest: 4. correct subtotal calculation across insert, update, delete, and clear
+        ok 4 - 4. correct subtotal calculation across insert, update, delete, and clear
+          ---
+          duration_ms: 0.202562
+          type: 'test'
+          ...
+        # Subtest: 5. discounted version cloning sequence preserves discount <= subtotal invariant
+        ok 5 - 5. discounted version cloning sequence preserves discount <= subtotal invariant
+          ---
+          duration_ms: 0.251806
+          type: 'test'
+          ...
+        # Subtest: 6. concurrent mutation strategy enforces FOR UPDATE row locking
+        ok 6 - 6. concurrent mutation strategy enforces FOR UPDATE row locking
+          ---
+          duration_ms: 0.230674
+          type: 'test'
+          ...
+        # Subtest: 7. deleteQuotationItem contract distinguishes success, NOT_FOUND, and database error
+        ok 7 - 7. deleteQuotationItem contract distinguishes success, NOT_FOUND, and database error
+          ---
+          duration_ms: 0.133629
+          type: 'test'
+          ...
+        # Subtest: 8. numbering foundation and table privileges are strictly least-privilege
+        ok 8 - 8. numbering foundation and table privileges are strictly least-privilege
+          ---
+          duration_ms: 0.431022
+          type: 'test'
+          ...
+        1..8
+    ok 5 - Batch 3.FT1B Database Runtime & Integrity Regression
+      ---
+      duration_ms: 3.150676
+      type: 'suite'
+      ...
+    # Subtest: Batch 3.FT1C Null-Safe Owner Authorization Hardening
+        # Subtest: SQL Design & Null-Safe AST Verification
+            # Subtest: no vulnerable <> OWNER or <> ACTIVE operators remain in migration SQL
+            ok 1 - no vulnerable <> OWNER or <> ACTIVE operators remain in migration SQL
+              ---
+              duration_ms: 0.215712
+              type: 'test'
+              ...
+            # Subtest: handle_quotation_item_after_sync enforces explicit authentication, missing profile, and null-safe check
+            ok 2 - handle_quotation_item_after_sync enforces explicit authentication, missing profile, and null-safe check
+              ---
+              duration_ms: 0.580044
+              type: 'test'
+              ...
+            # Subtest: create_quotation_draft enforces explicit authentication, missing profile, and null-safe check
+            ok 3 - create_quotation_draft enforces explicit authentication, missing profile, and null-safe check
+              ---
+              duration_ms: 0.405244
+              type: 'test'
+              ...
+            # Subtest: create_quotation_version enforces explicit authentication, missing profile, and null-safe check
+            ok 4 - create_quotation_version enforces explicit authentication, missing profile, and null-safe check
+              ---
+              duration_ms: 0.352305
+              type: 'test'
+              ...
+            1..4
+        ok 1 - SQL Design & Null-Safe AST Verification
+          ---
+          duration_ms: 1.700214
+          type: 'suite'
+          ...
+        # Subtest: Full Authorization Scenario Matrix (Fail-Closed Invariants)
+            # Subtest: Skenario 1: auth.uid() NULL is BLOCKED
+            ok 1 - Skenario 1: auth.uid() NULL is BLOCKED
+              ---
+              duration_ms: 0.342481
+              type: 'test'
+              ...
+            # Subtest: Skenario 2: User profile not found is BLOCKED
+            ok 2 - Skenario 2: User profile not found is BLOCKED
+              ---
+              duration_ms: 0.071056
+              type: 'test'
+              ...
+            # Subtest: Skenario 3: profile role NULL is BLOCKED
+            ok 3 - Skenario 3: profile role NULL is BLOCKED
+              ---
+              duration_ms: 0.068922
+              type: 'test'
+              ...
+            # Subtest: Skenario 4: profile status NULL is BLOCKED
+            ok 4 - Skenario 4: profile status NULL is BLOCKED
+              ---
+              duration_ms: 0.437572
+              type: 'test'
+              ...
+            # Subtest: Skenario 5: profile workspace_id NULL is BLOCKED
+            ok 5 - Skenario 5: profile workspace_id NULL is BLOCKED
+              ---
+              duration_ms: 0.074571
+              type: 'test'
+              ...
+            # Subtest: Skenario 6: non-OWNER roles (STAFF, ADMIN, MEMBER) are BLOCKED
+            ok 6 - Skenario 6: non-OWNER roles (STAFF, ADMIN, MEMBER) are BLOCKED
+              ---
+              duration_ms: 0.092567
+              type: 'test'
+              ...
+            # Subtest: Skenario 7: OWNER with INACTIVE / SUSPENDED status is BLOCKED
+            ok 7 - Skenario 7: OWNER with INACTIVE / SUSPENDED status is BLOCKED
+              ---
+              duration_ms: 0.155602
+              type: 'test'
+              ...
+            # Subtest: Skenario 8: OWNER accessing different workspace is BLOCKED
+            ok 8 - Skenario 8: OWNER accessing different workspace is BLOCKED
+              ---
+              duration_ms: 0.078136
+              type: 'test'
+              ...
+            # Subtest: Skenario 9: ACTIVE OWNER with matching workspace is ALLOWED
+            ok 9 - Skenario 9: ACTIVE OWNER with matching workspace is ALLOWED
+              ---
+              duration_ms: 0.133529
+              type: 'test'
+              ...
+            # Subtest: Skenario 10: Existing quotation version integrity and calculations remain preserved
+            ok 10 - Skenario 10: Existing quotation version integrity and calculations remain preserved
+              ---
+              duration_ms: 0.103073
+              type: 'test'
+              ...
+            1..10
+        ok 2 - Full Authorization Scenario Matrix (Fail-Closed Invariants)
+          ---
+          duration_ms: 1.801095
+          type: 'suite'
+          ...
+        1..2
+    ok 6 - Batch 3.FT1C Null-Safe Owner Authorization Hardening
+      ---
+      duration_ms: 3.611643
+      type: 'suite'
+      ...
+    # Subtest: Batch 3.FT1D: Number Guard Null-Safe Fix
+        # Subtest: SQL Design & Guard Expression Verification
+            # Subtest: replaces vulnerable <> 'true' with IS DISTINCT FROM 'true' in private.set_quotations_identity()
+            ok 1 - replaces vulnerable <> 'true' with IS DISTINCT FROM 'true' in private.set_quotations_identity()
+              ---
+              duration_ms: 0.215592
+              type: 'test'
+              ...
+            # Subtest: private.set_quotations_identity() contains fail-closed exception on unauthorized quotation number mutation
+            ok 2 - private.set_quotations_identity() contains fail-closed exception on unauthorized quotation number mutation
+              ---
+              duration_ms: 0.428649
+              type: 'test'
+              ...
+            1..2
+        ok 1 - SQL Design & Guard Expression Verification
+          ---
+          duration_ms: 0.735015
+          type: 'suite'
+          ...
+        # Subtest: Quotation Number Assignment Guard Matrix (Fail-Closed Invariants)
+            # Subtest: rejects assignment when guard setting is missing (undefined)
+            ok 1 - rejects assignment when guard setting is missing (undefined)
+              ---
+              duration_ms: 0.19483
+              type: 'test'
+              ...
+            # Subtest: rejects assignment when guard setting is explicit NULL
+            ok 2 - rejects assignment when guard setting is explicit NULL
+              ---
+              duration_ms: 0.062263
+              type: 'test'
+              ...
+            # Subtest: rejects assignment when guard setting is empty string
+            ok 3 - rejects assignment when guard setting is empty string
+              ---
+              duration_ms: 0.050835
+              type: 'test'
+              ...
+            # Subtest: rejects assignment when guard setting is "false"
+            ok 4 - rejects assignment when guard setting is "false"
+              ---
+              duration_ms: 0.054001
+              type: 'test'
+              ...
+            # Subtest: rejects assignment when guard setting has invalid case ("TRUE", "True")
+            ok 5 - rejects assignment when guard setting has invalid case ("TRUE", "True")
+              ---
+              duration_ms: 0.092608
+              type: 'test'
+              ...
+            # Subtest: rejects assignment when guard setting has arbitrary or boolean-like values ("1", "yes", "on")
+            ok 6 - rejects assignment when guard setting has arbitrary or boolean-like values ("1", "yes", "on")
+              ---
+              duration_ms: 0.161281
+              type: 'test'
+              ...
+            # Subtest: allows assignment only when guard setting is exactly "true"
+            ok 7 - allows assignment only when guard setting is exactly "true"
+              ---
+              duration_ms: 0.068172
+              type: 'test'
+              ...
+            1..7
+        ok 2 - Quotation Number Assignment Guard Matrix (Fail-Closed Invariants)
+          ---
+          duration_ms: 0.894253
+          type: 'suite'
+          ...
+        1..2
+    ok 7 - Batch 3.FT1D: Number Guard Null-Safe Fix
+      ---
+      duration_ms: 1.713234
+      type: 'suite'
+      ...
+    # Subtest: Batch 3.FT1E: Final Quotation Privilege & Issuance Boundary
+        # Subtest: Quotation & Version Privilege Boundary (Column-Level Grants)
+            # Subtest: 1. authenticated lacks UPDATE(quotation_number) and only has UPDATE (client_id, lead_id) on quotations
+            ok 1 - 1. authenticated lacks UPDATE(quotation_number) and only has UPDATE (client_id, lead_id) on quotations
+              ---
+              duration_ms: 0.470111
+              type: 'test'
+              ...
+            # Subtest: 2. authenticated lacks UPDATE(status) and other protected columns on quotation_versions
+            ok 2 - 2. authenticated lacks UPDATE(status) and other protected columns on quotation_versions
+              ---
+              duration_ms: 0.357253
+              type: 'test'
+              ...
+            # Subtest: 3. allowed draft fields remain editable and non-editable fields are rejected by validation
+            ok 3 - 3. allowed draft fields remain editable and non-editable fields are rejected by validation
+              ---
+              duration_ms: 0.270503
+              type: 'test'
+              ...
+            1..3
+        ok 1 - Quotation & Version Privilege Boundary (Column-Level Grants)
+          ---
+          duration_ms: 1.199427
+          type: 'suite'
+          ...
+        # Subtest: Official Status Invariant (Parent Quotation Number Required)
+            # Subtest: 4. migration trigger verifies parent quotation_number before transitioning away from DRAFT
+            ok 1 - 4. migration trigger verifies parent quotation_number before transitioning away from DRAFT
+              ---
+              duration_ms: 0.412505
+              type: 'test'
+              ...
+            # Subtest: 5. lifecycle state machine enforces official quotation number invariant for all target statuses
+            ok 2 - 5. lifecycle state machine enforces official quotation number invariant for all target statuses
+              ---
+              duration_ms: 0.142032
+              type: 'test'
+              ...
+            # Subtest: 6. GUC setting is not the sole authorization mechanism: dual-layer privilege and trigger defense
+            ok 3 - 6. GUC setting is not the sole authorization mechanism: dual-layer privilege and trigger defense
+              ---
+              duration_ms: 0.205987
+              type: 'test'
+              ...
+            1..3
+        ok 2 - Official Status Invariant (Parent Quotation Number Required)
+          ---
+          duration_ms: 1.014912
+          type: 'suite'
+          ...
+        1..2
+    ok 8 - Batch 3.FT1E: Final Quotation Privilege & Issuance Boundary
+      ---
+      duration_ms: 2.299217
+      type: 'suite'
+      ...
+    # Subtest: Batch 3.FT1F: Archived Client Quotation Integrity
+        # Subtest: SQL Migration Schema & Trigger Integrity Rules
+            # Subtest: create_quotation_draft checks active status for direct client and lead linked client
+            ok 1 - create_quotation_draft checks active status for direct client and lead linked client
+              ---
+              duration_ms: 0.324133
+              type: 'test'
+              ...
+            # Subtest: private.set_quotations_identity enforces active client rule on INSERT and linkage changes on UPDATE
+            ok 2 - private.set_quotations_identity enforces active client rule on INSERT and linkage changes on UPDATE
+              ---
+              duration_ms: 0.431373
+              type: 'test'
+              ...
+            # Subtest: No unrelated database grants are modified
+            ok 3 - No unrelated database grants are modified
+              ---
+              duration_ms: 0.286637
+              type: 'test'
+              ...
+            1..3
+        ok 1 - SQL Migration Schema & Trigger Integrity Rules
+          ---
+          duration_ms: 1.136044
+          type: 'suite'
+          ...
+        # Subtest: Quotation Lifecycle & Archived Client Integrity Behavioral Matrix
+            # Subtest: 1. ACTIVE Client -> quotation creation allowed
+            ok 1 - 1. ACTIVE Client -> quotation creation allowed
+              ---
+              duration_ms: 0.157164
+              type: 'test'
+              ...
+            # Subtest: 2. ARCHIVED Client -> quotation creation rejected
+            ok 2 - 2. ARCHIVED Client -> quotation creation rejected
+              ---
+              duration_ms: 0.099448
+              type: 'test'
+              ...
+            # Subtest: 3. Lead linked to ARCHIVED Client -> rejected
+            ok 3 - 3. Lead linked to ARCHIVED Client -> rejected
+              ---
+              duration_ms: 0.199668
+              type: 'test'
+              ...
+            # Subtest: 4. Direct INSERT cannot bypass archived check
+            ok 4 - 4. Direct INSERT cannot bypass archived check
+              ---
+              duration_ms: 0.171225
+              type: 'test'
+              ...
+            # Subtest: 5. Existing historical quotation remains readable
+            ok 5 - 5. Existing historical quotation remains readable
+              ---
+              duration_ms: 0.296131
+              type: 'test'
+              ...
+            # Subtest: 6. Unchanged historical linkage is not blocked
+            ok 6 - 6. Unchanged historical linkage is not blocked
+              ---
+              duration_ms: 0.098076
+              type: 'test'
+              ...
+            # Subtest: 7. Lead without client (unassigned lead) is allowed
+            ok 7 - 7. Lead without client (unassigned lead) is allowed
+              ---
+              duration_ms: 0.046869
+              type: 'test'
+              ...
+            1..7
+        ok 2 - Quotation Lifecycle & Archived Client Integrity Behavioral Matrix
+          ---
+          duration_ms: 1.229893
+          type: 'suite'
+          ...
+        1..2
+    ok 9 - Batch 3.FT1F: Archived Client Quotation Integrity
+      ---
+      duration_ms: 2.440527
+      type: 'suite'
+      ...
+    # Subtest: Batch 3.FT1G: Duplicate Constraint Fix
+        # Subtest: Quotation Versions Constraint Naming Collision Prevention
+            # Subtest: 1. Explicit discount limit constraint is renamed to quotation_versions_discount_limit_check
+            ok 1 - 1. Explicit discount limit constraint is renamed to quotation_versions_discount_limit_check
+              ---
+              duration_ms: 0.155492
+              type: 'test'
+              ...
+            # Subtest: 2. Column-level non-negative check check (discount >= 0) is preserved
+            ok 2 - 2. Column-level non-negative check check (discount >= 0) is preserved
+              ---
+              duration_ms: 0.115562
+              type: 'test'
+              ...
+            # Subtest: 3. Duplicate constraint name quotation_versions_discount_check is not explicitly declared
+            ok 3 - 3. Duplicate constraint name quotation_versions_discount_check is not explicitly declared
+              ---
+              duration_ms: 0.237354
+              type: 'test'
+              ...
+            # Subtest: 4. Both constraints have distinct names and prevent duplicate key error in PostgreSQL
+            ok 4 - 4. Both constraints have distinct names and prevent duplicate key error in PostgreSQL
+              ---
+              duration_ms: 0.209502
+              type: 'test'
+              ...
+            # Subtest: 5. Business invariants remain enforced: discount >= 0 and discount <= subtotal
+            ok 5 - 5. Business invariants remain enforced: discount >= 0 and discount <= subtotal
+              ---
+              duration_ms: 0.109864
+              type: 'test'
+              ...
+            1..5
+        ok 1 - Quotation Versions Constraint Naming Collision Prevention
+          ---
+          duration_ms: 1.043676
+          type: 'suite'
+          ...
+        1..1
+    ok 10 - Batch 3.FT1G: Duplicate Constraint Fix
+      ---
+      duration_ms: 1.083334
+      type: 'suite'
+      ...
+    1..10
+ok 15 - Quotations Business Validation & Math Invariants
+  ---
+  duration_ms: 17.788502
+  type: 'suite'
+  ...
+1..15
+# tests 155
+# suites 36
+# pass 155
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 220.258039

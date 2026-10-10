@@ -1,0 +1,213 @@
+{
+  "verified_at_utc": "2026-10-10T05:20:58.156694+00:00",
+  "baseline_commit": "4c2cc1b3309944256f4e3f26f19522fb760298e4",
+  "work_branch": "fix/ft2-owner-mfa-e2e",
+  "preview": {
+    "deployment_id": "dpl_4ctzAMh9FLcqQXGkYyxkELY5Uyba",
+    "url": "https://ruang-digital-ft2-preview-mi1hresvb.vercel.app",
+    "target": null,
+    "protected": true,
+    "new_public_share_link_created": false,
+    "contains_latest_branch_changes": false
+  },
+  "checks": {
+    "dependency_installation": {
+      "status": "PASS",
+      "command": "npm ci --ignore-scripts",
+      "packages_added": 98,
+      "limitation": "Lifecycle scripts disabled; runtime builds separately verified."
+    },
+    "regression": {
+      "status": "PASS",
+      "tests": 155,
+      "suites": 36,
+      "failed": 0,
+      "log": "ft2-hardening-logs/regression-tap.log"
+    },
+    "ui_render": {
+      "status": "PASS",
+      "tests": 3,
+      "baseline": 2,
+      "log": "ft2-hardening-logs/ui-render.log"
+    },
+    "application_security": {
+      "status": "PASS",
+      "tests": 13,
+      "scope": "Real middleware, CRM guard, bootstrap parser and navigation event guard with inert Supabase/DOM fixtures",
+      "log": "ft2-hardening-logs/security.log"
+    },
+    "postgres_security": {
+      "status": "PASS",
+      "tests": 10,
+      "scope": "Isolated PGlite PostgreSQL with all 13 unmodified baseline migrations and one new migration; simulated Auth catalog/claims, not remote HTTP",
+      "log": "ft2-hardening-logs/database-security.log"
+    },
+    "typecheck": {
+      "status": "PASS",
+      "log": "ft2-hardening-logs/typecheck.log"
+    },
+    "owner_production_build": {
+      "status": "PASS",
+      "log": "ft2-hardening-logs/owner-build.log"
+    },
+    "website_production_build": {
+      "status": "PASS",
+      "log": "ft2-hardening-logs/website-build.log"
+    }
+  },
+  "browser_scenarios": [
+    {
+      "name": "Application identity",
+      "status": "PASS",
+      "evidence": "Existing tab 3 is Ruang Digital Owner /dashboard on protected Vercel preview, not Vercel console."
+    },
+    {
+      "name": "OWNER ACTIVE + AAL2",
+      "status": "PASS",
+      "evidence": "Settings business snapshot successfully crossed getUser + canonical profile OWNER ACTIVE/workspace + MFA server guard; MFA card rendered actual Supabase currentLevel AAL2 with verified TOTP. Dashboard badge alone was not used."
+    },
+    {
+      "name": "Dashboard/navigation",
+      "status": "PASS",
+      "evidence": "Dashboard -> Settings -> Clients -> Leads -> Quotations -> detail -> list; dashboard values remain placeholder UI, not validated business analytics."
+    },
+    {
+      "name": "Quotation list/search",
+      "status": "PASS",
+      "evidence": "0 initial, 2 fixture quotations; searches QT-0001, tagged lead, unmatched string and clear search."
+    },
+    {
+      "name": "Client draft creation",
+      "status": "PASS",
+      "quotation_id": "90c52d1a-9c8e-4409-a99b-91041a1807e3"
+    },
+    {
+      "name": "Lead draft creation",
+      "status": "PASS",
+      "quotation_id": "07fb45b8-edca-4699-a3d0-d6c2fbc91f6a"
+    },
+    {
+      "name": "Scope/timeline/payment/revision terms",
+      "status": "PASS",
+      "evidence": "V1 details saved and persisted after reload; V2 scope saved separately."
+    },
+    {
+      "name": "Item add/edit/delete",
+      "status": "PASS",
+      "evidence": "Added implementation and QA items; edited QA qty/price; added then deleted disposable third item through UI confirmation."
+    },
+    {
+      "name": "Subtotal/discount/total",
+      "status": "PASS",
+      "evidence": "2400000 + 750000 = 3150000; document discount 150000, tax 0, final total 3000000. Browser and read-only remote SQL agree."
+    },
+    {
+      "name": "Issue V1/official number",
+      "status": "PASS",
+      "evidence": "Browser DRAFT -> ISSUED QT-0001; remote fixture audit count ISSUE=1."
+    },
+    {
+      "name": "Reload preserves number",
+      "status": "PASS",
+      "evidence": "Reload of V1 kept QT-0001, ISSUED, totals and locked fields."
+    },
+    {
+      "name": "Remote RPC retry/concurrency",
+      "status": "NOT_VERIFIED",
+      "evidence": "No authenticated repeat RPC or concurrent remote request executed. New local PostgreSQL test verifies sequential idempotent retry and single audit."
+    },
+    {
+      "name": "Clone V2",
+      "status": "PASS",
+      "evidence": "V2 DRAFT copied items, subtotal/discount, scope/timeline/payment/revision terms; same parent number."
+    },
+    {
+      "name": "V1 immutability",
+      "status": "PASS",
+      "scope": "Browser UI and persisted snapshot",
+      "evidence": "After V2 scope revision, V1 retained old scope, ISSUED and disabled editing/no item actions. Direct forbidden DB mutations separately PASS locally; remote hostile mutation NOT_VERIFIED."
+    },
+    {
+      "name": "Print DRAFT",
+      "status": "NOT_VERIFIED",
+      "evidence": "Clicked real print control; no browser print dialog or PDF output observable."
+    },
+    {
+      "name": "Print ISSUED",
+      "status": "NOT_VERIFIED",
+      "evidence": "Clicked real print/PDF control; no browser print dialog or PDF output observable."
+    },
+    {
+      "name": "Unsaved issue/navigation",
+      "status": "PASS",
+      "evidence": "Issue rejected unsaved terms; back-link confirm cancellation kept unsaved timeline."
+    },
+    {
+      "name": "Unsaved reload protection",
+      "status": "FAIL",
+      "evidence": "Preview reload discarded UNSAVED FT2 timeline with no dialog. Branch adds real beforeunload and link guard; local behavioral test PASS, preview retest NOT_VERIFIED."
+    },
+    {
+      "name": "Archived CRM quotation reference",
+      "status": "FAIL",
+      "evidence": "After archival, preview list lost client historical name. Branch loads archived references but limits new draft sources; added real TSX render regression PASS, browser retest NOT_VERIFIED."
+    },
+    {
+      "name": "Anonymous/non-owner/AAL1 browser denial",
+      "status": "NOT_VERIFIED",
+      "evidence": "No real separate anonymous/inactive/non-owner/AAL1 browser session used in this batch. Application tests and local PostgreSQL negatives PASS."
+    },
+    {
+      "name": "Remote RPC/Data API AAL1 denial",
+      "status": "NOT_VERIFIED",
+      "evidence": "Actual authenticated AAL1 HTTP requests not executed. Remote catalog still has no issue RPC MFA guard and zero new owner_aal2_required policies."
+    },
+    {
+      "name": "Remote MFA hardening",
+      "status": "FAIL",
+      "evidence": "Current remote privileged issue RPC lacks explicit AAL guard. Prepared forward migration is not applied; Issue #1 remains OPEN."
+    },
+    {
+      "name": "Fixture cleanup",
+      "status": "NOT_VERIFIED",
+      "evidence": "Client and lead archived. Two quotations/three versions and issuance audit retained because applied hard-delete triggers deny removal. Number counter not rewound."
+    }
+  ],
+  "test_fixtures": {
+    "tag": "FT2-E2E-20261010-0447",
+    "client_id": "5dd06269-e9af-4299-a223-3e7dc4fe3844",
+    "client_status": "ARCHIVED",
+    "lead_id": "3e40871f-9499-45ff-8a8d-c595e880c66d",
+    "lead_archived": true,
+    "client_quotation_id": "90c52d1a-9c8e-4409-a99b-91041a1807e3",
+    "v1_id": "fcbebc9f-8e4f-4e39-8adb-659ef0b3bc11",
+    "v2_id": "5949fe5c-2a2b-44cc-afb7-5bdbbf7c2822",
+    "lead_quotation_id": "07fb45b8-edca-4699-a3d0-d6c2fbc91f6a",
+    "lead_v1_id": "f49373a7-26d4-4c3b-858a-fca437af2452",
+    "official_number": "QT-0001",
+    "subtotal": 3150000,
+    "discount": 150000,
+    "tax": 0,
+    "total": 3000000,
+    "issue_audit_count": 1,
+    "retained_for_immutability": true
+  },
+  "database": {
+    "project_ref": "kvhpmohathulgpqrltrt",
+    "pending_forward_migration": "20261010060000_owner_mfa_authorization.sql",
+    "remote_applied": false,
+    "owner_approval_required": true,
+    "baseline_migrations_modified_or_replayed_remote": false,
+    "new_restrictive_table_count": 18
+  },
+  "main_updated": false,
+  "production_deployment_created_in_this_batch": false,
+  "issue_1_closed": false,
+  "ft2_full_gate": "BLOCKED",
+  "ft3": "CLOSED",
+  "credential_handling": {
+    "password_totp_recovery_or_tokens_collected": false,
+    "service_role_or_database_password_requested": false,
+    "auth_screenshots_taken": false
+  }
+}

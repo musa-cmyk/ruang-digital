@@ -7,6 +7,7 @@
 
 import { useState, useEffect, type FormEvent, Suspense } from 'react';
 import { createClient, isSupabaseConfigured } from '@/lib/supabase/client';
+import { getOwnerMfaDestination } from '@/lib/supabase/mfa-policy';
 import {
   getVerifiedTotpFactor,
   getMfaUserFriendlyErrorMessage,
@@ -45,12 +46,15 @@ function MfaChallengeForm() {
         }
 
         // Check current assurance level
-        const { data: aalData } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+        const { data: aalData, error: aalError } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
         if (!isMounted) return;
-
-        // If current level is already aal2, proceed to dashboard
-        if (aalData?.currentLevel === 'aal2') {
-          window.location.href = '/dashboard';
+        if (aalError || !aalData) {
+          setErrorMessage('Tidak dapat memeriksa tingkat autentikasi. Silakan muat ulang halaman.');
+          return;
+        }
+        const destination = getOwnerMfaDestination(aalData);
+        if (destination !== '/mfa') {
+          window.location.href = destination;
           return;
         }
 
@@ -65,9 +69,7 @@ function MfaChallengeForm() {
 
         const factor = getVerifiedTotpFactor((factorsData.all ?? []) as MfaFactor[]);
         if (!factor) {
-          setErrorMessage(
-            'Tidak ada faktor autentikasi terverifikasi yang ditemukan. Silakan hubungi administrator.'
-          );
+          window.location.href = '/mfa/enroll';
           return;
         }
 
@@ -91,7 +93,7 @@ function MfaChallengeForm() {
     if (isLoading || isSigningOut) return;
 
     const cleanCode = code.trim().replace(/\s+/g, '');
-    if (cleanCode.length !== 6) {
+    if (!/^\d{6}$/.test(cleanCode)) {
       setErrorMessage('Kode autentikasi harus terdiri dari 6 digit.');
       return;
     }
@@ -151,12 +153,13 @@ function MfaChallengeForm() {
       }
 
       // Step 3: Authoritatively confirm AAL upgrade to aal2
-      const { data: aalData } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
-      if (aalData?.currentLevel === 'aal2' || !aalData) {
+      setCode('');
+      const { data: aalData, error: aalError } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+      if (getOwnerMfaDestination(aalData, aalError) === '/dashboard') {
         window.location.href = '/dashboard';
       } else {
-        // Fallback navigate to dashboard if verified
-        window.location.href = '/dashboard';
+        setIsLoading(false);
+        setErrorMessage('Sesi AAL2 belum terkonfirmasi. Silakan muat ulang halaman untuk mencoba kembali.');
       }
     } catch (err) {
       setIsLoading(false);

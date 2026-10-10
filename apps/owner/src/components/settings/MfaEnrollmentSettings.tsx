@@ -7,6 +7,7 @@
 
 import * as React from 'react';
 import { createClient } from '@/lib/supabase/client';
+import { getOwnerMfaDestination } from '@/lib/supabase/mfa-policy';
 import {
   evaluateMfaFactors,
   interpretAal,
@@ -27,7 +28,7 @@ interface EnrollmentSession {
   secret: string;
 }
 
-export function MfaEnrollmentSettings() {
+export function MfaEnrollmentSettings({ restricted = false }: { restricted?: boolean }) {
   const [factorsState, setFactorsState] = React.useState<EvaluatedMfaState>({
     displayStatus: 'Belum diaktifkan',
     hasVerifiedTotp: false,
@@ -67,23 +68,30 @@ export function MfaEnrollmentSettings() {
         setFactorsState(evaluated);
       }
 
-      if (aalResult.data) {
+      if (aalResult.error || !aalResult.data) {
+        setAalState(null);
+        setErrorMessage('Tidak dapat memeriksa tingkat autentikasi. Silakan muat ulang halaman.');
+      } else {
         const aal = interpretAal(aalResult.data.currentLevel, aalResult.data.nextLevel);
         setAalState(aal);
+        if (restricted && !factorsResult.error) {
+          const destination = getOwnerMfaDestination(aalResult.data, aalResult.error);
+          if (destination !== '/mfa/enroll') window.location.href = destination;
+        }
       }
     } catch (err) {
       setErrorMessage(getMfaUserFriendlyErrorMessage(err));
     } finally {
       setIsLoading(false);
     }
-  }, []);
+  }, [restricted]);
 
   React.useEffect(() => {
     refreshMfaState();
   }, [refreshMfaState]);
 
   const handleStartEnrollment = async () => {
-    if (!canBeginEnrollment(factorsState.hasVerifiedTotp, isEnrolling)) {
+    if (isLoading || errorMessage || !aalState || !canBeginEnrollment(factorsState.hasVerifiedTotp, isEnrolling)) {
       return;
     }
 
@@ -155,7 +163,7 @@ export function MfaEnrollmentSettings() {
     }
 
     const cleanCode = verificationCode.trim().replace(/\s+/g, '');
-    if (cleanCode.length !== 6) {
+    if (!/^\d{6}$/.test(cleanCode)) {
       setErrorMessage('Kode autentikasi harus terdiri dari 6 digit.');
       return;
     }
@@ -187,6 +195,16 @@ export function MfaEnrollmentSettings() {
       if (verifyError) {
         setErrorMessage(getMfaUserFriendlyErrorMessage(verifyError));
         setIsVerifying(false);
+        return;
+      }
+
+      // Confirm the upgraded session before reporting success or granting access.
+      const { data: confirmedAal, error: aalError } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+      if (getOwnerMfaDestination(confirmedAal, aalError) !== '/dashboard') {
+        setEnrollmentSession(null);
+        setVerificationCode('');
+        setIsEnrolling(false);
+        setErrorMessage('Sesi AAL2 belum terkonfirmasi. Silakan muat ulang halaman.');
         return;
       }
 
@@ -251,7 +269,7 @@ export function MfaEnrollmentSettings() {
             variant="default"
             size="sm"
             onClick={handleStartEnrollment}
-            disabled={isLoading || isEnrolling}
+            disabled={isLoading || isEnrolling || Boolean(errorMessage) || !aalState}
             data-testid="start-mfa-enrollment-btn"
           >
             Aktifkan Autentikasi Dua Faktor
@@ -292,7 +310,7 @@ export function MfaEnrollmentSettings() {
           </div>
           <div className="flex items-center justify-between">
             <span className="font-medium text-foreground">Tingkat Jaminan (AAL):</span>
-            <span className="font-mono">{aalState?.currentLevel?.toUpperCase() ?? 'AAL2'}</span>
+            <span className="font-mono">{aalState?.currentLevel?.toUpperCase() ?? 'Belum terkonfirmasi'}</span>
           </div>
           <p className="text-[11px] pt-1 text-muted-foreground">
             Autentikasi dua faktor aktif. Sesuai kebijakan keamanan, penghapusan faktor memerlukan otorisasi bertingkat.

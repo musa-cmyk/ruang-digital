@@ -3,6 +3,8 @@
 import { useState, useEffect, type FormEvent, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { createClient, isSupabaseConfigured } from '@/lib/supabase/client';
+import { getOwnerMfaDestination } from '@/lib/supabase/mfa-policy';
+import { getOwnerLoginContext } from '@/lib/supabase/owner-context';
 import { Input } from '@ruang-digital/ui/components/input';
 import { Button } from '@ruang-digital/ui/components/button';
 import { Label } from '@ruang-digital/ui/components/label';
@@ -33,21 +35,11 @@ function LoginForm() {
       supabase.auth.getUser().then(async ({ data: { user } }) => {
         if (!isMounted || !user) return;
 
-        const { data: profile } = await supabase
-          .from('user_profiles')
-          .select('role, status')
-          .eq('auth_user_id', user.id)
-          .eq('role', 'OWNER')
-          .eq('status', 'ACTIVE')
-          .maybeSingle();
+        const profile = await getOwnerLoginContext(supabase);
 
         if (isMounted && profile?.role === 'OWNER' && profile?.status === 'ACTIVE') {
-          const { data: aalData } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
-          if (aalData?.currentLevel !== 'aal2' && aalData?.nextLevel === 'aal2') {
-            window.location.href = '/mfa';
-          } else {
-            window.location.href = '/dashboard';
-          }
+          const { data: aalData, error: aalError } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+          if (isMounted) window.location.href = getOwnerMfaDestination(aalData, aalError);
         }
       });
     } catch {
@@ -87,16 +79,10 @@ function LoginForm() {
         return;
       }
 
-      // Step 2: Verify authoritative OWNER authorization in user_profiles
-      const { data: profile, error: profileError } = await supabase
-        .from('user_profiles')
-        .select('role, status')
-        .eq('auth_user_id', authData.user.id)
-        .eq('role', 'OWNER')
-        .eq('status', 'ACTIVE')
-        .maybeSingle();
+      // Step 2: Caller-bound OWNER bootstrap, available before MFA enrollment.
+      const profile = await getOwnerLoginContext(supabase);
 
-      if (profileError || !profile || profile.role !== 'OWNER' || profile.status !== 'ACTIVE') {
+      if (!profile) {
         // Authenticated user is NOT authorized as active OWNER.
         // Immediately terminate the session to prevent unauthorized access.
         await supabase.auth.signOut();
@@ -106,12 +92,9 @@ function LoginForm() {
       }
 
       // Step 3: Check MFA assurance level
-      const { data: aalData } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
-      if (aalData?.currentLevel !== 'aal2' && aalData?.nextLevel === 'aal2') {
-        window.location.href = '/mfa';
-      } else {
-        window.location.href = '/dashboard';
-      }
+      const { data: aalData, error: aalError } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+      setPassword('');
+      window.location.href = getOwnerMfaDestination(aalData, aalError);
     } catch {
       setIsLoading(false);
       setErrorMessage('Email atau password tidak valid.');

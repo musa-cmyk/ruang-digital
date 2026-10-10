@@ -13,9 +13,12 @@
     "dev:website": "npm run dev --workspace=@ruang-digital/website",
     "build": "npm run build --workspaces --if-present",
     "test": "npm run test --workspace=@ruang-digital/business",
+    "test:ft2-security": "node --test apps/owner/test/mfa-boundaries.test.mjs",
+    "test:ft2-db-security": "node --test supabase/test/owner-mfa.test.mjs",
     "typecheck": "tsc --project packages/types/tsconfig.json --noEmit && tsc --project packages/config/tsconfig.json --noEmit && tsc --project packages/business/tsconfig.json --noEmit && tsc --project packages/ui/tsconfig.json --noEmit && tsc --project apps/owner/tsconfig.json --noEmit && tsc --project apps/website/tsconfig.json --noEmit"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "0.5.8",
     "typescript": "^5.6.0"
   },
   "packageManager": "npm@10.9.8"

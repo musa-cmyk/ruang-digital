@@ -26,6 +26,7 @@ import {
   normalizeCurrency,
 } from '@ruang-digital/business';
 import { createSettingsError, mapDatabaseOrAuthError, mapMutationError } from './errors';
+import { hasRequiredOwnerMfa } from '../supabase/mfa-policy';
 
 interface AuthorizedOwnerWorkspace {
   userId: string;
@@ -80,6 +81,13 @@ async function getAuthorizedWorkspace(
         'UNAUTHORIZED',
         'Hanya akun Owner yang memiliki akses ke konfigurasi bisnis.'
       ),
+    };
+  }
+
+  if (!(await hasRequiredOwnerMfa(supabase))) {
+    return {
+      success: false,
+      error: createSettingsError('UNAUTHORIZED', 'Verifikasi autentikasi dua faktor (AAL2) diperlukan.'),
     };
   }
 

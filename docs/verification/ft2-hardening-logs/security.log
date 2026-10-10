@@ -1,0 +1,26 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm.
+
+> ruang-digital-monorepo@0.1.0 test:ft2-security
+> node --test apps/owner/test/mfa-boundaries.test.mjs
+
+✔ minimal OWNER bootstrap fails closed for RPC failure, malformed context and absent workspace (2.941575ms)
+✔ unsaved navigation guard protects reload/sidebar, honors cancellation and removes listeners after save (0.378414ms)
+✔ anonymous requests cannot enter challenge, enrollment or business routes (153.917513ms)
+✔ unconfigured middleware fails closed on private routes (57.976744ms)
+✔ inactive and non-OWNER sessions are terminated before MFA access (74.825918ms)
+✔ AAL1 without a verified factor admits only the exact enrollment route (78.301729ms)
+✔ AAL1 with a verified factor admits only the exact challenge route (50.275485ms)
+✔ AAL2 OWNER can access business pages and leaves auth-only pages (23.247921ms)
+✔ failed/missing AAL lookup and a revoked last factor cannot grant business access (41.240789ms)
+✔ session refresh cookies survive the MFA redirect (5.136045ms)
+✔ CRM workspace boundary rejects AAL1, missing/failed AAL and thrown MFA errors (0.484993ms)
+✔ CRM workspace boundary preserves active OWNER and workspace checks (0.232106ms)
+✔ MFA policy never treats an unavailable or stale assurance result as AAL2 (2.331806ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 969.574123

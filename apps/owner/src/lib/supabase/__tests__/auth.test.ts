@@ -31,11 +31,10 @@ describe('Authoritative OWNER Authorization Logic', () => {
     assert.strictEqual(authorizedEmpty, false);
   });
 
-  it('evaluates MFA satisfaction appropriately in development/test', async () => {
+  it('does not bypass MFA in development/test', async () => {
     const mockUser = { id: 'test-user-id' } as User;
     const satisfied = await isMfaSatisfied(mockUser);
-    // In test environment, development relaxation allows proceeding per BR-AUTH-002
-    assert.strictEqual(satisfied, true);
+    assert.strictEqual(satisfied, false);
   });
 });
 

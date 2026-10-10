@@ -1,0 +1,23 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm.
+
+> ruang-digital-monorepo@0.1.0 test:ft2-db-security
+> node --test supabase/test/owner-mfa.test.mjs
+
+✔ AAL1 enrollment bootstrap returns only caller-bound role/status/workspace (8.995597ms)
+✔ anonymous and non-OWNER callers cannot use the bootstrap or issue RPC (5.499878ms)
+✔ AAL2 active OWNER can create draft and items using existing FT1 SQL (23.069305ms)
+✔ direct Data API table privileges deny AAL1 reads and writes for every business table (53.594333ms)
+✔ all direct business RPCs reject AAL1 and hidden issue implementation cannot be called (5.346109ms)
+✔ AAL2 does not remove existing workspace scoping (3.680386ms)
+✔ AAL2 issue retry reuses number and audit while clone preserves immutable V1 (32.696684ms)
+✔ revoking last factor denies stale AAL2, but leaves enrollment bootstrap accessible (3.685393ms)
+✔ disabled OWNER is denied even at AAL2 (3.225928ms)
+✔ the applied foundation prevents creation of a workspace-less OWNER (0.835996ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2158.998282

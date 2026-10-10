@@ -6,6 +6,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Database, CrmError } from '@ruang-digital/types';
 import { createCrmError, mapDatabaseOrAuthError } from './errors';
+import { hasRequiredOwnerMfa } from '../supabase/mfa-policy';
 
 export interface AuthorizedOwnerWorkspace {
   userId: string;
@@ -50,13 +51,20 @@ export async function getAuthorizedWorkspace(
     };
   }
 
-  if (!profile || profile.role !== 'OWNER' || profile.status !== 'ACTIVE') {
+  if (!profile || profile.role !== 'OWNER' || profile.status !== 'ACTIVE' || !profile.workspace_id) {
     return {
       success: false,
       error: createCrmError(
         'UNAUTHORIZED',
         'Hanya pemilik bisnis (ACTIVE OWNER) yang memiliki akses ke modul ini.'
       ),
+    };
+  }
+
+  if (!(await hasRequiredOwnerMfa(supabase))) {
+    return {
+      success: false,
+      error: createCrmError('UNAUTHORIZED', 'Verifikasi autentikasi dua faktor (AAL2) diperlukan.'),
     };
   }
 

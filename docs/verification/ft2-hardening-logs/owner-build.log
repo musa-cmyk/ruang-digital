@@ -1,0 +1,70 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm.
+
+> @ruang-digital/owner@0.1.0 build
+> NODE_ENV=production next build
+
+   ▲ Next.js 15.5.26
+
+   Creating an optimized production build ...
+ ✓ Compiled successfully in 3.7s
+   Linting and checking validity of types ...
+   Collecting page data ...
+   Generating static pages (0/37) ...
+   Generating static pages (9/37) 
+   Generating static pages (18/37) 
+   Generating static pages (27/37) 
+ ✓ Generating static pages (37/37)
+   Finalizing page optimization ...
+   Collecting build traces ...
+
+Route (app)                                 Size  First Load JS
+┌ ○ /                                      215 B         103 kB
+├ ○ /_not-found                            215 B         103 kB
+├ ○ /activity                              215 B         103 kB
+├ ƒ /crm/clients                         6.34 kB         122 kB
+├ ƒ /crm/clients/[id]                     6.4 kB         125 kB
+├ ○ /crm/clients/new                       215 B         103 kB
+├ ƒ /crm/leads                            8.4 kB         124 kB
+├ ƒ /crm/leads/[id]                      5.34 kB         124 kB
+├ ○ /dashboard                             215 B         103 kB
+├ ○ /finance                               215 B         103 kB
+├ ○ /finance/cash-flow                     215 B         103 kB
+├ ○ /finance/credit-notes                  215 B         103 kB
+├ ○ /finance/expenses                      215 B         103 kB
+├ ○ /finance/invoices                      215 B         103 kB
+├ ○ /finance/payments                      215 B         103 kB
+├ ○ /finance/profitability                 215 B         103 kB
+├ ○ /finance/revenue                       215 B         103 kB
+├ ƒ /inbox                               5.47 kB         125 kB
+├ ƒ /inbox/[id]                          4.69 kB         124 kB
+├ ○ /login                               3.96 kB         186 kB
+├ ○ /mfa                                 4.13 kB         186 kB
+├ ○ /mfa/enroll                            642 B         188 kB
+├ ○ /notifications                         215 B         103 kB
+├ ○ /operations/contracts                  215 B         103 kB
+├ ○ /operations/deployments                215 B         103 kB
+├ ○ /operations/documents                  215 B         103 kB
+├ ○ /operations/handovers                  215 B         103 kB
+├ ○ /operations/incidents                  215 B         103 kB
+├ ○ /operations/maintenance                215 B         103 kB
+├ ○ /operations/products                   215 B         103 kB
+├ ○ /projects                              215 B         103 kB
+├ ○ /projects/requests                     215 B         103 kB
+├ ○ /projects/tasks                        215 B         103 kB
+├ ○ /reports                               215 B         103 kB
+├ ○ /sales/orders                          215 B         103 kB
+├ ƒ /sales/quotations                    2.84 kB         119 kB
+├ ƒ /sales/quotations/[id]               5.21 kB         121 kB
+├ ○ /sales/services                        215 B         103 kB
+└ ƒ /settings                            6.73 kB         194 kB
++ First Load JS shared by all             103 kB
+  ├ chunks/18-498168fb58dcd546.js        46.4 kB
+  ├ chunks/87c73c54-24122e7b92478d00.js  54.2 kB
+  └ other shared chunks (total)          1.93 kB
+
+
+ƒ Middleware                             95.2 kB
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+

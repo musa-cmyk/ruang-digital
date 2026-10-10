@@ -1,0 +1,5 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm.
+
+> ruang-digital-monorepo@0.1.0 typecheck
+> tsc --project packages/types/tsconfig.json --noEmit && tsc --project packages/config/tsconfig.json --noEmit && tsc --project packages/business/tsconfig.json --noEmit && tsc --project packages/ui/tsconfig.json --noEmit && tsc --project apps/owner/tsconfig.json --noEmit && tsc --project apps/website/tsconfig.json --noEmit
+

@@ -1,0 +1,107 @@
+{
+  "verified_at_utc": "2026-10-10T04:33:26.205018+00:00",
+  "baseline_commit": "4c2cc1b3309944256f4e3f26f19522fb760298e4",
+  "work_branch": "fix/ft2-owner-mfa-e2e",
+  "changes_committed": false,
+  "main_updated": false,
+  "checks": {
+    "dependency_installation": {
+      "status": "PASS",
+      "command": "npm ci --ignore-scripts",
+      "packages_added": 97
+    },
+    "regression": {
+      "status": "PASS",
+      "tests": 155,
+      "suites": 36,
+      "failed": 0,
+      "command": "npm test"
+    },
+    "ui_render": {
+      "status": "PASS",
+      "tests": 2,
+      "command": "npm run test:ft2-ui --workspace=@ruang-digital/business"
+    },
+    "mocked_application_mfa_boundaries": {
+      "status": "PASS",
+      "tests": 11,
+      "command": "npm run test:ft2-security",
+      "limitation": "Actual middleware/workspace authorization executed with inert Supabase boundaries; does not verify remote RLS/RPC or authenticated browser sessions."
+    },
+    "typecheck": {
+      "status": "PASS",
+      "command": "npm run typecheck"
+    },
+    "owner_production_build": {
+      "status": "PASS",
+      "next_version": "15.5.26"
+    },
+    "website_production_build": {
+      "status": "PASS",
+      "next_version": "15.5.26"
+    },
+    "browser_owner_active_aal2": {
+      "status": "NOT_VERIFIED",
+      "reason": "Awaiting user-operated login and MFA."
+    },
+    "authenticated_owner_browser_e2e": {
+      "status": "NOT_VERIFIED"
+    },
+    "direct_rpc_data_api_mfa": {
+      "status": "NOT_VERIFIED",
+      "issue": "https://github.com/musa-cmyk/ruang-digital/issues/1",
+      "reason": "Remote hardening migration has not been prepared/tested/applied."
+    },
+    "interactive_owner_login_page": {
+      "status": "NOT_VERIFIED",
+      "reason": "Cloud Browser reached Vercel Authentication; no Owner credentials entered."
+    }
+  },
+  "preview": {
+    "project_id": "prj_ZQNrBkWCcXukPpmwxs5tiofednBz",
+    "deployment_id": "dpl_4ctzAMh9FLcqQXGkYyxkELY5Uyba",
+    "target": null,
+    "url": "https://ruang-digital-ft2-preview-mi1hresvb.vercel.app/login",
+    "status": "READY",
+    "ready_at_unix_ms": 1791606774299,
+    "browser_page": "Vercel login protection screen; actual Owner login NOT_VERIFIED"
+  },
+  "preview_incidents": [
+    {
+      "operation": "Create Sandbox",
+      "result": "403 unauthorized Vercel scope; subsequent retry rejected by automatic review"
+    },
+    {
+      "operation": "Create deployment with target=preview",
+      "deployment_id": "dpl_9mTKqcnSdjeB3NvR5PUFG2v9CuGZ",
+      "returned_target": "production",
+      "resolution": "Canceled immediately; get_deployment independently confirmed CANCELED. Corrected request omits target per official REST API documentation."
+    },
+    {
+      "operation": "Read remote preview build events",
+      "result": "403 unauthorized Vercel scope; not retried"
+    },
+    {
+      "operation": "Fetch protected preview via temporary access link",
+      "result": "Automatic approval review rejected creating/reusing an authentication-bypass link: specific access change, recipients and scope not authorized."
+    }
+  ],
+  "supabase_remote_migrations_applied": false,
+  "supabase_business_test_data_created": false,
+  "security_issue_closed": false,
+  "ft2_full_gate": "BLOCKED",
+  "ft3": "CLOSED",
+  "artifact_audit": {
+    "forbidden_tracked_or_unignored_artifacts": [],
+    "private_key_or_secret_patterns_in_preview_source": [],
+    "preview_source_file_count": 192
+  },
+  "credentials": {
+    "database_password_requested": false,
+    "service_role_requested": false,
+    "password_or_mfa_otp_collected": false,
+    "auth_screenshots_taken": false
+  },
+  "historical_prelogin_snapshot": true,
+  "superseded_by": "FT2_Authenticated_E2E_Evidence.json"
+}

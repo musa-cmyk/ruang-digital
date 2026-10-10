@@ -6,6 +6,7 @@
 import { createClient } from './server';
 import type { User } from '@supabase/supabase-js';
 import { isSupabaseConfigured } from '../env';
+import { hasRequiredOwnerMfa } from './mfa-policy';
 
 export interface OwnerAuthContext {
   user: User;
@@ -76,29 +77,14 @@ export async function isAuthorizedOwner(userId: string): Promise<boolean> {
 
 /**
  * Checks whether the user has satisfied MFA requirements.
- * Per BR-AUTH-002:
- * - Production: MFA (AAL2) is mandatory.
- * - Development: MFA can be relaxed.
- *
- * Future enforcement point:
- * This check enters the lifecycle during login post-authentication (Batch 1.2)
- * and in session protection middleware before granting access to protected routes.
+ * AAL2 is mandatory, including development previews used for verification.
  */
 export async function isMfaSatisfied(user: User): Promise<boolean> {
   if (!user) return false;
 
-  // Development relaxation per BR-AUTH-002:
-  if (process.env.NODE_ENV === 'development' || process.env.NODE_ENV === 'test') {
-    return true;
-  }
-
-  // Production check against Authenticator Assurance Level (AAL)
   try {
     const supabase = await createClient();
-    const { data, error } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
-    if (error || !data) return false;
-
-    return data.currentLevel === 'aal2';
+    return await hasRequiredOwnerMfa(supabase);
   } catch {
     return false;
   }

@@ -41,9 +41,19 @@ test('client-list failure still exposes an enabled source selector with the avai
 });
 
 test('lead-list failure still allows draft creation from a loaded client', () => {
-  const html = render({ clientsLoaded: true, leadsLoaded: false, clients: [{ id: 'client-1', name: 'Client fixture' }] });
+  const html = render({ clientsLoaded: true, leadsLoaded: false, clients: [{ id: 'client-1', name: 'Client fixture', status: 'ACTIVE' }] });
   assert.match(html, /value="client-1"/);
   const createButton = html.match(/<button\b[^>]*>Buat draft<\/button>/)?.[0];
   assert.ok(createButton);
   assert.doesNotMatch(createButton, /\bdisabled\b/);
+});
+
+test('archived client retains its historical quotation name without appearing as a new draft source', () => {
+  const html = render({ clientsLoaded: true, leadsLoaded: true,
+    clients: [{ id: 'archived-client', name: 'Archived client fixture', status: 'ARCHIVED' }],
+    rows: [{ quotation: { id: 'quotation-fixture', client_id: 'archived-client', quotation_number: 'QT-TEST', created_at: '2026-10-10' }, latestVersion: null }],
+  });
+  assert.match(html, /Archived client fixture/);
+  assert.doesNotMatch(html, /<option[^>]*value="archived-client"/);
+  assert.match(html, /href="\/sales\/quotations\/quotation-fixture"/);
 });

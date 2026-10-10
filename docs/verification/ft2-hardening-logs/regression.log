@@ -1,0 +1,273 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm.
+
+> ruang-digital-monorepo@0.1.0 test
+> npm run test --workspace=@ruang-digital/business
+
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm.
+
+> @ruang-digital/business@0.1.0 test
+> node --experimental-strip-types --test test/lead-validation.test.ts test/client-validation.test.ts test/inbound-validation.test.ts test/crm-service-integrity.test.ts test/services-quotations-foundation.test.ts test/quotation-issuance-ft2.test.ts test/quotation-ui-integration-ft2.test.ts
+
+(node:38) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///workspace/scratch/07cc61ec6c86/ruang-digital/packages/business/test/client-validation.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /workspace/scratch/07cc61ec6c86/ruang-digital/packages/business/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+▶ Client Validation
+  ✔ accepts all canonical client types (0.879611ms)
+  ✔ rejects invalid client type (0.129644ms)
+  ✔ rejects blank or whitespace-only name (1.635897ms)
+  ✔ rejects blank optional email when supplied (1.608296ms)
+  ✔ rejects blank optional phone when supplied (0.131496ms)
+  ✔ rejects website field as fabricated non-canonical field (0.155071ms)
+  ✔ rejects non-string optional fields on client input (0.151546ms)
+  ✔ rejects unknown fields on create (0.197845ms)
+  ✔ rejects DB-managed fields on create and update (0.271955ms)
+✔ Client Validation (11.264783ms)
+▶ Client Contact Validation
+  ✔ rejects blank or whitespace-only contact name (0.341669ms)
+  ✔ accepts valid contact with optional fields (0.135001ms)
+  ✔ validates is_primary is a boolean (0.117164ms)
+  ✔ rejects non-string position or notes on contact (3.311354ms)
+  ✔ rejects unknown fields on contact input (0.152498ms)
+✔ Client Contact Validation (4.285865ms)
+▶ Client Communication Validation
+  ✔ accepts canonical communication types INBOUND and OUTBOUND (0.312726ms)
+  ✔ rejects invalid communication type (0.092237ms)
+  ✔ rejects blank channel or summary (0.094551ms)
+  ✔ rejects invalid project_id and lead_id UUIDs (0.331003ms)
+  ✔ rejects impossible follow_up_date on communication (0.212516ms)
+  ✔ rejects DB-managed fields on communication input (0.092819ms)
+✔ Client Communication Validation (1.345645ms)
+(node:39) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///workspace/scratch/07cc61ec6c86/ruang-digital/packages/business/test/crm-service-integrity.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /workspace/scratch/07cc61ec6c86/ruang-digital/packages/business/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+▶ CRM Service Architecture & Contract Guarantees
+  ✔ guarantees clients and leads tables disallow hard delete in contracts (0.802556ms)
+  ✔ guarantees inbound requests disallow direct client-side conversion mutations (0.110495ms)
+  ✔ enforces status transition validations on leads pipeline (0.188641ms)
+  ✔ guarantees lead creation disallows status, lost_reason, and inbound_request_id injection (0.267158ms)
+  ✔ enforces inbound status CAS conditional update contract (CONFLICT on concurrent modification) (0.151115ms)
+  ✔ enforces concurrent status transition conditional update contract (CONFLICT on status mismatch) (0.156964ms)
+  ✔ enforces atomic convertInboundToLead RPC input validation and state contracts (0.522308ms)
+✔ CRM Service Architecture & Contract Guarantees (4.247669ms)
+(node:45) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///workspace/scratch/07cc61ec6c86/ruang-digital/packages/business/test/inbound-validation.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /workspace/scratch/07cc61ec6c86/ruang-digital/packages/business/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+▶ Inbound Request Validation
+  ✔ accepts all canonical sources (1.075292ms)
+  ✔ accepts all canonical statuses (0.133839ms)
+  ✔ rejects invalid source (0.155442ms)
+  ✔ rejects blank sender_name (0.112457ms)
+  ✔ rejects blank message (0.096854ms)
+  ✔ rejects DB-managed review fields on create and update (0.206388ms)
+  ✔ rejects conversion fields through generic update (0.108262ms)
+  ✔ rejects invalid service_id or service_package_id UUIDs (0.383531ms)
+  ✔ rejects non-string company_name or budget_range (0.175171ms)
+  ✔ rejects unknown fields on atomic convert inbound to lead input (0.330612ms)
+  ✔ rejects DB-managed workspace_id on atomic convert inbound to lead input (0.168771ms)
+✔ Inbound Request Validation (5.252506ms)
+(node:51) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///workspace/scratch/07cc61ec6c86/ruang-digital/packages/business/test/lead-validation.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /workspace/scratch/07cc61ec6c86/ruang-digital/packages/business/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+▶ Leads Business Validation
+  ▶ Canonical Sources and Statuses
+    ✔ accepts all canonical sources (1.383231ms)
+    ✔ rejects invalid source (0.171035ms)
+    ✔ accepts all canonical statuses in isCanonicalLeadStatus (0.163453ms)
+    ✔ rejects invalid status in isCanonicalLeadStatus (0.177585ms)
+  ✔ Canonical Sources and Statuses (3.25159ms)
+  ▶ Payload Allowlist & Unknown/Fabricated Fields
+    ✔ rejects create payload containing fake_field (5.379985ms)
+    ✔ rejects create payload containing DB-managed workspace_id (0.227028ms)
+    ✔ rejects create payload containing status (disallowed on creation) (0.256102ms)
+    ✔ rejects create payload containing lost_reason (disallowed on creation) (0.288249ms)
+    ✔ rejects create payload containing inbound_request_id (must use atomic convert_inbound_to_lead RPC) (0.340097ms)
+    ✔ rejects update payload containing immutable inbound_request_id (0.419314ms)
+    ✔ rejects update payload containing DB-managed created_by (0.204895ms)
+    ✔ rejects generic update payload containing status (must use changeLeadStatus) (0.143944ms)
+    ✔ rejects generic update payload containing archived_at (must use archiveLead) (0.231195ms)
+  ✔ Payload Allowlist & Unknown/Fabricated Fields (8.143011ms)
+  ▶ Required Fields & String Formatting
+    ✔ rejects blank or whitespace-only title (0.228841ms)
+    ✔ rejects blank or whitespace-only contact_name (0.185466ms)
+    ✔ rejects blank optional email when supplied (0.114571ms)
+    ✔ rejects blank optional phone when supplied (0.145176ms)
+    ✔ accepts valid email and phone when supplied (0.108241ms)
+    ✔ rejects non-string company_name or notes (0.121932ms)
+  ✔ Required Fields & String Formatting (1.159077ms)
+  ▶ LOST Invariant
+    ✔ rejects LOST status transition without lost_reason (0.66462ms)
+    ✔ accepts LOST status transition with non-empty lost_reason from allowed stages (0.133248ms)
+    ✔ accepts non-LOST status transitions without lost_reason (0.118136ms)
+  ✔ LOST Invariant (1.107379ms)
+  ▶ Optional Relationships & Edge Cases
+    ✔ accepts manual lead without inbound_request_id (0.162813ms)
+    ✔ accepts optional client_id linkage with valid UUID (0.279266ms)
+    ✔ rejects invalid client_id UUID format (0.214489ms)
+    ✔ validates estimated_value and follow_up_date calendar formats (0.411614ms)
+  ✔ Optional Relationships & Edge Cases (2.126267ms)
+  ▶ Pipeline Status Transitions
+    ✔ allows identical status transition (no-op) (0.186238ms)
+    ✔ allows sequential forward canonical pipeline transitions (0.122933ms)
+    ✔ rejects skip-stage transitions in forward pipeline (0.129353ms)
+    ✔ rejects backwards regression in pipeline (0.104306ms)
+    ✔ allows branching to NOT_QUALIFIED from early stages only (1.834222ms)
+    ✔ allows branching to LOST from active evaluation stages (0.155131ms)
+    ✔ prohibits any transitions out of terminal states (0.28826ms)
+  ✔ Pipeline Status Transitions (3.271565ms)
+✔ Leads Business Validation (19.846804ms)
+(node:52) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///workspace/scratch/07cc61ec6c86/ruang-digital/packages/business/test/quotation-issuance-ft2.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /workspace/scratch/07cc61ec6c86/ruang-digital/packages/business/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ FT2 issuance is ONE trusted atomic RPC, no separate status or number API (1.239838ms)
+✔ FT2 issuance fails closed for missing identity, inactive or non-owner and cross-workspace quotation (0.299075ms)
+✔ FT2 issuance controls concurrency, numbers, audit and idempotent retries (4.536088ms)
+(node:58) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///workspace/scratch/07cc61ec6c86/ruang-digital/packages/business/test/quotation-ui-integration-ft2.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /workspace/scratch/07cc61ec6c86/ruang-digital/packages/business/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ FT2 UI: create draft only requires the selected CRM source to load (0.831979ms)
+✔ FT2 UI: issuing a quotation refuses to silently discard unsaved inputs (0.275721ms)
+✔ FT2 UI: printed draft is visibly a draft and recipient is source-backed (0.128151ms)
+✔ FT2: client RPC and server action preserve uncertain commit state on network errors (0.110986ms)
+(node:60) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///workspace/scratch/07cc61ec6c86/ruang-digital/packages/business/test/services-quotations-foundation.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /workspace/scratch/07cc61ec6c86/ruang-digital/packages/business/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+▶ Services & Packages Business Validation
+  ▶ Canonical Pricing Types
+    ✔ accepts all canonical pricing types (1.321109ms)
+    ✔ rejects non-canonical pricing types (0.17422ms)
+  ✔ Canonical Pricing Types (2.277563ms)
+  ▶ Service Creation Invariants
+    ✔ accepts valid FIXED service with starting_price (0.446375ms)
+    ✔ accepts valid REQUEST_QUOTATION service with null starting_price (0.195391ms)
+    ✔ rejects FIXED pricing without starting_price (0.172778ms)
+    ✔ rejects STARTING_FROM pricing without starting_price (0.165286ms)
+    ✔ rejects negative starting_price (0.701175ms)
+    ✔ rejects invalid or negative revision cycles (0.196362ms)
+    ✔ rejects unknown or DB-managed fields on creation (0.176192ms)
+  ✔ Service Creation Invariants (2.515968ms)
+  ▶ Service Packages & Features Invariants
+    ✔ accepts valid package with valid service UUID and price (0.455008ms)
+    ✔ rejects package with invalid service_id format (0.14112ms)
+    ✔ accepts valid feature with non-negative sort_order (0.145847ms)
+    ✔ rejects empty feature text or negative sort_order (0.092067ms)
+  ✔ Service Packages & Features Invariants (0.985338ms)
+✔ Services & Packages Business Validation (6.417101ms)
+▶ Quotations Business Validation & Math Invariants
+  ▶ Quotation Creation Rules
+    ✔ requires at least one of client_id or lead_id (0.243923ms)
+    ✔ rejects quotation_number in creation input (numbering is trusted DB-managed) (0.085137ms)
+  ✔ Quotation Creation Rules (0.413797ms)
+  ▶ Quotation Statuses
+    ✔ accepts all canonical quotation statuses (0.174631ms)
+  ✔ Quotation Statuses (0.236042ms)
+  ▶ Item & Version Money Invariants
+    ✔ calculates item total = (quantity * unit_price) - discount (0.132488ms)
+    ✔ throws if item discount exceeds gross (quantity * unit_price) (0.346446ms)
+    ✔ calculates version total = subtotal - discount + tax (0.096134ms)
+    ✔ throws if version discount exceeds subtotal (0.084025ms)
+  ✔ Item & Version Money Invariants (0.77839ms)
+  ▶ Quotation Items Validation
+    ✔ accepts valid item with positive quantity and unit_price (0.257644ms)
+    ✔ rejects item with quantity <= 0 (0.096203ms)
+    ✔ rejects item with negative unit_price (0.079208ms)
+    ✔ rejects item where discount > quantity * unit_price (0.078327ms)
+    ✔ rejects unknown or total fields in item creation input (total is DB-managed) (0.072478ms)
+  ✔ Quotation Items Validation (0.761225ms)
+  ▶ Batch 3.FT1B Database Runtime & Integrity Regression
+    ✔ 1. private sync execution boundary is SECURITY DEFINER with search_path and revoked public execute (0.439715ms)
+    ✔ 2. explicit ACTIVE OWNER and workspace boundary checks in sync trigger (0.280107ms)
+    ✔ 3. subtotal cannot be client-injected in draft version or item inputs (0.418123ms)
+    ✔ 4. correct subtotal calculation across insert, update, delete, and clear (0.16764ms)
+    ✔ 5. discounted version cloning sequence preserves discount <= subtotal invariant (0.272786ms)
+    ✔ 6. concurrent mutation strategy enforces FOR UPDATE row locking (0.22788ms)
+    ✔ 7. deleteQuotationItem contract distinguishes success, NOT_FOUND, and database error (0.13454ms)
+    ✔ 8. numbering foundation and table privileges are strictly least-privilege (0.493776ms)
+  ✔ Batch 3.FT1B Database Runtime & Integrity Regression (2.750719ms)
+  ▶ Batch 3.FT1C Null-Safe Owner Authorization Hardening
+    ▶ SQL Design & Null-Safe AST Verification
+      ✔ no vulnerable <> OWNER or <> ACTIVE operators remain in migration SQL (0.202802ms)
+      ✔ handle_quotation_item_after_sync enforces explicit authentication, missing profile, and null-safe check (0.494647ms)
+      ✔ create_quotation_draft enforces explicit authentication, missing profile, and null-safe check (0.430612ms)
+      ✔ create_quotation_version enforces explicit authentication, missing profile, and null-safe check (0.394828ms)
+    ✔ SQL Design & Null-Safe AST Verification (1.667635ms)
+    ▶ Full Authorization Scenario Matrix (Fail-Closed Invariants)
+      ✔ Skenario 1: auth.uid() NULL is BLOCKED (0.218776ms)
+      ✔ Skenario 2: User profile not found is BLOCKED (0.069103ms)
+      ✔ Skenario 3: profile role NULL is BLOCKED (0.064567ms)
+      ✔ Skenario 4: profile status NULL is BLOCKED (0.059328ms)
+      ✔ Skenario 5: profile workspace_id NULL is BLOCKED (0.055553ms)
+      ✔ Skenario 6: non-OWNER roles (STAFF, ADMIN, MEMBER) are BLOCKED (0.085558ms)
+      ✔ Skenario 7: OWNER with INACTIVE / SUSPENDED status is BLOCKED (0.113449ms)
+      ✔ Skenario 8: OWNER accessing different workspace is BLOCKED (0.071506ms)
+      ✔ Skenario 9: ACTIVE OWNER with matching workspace is ALLOWED (0.110214ms)
+      ✔ Skenario 10: Existing quotation version integrity and calculations remain preserved (0.147791ms)
+    ✔ Full Authorization Scenario Matrix (Fail-Closed Invariants) (1.282621ms)
+  ✔ Batch 3.FT1C Null-Safe Owner Authorization Hardening (3.056114ms)
+  ▶ Batch 3.FT1D: Number Guard Null-Safe Fix
+    ▶ SQL Design & Guard Expression Verification
+      ✔ replaces vulnerable <> 'true' with IS DISTINCT FROM 'true' in private.set_quotations_identity() (0.203583ms)
+      ✔ private.set_quotations_identity() contains fail-closed exception on unauthorized quotation number mutation (0.373436ms)
+    ✔ SQL Design & Guard Expression Verification (0.647935ms)
+    ▶ Quotation Number Assignment Guard Matrix (Fail-Closed Invariants)
+      ✔ rejects assignment when guard setting is missing (undefined) (0.185687ms)
+      ✔ rejects assignment when guard setting is explicit NULL (0.062123ms)
+      ✔ rejects assignment when guard setting is empty string (0.048042ms)
+      ✔ rejects assignment when guard setting is "false" (0.048081ms)
+      ✔ rejects assignment when guard setting has invalid case ("TRUE", "True") (0.076003ms)
+      ✔ rejects assignment when guard setting has arbitrary or boolean-like values ("1", "yes", "on") (0.079388ms)
+      ✔ allows assignment only when guard setting is exactly "true" (0.055923ms)
+    ✔ Quotation Number Assignment Guard Matrix (Fail-Closed Invariants) (0.737478ms)
+  ✔ Batch 3.FT1D: Number Guard Null-Safe Fix (1.468789ms)
+  ▶ Batch 3.FT1E: Final Quotation Privilege & Issuance Boundary
+    ▶ Quotation & Version Privilege Boundary (Column-Level Grants)
+      ✔ 1. authenticated lacks UPDATE(quotation_number) and only has UPDATE (client_id, lead_id) on quotations (0.450431ms)
+      ✔ 2. authenticated lacks UPDATE(status) and other protected columns on quotation_versions (0.352646ms)
+      ✔ 3. allowed draft fields remain editable and non-editable fields are rejected by validation (0.223083ms)
+    ✔ Quotation & Version Privilege Boundary (Column-Level Grants) (1.11444ms)
+    ▶ Official Status Invariant (Parent Quotation Number Required)
+      ✔ 4. migration trigger verifies parent quotation_number before transitioning away from DRAFT (0.426525ms)
+      ✔ 5. lifecycle state machine enforces official quotation number invariant for all target statuses (0.148702ms)
+      ✔ 6. GUC setting is not the sole authorization mechanism: dual-layer privilege and trigger defense (0.167018ms)
+    ✔ Official Status Invariant (Parent Quotation Number Required) (0.936255ms)
+  ✔ Batch 3.FT1E: Final Quotation Privilege & Issuance Boundary (2.12751ms)
+  ▶ Batch 3.FT1F: Archived Client Quotation Integrity
+    ▶ SQL Migration Schema & Trigger Integrity Rules
+      ✔ create_quotation_draft checks active status for direct client and lead linked client (0.358314ms)
+      ✔ private.set_quotations_identity enforces active client rule on INSERT and linkage changes on UPDATE (0.275831ms)
+      ✔ No unrelated database grants are modified (0.348269ms)
+    ✔ SQL Migration Schema & Trigger Integrity Rules (1.071296ms)
+    ▶ Quotation Lifecycle & Archived Client Integrity Behavioral Matrix
+      ✔ 1. ACTIVE Client -> quotation creation allowed (0.167639ms)
+      ✔ 2. ARCHIVED Client -> quotation creation rejected (0.058587ms)
+      ✔ 3. Lead linked to ARCHIVED Client -> rejected (0.056073ms)
+      ✔ 4. Direct INSERT cannot bypass archived check (0.154069ms)
+      ✔ 5. Existing historical quotation remains readable (0.223313ms)
+      ✔ 6. Unchanged historical linkage is not blocked (0.090635ms)
+      ✔ 7. Lead without client (unassigned lead) is allowed (0.045368ms)
+    ✔ Quotation Lifecycle & Archived Client Integrity Behavioral Matrix (0.976474ms)
+  ✔ Batch 3.FT1F: Archived Client Quotation Integrity (2.12083ms)
+  ▶ Batch 3.FT1G: Duplicate Constraint Fix
+    ▶ Quotation Versions Constraint Naming Collision Prevention
+      ✔ 1. Explicit discount limit constraint is renamed to quotation_versions_discount_limit_check (0.155992ms)
+      ✔ 2. Column-level non-negative check check (discount >= 0) is preserved (0.11373ms)
+      ✔ 3. Duplicate constraint name quotation_versions_discount_check is not explicitly declared (0.111436ms)
+      ✔ 4. Both constraints have distinct names and prevent duplicate key error in PostgreSQL (0.135833ms)
+      ✔ 5. Business invariants remain enforced: discount >= 0 and discount <= subtotal (0.189002ms)
+    ✔ Quotation Versions Constraint Naming Collision Prevention (0.959059ms)
+  ✔ Batch 3.FT1G: Duplicate Constraint Fix (1.077004ms)
+✔ Quotations Business Validation & Math Invariants (15.161518ms)
+ℹ tests 155
+ℹ suites 36
+ℹ pass 155
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 334.993214

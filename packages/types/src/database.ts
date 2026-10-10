@@ -1149,6 +1149,10 @@ export type Database = {
       [_ in never]: never;
     };
     Functions: {
+      get_owner_auth_context: {
+        Args: Record<string, never>;
+        Returns: Json;
+      };
       convert_inbound_to_lead: {
         Args: {
           p_inbound_request_id: string;
