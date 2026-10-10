@@ -1,0 +1,23 @@
+{
+  "name": "ruang-digital-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Ruang Digital — Developer Business Management System / Developer Business OS",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace=@ruang-digital/owner",
+    "dev:owner": "npm run dev --workspace=@ruang-digital/owner",
+    "dev:website": "npm run dev --workspace=@ruang-digital/website",
+    "build": "npm run build --workspaces --if-present",
+    "build:preview": "NEXT_EXPORT=true npm run build --workspace=@ruang-digital/owner && rm -rf app/src/main/assets/* && cp -r apps/owner/out/* app/src/main/assets/ && cp -r apps/owner/out/_next app/src/main/assets/next_assets",
+    "test": "npm run test --workspace=@ruang-digital/business",
+    "typecheck": "tsc --project packages/types/tsconfig.json --noEmit && tsc --project packages/config/tsconfig.json --noEmit && tsc --project packages/business/tsconfig.json --noEmit && tsc --project packages/ui/tsconfig.json --noEmit && tsc --project apps/owner/tsconfig.json --noEmit && tsc --project apps/website/tsconfig.json --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.0"
+  },
+  "packageManager": "npm@10.9.8"
+}

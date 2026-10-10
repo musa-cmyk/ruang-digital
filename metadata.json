@@ -1,0 +1,6 @@
+{
+  "name": "Ruang Digital",
+  "description": "Developer Business Management System / Developer Business OS",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,70 @@
+/**
+ * @file apps/owner/src/lib/crm/auth.ts
+ * @description Authorization and workspace resolution helper for CRM services
+ */
+
+import type { SupabaseClient } from '@supabase/supabase-js';
+import type { Database, CrmError } from '@ruang-digital/types';
+import { createCrmError, mapDatabaseOrAuthError } from './errors';
+
+export interface AuthorizedOwnerWorkspace {
+  userId: string;
+  workspaceId: string;
+}
+
+/**
+ * Resolves the authenticated user and confirms active OWNER status within their workspace.
+ * Fails closed if session is absent, role is not OWNER, or status is not ACTIVE.
+ */
+export async function getAuthorizedWorkspace(
+  supabase: SupabaseClient<Database>
+): Promise<
+  | { success: true; data: AuthorizedOwnerWorkspace }
+  | { success: false; error: CrmError }
+> {
+  const {
+    data: { user },
+    error: authError,
+  } = await supabase.auth.getUser();
+
+  if (authError || !user) {
+    return {
+      success: false,
+      error: createCrmError(
+        'UNAUTHENTICATED',
+        'Sesi tidak ditemukan atau telah kedaluwarsa. Silakan login kembali.'
+      ),
+    };
+  }
+
+  const { data: profile, error: profileError } = await supabase
+    .from('user_profiles')
+    .select('workspace_id, role, status')
+    .eq('auth_user_id', user.id)
+    .maybeSingle();
+
+  if (profileError) {
+    return {
+      success: false,
+      error: mapDatabaseOrAuthError(profileError),
+    };
+  }
+
+  if (!profile || profile.role !== 'OWNER' || profile.status !== 'ACTIVE') {
+    return {
+      success: false,
+      error: createCrmError(
+        'UNAUTHORIZED',
+        'Hanya pemilik bisnis (ACTIVE OWNER) yang memiliki akses ke modul ini.'
+      ),
+    };
+  }
+
+  return {
+    success: true,
+    data: {
+      userId: user.id,
+      workspaceId: profile.workspace_id,
+    },
+  };
+}

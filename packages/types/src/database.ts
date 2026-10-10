@@ -1,0 +1,1252 @@
+/**
+ * @file packages/types/src/database.ts
+ * @description Canonical generated Supabase Database types for Ruang Digital
+ * Schema source: Current development schema (migrations through 20261003131455)
+ */
+
+export type Json =
+  | string
+  | number
+  | boolean
+  | null
+  | { [key: string]: Json | undefined }
+  | Json[];
+
+export type Database = {
+  public: {
+    Tables: {
+      workspaces: {
+        Row: {
+          id: string;
+          name: string;
+          slug: string;
+          currency: string;
+          timezone: string;
+          locale: string;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          name: string;
+          slug: string;
+          currency?: string;
+          timezone?: string;
+          locale?: string;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          name?: string;
+          slug?: string;
+          currency?: string;
+          timezone?: string;
+          locale?: string;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
+      user_profiles: {
+        Row: {
+          id: string;
+          workspace_id: string;
+          auth_user_id: string;
+          name: string;
+          email: string;
+          role: string;
+          status: string;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          workspace_id: string;
+          auth_user_id: string;
+          name: string;
+          email: string;
+          role?: string;
+          status?: string;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          workspace_id?: string;
+          auth_user_id?: string;
+          name?: string;
+          email?: string;
+          role?: string;
+          status?: string;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'user_profiles_workspace_id_fkey';
+            columns: ['workspace_id'];
+            isOneToOne: false;
+            referencedRelation: 'workspaces';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      business_profiles: {
+        Row: {
+          id: string;
+          workspace_id: string;
+          business_name: string;
+          legal_name: string | null;
+          email: string;
+          phone: string;
+          whatsapp_number: string | null;
+          address: string;
+          logo_url: string | null;
+          website_url: string | null;
+          tax_id: string | null;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          workspace_id: string;
+          business_name: string;
+          legal_name?: string | null;
+          email: string;
+          phone: string;
+          whatsapp_number?: string | null;
+          address: string;
+          logo_url?: string | null;
+          website_url?: string | null;
+          tax_id?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          workspace_id?: string;
+          business_name?: string;
+          legal_name?: string | null;
+          email?: string;
+          phone?: string;
+          whatsapp_number?: string | null;
+          address?: string;
+          logo_url?: string | null;
+          website_url?: string | null;
+          tax_id?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'business_profiles_workspace_id_fkey';
+            columns: ['workspace_id'];
+            isOneToOne: true;
+            referencedRelation: 'workspaces';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      bank_accounts: {
+        Row: {
+          id: string;
+          workspace_id: string;
+          bank_name: string;
+          account_number: string;
+          account_holder_name: string;
+          branch: string | null;
+          is_default: boolean;
+          status: string;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          workspace_id: string;
+          bank_name: string;
+          account_number: string;
+          account_holder_name: string;
+          branch?: string | null;
+          is_default?: boolean;
+          status?: string;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          workspace_id?: string;
+          bank_name?: string;
+          account_number?: string;
+          account_holder_name?: string;
+          branch?: string | null;
+          is_default?: boolean;
+          status?: string;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'bank_accounts_workspace_id_fkey';
+            columns: ['workspace_id'];
+            isOneToOne: false;
+            referencedRelation: 'workspaces';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      app_settings: {
+        Row: {
+          id: string;
+          workspace_id: string;
+          key: string;
+          value: Json;
+          description: string | null;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          workspace_id: string;
+          key: string;
+          value?: Json;
+          description?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          workspace_id?: string;
+          key?: string;
+          value?: Json;
+          description?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'app_settings_workspace_id_fkey';
+            columns: ['workspace_id'];
+            isOneToOne: false;
+            referencedRelation: 'workspaces';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      audit_logs: {
+        Row: {
+          id: string;
+          workspace_id: string;
+          actor_id: string | null;
+          action: string;
+          entity_type: string;
+          entity_id: string | null;
+          before_state: Json | null;
+          after_state: Json | null;
+          reason: string | null;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          workspace_id: string;
+          actor_id?: string | null;
+          action: string;
+          entity_type: string;
+          entity_id?: string | null;
+          before_state?: Json | null;
+          after_state?: Json | null;
+          reason?: string | null;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          workspace_id?: string;
+          actor_id?: string | null;
+          action?: string;
+          entity_type?: string;
+          entity_id?: string | null;
+          before_state?: Json | null;
+          after_state?: Json | null;
+          reason?: string | null;
+          created_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'audit_logs_workspace_id_fkey';
+            columns: ['workspace_id'];
+            isOneToOne: false;
+            referencedRelation: 'workspaces';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      clients: {
+        Row: {
+          id: string;
+          workspace_id: string;
+          name: string;
+          type: 'INDIVIDUAL' | 'COMPANY' | 'ORGANIZATION';
+          email: string | null;
+          phone: string | null;
+          address: string | null;
+          tax_id: string | null;
+          status: 'ACTIVE' | 'ARCHIVED';
+          notes: string | null;
+          created_at: string;
+          updated_at: string;
+          created_by: string | null;
+          updated_by: string | null;
+          archived_at: string | null;
+        };
+        Insert: {
+          id?: string;
+          workspace_id: string;
+          name: string;
+          type: 'INDIVIDUAL' | 'COMPANY' | 'ORGANIZATION';
+          email?: string | null;
+          phone?: string | null;
+          address?: string | null;
+          tax_id?: string | null;
+          status?: 'ACTIVE' | 'ARCHIVED';
+          notes?: string | null;
+          created_at?: string;
+          updated_at?: string;
+          created_by?: string | null;
+          updated_by?: string | null;
+          archived_at?: string | null;
+        };
+        Update: {
+          id?: string;
+          workspace_id?: string;
+          name?: string;
+          type?: 'INDIVIDUAL' | 'COMPANY' | 'ORGANIZATION';
+          email?: string | null;
+          phone?: string | null;
+          address?: string | null;
+          tax_id?: string | null;
+          status?: 'ACTIVE' | 'ARCHIVED';
+          notes?: string | null;
+          created_at?: string;
+          updated_at?: string;
+          created_by?: string | null;
+          updated_by?: string | null;
+          archived_at?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'clients_workspace_id_fkey';
+            columns: ['workspace_id'];
+            isOneToOne: false;
+            referencedRelation: 'workspaces';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      client_contacts: {
+        Row: {
+          id: string;
+          client_id: string;
+          name: string;
+          position: string | null;
+          email: string | null;
+          phone: string | null;
+          is_primary: boolean;
+          notes: string | null;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          client_id: string;
+          name: string;
+          position?: string | null;
+          email?: string | null;
+          phone?: string | null;
+          is_primary?: boolean;
+          notes?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          client_id?: string;
+          name?: string;
+          position?: string | null;
+          email?: string | null;
+          phone?: string | null;
+          is_primary?: boolean;
+          notes?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'client_contacts_client_id_fkey';
+            columns: ['client_id'];
+            isOneToOne: false;
+            referencedRelation: 'clients';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      client_communications: {
+        Row: {
+          id: string;
+          client_id: string;
+          project_id: string | null;
+          lead_id: string | null;
+          channel: string;
+          type: 'INBOUND' | 'OUTBOUND';
+          summary: string;
+          follow_up_date: string | null;
+          communication_at: string;
+          created_at: string;
+          created_by: string;
+        };
+        Insert: {
+          id?: string;
+          client_id: string;
+          project_id?: string | null;
+          lead_id?: string | null;
+          channel: string;
+          type: 'INBOUND' | 'OUTBOUND';
+          summary: string;
+          follow_up_date?: string | null;
+          communication_at?: string;
+          created_at?: string;
+          created_by?: string;
+        };
+        Update: {
+          id?: string;
+          client_id?: string;
+          project_id?: string | null;
+          lead_id?: string | null;
+          channel?: string;
+          type?: 'INBOUND' | 'OUTBOUND';
+          summary?: string;
+          follow_up_date?: string | null;
+          communication_at?: string;
+          created_at?: string;
+          created_by?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'client_communications_client_id_fkey';
+            columns: ['client_id'];
+            isOneToOne: false;
+            referencedRelation: 'clients';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'client_communications_lead_id_fkey';
+            columns: ['lead_id'];
+            isOneToOne: false;
+            referencedRelation: 'leads';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      inbound_requests: {
+        Row: {
+          id: string;
+          workspace_id: string;
+          source:
+            | 'WEBSITE'
+            | 'RFQ'
+            | 'WHATSAPP'
+            | 'INSTAGRAM'
+            | 'REFERRAL'
+            | 'PHONE'
+            | 'MEETING'
+            | 'MANUAL';
+          sender_name: string;
+          sender_email: string | null;
+          sender_phone: string | null;
+          company_name: string | null;
+          service_id: string | null;
+          service_package_id: string | null;
+          budget_range: string | null;
+          message: string;
+          raw_payload: Json | null;
+          status: 'NEW' | 'REVIEWED' | 'CONVERTED' | 'REJECTED' | 'ARCHIVED';
+          converted_client_id: string | null;
+          converted_lead_id: string | null;
+          reviewed_at: string | null;
+          reviewed_by: string | null;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          workspace_id: string;
+          source:
+            | 'WEBSITE'
+            | 'RFQ'
+            | 'WHATSAPP'
+            | 'INSTAGRAM'
+            | 'REFERRAL'
+            | 'PHONE'
+            | 'MEETING'
+            | 'MANUAL';
+          sender_name: string;
+          sender_email?: string | null;
+          sender_phone?: string | null;
+          company_name?: string | null;
+          service_id?: string | null;
+          service_package_id?: string | null;
+          budget_range?: string | null;
+          message: string;
+          raw_payload?: Json | null;
+          status?: 'NEW' | 'REVIEWED' | 'CONVERTED' | 'REJECTED' | 'ARCHIVED';
+          converted_client_id?: string | null;
+          converted_lead_id?: string | null;
+          reviewed_at?: string | null;
+          reviewed_by?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          workspace_id?: string;
+          source?:
+            | 'WEBSITE'
+            | 'RFQ'
+            | 'WHATSAPP'
+            | 'INSTAGRAM'
+            | 'REFERRAL'
+            | 'PHONE'
+            | 'MEETING'
+            | 'MANUAL';
+          sender_name?: string;
+          sender_email?: string | null;
+          sender_phone?: string | null;
+          company_name?: string | null;
+          service_id?: string | null;
+          service_package_id?: string | null;
+          budget_range?: string | null;
+          message?: string;
+          raw_payload?: Json | null;
+          status?: 'NEW' | 'REVIEWED' | 'CONVERTED' | 'REJECTED' | 'ARCHIVED';
+          converted_client_id?: string | null;
+          converted_lead_id?: string | null;
+          reviewed_at?: string | null;
+          reviewed_by?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'inbound_requests_workspace_id_fkey';
+            columns: ['workspace_id'];
+            isOneToOne: false;
+            referencedRelation: 'workspaces';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'inbound_requests_converted_client_id_fkey';
+            columns: ['converted_client_id'];
+            isOneToOne: false;
+            referencedRelation: 'clients';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'inbound_requests_converted_lead_id_fkey';
+            columns: ['converted_lead_id'];
+            isOneToOne: false;
+            referencedRelation: 'leads';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'inbound_requests_service_id_fkey';
+            columns: ['service_id'];
+            isOneToOne: false;
+            referencedRelation: 'services';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'inbound_requests_service_package_id_fkey';
+            columns: ['service_package_id'];
+            isOneToOne: false;
+            referencedRelation: 'service_packages';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      leads: {
+        Row: {
+          id: string;
+          workspace_id: string;
+          inbound_request_id: string | null;
+          client_id: string | null;
+          title: string;
+          contact_name: string;
+          contact_email: string | null;
+          contact_phone: string | null;
+          company_name: string | null;
+          source:
+            | 'WEBSITE'
+            | 'RFQ'
+            | 'WHATSAPP'
+            | 'REFERRAL'
+            | 'INSTAGRAM'
+            | 'PHONE'
+            | 'MEETING'
+            | 'MANUAL';
+          status:
+            | 'NEW'
+            | 'CONTACTED'
+            | 'DISCUSSION'
+            | 'QUALIFIED'
+            | 'QUOTATION'
+            | 'CONVERTED'
+            | 'NOT_QUALIFIED'
+            | 'LOST';
+          estimated_value: number | null;
+          follow_up_date: string | null;
+          lost_reason: string | null;
+          notes: string | null;
+          created_at: string;
+          updated_at: string;
+          created_by: string | null;
+          updated_by: string | null;
+          archived_at: string | null;
+        };
+        Insert: {
+          id?: string;
+          workspace_id: string;
+          inbound_request_id?: string | null;
+          client_id?: string | null;
+          title: string;
+          contact_name: string;
+          contact_email?: string | null;
+          contact_phone?: string | null;
+          company_name?: string | null;
+          source:
+            | 'WEBSITE'
+            | 'RFQ'
+            | 'WHATSAPP'
+            | 'REFERRAL'
+            | 'INSTAGRAM'
+            | 'PHONE'
+            | 'MEETING'
+            | 'MANUAL';
+          status?:
+            | 'NEW'
+            | 'CONTACTED'
+            | 'DISCUSSION'
+            | 'QUALIFIED'
+            | 'QUOTATION'
+            | 'CONVERTED'
+            | 'NOT_QUALIFIED'
+            | 'LOST';
+          estimated_value?: number | null;
+          follow_up_date?: string | null;
+          lost_reason?: string | null;
+          notes?: string | null;
+          created_at?: string;
+          updated_at?: string;
+          created_by?: string | null;
+          updated_by?: string | null;
+          archived_at?: string | null;
+        };
+        Update: {
+          id?: string;
+          workspace_id?: string;
+          inbound_request_id?: string | null;
+          client_id?: string | null;
+          title?: string;
+          contact_name?: string;
+          contact_email?: string | null;
+          contact_phone?: string | null;
+          company_name?: string | null;
+          source?:
+            | 'WEBSITE'
+            | 'RFQ'
+            | 'WHATSAPP'
+            | 'REFERRAL'
+            | 'INSTAGRAM'
+            | 'PHONE'
+            | 'MEETING'
+            | 'MANUAL';
+          status?:
+            | 'NEW'
+            | 'CONTACTED'
+            | 'DISCUSSION'
+            | 'QUALIFIED'
+            | 'QUOTATION'
+            | 'CONVERTED'
+            | 'NOT_QUALIFIED'
+            | 'LOST';
+          estimated_value?: number | null;
+          follow_up_date?: string | null;
+          lost_reason?: string | null;
+          notes?: string | null;
+          created_at?: string;
+          updated_at?: string;
+          created_by?: string | null;
+          updated_by?: string | null;
+          archived_at?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'leads_workspace_id_fkey';
+            columns: ['workspace_id'];
+            isOneToOne: false;
+            referencedRelation: 'workspaces';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'leads_inbound_request_id_fkey';
+            columns: ['inbound_request_id'];
+            isOneToOne: true;
+            referencedRelation: 'inbound_requests';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'leads_client_id_fkey';
+            columns: ['client_id'];
+            isOneToOne: false;
+            referencedRelation: 'clients';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      number_sequences: {
+        Row: {
+          id: string;
+          workspace_id: string;
+          sequence_key: string;
+          prefix: string;
+          next_value: number;
+          padding: number;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          workspace_id: string;
+          sequence_key: string;
+          prefix: string;
+          next_value?: number;
+          padding?: number;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          workspace_id?: string;
+          sequence_key?: string;
+          prefix?: string;
+          next_value?: number;
+          padding?: number;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'number_sequences_workspace_id_fkey';
+            columns: ['workspace_id'];
+            isOneToOne: false;
+            referencedRelation: 'workspaces';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      services: {
+        Row: {
+          id: string;
+          workspace_id: string;
+          name: string;
+          category: string;
+          internal_description: string | null;
+          public_title: string | null;
+          public_description: string | null;
+          pricing_type: 'FIXED' | 'STARTING_FROM' | 'REQUEST_QUOTATION';
+          starting_price: number | null;
+          estimated_duration_days: number | null;
+          default_revision_cycles: number;
+          is_public: boolean;
+          is_active: boolean;
+          created_at: string;
+          updated_at: string;
+          created_by: string | null;
+          updated_by: string | null;
+          archived_at: string | null;
+        };
+        Insert: {
+          id?: string;
+          workspace_id: string;
+          name: string;
+          category: string;
+          internal_description?: string | null;
+          public_title?: string | null;
+          public_description?: string | null;
+          pricing_type: 'FIXED' | 'STARTING_FROM' | 'REQUEST_QUOTATION';
+          starting_price?: number | null;
+          estimated_duration_days?: number | null;
+          default_revision_cycles?: number;
+          is_public?: boolean;
+          is_active?: boolean;
+          created_at?: string;
+          updated_at?: string;
+          created_by?: string | null;
+          updated_by?: string | null;
+          archived_at?: string | null;
+        };
+        Update: {
+          id?: string;
+          workspace_id?: string;
+          name?: string;
+          category?: string;
+          internal_description?: string | null;
+          public_title?: string | null;
+          public_description?: string | null;
+          pricing_type?: 'FIXED' | 'STARTING_FROM' | 'REQUEST_QUOTATION';
+          starting_price?: number | null;
+          estimated_duration_days?: number | null;
+          default_revision_cycles?: number;
+          is_public?: boolean;
+          is_active?: boolean;
+          created_at?: string;
+          updated_at?: string;
+          created_by?: string | null;
+          updated_by?: string | null;
+          archived_at?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'services_workspace_id_fkey';
+            columns: ['workspace_id'];
+            isOneToOne: false;
+            referencedRelation: 'workspaces';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      service_packages: {
+        Row: {
+          id: string;
+          workspace_id: string;
+          service_id: string;
+          name: string;
+          internal_description: string | null;
+          public_description: string | null;
+          pricing_type: 'FIXED' | 'STARTING_FROM' | 'REQUEST_QUOTATION';
+          price: number | null;
+          estimated_duration_days: number | null;
+          revision_cycles: number;
+          is_public: boolean;
+          is_active: boolean;
+          created_at: string;
+          updated_at: string;
+          created_by: string | null;
+          updated_by: string | null;
+          archived_at: string | null;
+        };
+        Insert: {
+          id?: string;
+          workspace_id: string;
+          service_id: string;
+          name: string;
+          internal_description?: string | null;
+          public_description?: string | null;
+          pricing_type: 'FIXED' | 'STARTING_FROM' | 'REQUEST_QUOTATION';
+          price?: number | null;
+          estimated_duration_days?: number | null;
+          revision_cycles?: number;
+          is_public?: boolean;
+          is_active?: boolean;
+          created_at?: string;
+          updated_at?: string;
+          created_by?: string | null;
+          updated_by?: string | null;
+          archived_at?: string | null;
+        };
+        Update: {
+          id?: string;
+          workspace_id?: string;
+          service_id?: string;
+          name?: string;
+          internal_description?: string | null;
+          public_description?: string | null;
+          pricing_type?: 'FIXED' | 'STARTING_FROM' | 'REQUEST_QUOTATION';
+          price?: number | null;
+          estimated_duration_days?: number | null;
+          revision_cycles?: number;
+          is_public?: boolean;
+          is_active?: boolean;
+          created_at?: string;
+          updated_at?: string;
+          created_by?: string | null;
+          updated_by?: string | null;
+          archived_at?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'service_packages_workspace_id_fkey';
+            columns: ['workspace_id'];
+            isOneToOne: false;
+            referencedRelation: 'workspaces';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'service_packages_service_id_fkey';
+            columns: ['service_id'];
+            isOneToOne: false;
+            referencedRelation: 'services';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      service_package_features: {
+        Row: {
+          id: string;
+          service_package_id: string;
+          feature: string;
+          sort_order: number;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          service_package_id: string;
+          feature: string;
+          sort_order?: number;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          service_package_id?: string;
+          feature?: string;
+          sort_order?: number;
+          created_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'service_package_features_service_package_id_fkey';
+            columns: ['service_package_id'];
+            isOneToOne: false;
+            referencedRelation: 'service_packages';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      quotations: {
+        Row: {
+          id: string;
+          workspace_id: string;
+          client_id: string | null;
+          lead_id: string | null;
+          quotation_number: string | null;
+          created_at: string;
+          updated_at: string;
+          created_by: string | null;
+          updated_by: string | null;
+        };
+        Insert: {
+          id?: string;
+          workspace_id: string;
+          client_id?: string | null;
+          lead_id?: string | null;
+          quotation_number?: string | null;
+          created_at?: string;
+          updated_at?: string;
+          created_by?: string | null;
+          updated_by?: string | null;
+        };
+        Update: {
+          id?: string;
+          workspace_id?: string;
+          client_id?: string | null;
+          lead_id?: string | null;
+          quotation_number?: string | null;
+          created_at?: string;
+          updated_at?: string;
+          created_by?: string | null;
+          updated_by?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'quotations_workspace_id_fkey';
+            columns: ['workspace_id'];
+            isOneToOne: false;
+            referencedRelation: 'workspaces';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'quotations_client_id_fkey';
+            columns: ['client_id'];
+            isOneToOne: false;
+            referencedRelation: 'clients';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'quotations_lead_id_fkey';
+            columns: ['lead_id'];
+            isOneToOne: false;
+            referencedRelation: 'leads';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      quotation_versions: {
+        Row: {
+          id: string;
+          quotation_id: string;
+          version_number: number;
+          status:
+            | 'DRAFT'
+            | 'ISSUED'
+            | 'SENT'
+            | 'NEGOTIATION'
+            | 'ACCEPTED'
+            | 'REJECTED'
+            | 'EXPIRED'
+            | 'CANCELLED'
+            | 'SUPERSEDED';
+          scope: string | null;
+          timeline: string | null;
+          payment_terms: string | null;
+          revision_terms: string | null;
+          valid_until: string | null;
+          subtotal: number;
+          discount: number;
+          tax: number;
+          total: number;
+          created_at: string;
+          created_by: string | null;
+        };
+        Insert: {
+          id?: string;
+          quotation_id: string;
+          version_number: number;
+          status?:
+            | 'DRAFT'
+            | 'ISSUED'
+            | 'SENT'
+            | 'NEGOTIATION'
+            | 'ACCEPTED'
+            | 'REJECTED'
+            | 'EXPIRED'
+            | 'CANCELLED'
+            | 'SUPERSEDED';
+          scope?: string | null;
+          timeline?: string | null;
+          payment_terms?: string | null;
+          revision_terms?: string | null;
+          valid_until?: string | null;
+          subtotal?: number;
+          discount?: number;
+          tax?: number;
+          total?: number;
+          created_at?: string;
+          created_by?: string | null;
+        };
+        Update: {
+          id?: string;
+          quotation_id?: string;
+          version_number?: number;
+          status?:
+            | 'DRAFT'
+            | 'ISSUED'
+            | 'SENT'
+            | 'NEGOTIATION'
+            | 'ACCEPTED'
+            | 'REJECTED'
+            | 'EXPIRED'
+            | 'CANCELLED'
+            | 'SUPERSEDED';
+          scope?: string | null;
+          timeline?: string | null;
+          payment_terms?: string | null;
+          revision_terms?: string | null;
+          valid_until?: string | null;
+          subtotal?: number;
+          discount?: number;
+          tax?: number;
+          total?: number;
+          created_at?: string;
+          created_by?: string | null;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'quotation_versions_quotation_id_fkey';
+            columns: ['quotation_id'];
+            isOneToOne: false;
+            referencedRelation: 'quotations';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+      quotation_items: {
+        Row: {
+          id: string;
+          quotation_version_id: string;
+          service_id: string | null;
+          service_package_id: string | null;
+          description: string;
+          quantity: number;
+          unit: string;
+          unit_price: number;
+          discount: number;
+          total: number;
+          sort_order: number;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          quotation_version_id: string;
+          service_id?: string | null;
+          service_package_id?: string | null;
+          description: string;
+          quantity?: number;
+          unit?: string;
+          unit_price: number;
+          discount?: number;
+          total?: number;
+          sort_order?: number;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          quotation_version_id?: string;
+          service_id?: string | null;
+          service_package_id?: string | null;
+          description?: string;
+          quantity?: number;
+          unit?: string;
+          unit_price?: number;
+          discount?: number;
+          total?: number;
+          sort_order?: number;
+          created_at?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: 'quotation_items_quotation_version_id_fkey';
+            columns: ['quotation_version_id'];
+            isOneToOne: false;
+            referencedRelation: 'quotation_versions';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'quotation_items_service_id_fkey';
+            columns: ['service_id'];
+            isOneToOne: false;
+            referencedRelation: 'services';
+            referencedColumns: ['id'];
+          },
+          {
+            foreignKeyName: 'quotation_items_service_package_id_fkey';
+            columns: ['service_package_id'];
+            isOneToOne: false;
+            referencedRelation: 'service_packages';
+            referencedColumns: ['id'];
+          },
+        ];
+      };
+    };
+    Views: {
+      [_ in never]: never;
+    };
+    Functions: {
+      convert_inbound_to_lead: {
+        Args: {
+          p_inbound_request_id: string;
+          p_title: string;
+          p_client_id?: string | null;
+          p_estimated_value?: number | null;
+          p_follow_up_date?: string | null;
+          p_notes?: string | null;
+        };
+        Returns: Json;
+      };
+      create_quotation_draft: {
+        Args: {
+          p_client_id?: string | null;
+          p_lead_id?: string | null;
+        };
+        Returns: Json;
+      };
+      create_quotation_version: {
+        Args: {
+          p_quotation_id: string;
+          p_source_version_id?: string | null;
+        };
+        Returns: Json;
+      };
+    };
+    Enums: {
+      [_ in never]: never;
+    };
+    CompositeTypes: {
+      [_ in never]: never;
+    };
+  };
+};
+
+export type Tables<
+  PublicTableNameOrOptions extends
+    | keyof (Database['public']['Tables'] & Database['public']['Views'])
+    | { schema: keyof Database },
+  TableName extends PublicTableNameOrOptions extends { schema: keyof Database }
+    ? keyof (Database[PublicTableNameOrOptions['schema']]['Tables'] &
+        Database[PublicTableNameOrOptions['schema']]['Views'])
+    : never = never,
+> = PublicTableNameOrOptions extends { schema: keyof Database }
+  ? (Database[PublicTableNameOrOptions['schema']]['Tables'] &
+      Database[PublicTableNameOrOptions['schema']]['Views'])[TableName] extends {
+      Row: infer R;
+    }
+    ? R
+    : never
+  : PublicTableNameOrOptions extends keyof (Database['public']['Tables'] &
+        Database['public']['Views'])
+    ? (Database['public']['Tables'] &
+        Database['public']['Views'])[PublicTableNameOrOptions] extends {
+        Row: infer R;
+      }
+      ? R
+      : never
+    : never;
+
+export type TablesInsert<
+  PublicTableNameOrOptions extends
+    | keyof Database['public']['Tables']
+    | { schema: keyof Database },
+  TableName extends PublicTableNameOrOptions extends { schema: keyof Database }
+    ? keyof Database[PublicTableNameOrOptions['schema']]['Tables']
+    : never = never,
+> = PublicTableNameOrOptions extends { schema: keyof Database }
+  ? Database[PublicTableNameOrOptions['schema']]['Tables'][TableName] extends {
+      Insert: infer I;
+    }
+    ? I
+    : never
+  : PublicTableNameOrOptions extends keyof Database['public']['Tables']
+    ? Database['public']['Tables'][PublicTableNameOrOptions] extends {
+        Insert: infer I;
+      }
+      ? I
+      : never
+    : never;
+
+export type TablesUpdate<
+  PublicTableNameOrOptions extends
+    | keyof Database['public']['Tables']
+    | { schema: keyof Database },
+  TableName extends PublicTableNameOrOptions extends { schema: keyof Database }
+    ? keyof Database[PublicTableNameOrOptions['schema']]['Tables']
+    : never = never,
+> = PublicTableNameOrOptions extends { schema: keyof Database }
+  ? Database[PublicTableNameOrOptions['schema']]['Tables'][TableName] extends {
+      Update: infer U;
+    }
+    ? U
+    : never
+  : PublicTableNameOrOptions extends keyof Database['public']['Tables']
+    ? Database['public']['Tables'][PublicTableNameOrOptions] extends {
+        Update: infer U;
+      }
+      ? U
+      : never
+    : never;

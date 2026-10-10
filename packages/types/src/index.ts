@@ -1,0 +1,699 @@
+/**
+ * @file packages/types/src/index.ts
+ * @description Foundation shared types for Ruang Digital Developer Business Management System
+ */
+
+export * from './database';
+import type { Json } from './database';
+
+export type UserRole = 'OWNER' | 'ADMIN' | 'DEVELOPER' | 'FINANCE' | 'CLIENT';
+
+
+export interface WorkspaceIdentity {
+  id: string;
+  name: string;
+  slug: string;
+  currency: 'IDR' | string;
+  timezone: 'Asia/Jakarta' | string;
+  locale: 'id-ID' | string;
+}
+
+export interface UserProfileIdentity {
+  id: string;
+  workspaceId: string;
+  authUserId: string;
+  name: string;
+  email: string;
+  role: UserRole;
+  status: 'ACTIVE' | 'DISABLED';
+}
+
+export type EntityId = string;
+
+// =============================================================================
+// Business Settings Domain Types & Read Models (Batch 1.4C)
+// =============================================================================
+
+export interface WorkspaceBusinessSettings {
+  name: string;
+  currency: string;
+  timezone: string;
+  locale: string;
+}
+
+export interface BusinessProfileRead {
+  business_name: string;
+  legal_name: string | null;
+  email: string;
+  phone: string;
+  whatsapp_number: string | null;
+  address: string;
+  logo_url: string | null;
+  website_url: string | null;
+  tax_id: string | null;
+}
+
+export type BankAccountStatus = 'ACTIVE' | 'ARCHIVED';
+
+export interface BankAccountRead {
+  id: string;
+  bank_name: string;
+  account_number: string;
+  account_holder_name: string;
+  branch: string | null;
+  is_default: boolean;
+  status: BankAccountStatus;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface AppSettingRead {
+  id: string;
+  key: string;
+  value: Json;
+  description: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface BusinessSettingsSnapshot {
+  workspace: WorkspaceBusinessSettings;
+  businessProfile: BusinessProfileRead | null;
+  bankAccounts: BankAccountRead[];
+  appSettings: AppSettingRead[];
+}
+
+// =============================================================================
+// Business Settings Mutation Inputs
+// =============================================================================
+
+export interface SaveBusinessProfileInput {
+  business_name: string;
+  email: string;
+  phone: string;
+  address: string;
+  legal_name?: string | null;
+  whatsapp_number?: string | null;
+  logo_url?: string | null;
+  website_url?: string | null;
+  tax_id?: string | null;
+}
+
+export interface UpdateWorkspaceBusinessSettingsInput {
+  name: string;
+  currency: string;
+  timezone: string;
+  locale: string;
+}
+
+export interface CreateBankAccountInput {
+  bank_name: string;
+  account_number: string;
+  account_holder_name: string;
+  branch?: string | null;
+  is_default?: boolean;
+}
+
+export interface UpdateBankAccountInput {
+  bank_name?: string;
+  account_number?: string;
+  account_holder_name?: string;
+  branch?: string | null;
+}
+
+
+// =============================================================================
+// Business Settings Typed Error Model
+// =============================================================================
+
+export type BusinessSettingsErrorCode =
+  | 'UNAUTHENTICATED'
+  | 'UNAUTHORIZED'
+  | 'MFA_REQUIRED'
+  | 'VALIDATION_ERROR'
+  | 'BUSINESS_PROFILE_CONFLICT'
+  | 'BANK_DEFAULT_INVARIANT'
+  | 'NOT_FOUND'
+  | 'DATABASE_ERROR';
+
+export interface BusinessSettingsError {
+  code: BusinessSettingsErrorCode;
+  message: string;
+  field?: string;
+}
+
+export type BusinessSettingsResult<T> =
+  | { success: true; data: T }
+  | { success: false; error: BusinessSettingsError };
+
+// =============================================================================
+// Lead Domain Types (Batch 2.FT1)
+// =============================================================================
+
+export type LeadSource =
+  | 'WEBSITE'
+  | 'RFQ'
+  | 'WHATSAPP'
+  | 'REFERRAL'
+  | 'INSTAGRAM'
+  | 'PHONE'
+  | 'MEETING'
+  | 'MANUAL';
+
+export type LeadStatus =
+  | 'NEW'
+  | 'CONTACTED'
+  | 'DISCUSSION'
+  | 'QUALIFIED'
+  | 'QUOTATION'
+  | 'CONVERTED'
+  | 'NOT_QUALIFIED'
+  | 'LOST';
+
+export interface LeadRead {
+  id: string;
+  workspace_id: string;
+  inbound_request_id: string | null;
+  client_id: string | null;
+  title: string;
+  contact_name: string;
+  contact_email: string | null;
+  contact_phone: string | null;
+  company_name: string | null;
+  source: LeadSource;
+  status: LeadStatus;
+  estimated_value: number | null;
+  follow_up_date: string | null;
+  lost_reason: string | null;
+  notes: string | null;
+  created_at: string;
+  updated_at: string;
+  created_by: string | null;
+  updated_by: string | null;
+  archived_at: string | null;
+}
+
+export interface CreateLeadInput {
+  title: string;
+  contact_name: string;
+  source: LeadSource;
+  client_id?: string | null;
+  contact_email?: string | null;
+  contact_phone?: string | null;
+  company_name?: string | null;
+  estimated_value?: number | null;
+  follow_up_date?: string | null;
+  notes?: string | null;
+}
+
+export interface UpdateLeadInput {
+  title?: string;
+  contact_name?: string;
+  source?: LeadSource;
+  client_id?: string | null;
+  contact_email?: string | null;
+  contact_phone?: string | null;
+  company_name?: string | null;
+  estimated_value?: number | null;
+  follow_up_date?: string | null;
+  lost_reason?: string | null;
+  notes?: string | null;
+}
+
+// =============================================================================
+// Client Domain Types (Batch 2.FT2)
+// =============================================================================
+
+export type ClientType = 'INDIVIDUAL' | 'COMPANY' | 'ORGANIZATION';
+export type ClientStatus = 'ACTIVE' | 'ARCHIVED';
+
+export interface ClientRead {
+  id: string;
+  workspace_id: string;
+  name: string;
+  type: ClientType;
+  email: string | null;
+  phone: string | null;
+  address: string | null;
+  tax_id: string | null;
+  status: ClientStatus;
+  notes: string | null;
+  created_at: string;
+  updated_at: string;
+  created_by: string | null;
+  updated_by: string | null;
+  archived_at: string | null;
+}
+
+export type Client = ClientRead;
+
+export interface CreateClientInput {
+  name: string;
+  type: ClientType;
+  email?: string | null;
+  phone?: string | null;
+  address?: string | null;
+  tax_id?: string | null;
+  notes?: string | null;
+}
+
+export interface UpdateClientInput {
+  name?: string;
+  type?: ClientType;
+  email?: string | null;
+  phone?: string | null;
+  address?: string | null;
+  tax_id?: string | null;
+  notes?: string | null;
+}
+
+// =============================================================================
+// Client Contact Domain Types (Batch 2.FT2)
+// =============================================================================
+
+export interface ClientContactRead {
+  id: string;
+  client_id: string;
+  name: string;
+  position: string | null;
+  email: string | null;
+  phone: string | null;
+  is_primary: boolean;
+  notes: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export type ClientContact = ClientContactRead;
+
+export interface CreateClientContactInput {
+  name: string;
+  position?: string | null;
+  email?: string | null;
+  phone?: string | null;
+  is_primary?: boolean;
+  notes?: string | null;
+}
+
+export interface UpdateClientContactInput {
+  name?: string;
+  position?: string | null;
+  email?: string | null;
+  phone?: string | null;
+  is_primary?: boolean;
+  notes?: string | null;
+}
+
+// =============================================================================
+// Client Communication Domain Types (Batch 2.FT2)
+// =============================================================================
+
+export type CommunicationType = 'INBOUND' | 'OUTBOUND';
+
+export interface ClientCommunicationRead {
+  id: string;
+  client_id: string;
+  project_id: string | null;
+  lead_id: string | null;
+  channel: string;
+  type: CommunicationType;
+  summary: string;
+  follow_up_date: string | null;
+  communication_at: string;
+  created_at: string;
+  created_by: string;
+}
+
+export type ClientCommunication = ClientCommunicationRead;
+
+export interface CreateClientCommunicationInput {
+  channel: string;
+  type: CommunicationType;
+  summary: string;
+  follow_up_date?: string | null;
+  communication_at?: string;
+  project_id?: string | null;
+  lead_id?: string | null;
+}
+
+export interface UpdateClientCommunicationInput {
+  channel?: string;
+  type?: CommunicationType;
+  summary?: string;
+  follow_up_date?: string | null;
+  communication_at?: string;
+  project_id?: string | null;
+  lead_id?: string | null;
+}
+
+// =============================================================================
+// Inbound Request Domain Types (Batch 2.FT2)
+// =============================================================================
+
+export type InboundRequestSource =
+  | 'WEBSITE'
+  | 'RFQ'
+  | 'WHATSAPP'
+  | 'INSTAGRAM'
+  | 'REFERRAL'
+  | 'PHONE'
+  | 'MEETING'
+  | 'MANUAL';
+
+export type InboundRequestStatus =
+  | 'NEW'
+  | 'REVIEWED'
+  | 'CONVERTED'
+  | 'REJECTED'
+  | 'ARCHIVED';
+
+export interface InboundRequestRead {
+  id: string;
+  workspace_id: string;
+  source: InboundRequestSource;
+  sender_name: string;
+  sender_email: string | null;
+  sender_phone: string | null;
+  company_name: string | null;
+  service_id: string | null;
+  service_package_id: string | null;
+  budget_range: string | null;
+  message: string;
+  raw_payload: Json | null;
+  status: InboundRequestStatus;
+  converted_client_id: string | null;
+  converted_lead_id: string | null;
+  reviewed_at: string | null;
+  reviewed_by: string | null;
+  created_at: string;
+  updated_at: string;
+}
+
+export type InboundRequest = InboundRequestRead;
+
+export interface CreateInboundRequestInput {
+  source: InboundRequestSource;
+  sender_name: string;
+  message: string;
+  sender_email?: string | null;
+  sender_phone?: string | null;
+  company_name?: string | null;
+  service_id?: string | null;
+  service_package_id?: string | null;
+  budget_range?: string | null;
+  raw_payload?: Json | null;
+}
+
+export interface UpdateInboundRequestInput {
+  sender_name?: string;
+  sender_email?: string | null;
+  sender_phone?: string | null;
+  company_name?: string | null;
+  service_id?: string | null;
+  service_package_id?: string | null;
+  budget_range?: string | null;
+  message?: string;
+  raw_payload?: Json | null;
+}
+
+export interface ConvertInboundToLeadInput {
+  inboundRequestId: string;
+  title: string;
+  clientId?: string | null;
+  estimatedValue?: number | null;
+  followUpDate?: string | null;
+  notes?: string | null;
+}
+
+// =============================================================================
+// CRM Typed Error & Result Models (Batch 2.FT2)
+// =============================================================================
+
+export type CrmErrorCode =
+  | 'UNAUTHENTICATED'
+  | 'UNAUTHORIZED'
+  | 'VALIDATION_ERROR'
+  | 'NOT_FOUND'
+  | 'CONFLICT'
+  | 'DATABASE_ERROR'
+  | 'ATOMIC_OPERATION_REQUIRED';
+
+export interface CrmError {
+  code: CrmErrorCode;
+  message: string;
+  field?: string;
+}
+
+export type CrmResult<T> =
+  | { success: true; data: T }
+  | { success: false; error: CrmError };
+
+// =============================================================================
+// Services & Catalog Domain Types (Batch 3.FT1)
+// =============================================================================
+
+export type ServicePricingType = 'FIXED' | 'STARTING_FROM' | 'REQUEST_QUOTATION';
+
+export interface NumberSequenceRead {
+  id: string;
+  workspace_id: string;
+  sequence_key: string;
+  prefix: string;
+  next_value: number;
+  padding: number;
+  created_at: string;
+  updated_at: string;
+}
+
+export type NumberSequence = NumberSequenceRead;
+
+export interface ServiceRead {
+  id: string;
+  workspace_id: string;
+  name: string;
+  category: string;
+  internal_description: string | null;
+  public_title: string | null;
+  public_description: string | null;
+  pricing_type: ServicePricingType;
+  starting_price: number | null;
+  estimated_duration_days: number | null;
+  default_revision_cycles: number;
+  is_public: boolean;
+  is_active: boolean;
+  created_at: string;
+  updated_at: string;
+  created_by: string | null;
+  updated_by: string | null;
+  archived_at: string | null;
+}
+
+export type Service = ServiceRead;
+
+export interface CreateServiceInput {
+  name: string;
+  category: string;
+  pricing_type: ServicePricingType;
+  internal_description?: string | null;
+  public_title?: string | null;
+  public_description?: string | null;
+  starting_price?: number | null;
+  estimated_duration_days?: number | null;
+  default_revision_cycles?: number;
+  is_public?: boolean;
+}
+
+export interface UpdateServiceInput {
+  name?: string;
+  category?: string;
+  pricing_type?: ServicePricingType;
+  internal_description?: string | null;
+  public_title?: string | null;
+  public_description?: string | null;
+  starting_price?: number | null;
+  estimated_duration_days?: number | null;
+  default_revision_cycles?: number;
+  is_public?: boolean;
+  is_active?: boolean;
+}
+
+export interface ServicePackageRead {
+  id: string;
+  workspace_id: string;
+  service_id: string;
+  name: string;
+  internal_description: string | null;
+  public_description: string | null;
+  pricing_type: ServicePricingType;
+  price: number | null;
+  estimated_duration_days: number | null;
+  revision_cycles: number;
+  is_public: boolean;
+  is_active: boolean;
+  created_at: string;
+  updated_at: string;
+  created_by: string | null;
+  updated_by: string | null;
+  archived_at: string | null;
+}
+
+export type ServicePackage = ServicePackageRead;
+
+export interface CreateServicePackageInput {
+  service_id: string;
+  name: string;
+  pricing_type: ServicePricingType;
+  internal_description?: string | null;
+  public_description?: string | null;
+  price?: number | null;
+  estimated_duration_days?: number | null;
+  revision_cycles?: number;
+  is_public?: boolean;
+}
+
+export interface UpdateServicePackageInput {
+  name?: string;
+  pricing_type?: ServicePricingType;
+  internal_description?: string | null;
+  public_description?: string | null;
+  price?: number | null;
+  estimated_duration_days?: number | null;
+  revision_cycles?: number;
+  is_public?: boolean;
+  is_active?: boolean;
+}
+
+export interface ServicePackageFeatureRead {
+  id: string;
+  service_package_id: string;
+  feature: string;
+  sort_order: number;
+  created_at: string;
+}
+
+export type ServicePackageFeature = ServicePackageFeatureRead;
+
+export interface CreatePackageFeatureInput {
+  service_package_id: string;
+  feature: string;
+  sort_order?: number;
+}
+
+export interface UpdatePackageFeatureInput {
+  feature?: string;
+  sort_order?: number;
+}
+
+// =============================================================================
+// Quotations Domain Types (Batch 3.FT1)
+// =============================================================================
+
+export type QuotationStatus =
+  | 'DRAFT'
+  | 'ISSUED'
+  | 'SENT'
+  | 'NEGOTIATION'
+  | 'ACCEPTED'
+  | 'REJECTED'
+  | 'EXPIRED'
+  | 'CANCELLED'
+  | 'SUPERSEDED';
+
+export interface QuotationRead {
+  id: string;
+  workspace_id: string;
+  client_id: string | null;
+  lead_id: string | null;
+  quotation_number: string | null;
+  created_at: string;
+  updated_at: string;
+  created_by: string | null;
+  updated_by: string | null;
+}
+
+export type Quotation = QuotationRead;
+
+export interface CreateQuotationInput {
+  client_id?: string | null;
+  lead_id?: string | null;
+}
+
+export interface QuotationVersionRead {
+  id: string;
+  quotation_id: string;
+  version_number: number;
+  status: QuotationStatus;
+  scope: string | null;
+  timeline: string | null;
+  payment_terms: string | null;
+  revision_terms: string | null;
+  valid_until: string | null;
+  subtotal: number;
+  discount: number;
+  tax: number;
+  total: number;
+  created_at: string;
+  created_by: string | null;
+}
+
+export type QuotationVersion = QuotationVersionRead;
+
+export interface CreateQuotationVersionDraftInput {
+  scope?: string | null;
+  timeline?: string | null;
+  payment_terms?: string | null;
+  revision_terms?: string | null;
+  valid_until?: string | null;
+  discount?: number;
+  tax?: number;
+}
+
+export interface UpdateDraftQuotationVersionInput {
+  scope?: string | null;
+  timeline?: string | null;
+  payment_terms?: string | null;
+  revision_terms?: string | null;
+  valid_until?: string | null;
+  discount?: number;
+  tax?: number;
+}
+
+export interface QuotationItemRead {
+  id: string;
+  quotation_version_id: string;
+  service_id: string | null;
+  service_package_id: string | null;
+  description: string;
+  quantity: number;
+  unit: string;
+  unit_price: number;
+  discount: number;
+  total: number;
+  sort_order: number;
+  created_at: string;
+}
+
+export type QuotationItem = QuotationItemRead;
+
+export interface CreateQuotationItemInput {
+  description: string;
+  quantity?: number;
+  unit?: string;
+  unit_price: number;
+  discount?: number;
+  sort_order?: number;
+  service_id?: string | null;
+  service_package_id?: string | null;
+}
+
+export interface UpdateQuotationItemInput {
+  description?: string;
+  quantity?: number;
+  unit?: string;
+  unit_price?: number;
+  discount?: number;
+  sort_order?: number;
+  service_id?: string | null;
+  service_package_id?: string | null;
+}
+

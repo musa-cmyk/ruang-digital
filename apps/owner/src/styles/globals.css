@@ -1,0 +1,94 @@
+/**
+ * @file apps/owner/src/styles/globals.css
+ * @description Tailwind CSS v4 foundation and semantic theme mapping for Owner App
+ */
+
+@import "tailwindcss";
+@source "../../../packages/ui/src";
+
+@theme {
+  --color-background: var(--rd-background);
+  --color-foreground: var(--rd-foreground);
+
+  --color-surface: var(--rd-surface);
+  --color-surface-elevated: var(--rd-surface-elevated);
+  --color-surface-overlay: var(--rd-surface-overlay);
+
+  --color-border: var(--rd-border);
+  --color-border-subtle: var(--rd-border-subtle);
+  --color-border-focus: var(--rd-border-focus);
+
+  --color-muted: var(--rd-muted);
+  --color-muted-foreground: var(--rd-muted-foreground);
+
+  --color-accent: var(--rd-accent);
+  --color-accent-foreground: var(--rd-accent-foreground);
+
+  --color-success: var(--rd-success);
+  --color-warning: var(--rd-warning);
+  --color-danger: var(--rd-danger);
+  --color-info: var(--rd-info);
+
+  /* shadcn/ui semantic bridge mapping to approved Ruang Digital tokens */
+  --color-primary: var(--rd-accent);
+  --color-primary-foreground: var(--rd-accent-foreground);
+  --color-secondary: var(--rd-surface-elevated);
+  --color-secondary-foreground: var(--rd-foreground);
+  --color-card: var(--rd-surface);
+  --color-card-foreground: var(--rd-foreground);
+  --color-popover: var(--rd-surface-overlay);
+  --color-popover-foreground: var(--rd-foreground);
+  --color-destructive: var(--rd-danger);
+  --color-destructive-foreground: var(--rd-background);
+  --color-input: var(--rd-border);
+  --color-ring: var(--rd-border-focus);
+
+  --font-sans: var(--rd-font-sans);
+  --font-mono: var(--rd-font-mono);
+
+  --radius-sm: var(--rd-radius-sm);
+  --radius-md: var(--rd-radius-md);
+  --radius-lg: var(--rd-radius-lg);
+  --radius-xl: var(--rd-radius-xl);
+
+  --shadow-sm: var(--rd-shadow-sm);
+  --shadow-md: var(--rd-shadow-md);
+  --shadow-lg: var(--rd-shadow-lg);
+
+  --transition-duration-fast: var(--rd-motion-fast);
+  --transition-duration-normal: var(--rd-motion-normal);
+  --transition-duration-relaxed: var(--rd-motion-relaxed);
+
+  --duration-fast: var(--rd-motion-fast);
+  --duration-normal: var(--rd-motion-normal);
+  --duration-relaxed: var(--rd-motion-relaxed);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--rd-background);
+  color: var(--rd-foreground);
+  font-family: var(--rd-font-sans);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}

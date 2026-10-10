@@ -1,0 +1,29 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["DOM", "DOM.Iterable", "ES2022"],
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "esModuleInterop": true,
+    "jsx": "preserve",
+    "strict": true,
+    "noImplicitAny": true,
+    "strictNullChecks": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "baseUrl": ".",
+    "paths": {
+      "@ruang-digital/ui": ["packages/ui/src"],
+      "@ruang-digital/ui/*": ["packages/ui/src/*"],
+      "@ruang-digital/types": ["packages/types/src"],
+      "@ruang-digital/types/*": ["packages/types/src/*"],
+      "@ruang-digital/business": ["packages/business/src"],
+      "@ruang-digital/business/*": ["packages/business/src/*"],
+      "@ruang-digital/config": ["packages/config/src"],
+      "@ruang-digital/config/*": ["packages/config/src/*"]
+    }
+  },
+  "exclude": ["node_modules", "dist", "build", ".next"]
+}
