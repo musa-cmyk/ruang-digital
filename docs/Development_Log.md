@@ -3276,3 +3276,9 @@ If implementation reveals a genuine need to change approved behavior, use the ch
 - **Root cause of wrong button colors/sizes:** an unlayered `button { font: inherit; color: inherit }` rule overrode Tailwind utilities; it now sits in the base layer.
 - **Evidence:** 158 business and 13 app security tests pass; screens and one- and three-page PDFs checked against a mock Supabase server. No database, action or permission changes.
 - **Gate:** the real print dialog has not been retested by the OWNER on this build.
+
+## Owner navigation speed (23 Desember 2026)
+
+- **OWNER report:** changing menus is slow. Supabase logs show 24 ms for a browser in Indonesia but 260-1000 ms per call from the Owner server in `iad1` (US East); the database is in Singapore. Opening one quotation took about 9 s of mostly sequential calls.
+- **Changes:** functions run in `sin1`; client and OWNER/AAL2 check are shared within one server render (Server Actions still check every time); settings reads run in parallel; unbuilt menus are no longer prefetched; an instant skeleton covers pages without their own; visited pages are reused for 30 s and cleared by saves.
+- **Evidence (mock server, 600 ms per call):** quotation detail 6.8 s to 4.4 s, Settings 5.4 s to 3.4 s, reopening Inbox 3.3 s to 0.06 s. With 15 ms per call, every page opens in under 1 s. 158 business and 13 app security tests pass.

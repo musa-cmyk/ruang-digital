@@ -63,8 +63,6 @@ async function getAuthorizedWorkspace(
     .from('user_profiles')
     .select('workspace_id, role, status')
     .eq('auth_user_id', user.id)
-    .eq('role', 'OWNER')
-    .eq('status', 'ACTIVE')
     .maybeSingle();
 
   if (profileError) {
@@ -74,7 +72,7 @@ async function getAuthorizedWorkspace(
     };
   }
 
-  if (!profile || !profile.workspace_id) {
+  if (!profile || profile.role !== 'OWNER' || profile.status !== 'ACTIVE' || !profile.workspace_id) {
     return {
       success: false,
       error: createSettingsError(
@@ -122,68 +120,38 @@ export async function getBusinessSettingsSnapshot(
 
     const { workspaceId } = authResult.data;
 
-    // 1. Fetch Workspace Operational Defaults
-    const { data: workspaceData, error: workspaceError } = await supabase
-      .from('workspaces')
-      .select('name, currency, timezone, locale')
-      .eq('id', workspaceId)
-      .single();
-
-    if (workspaceError || !workspaceData) {
-      return { success: false, error: mapDatabaseOrAuthError(workspaceError) };
-    }
-
-    if (
-      !workspaceData.name ||
-      !workspaceData.currency ||
-      !workspaceData.timezone ||
-      !workspaceData.locale
-    ) {
+    // Independent reads run together. Profile is null and lists are empty until configured.
+    const [workspaceResult, profileResult, bankAccountsResult, appSettingsResult] = await Promise.all([
+      supabase.from('workspaces').select('name, currency, timezone, locale').eq('id', workspaceId).single(),
+      supabase
+        .from('business_profiles')
+        .select('business_name, legal_name, email, phone, whatsapp_number, address, logo_url, website_url, tax_id')
+        .eq('workspace_id', workspaceId)
+        .maybeSingle(),
+      supabase
+        .from('bank_accounts')
+        .select('id, bank_name, account_number, account_holder_name, branch, is_default, status, created_at, updated_at')
+        .eq('workspace_id', workspaceId)
+        .order('created_at', { ascending: true }),
+      supabase
+        .from('app_settings')
+        .select('id, key, value, description, created_at, updated_at')
+        .eq('workspace_id', workspaceId)
+        .order('key', { ascending: true }),
+    ]);
+    const { data: workspaceData, error: workspaceError } = workspaceResult;
+    const { data: profileData, error: profileError } = profileResult;
+    const { data: bankAccountsData, error: bankAccountsError } = bankAccountsResult;
+    const { data: appSettingsData, error: appSettingsError } = appSettingsResult;
+    if (workspaceError || !workspaceData) return { success: false, error: mapDatabaseOrAuthError(workspaceError) };
+    if (!workspaceData.name || !workspaceData.currency || !workspaceData.timezone || !workspaceData.locale) {
       return {
         success: false,
-        error: createSettingsError(
-          'DATABASE_ERROR',
-          'Data konfigurasi workspace tidak valid atau tidak lengkap di database.'
-        ),
+        error: createSettingsError('DATABASE_ERROR', 'Data konfigurasi workspace tidak valid atau tidak lengkap di database.'),
       };
     }
-
-    // 2. Fetch Business Profile (null if not yet configured)
-    const { data: profileData, error: profileError } = await supabase
-      .from('business_profiles')
-      .select(
-        'business_name, legal_name, email, phone, whatsapp_number, address, logo_url, website_url, tax_id'
-      )
-      .eq('workspace_id', workspaceId)
-      .maybeSingle();
-
-    if (profileError) {
-      return { success: false, error: mapDatabaseOrAuthError(profileError) };
-    }
-
-    // 3. Fetch Bank Accounts (empty array if none exist)
-    const { data: bankAccountsData, error: bankAccountsError } = await supabase
-      .from('bank_accounts')
-      .select(
-        'id, bank_name, account_number, account_holder_name, branch, is_default, status, created_at, updated_at'
-      )
-      .eq('workspace_id', workspaceId)
-      .order('created_at', { ascending: true });
-
-    if (bankAccountsError) {
-      return { success: false, error: mapDatabaseOrAuthError(bankAccountsError) };
-    }
-
-    // 4. Fetch App Settings (empty array if none exist)
-    const { data: appSettingsData, error: appSettingsError } = await supabase
-      .from('app_settings')
-      .select('id, key, value, description, created_at, updated_at')
-      .eq('workspace_id', workspaceId)
-      .order('key', { ascending: true });
-
-    if (appSettingsError) {
-      return { success: false, error: mapDatabaseOrAuthError(appSettingsError) };
-    }
+    const readError = profileError ?? bankAccountsError ?? appSettingsError;
+    if (readError) return { success: false, error: mapDatabaseOrAuthError(readError) };
 
     const businessProfile: BusinessProfileRead | null = profileData
       ? {

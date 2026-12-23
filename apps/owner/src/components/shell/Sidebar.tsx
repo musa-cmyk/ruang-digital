@@ -70,6 +70,7 @@ export function Sidebar({ onNavigate }: SidebarProps = {}) {
                   <li key={item.href}>
                     <Link
                       href={item.href}
+                      prefetch={item.upcoming ? false : undefined}
                       onClick={onNavigate}
                       aria-current={active ? 'page' : undefined}
                       className={`flex h-9 items-center gap-3 rounded-md px-3 text-sm transition-colors duration-fast focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${

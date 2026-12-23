@@ -16,9 +16,10 @@ export default async function QuotationDetailPage(props: {
 }) {
   const { id } = await props.params;
   const { version: selectedId } = await props.searchParams;
-  const [quotation, versions] = await Promise.all([
+  const [quotation, versions, settings] = await Promise.all([
     getQuotationById(id),
     getQuotationVersions(id),
+    getBusinessSettingsSnapshot(),
   ]);
 
   if (!quotation.success) {
@@ -41,7 +42,7 @@ export default async function QuotationDetailPage(props: {
   if (!selected) {
     return <PageLayout><div role="alert">Penawaran tidak memiliki versi. Hubungi administrator.</div></PageLayout>;
   }
-  const [items, referenceName, settings] = await Promise.all([
+  const [items, referenceName] = await Promise.all([
     listQuotationItems(selected.id),
     (async () => {
       if (quotation.data.client_id) {
@@ -54,7 +55,6 @@ export default async function QuotationDetailPage(props: {
       }
       return 'Penerima belum ditentukan';
     })(),
-    getBusinessSettingsSnapshot(),
   ]);
   if (!items.success) {
     return <PageLayout><div role="alert" className="rounded-lg border border-danger/30 p-4 text-sm">

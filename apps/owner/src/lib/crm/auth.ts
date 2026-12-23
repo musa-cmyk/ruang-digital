@@ -3,6 +3,7 @@
  * @description Authorization and workspace resolution helper for CRM services
  */
 
+import { cache } from 'react';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Database, CrmError } from '@ruang-digital/types';
 import { createCrmError, mapDatabaseOrAuthError } from './errors';
@@ -16,13 +17,14 @@ export interface AuthorizedOwnerWorkspace {
 /**
  * Resolves the authenticated user and confirms active OWNER status within their workspace.
  * Fails closed if session is absent, role is not OWNER, or status is not ACTIVE.
+ * Checked once per server render; Server Actions always check again.
  */
-export async function getAuthorizedWorkspace(
+export const getAuthorizedWorkspace = cache(async (
   supabase: SupabaseClient<Database>
 ): Promise<
   | { success: true; data: AuthorizedOwnerWorkspace }
   | { success: false; error: CrmError }
-> {
+> => {
   const {
     data: { user },
     error: authError,
@@ -75,4 +77,4 @@ export async function getAuthorizedWorkspace(
       workspaceId: profile.workspace_id,
     },
   };
-}
+});
