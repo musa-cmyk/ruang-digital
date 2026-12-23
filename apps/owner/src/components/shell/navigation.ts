@@ -49,7 +49,7 @@ export const NAVIGATION_DOMAINS: NavGroup[] = [
   {
     groupTitle: 'Sales',
     items: [
-      { title: 'Services', href: '/sales/services', icon: Layers, upcoming: true },
+      { title: 'Services', href: '/sales/services', icon: Layers },
       { title: 'Quotations', href: '/sales/quotations', icon: FileText },
       { title: 'Orders', href: '/sales/orders', icon: ShoppingCart, upcoming: true },
     ],

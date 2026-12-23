@@ -1,93 +1,71 @@
-import { PageLayout, PageHeader } from '@/components/page';
-import {
-  DashboardSection,
-  MetricCard,
-  OperationalPanel,
-  ActivityPanel,
-  DashboardDataState,
-} from '@/components/dashboard';
+import Link from 'next/link';
+import { ChevronRight, FileText, Inbox, ReceiptText, UserPlus } from 'lucide-react';
+import { Button } from '@ruang-digital/ui/components/button';
+import { PageHeader, PageLayout } from '@/components/page';
+import { listInboundRequests } from '@/lib/crm/inbox-service';
+import { listLeads } from '@/lib/crm/leads-service';
+import { attentionItems, isOpenInvoice, receivedThisMonth, type AttentionKind } from '@/lib/dashboard/attention';
+import { jakartaDate, rupiah } from '@/lib/finance/format';
+import { listInvoices, listPayments } from '@/lib/finance/service';
+import { listQuotationSummaries } from '@/lib/sales/quotations-service';
 
-export default function DashboardPage() {
+const ICONS: Record<AttentionKind, typeof Inbox> = { invoice: ReceiptText, inbox: Inbox, lead: UserPlus, quotation: FileText };
+
+export default async function DashboardPage() {
+  const [invoices, payments, requests, leads, quotations] = await Promise.all([listInvoices(), listPayments(), listInboundRequests(), listLeads(), listQuotationSummaries()]);
+  const failed = [[invoices, 'invoice'], [payments, 'pembayaran'], [requests, 'inbox'], [leads, 'leads'], [quotations, 'penawaran']] as const;
+  const missing = failed.filter(([result]) => !result.success).map(([, name]) => name);
+  const today = jakartaDate();
+  const open = invoices.success ? invoices.data.filter(isOpenInvoice) : [];
+  const overdue = open.filter((invoice) => invoice.payment_status === 'OVERDUE');
+  const sum = (rows: typeof open) => rows.reduce((total, invoice) => total + Number(invoice.balance), 0);
+  const openLeads = leads.success ? leads.data.filter((lead) => !['CONVERTED', 'NOT_QUALIFIED', 'LOST'].includes(lead.status)).length : 0;
+  const items = attentionItems({
+    today,
+    invoices: invoices.success ? invoices.data : [], requests: requests.success ? requests.data : [],
+    leads: leads.success ? leads.data : [], quotations: quotations.success ? quotations.data : [],
+  });
+  const figures = [
+    { label: 'Uang masuk bulan ini', value: payments.success ? rupiah(receivedThisMonth(payments.data.map((row) => row.payment), today)) : null, href: '/finance/payments' },
+    { label: 'Belum dibayar klien', value: invoices.success ? rupiah(sum(open)) : null, href: '/finance/invoices' },
+    { label: 'Lewat jatuh tempo', value: invoices.success ? rupiah(sum(overdue)) : null, href: '/finance/invoices', alert: overdue.length > 0 },
+    { label: 'Leads berjalan', value: leads.success ? String(openLeads) : null, href: '/crm/leads' },
+  ];
   return (
     <PageLayout>
-      <PageHeader
-        title="Dashboard"
-        description="Ringkasan operasional Ruang Digital."
-      />
-
-      {/* Summary Zone */}
-      <DashboardSection
-        title="Ringkasan"
-        description="Metrik utama operasional dan performa bisnis."
-      >
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-4">
-          <MetricCard
-            label="Revenue"
-            description="Pendapatan terealisasi."
-          />
-          <MetricCard
-            label="Projects"
-            description="Project aktif dan berjalan."
-          />
-          <MetricCard
-            label="Invoices"
-            description="Status invoice dan tagihan."
-          />
-          <MetricCard
-            label="Clients"
-            description="Data klien yang dikelola."
-          />
-        </div>
-      </DashboardSection>
-
-      {/* Operational Zone */}
-      <DashboardSection
-        title="Operasional"
-        description="Status pekerjaan aktif dan alur transaksi berjalan."
-      >
-        <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-          <OperationalPanel
-            title="Project Operations"
-            description="Pantau progres project, milestone, tugas, revisi, dan kesiapan delivery."
-          >
-            <DashboardDataState
-              status="empty"
-              title="Belum ada data operasional."
-              description="Data operasional akan tampil di sini setelah aktivitas dimulai."
-            />
-          </OperationalPanel>
-
-          <OperationalPanel
-            title="Financial Operations"
-            description="Pantau invoice, pembayaran, piutang, dan aktivitas keuangan operasional."
-          >
-            <DashboardDataState
-              status="empty"
-              title="Belum ada data operasional."
-              description="Data operasional akan tampil di sini setelah aktivitas dimulai."
-            />
-          </OperationalPanel>
-        </div>
-      </DashboardSection>
-
-      {/* Activity / Attention Zone */}
-      <DashboardSection
-        title="Perhatian & Aktivitas"
-        description="Pemberitahuan penting dan riwayat aktivitas terkini."
-      >
-        <ActivityPanel
-          title="Log Aktivitas & Peringatan"
-          description="Pantau aktivitas sistem, perhatian operasional, dan tenggat yang memerlukan tindak lanjut."
-        >
-          <DashboardDataState
-            status="empty"
-            title="Belum ada aktivitas."
-            description="Aktivitas dan perhatian operasional akan tampil di sini setelah data tersedia."
-          />
-        </ActivityPanel>
-      </DashboardSection>
+      <PageHeader title="Dashboard" description={new Intl.DateTimeFormat('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Jakarta' }).format(new Date())} />
+      {missing.length > 0 && <p role="alert" className="rounded-lg border border-danger/30 bg-danger/10 p-4 text-sm text-danger">Data {missing.join(', ')} gagal dimuat, jadi ringkasan ini belum lengkap. Muat ulang halaman untuk mencoba lagi.</p>}
+      <ul className="grid grid-cols-2 gap-3 xl:grid-cols-4 xl:gap-4">
+        {figures.map((figure) => (
+          <li key={figure.label}><Link href={figure.href} className="block h-full rounded-lg border border-border bg-surface p-4 hover:bg-surface-elevated">
+            <span className="block text-sm text-muted-foreground">{figure.label}</span>
+            <span className={`mt-1 block text-lg font-semibold tabular-nums sm:text-2xl ${figure.alert ? 'text-danger' : 'text-foreground'}`}>{figure.value ?? 'Gagal dimuat'}</span>
+          </Link></li>
+        ))}
+      </ul>
+      <section aria-labelledby="attention" className="space-y-3">
+        <h2 id="attention" className="text-lg font-semibold text-foreground">Perlu ditangani{items.length > 0 && ` (${items.length})`}</h2>
+        {items.length === 0 ? (missing.length === 0 && (
+          <div className="space-y-4 rounded-lg border border-dashed border-border bg-surface p-6 sm:p-8">
+            <p className="text-sm text-muted-foreground">Tidak ada yang menunggu. Permintaan baru, follow-up, dan tagihan yang mendekati jatuh tempo akan muncul di sini.</p>
+            <div className="flex flex-wrap gap-2"><Button asChild variant="outline"><Link href="/crm/leads">Lihat leads</Link></Button><Button asChild variant="outline"><Link href="/sales/quotations">Lihat penawaran</Link></Button></div>
+          </div>
+        )) : (
+          <ul className="divide-y divide-border rounded-lg border border-border bg-surface">
+            {items.map((item) => {
+              const Icon = ICONS[item.kind];
+              return (
+                <li key={`${item.kind}-${item.id}`}><Link href={item.href} className="flex items-center gap-3 px-4 py-3.5 hover:bg-surface-elevated sm:px-5">
+                  <Icon className={`size-5 shrink-0 ${item.late ? 'text-danger' : 'text-muted-foreground'}`} aria-hidden="true" />
+                  <span className="min-w-0 flex-1"><span className="block font-semibold text-foreground">{item.title}</span><span className={`block text-sm ${item.late ? 'text-danger' : 'text-muted-foreground'}`}>{item.detail}</span></span>
+                  {item.amount !== undefined && <span className="shrink-0 text-sm font-semibold tabular-nums text-foreground">{rupiah(item.amount)}</span>}
+                  <ChevronRight className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
+                </Link></li>
+              );
+            })}
+          </ul>
+        )}
+      </section>
     </PageLayout>
   );
 }
-
-

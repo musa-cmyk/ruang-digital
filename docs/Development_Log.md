@@ -3298,3 +3298,11 @@ If implementation reveals a genuine need to change approved behavior, use the ch
 - **Evidence:** 158 business, 16 app security, 10 MFA database, 13 finance database and 4 gateway tests pass. A browser run covered quotation, invoice, payment, notification, duplicate and forged notification, manual payment and gateway outage against the real migrations in PGlite and a mock Midtrans.
 - **Signature key:** Midtrans separated the Signature Secret Key from the Server Key on 28 October 2026. `MIDTRANS_SIGNATURE_KEY` was added; the server key is still accepted for older accounts.
 - **Not verified:** the real Midtrans sandbox, and partial refunds, which are only logged for the OWNER.
+
+## Dashboard, Services, and gateway switch (23 Desember 2026)
+
+- **OWNER decision:** the Midtrans setup is paused. The installed keys belong to Midtrans Production while the site ran in Sandbox, so every payment page failed with 401. No payment was made.
+- **Gateway switch:** automatic payment is now off unless `MIDTRANS_ENVIRONMENT` is `sandbox` or `production`. While off, invoice links show bank transfer details only. To resume: install matching sandbox keys and set the variable to `sandbox`.
+- **Dashboard:** real figures (money received this month without test or reversed payments, unpaid, overdue, open leads) and one list of what needs attention, late items first. Placeholder widgets were removed.
+- **Services:** services and packages can be added, edited, archived and restored through the existing service layer; draft quotations can fill an item from them. `is_public` stays false because the website does not use this catalog.
+- **Evidence:** 158 business, 16 app security, 5 website and 4 dashboard tests pass; screens checked in a browser against the real migrations in PGlite. No database changes.

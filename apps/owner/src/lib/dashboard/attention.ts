@@ -1,0 +1,58 @@
+import type { InboundRequestRead, InvoiceOverview, LeadRead, PaymentRead, QuotationRead, QuotationVersionRead } from '@ruang-digital/types';
+
+export type AttentionKind = 'invoice' | 'inbox' | 'lead' | 'quotation';
+export interface AttentionItem { id: string; kind: AttentionKind; title: string; detail: string; href: string; late: boolean; amount?: number }
+
+export interface DashboardInput {
+  today: string;
+  invoices: InvoiceOverview[];
+  requests: InboundRequestRead[];
+  leads: LeadRead[];
+  quotations: Array<{ quotation: QuotationRead; latestVersion: QuotationVersionRead | null }>;
+}
+
+const OPEN_INVOICE = ['ISSUED', 'PARTIALLY_PAID', 'OVERDUE'];
+const CLOSED_LEAD = ['CONVERTED', 'NOT_QUALIFIED', 'LOST'];
+const days = (from: string, to: string) => Math.round((Date.parse(to) - Date.parse(from)) / 86_400_000);
+const when = (today: string, date: string) => {
+  const left = days(today, date);
+  return left === 0 ? 'hari ini' : left === 1 ? 'besok' : left > 0 ? `${left} hari lagi` : `lewat ${-left} hari`;
+};
+
+export const isOpenInvoice = (invoice: InvoiceOverview) => OPEN_INVOICE.includes(invoice.payment_status);
+
+/** What the owner should act on now: late first, then today, then the rest. Dates are Jakarta YYYY-MM-DD. */
+export function attentionItems({ today, invoices, requests, leads, quotations }: DashboardInput): AttentionItem[] {
+  const items: Array<AttentionItem & { order: number }> = [];
+  for (const invoice of invoices) {
+    const href = `/finance/invoices/${invoice.id}`;
+    if (invoice.status === 'DRAFT') items.push({ id: invoice.id, kind: 'invoice', title: `Invoice ${invoice.client_name} masih draft`, detail: 'Terbitkan supaya bisa dibayar.', href, late: false, amount: Number(invoice.total), order: 6 });
+    else if (isOpenInvoice(invoice) && invoice.due_date && days(today, invoice.due_date) <= 3) {
+      const left = days(today, invoice.due_date);
+      items.push({ id: invoice.id, kind: 'invoice', title: `${invoice.invoice_number}, ${invoice.client_name}`, detail: `Jatuh tempo ${when(today, invoice.due_date)}`, href, late: left < 0, amount: Number(invoice.balance), order: left });
+    }
+  }
+  for (const request of requests) if (request.status === 'NEW') items.push({ id: request.id, kind: 'inbox', title: `Permintaan baru dari ${request.sender_name}`, detail: request.company_name || 'Belum dibaca', href: `/inbox/${request.id}`, late: false, order: 0 });
+  for (const lead of leads) {
+    if (lead.archived_at || CLOSED_LEAD.includes(lead.status) || !lead.follow_up_date) continue;
+    const left = days(today, lead.follow_up_date);
+    if (left <= 1) items.push({ id: lead.id, kind: 'lead', title: `Hubungi ${lead.contact_name}`, detail: `${lead.title}, ${when(today, lead.follow_up_date)}`, href: `/crm/leads/${lead.id}`, late: left < 0, order: left });
+  }
+  for (const { quotation, latestVersion } of quotations) {
+    if (!latestVersion) continue;
+    const name = quotation.quotation_number ?? 'Penawaran baru';
+    const href = `/sales/quotations/${quotation.id}`;
+    if (latestVersion.status === 'DRAFT') items.push({ id: quotation.id, kind: 'quotation', title: `${name} masih draft`, detail: 'Selesaikan lalu terbitkan.', href, late: false, amount: Number(latestVersion.total), order: 7 });
+    else if (['ISSUED', 'SENT', 'NEGOTIATION'].includes(latestVersion.status) && latestVersion.valid_until) {
+      const left = days(today, latestVersion.valid_until);
+      if (left >= 0 && left <= 3) items.push({ id: quotation.id, kind: 'quotation', title: `${name} hampir habis masa berlakunya`, detail: `Berlaku sampai ${when(today, latestVersion.valid_until)}`, href, late: false, amount: Number(latestVersion.total), order: left });
+    }
+  }
+  return items.sort((a, b) => a.order - b.order).map(({ order: _order, ...item }) => item);
+}
+
+/** Money really received in the month of `today`. Test and reversed payments never count. */
+export function receivedThisMonth(payments: PaymentRead[], today: string): number {
+  const month = (value: string) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jakarta' }).format(new Date(value)).slice(0, 7);
+  return payments.filter((payment) => payment.status === 'VALID' && !payment.is_test && month(payment.paid_at) === today.slice(0, 7)).reduce((sum, payment) => sum + Number(payment.amount), 0);
+}

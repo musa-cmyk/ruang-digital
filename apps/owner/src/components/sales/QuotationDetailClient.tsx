@@ -25,7 +25,11 @@ interface Props {
   items: QuotationItemRead[];
   referenceName: string;
   business: BusinessProfileRead | null;
+  catalog: CatalogChoice[];
 }
+
+/** A service or package that can fill in a quotation item. */
+export interface CatalogChoice { id: string; group: string; label: string; description: string; price: number }
 
 const idr = (amount: number) => new Intl.NumberFormat('id-ID', {
   style: 'currency', currency: 'IDR', minimumFractionDigits: 0, maximumFractionDigits: 2,
@@ -33,7 +37,7 @@ const idr = (amount: number) => new Intl.NumberFormat('id-ID', {
 
 const fieldStyle = 'mt-1 block w-full min-w-0 rounded-md border border-border bg-background px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary/50';
 
-export function QuotationDetailClient({ quotation, selected, versions, items, referenceName, business }: Props) {
+export function QuotationDetailClient({ quotation, selected, versions, items, referenceName, business, catalog }: Props) {
   const router = useRouter();
   const isDraft = selected.status === 'DRAFT';
   const [pending, startTransition] = React.useTransition();
@@ -292,6 +296,14 @@ export function QuotationDetailClient({ quotation, selected, versions, items, re
               )}
               {isDraft && <form id="item-editor" onSubmit={addItem} className="grid gap-3 border-t border-border pt-4 sm:grid-cols-2 print:hidden">
                 {editingItemId && <p className="sm:col-span-2 text-sm font-semibold text-accent-text">Mengubah item terpilih</p>}
+                {catalog.length > 0 && <label className="text-sm text-muted-foreground sm:col-span-2">Isi dari Services (boleh dilewati)
+                  <select value="" onChange={(e) => {
+                    const choice = catalog.find((entry) => entry.id === e.target.value);
+                    if (choice) { setDescription(choice.description); setUnit('paket'); setUnitPrice(String(choice.price)); }
+                  }} className={fieldStyle}>
+                    <option value="">Pilih layanan atau paket</option>
+                    {[...new Set(catalog.map((entry) => entry.group))].map((group) => <optgroup key={group} label={group}>{catalog.filter((entry) => entry.group === group).map((entry) => <option key={entry.id} value={entry.id}>{entry.label}</option>)}</optgroup>)}
+                  </select></label>}
                 <label className="text-sm text-muted-foreground sm:col-span-2">Deskripsi item
                   <input required maxLength={500} value={description} onChange={(e) => setDescription(e.target.value)} className={fieldStyle}/></label>
                 <label className="text-sm text-muted-foreground">Kuantitas

@@ -25,7 +25,10 @@ export interface GatewayConfig {
 export function gatewayConfig(): GatewayConfig | null {
   const serverKey = process.env.MIDTRANS_SERVER_KEY?.trim();
   const signatureKey = process.env.MIDTRANS_SIGNATURE_KEY?.trim();
-  return serverKey ? { serverKey, signatureKeys: signatureKey ? [signatureKey, serverKey] : [serverKey], environment: process.env.MIDTRANS_ENVIRONMENT?.trim().toLowerCase() === 'production' ? 'PRODUCTION' : 'SANDBOX' } : null;
+  const environment = process.env.MIDTRANS_ENVIRONMENT?.trim().toUpperCase();
+  // Off until the owner names the environment, so a half-finished setup never shows clients a dead button.
+  if (!serverKey || (environment !== 'SANDBOX' && environment !== 'PRODUCTION')) return null;
+  return { serverKey, signatureKeys: signatureKey ? [signatureKey, serverKey] : [serverKey], environment };
 }
 
 const suffix = (config: GatewayConfig) => (config.environment === 'PRODUCTION' ? '' : '.sandbox');

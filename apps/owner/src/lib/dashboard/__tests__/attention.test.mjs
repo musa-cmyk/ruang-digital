@@ -1,0 +1,35 @@
+import { strict as assert } from 'node:assert';
+import { test } from 'node:test';
+import { attentionItems, receivedThisMonth } from '../attention.ts';
+
+const today = '2026-12-23';
+const invoice = (id, payment_status, due_date) => ({ id, status: payment_status === 'DRAFT' ? 'DRAFT' : 'ISSUED', payment_status, due_date, invoice_number: id, client_name: 'Toko', total: '100', balance: '40' });
+const lead = (id, follow_up_date, status = 'NEW', archived_at = null) => ({ id, follow_up_date, status, archived_at, title: 'Situs', contact_name: id });
+const quote = (id, status, valid_until = null) => ({ quotation: { id, quotation_number: id }, latestVersion: { status, valid_until, total: '5' } });
+const run = (part) => attentionItems({ today, invoices: [], requests: [], leads: [], quotations: [], ...part });
+
+test('late work comes first, drafts last, settled work never', () => {
+  const items = run({
+    invoices: [invoice('draft', 'DRAFT', null), invoice('late', 'OVERDUE', '2026-12-20'), invoice('paid', 'PAID', '2026-12-01'), invoice('void', 'VOID', '2026-12-01'), invoice('soon', 'ISSUED', '2026-12-26'), invoice('far', 'ISSUED', '2026-12-30')],
+    requests: [{ id: 'new', status: 'NEW', sender_name: 'A' }, { id: 'old', status: 'ARCHIVED', sender_name: 'B' }],
+  });
+  assert.deepEqual(items.map((item) => item.id), ['late', 'new', 'soon', 'draft']);
+  assert.equal(items[0].late, true);
+  assert.equal(items[0].detail, 'Jatuh tempo lewat 3 hari');
+  assert.equal(items[0].amount, 40);
+});
+
+test('follow-ups show when due and only for open leads', () => {
+  const items = run({ leads: [lead('today', today), lead('next', '2026-12-24'), lead('later', '2026-12-28'), lead('lost', today, 'LOST'), lead('gone', today, 'NEW', today), lead('none', null)] });
+  assert.deepEqual(items.map((item) => item.id), ['today', 'next']);
+});
+
+test('quotations need attention as draft or just before expiry', () => {
+  const items = run({ quotations: [quote('draft', 'DRAFT'), quote('ending', 'ISSUED', '2026-12-25'), quote('ended', 'ISSUED', '2026-12-01'), quote('won', 'ACCEPTED', '2026-12-25'), quote('open', 'ISSUED')] });
+  assert.deepEqual(items.map((item) => item.id), ['ending', 'draft']);
+});
+
+test('received money ignores tests, reversals and other months, by Jakarta date', () => {
+  const pay = (amount, paid_at, more = {}) => ({ amount, paid_at, status: 'VALID', is_test: false, ...more });
+  assert.equal(receivedThisMonth([pay('100', '2026-11-30T17:30:00Z'), pay('10', '2026-12-31T17:30:00Z'), pay('5', '2026-12-10T00:00:00Z', { is_test: true }), pay('7', '2026-12-10T00:00:00Z', { status: 'REVERSED' })], today), 100);
+});

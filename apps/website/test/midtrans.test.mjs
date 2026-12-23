@@ -17,6 +17,7 @@ test('only an exact signature is accepted', () => {
 });
 
 test('a separate signature key works, and the server key still does for older accounts', () => {
+  process.env.MIDTRANS_ENVIRONMENT = 'sandbox';
   process.env.MIDTRANS_SERVER_KEY = 'server';
   process.env.MIDTRANS_SIGNATURE_KEY = 'signature';
   const keys = gatewayConfig().signatureKeys;
@@ -46,6 +47,8 @@ test('times and environment', () => {
   delete process.env.MIDTRANS_SERVER_KEY;
   assert.equal(gatewayConfig(), null);
   process.env.MIDTRANS_SERVER_KEY = key;
+  for (const off of ['', 'live']) { process.env.MIDTRANS_ENVIRONMENT = off; assert.equal(gatewayConfig(), null); }
+  process.env.MIDTRANS_ENVIRONMENT = 'sandbox';
   assert.equal(gatewayConfig().environment, 'SANDBOX');
   process.env.MIDTRANS_ENVIRONMENT = 'production';
   assert.equal(gatewayConfig().environment, 'PRODUCTION');

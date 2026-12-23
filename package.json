@@ -18,6 +18,7 @@
     "test:website-intake": "node --test supabase/test/website-intake.test.mjs",
     "test:finance-db": "node --test supabase/test/finance.test.mjs",
     "test:website": "node --experimental-strip-types --test apps/website/test/midtrans.test.mjs",
+    "test:dashboard": "node --experimental-strip-types --test apps/owner/src/lib/dashboard/__tests__/attention.test.mjs",
     "typecheck": "tsc --project packages/types/tsconfig.json --noEmit && tsc --project packages/config/tsconfig.json --noEmit && tsc --project packages/business/tsconfig.json --noEmit && tsc --project packages/ui/tsconfig.json --noEmit && tsc --project apps/owner/tsconfig.json --noEmit && tsc --project apps/website/tsconfig.json --noEmit"
   },
   "devDependencies": {

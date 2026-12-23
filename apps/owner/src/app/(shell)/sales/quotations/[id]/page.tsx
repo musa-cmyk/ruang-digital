@@ -8,7 +8,9 @@ import {
 import { getClientById } from '@/lib/crm/clients-service';
 import { getLeadById } from '@/lib/crm/leads-service';
 import { getBusinessSettingsSnapshot } from '@/lib/settings/service';
-import { QuotationDetailClient } from '@/components/sales/QuotationDetailClient';
+import { listServicePackages, listServices } from '@/lib/sales/services-service';
+import { priceLabel } from '@/lib/sales/price';
+import { QuotationDetailClient, type CatalogChoice } from '@/components/sales/QuotationDetailClient';
 
 export default async function QuotationDetailPage(props: {
   params: Promise<{ id: string }>;
@@ -42,8 +44,9 @@ export default async function QuotationDetailPage(props: {
   if (!selected) {
     return <PageLayout><div role="alert">Penawaran tidak memiliki versi. Hubungi administrator.</div></PageLayout>;
   }
-  const [items, referenceName] = await Promise.all([
+  const [items, catalog, referenceName] = await Promise.all([
     listQuotationItems(selected.id),
+    selected.status === 'DRAFT' ? loadCatalog() : [],
     (async () => {
       if (quotation.data.client_id) {
         const client = await getClientById(quotation.data.client_id);
@@ -69,5 +72,18 @@ export default async function QuotationDetailPage(props: {
     items={items.data}
     referenceName={referenceName}
     business={settings.success ? settings.data.businessProfile : null}
+    catalog={catalog}
   /></PageLayout>;
+}
+
+/** Optional help for the item form; the quotation still works when it cannot be loaded. */
+async function loadCatalog(): Promise<CatalogChoice[]> {
+  const [services, packages] = await Promise.all([listServices(), listServicePackages()]);
+  if (!services.success || !packages.success) return [];
+  return services.data.flatMap((service) => [
+    { id: service.id, group: service.name, label: `${service.name} (${priceLabel(service.pricing_type, service.starting_price)})`, description: service.name, price: Number(service.starting_price ?? 0) },
+    ...packages.data.filter((item) => item.service_id === service.id).map((item) => ({
+      id: item.id, group: service.name, label: `${item.name} (${priceLabel(item.pricing_type, item.price)})`, description: `${service.name}, ${item.name}`, price: Number(item.price ?? 0),
+    })),
+  ]);
 }
