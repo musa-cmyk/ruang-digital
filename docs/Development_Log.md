@@ -3264,6 +3264,7 @@ If implementation reveals a genuine need to change approved behavior, use the ch
 - **Branch:** `feat/website-publik`, based on `fix/ft2-owner-mfa-e2e` (`f2b686c`). OWNER confirmed checkpoint `886f6a4` cannot be located; work continues from GitHub.
 - **Website:** Home with interactive examples, services, contact and inquiry form. No prices (OWNER decision). `/packages` and `/portfolio` redirect to `/services` until approved content exists.
 - **Intake:** `POST /api/inbound` validates, checks origin and honeypot, then calls `submit_website_inbound_request` (service_role only, 5/visitor/hour and 60/hour). If unavailable, the form offers WhatsApp with the text already filled in.
-- **NOT APPLIED remotely:** migration `20261223080000_website_inbound_intake.sql`. Supabase Dev timed out on every query (platform reported it hibernated), so remote state of `20261010060000` is also unverified.
+- **Remote database:** after waking from hibernation, Ruang Digital Dev lists all 14 earlier migrations, including `20261010060000`. With OWNER approval, `20261223081649_website_inbound_intake.sql` was applied; only `service_role` can execute it.
+- **Hosting:** Vercel project `ruang-digital` (root `apps/website`) deploys this branch to production. Merge the branch before pushing `main`, whose website is still a skeleton. `SUPABASE_SECRET_KEY` must be set by the OWNER; until then the form falls back to WhatsApp.
 - **Evidence:** 158 business, 13 app security, 10 MFA database and 5 intake database tests pass locally; typecheck and both builds pass; browser checks ran against a mock intake server.
 - **Unchanged:** FT2 full gate remains BLOCKED; FT3 remains CLOSED.
