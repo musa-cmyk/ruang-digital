@@ -9,11 +9,22 @@ const sign = (body, secret = key) => createHash('sha512').update(body.order_id +
 
 test('only an exact signature is accepted', () => {
   const signed = { ...base, signature_key: sign(base) };
-  assert.equal(hasValidSignature(signed, key), true);
-  assert.equal(hasValidSignature({ ...signed, gross_amount: '1.00' }, key), false);
-  assert.equal(hasValidSignature({ ...base, signature_key: sign(base, 'other') }, key), false);
-  for (const signature_key of [undefined, '', 'zz', 5]) assert.equal(hasValidSignature({ ...base, signature_key }, key), false);
-  assert.equal(hasValidSignature({ ...signed, gross_amount: 750000 }, key), false);
+  assert.equal(hasValidSignature(signed, [key]), true);
+  assert.equal(hasValidSignature({ ...signed, gross_amount: '1.00' }, [key]), false);
+  assert.equal(hasValidSignature({ ...base, signature_key: sign(base, 'other') }, [key]), false);
+  for (const signature_key of [undefined, '', 'zz', 5]) assert.equal(hasValidSignature({ ...base, signature_key }, [key]), false);
+  assert.equal(hasValidSignature({ ...signed, gross_amount: 750000 }, [key]), false);
+});
+
+test('a separate signature key works, and the server key still does for older accounts', () => {
+  process.env.MIDTRANS_SERVER_KEY = 'server';
+  process.env.MIDTRANS_SIGNATURE_KEY = 'signature';
+  const keys = gatewayConfig().signatureKeys;
+  assert.equal(hasValidSignature({ ...base, signature_key: sign(base, 'signature') }, keys), true);
+  assert.equal(hasValidSignature({ ...base, signature_key: sign(base, 'server') }, keys), true);
+  assert.equal(hasValidSignature({ ...base, signature_key: sign(base, 'other') }, keys), false);
+  delete process.env.MIDTRANS_SIGNATURE_KEY;
+  assert.deepEqual(gatewayConfig().signatureKeys, ['server']);
 });
 
 test('money counts only when settled and not suspicious', () => {

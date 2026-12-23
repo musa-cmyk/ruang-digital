@@ -14,7 +14,7 @@ export async function POST(request: NextRequest) {
   if (raw.length > 64_000) return reply(413, 'Too large.');
   let body: unknown;
   try { body = JSON.parse(raw); } catch { return reply(400, 'Invalid JSON.'); }
-  if (!body || typeof body !== 'object' || !hasValidSignature(body as Record<string, unknown>, config.serverKey)) return reply(403, 'Invalid signature.');
+  if (!body || typeof body !== 'object' || !hasValidSignature(body as Record<string, unknown>, config.signatureKeys)) return reply(403, 'Invalid signature.');
   try {
     // Unknown orders are acknowledged: Midtrans sends sample ids from its dashboard test button.
     await syncPayment(config, (body as { order_id: string }).order_id);

@@ -15,22 +15,30 @@ export interface MidtransStatus {
   settlement_time?: string;
 }
 
-export interface GatewayConfig { serverKey: string; environment: GatewayEnvironment }
+export interface GatewayConfig {
+  serverKey: string;
+  /** Keys that may sign notifications. Since 28 October 2026 Midtrans signs with a separate key; on older accounts it equals the server key. */
+  signatureKeys: string[];
+  environment: GatewayEnvironment;
+}
 
 export function gatewayConfig(): GatewayConfig | null {
   const serverKey = process.env.MIDTRANS_SERVER_KEY?.trim();
-  return serverKey ? { serverKey, environment: process.env.MIDTRANS_ENVIRONMENT?.trim().toLowerCase() === 'production' ? 'PRODUCTION' : 'SANDBOX' } : null;
+  const signatureKey = process.env.MIDTRANS_SIGNATURE_KEY?.trim();
+  return serverKey ? { serverKey, signatureKeys: signatureKey ? [signatureKey, serverKey] : [serverKey], environment: process.env.MIDTRANS_ENVIRONMENT?.trim().toLowerCase() === 'production' ? 'PRODUCTION' : 'SANDBOX' } : null;
 }
 
 const suffix = (config: GatewayConfig) => (config.environment === 'PRODUCTION' ? '' : '.sandbox');
 const headers = (config: GatewayConfig) => ({ Accept: 'application/json', 'Content-Type': 'application/json', Authorization: `Basic ${Buffer.from(`${config.serverKey}:`).toString('base64')}` });
 
-export function hasValidSignature(body: Record<string, unknown>, serverKey: string): boolean {
+export function hasValidSignature(body: Record<string, unknown>, keys: string[]): boolean {
   const parts = [body.order_id, body.status_code, body.gross_amount];
   if (typeof body.signature_key !== 'string' || !parts.every((part) => typeof part === 'string')) return false;
-  const expected = createHash('sha512').update(parts.join('') + serverKey).digest();
   const received = Buffer.from(body.signature_key, 'hex');
-  return received.length === expected.length && timingSafeEqual(received, expected);
+  return keys.some((key) => {
+    const expected = createHash('sha512').update(parts.join('') + key).digest();
+    return received.length === expected.length && timingSafeEqual(received, expected);
+  });
 }
 
 export function gatewayOutcome({ transaction_status: status, fraud_status: fraud }: Pick<MidtransStatus, 'transaction_status' | 'fraud_status'>): GatewayOutcome | null {
