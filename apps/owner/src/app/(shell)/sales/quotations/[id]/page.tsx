@@ -7,6 +7,7 @@ import {
 } from '@/lib/sales/quotations-service';
 import { getClientById } from '@/lib/crm/clients-service';
 import { getLeadById } from '@/lib/crm/leads-service';
+import { getBusinessSettingsSnapshot } from '@/lib/settings/service';
 import { QuotationDetailClient } from '@/components/sales/QuotationDetailClient';
 
 export default async function QuotationDetailPage(props: {
@@ -24,14 +25,14 @@ export default async function QuotationDetailPage(props: {
     if (quotation.error.code === 'NOT_FOUND') notFound();
     return (
       <PageLayout>
-        <div role="alert" className="rounded-lg border border-rose-500/30 bg-rose-500/10 p-4 text-sm">
+        <div role="alert" className="rounded-lg border border-danger/30 bg-danger/10 p-4 text-sm">
           {quotation.error.message}
         </div>
       </PageLayout>
     );
   }
   if (!versions.success) {
-    return <PageLayout><div role="alert" className="rounded-lg border border-rose-500/30 p-4 text-sm">
+    return <PageLayout><div role="alert" className="rounded-lg border border-danger/30 p-4 text-sm">
       Tidak dapat memuat versi: {versions.error.message}
     </div></PageLayout>;
   }
@@ -40,7 +41,7 @@ export default async function QuotationDetailPage(props: {
   if (!selected) {
     return <PageLayout><div role="alert">Penawaran tidak memiliki versi. Hubungi administrator.</div></PageLayout>;
   }
-  const [items, referenceName] = await Promise.all([
+  const [items, referenceName, settings] = await Promise.all([
     listQuotationItems(selected.id),
     (async () => {
       if (quotation.data.client_id) {
@@ -53,9 +54,10 @@ export default async function QuotationDetailPage(props: {
       }
       return 'Penerima belum ditentukan';
     })(),
+    getBusinessSettingsSnapshot(),
   ]);
   if (!items.success) {
-    return <PageLayout><div role="alert" className="rounded-lg border border-rose-500/30 p-4 text-sm">
+    return <PageLayout><div role="alert" className="rounded-lg border border-danger/30 p-4 text-sm">
       Tidak dapat memuat item penawaran: {items.error.message}
     </div></PageLayout>;
   }
@@ -66,5 +68,6 @@ export default async function QuotationDetailPage(props: {
     versions={versions.data}
     items={items.data}
     referenceName={referenceName}
+    business={settings.success ? settings.data.businessProfile : null}
   /></PageLayout>;
 }

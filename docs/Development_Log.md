@@ -3268,3 +3268,11 @@ If implementation reveals a genuine need to change approved behavior, use the ch
 - **Hosting:** Vercel project `ruang-digital` (root `apps/website`) deploys this branch to production. Merge the branch before pushing `main`, whose website is still a skeleton. `SUPABASE_SECRET_KEY` must be set by the OWNER; until then the form falls back to WhatsApp.
 - **Evidence:** 158 business, 13 app security, 10 MFA database and 5 intake database tests pass locally; typecheck and both builds pass; browser checks ran against a mock intake server.
 - **Unchanged:** FT2 full gate remains BLOCKED; FT3 remains CLOSED.
+
+## Owner UI cleanup and quotation print document (23 Desember 2026)
+
+- **OWNER feedback:** first login on the MFA-hardened build reached Inbox and Quotations. The confirmation dialog was unreadable in the light theme, and the printed quotation contained app chrome, form fields and a cut-off total.
+- **Changes:** semantic colors in both themes, menu icons, official logo, explicit "Segera" labels and pages for unbuilt modules, and `QuotationPrintDocument` (A4, multi-page, business profile header, saved version only).
+- **Root cause of wrong button colors/sizes:** an unlayered `button { font: inherit; color: inherit }` rule overrode Tailwind utilities; it now sits in the base layer.
+- **Evidence:** 158 business and 13 app security tests pass; screens and one- and three-page PDFs checked against a mock Supabase server. No database, action or permission changes.
+- **Gate:** the real print dialog has not been retested by the OWNER on this build.

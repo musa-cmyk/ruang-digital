@@ -111,9 +111,9 @@ export function CreateClientDialog({
       role="dialog"
       aria-modal="true"
       aria-labelledby="create-client-title"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-xs overflow-y-auto"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs overflow-y-auto"
     >
-      <div className="my-8 w-full max-w-lg rounded-lg border border-border bg-[#0D1117] p-6 shadow-2xl">
+      <div className="my-8 w-full max-w-lg rounded-lg border border-border bg-surface p-6 shadow-2xl">
         <div className="flex items-center justify-between border-b border-border pb-4">
           <div>
             <h2 id="create-client-title" className="text-base font-semibold text-foreground">
@@ -134,7 +134,7 @@ export function CreateClientDialog({
         </div>
 
         {errorMessage && (
-          <div className="mt-4 rounded-md border border-rose-500/30 bg-rose-500/10 p-3 text-xs text-rose-300">
+          <div className="mt-4 rounded-md border border-danger/30 bg-danger/10 p-3 text-xs text-danger">
             {errorMessage}
           </div>
         )}
@@ -142,7 +142,7 @@ export function CreateClientDialog({
         <form onSubmit={handleSubmit} className="mt-4 space-y-4">
           <Field>
             <FieldLabel htmlFor="create-client-name">
-              Nama Client <span className="text-rose-400">*</span>
+              Nama Client <span className="text-danger">*</span>
             </FieldLabel>
             <Input
               id="create-client-name"
@@ -154,13 +154,13 @@ export function CreateClientDialog({
               disabled={isSubmitting}
             />
             {fieldErrors.name && (
-              <p className="text-xs text-rose-400 mt-1">{fieldErrors.name}</p>
+              <p className="text-xs text-danger mt-1">{fieldErrors.name}</p>
             )}
           </Field>
 
           <Field>
             <FieldLabel htmlFor="create-client-type">
-              Tipe Client <span className="text-rose-400">*</span>
+              Tipe Client <span className="text-danger">*</span>
             </FieldLabel>
             <select
               id="create-client-type"
@@ -189,7 +189,7 @@ export function CreateClientDialog({
                 disabled={isSubmitting}
               />
               {fieldErrors.email && (
-                <p className="text-xs text-rose-400 mt-1">{fieldErrors.email}</p>
+                <p className="text-xs text-danger mt-1">{fieldErrors.email}</p>
               )}
             </Field>
 
@@ -204,7 +204,7 @@ export function CreateClientDialog({
                 disabled={isSubmitting}
               />
               {fieldErrors.phone && (
-                <p className="text-xs text-rose-400 mt-1">{fieldErrors.phone}</p>
+                <p className="text-xs text-danger mt-1">{fieldErrors.phone}</p>
               )}
             </Field>
           </div>

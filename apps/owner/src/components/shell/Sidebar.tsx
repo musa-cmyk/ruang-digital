@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { Logo } from '@ruang-digital/ui/components/logo';
 import { NAVIGATION_DOMAINS } from './navigation';
 
 const ALL_NAV_HREFS = NAVIGATION_DOMAINS.flatMap((group) =>
@@ -37,20 +38,16 @@ export function Sidebar({ onNavigate }: SidebarProps = {}) {
     >
       {/* Brand Identity Area */}
       <div
-        className="flex h-14 shrink-0 items-center border-b border-border px-4"
+        className="flex h-16 shrink-0 items-center border-b border-border px-4"
         data-shell-brand="true"
       >
         <Link
           href="/dashboard"
           onClick={onNavigate}
-          className="flex flex-col rounded focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary"
+          aria-label="Ruang Digital, ke Dashboard"
+          className="rounded focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary"
         >
-          <span className="text-sm font-semibold tracking-tight text-foreground">
-            Ruang Digital
-          </span>
-          <span className="text-xs font-medium text-muted-foreground">
-            Owner Control
-          </span>
+          <Logo className="h-10 w-auto" />
         </Link>
       </div>
 
@@ -62,7 +59,7 @@ export function Sidebar({ onNavigate }: SidebarProps = {}) {
             className="space-y-1"
             data-shell-nav-group="true"
           >
-            <h3 className="px-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground/70">
+            <h3 className="px-3 pb-1 text-xs font-semibold text-muted-foreground">
               {group.groupTitle}
             </h3>
             <ul className="space-y-0.5">
@@ -74,13 +71,16 @@ export function Sidebar({ onNavigate }: SidebarProps = {}) {
                     <Link
                       href={item.href}
                       onClick={onNavigate}
-                      className={`flex h-8 items-center rounded-md text-xs transition-colors duration-fast focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary ${
+                      aria-current={active ? 'page' : undefined}
+                      className={`flex h-9 items-center gap-3 rounded-md px-3 text-sm transition-colors duration-fast focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                         active
-                          ? 'bg-surface-elevated text-foreground font-semibold border-l-2 border-primary pl-2 pr-2.5'
-                          : 'text-muted-foreground hover:bg-surface-elevated/60 hover:text-foreground px-2.5'
+                          ? 'bg-accent font-semibold text-accent-foreground'
+                          : 'font-medium text-foreground/80 hover:bg-surface-elevated hover:text-foreground'
                       }`}
                     >
-                      {item.title}
+                      <item.icon className="size-4 shrink-0" aria-hidden="true" />
+                      <span className="truncate">{item.title}</span>
+                      {item.upcoming && !active && <span className="ml-auto text-xs font-normal text-muted-foreground">Segera</span>}
                     </Link>
                   </li>
                 );

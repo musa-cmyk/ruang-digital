@@ -321,7 +321,7 @@ export function BankAccountsSection({ accounts }: BankAccountsSectionProps) {
         <div
           role="status"
           data-testid="bank-account-success"
-          className="rounded-md border border-emerald-500/20 bg-emerald-500/10 p-3 text-xs font-medium text-emerald-600 dark:text-emerald-400"
+          className="rounded-md border border-success/20 bg-success/10 p-3 text-xs font-medium text-success dark:text-success"
         >
           {successMessage}
         </div>
@@ -373,7 +373,7 @@ export function BankAccountsSection({ accounts }: BankAccountsSectionProps) {
             <h3 className="text-xs font-semibold text-foreground uppercase tracking-wider">
               Form Rekening Baru
             </h3>
-            <span className="text-[11px] text-muted-foreground">
+            <span className="text-xs text-muted-foreground">
               * Kolom wajib diisi
             </span>
           </div>
@@ -449,7 +449,7 @@ export function BankAccountsSection({ accounts }: BankAccountsSectionProps) {
                   checked={formData.is_default}
                   onChange={handleCheckboxChange}
                   disabled={isSubmitting}
-                  className="h-4 w-4 rounded border-input bg-transparent text-primary focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50"
+                  className="h-4 w-4 rounded border-input bg-transparent text-accent-text focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50"
                   data-testid="bank-is-default-checkbox"
                 />
                 <span className="text-xs font-medium text-foreground">
@@ -511,7 +511,7 @@ export function BankAccountsSection({ accounts }: BankAccountsSectionProps) {
                     <h4 className="text-xs font-semibold text-foreground uppercase tracking-wider">
                       Edit Rekening: {account.bank_name}
                     </h4>
-                    <span className="text-[11px] text-muted-foreground">
+                    <span className="text-xs text-muted-foreground">
                       * Kolom wajib diisi
                     </span>
                   </div>
@@ -611,20 +611,20 @@ export function BankAccountsSection({ accounts }: BankAccountsSectionProps) {
                         {account.bank_name}
                       </span>
                       {account.is_default && (
-                        <Badge variant="default" className="text-[10px]">
+                        <Badge variant="default" className="text-xs">
                           Rekening Utama
                         </Badge>
                       )}
                       <Badge
                         variant={account.status === 'ACTIVE' ? 'secondary' : 'outline'}
-                        className="text-[10px]"
+                        className="text-xs"
                       >
                         {account.status === 'ACTIVE' ? 'Aktif' : 'Diarsipkan'}
                       </Badge>
                     </div>
                     <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
                       <span>
-                        No. Rek: <strong className="font-mono text-foreground">{account.account_number}</strong>
+                        No. Rek: <strong className="text-foreground">{account.account_number}</strong>
                       </span>
                       <span>
                         a.n: <strong className="text-foreground">{account.account_holder_name}</strong>

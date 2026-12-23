@@ -1,8 +1,5 @@
-export default function IncidentsPage() {
-  return (
-    <section>
-      <h1>Incidents</h1>
-      <p>Module foundation only.</p>
-    </section>
-  );
+import { UpcomingModule } from '@/components/page';
+
+export default function OperationsIncidentsPage() {
+  return <UpcomingModule title="Incidents" purpose="Gangguan pada produk yang sudah diserahkan." />;
 }

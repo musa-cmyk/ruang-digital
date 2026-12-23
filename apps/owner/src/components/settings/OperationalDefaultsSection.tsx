@@ -115,7 +115,7 @@ export function OperationalDefaultsSection({
         <div
           role="status"
           data-testid="operational-defaults-success"
-          className="rounded-md border border-emerald-500/20 bg-emerald-500/10 p-3 text-xs font-medium text-emerald-600 dark:text-emerald-400"
+          className="rounded-md border border-success/20 bg-success/10 p-3 text-xs font-medium text-success dark:text-success"
         >
           {successMessage}
         </div>
@@ -164,7 +164,7 @@ export function OperationalDefaultsSection({
             disabled={isSubmitting}
             data-testid="input-workspace-currency"
           />
-          <p className="text-[11px] text-muted-foreground">
+          <p className="text-xs text-muted-foreground">
             Kode 3-huruf standar (contoh: IDR, USD)
           </p>
         </div>
@@ -212,7 +212,7 @@ export function OperationalDefaultsSection({
             Batas Revisi Standar Proyek
           </span>
           <div className="flex flex-wrap items-center gap-2 pt-1">
-            <Badge variant="secondary" className="font-mono text-xs">
+            <Badge variant="secondary" className="text-xs">
               {revisionLimit} kali revisi
             </Badge>
             <span className="text-xs text-muted-foreground">

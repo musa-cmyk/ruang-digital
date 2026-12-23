@@ -20,7 +20,6 @@ export default async function LeadsPage() {
   return (
     <PageLayout>
       <PageHeader
-        eyebrow="CRM"
         title="Leads"
         description="Pipeline prospek dan peluang bisnis Ruang Digital."
       />
@@ -28,7 +27,7 @@ export default async function LeadsPage() {
       {leadsRes.success ? (
         <LeadsPipelineClient initialLeads={leads} clients={clients} />
       ) : (
-        <div className="rounded-lg border border-rose-500/30 bg-rose-500/10 p-4 text-rose-300 text-sm">
+        <div className="rounded-lg border border-danger/30 bg-danger/10 p-4 text-danger text-sm">
           Gagal memuat data pipeline lead: {leadsRes.error.message}
         </div>
       )}

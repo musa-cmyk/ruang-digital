@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { Menu, X } from 'lucide-react';
 import { Button } from '@ruang-digital/ui/components/button';
 import {
   Sheet,
@@ -22,9 +23,10 @@ export function MobileNavigation() {
           <Button
             variant="outline"
             size="sm"
-            className="h-8 px-2.5 text-xs font-medium"
+            className="h-9 px-3 text-sm font-medium"
             aria-label="Buka menu navigasi"
           >
+            <Menu aria-hidden="true" />
             Menu
           </Button>
         </SheetTrigger>
@@ -42,10 +44,10 @@ export function MobileNavigation() {
                 <Button
                   variant="outline"
                   size="sm"
-                  className="h-7 px-2 text-xs"
+                  className="size-9 p-0"
                   aria-label="Tutup navigasi"
                 >
-                  Tutup
+                  <X aria-hidden="true" />
                 </Button>
               </SheetClose>
             </div>

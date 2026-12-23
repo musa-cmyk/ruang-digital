@@ -1,8 +1,5 @@
-export default function MaintenancePage() {
-  return (
-    <section>
-      <h1>Maintenance</h1>
-      <p>Module foundation only.</p>
-    </section>
-  );
+import { UpcomingModule } from '@/components/page';
+
+export default function OperationsMaintenancePage() {
+  return <UpcomingModule title="Maintenance" purpose="Pemeliharaan produk klien." />;
 }

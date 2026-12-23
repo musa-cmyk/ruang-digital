@@ -1,8 +1,5 @@
-export default function ProfitabilityPage() {
-  return (
-    <section>
-      <h1>Profitability</h1>
-      <p>Module foundation only.</p>
-    </section>
-  );
+import { UpcomingModule } from '@/components/page';
+
+export default function FinanceProfitabilityPage() {
+  return <UpcomingModule title="Profitability" purpose="Keuntungan per proyek." />;
 }

@@ -3,8 +3,10 @@
 import * as React from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
+import { ArrowLeft, CopyPlus, Pencil, Printer, Send, Trash2 } from 'lucide-react';
 import { Button } from '@ruang-digital/ui/components/button';
-import type { QuotationRead, QuotationVersionRead, QuotationItemRead } from '@ruang-digital/types';
+import type { BusinessProfileRead, QuotationRead, QuotationVersionRead, QuotationItemRead } from '@ruang-digital/types';
+import { QuotationPrintDocument } from './QuotationPrintDocument';
 import { installUnsavedNavigationGuard } from '@/lib/sales/unsaved-navigation';
 import {
   updateDraftQuotationVersionAction,
@@ -21,15 +23,16 @@ interface Props {
   versions: QuotationVersionRead[];
   items: QuotationItemRead[];
   referenceName: string;
+  business: BusinessProfileRead | null;
 }
 
 const idr = (amount: number) => new Intl.NumberFormat('id-ID', {
   style: 'currency', currency: 'IDR', minimumFractionDigits: 0, maximumFractionDigits: 2,
 }).format(amount);
 
-const fieldStyle = 'mt-1 block w-full rounded-md border border-border bg-background px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary/50';
+const fieldStyle = 'mt-1 block w-full min-w-0 rounded-md border border-border bg-background px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary/50';
 
-export function QuotationDetailClient({ quotation, selected, versions, items, referenceName }: Props) {
+export function QuotationDetailClient({ quotation, selected, versions, items, referenceName, business }: Props) {
   const router = useRouter();
   const isDraft = selected.status === 'DRAFT';
   const [pending, startTransition] = React.useTransition();
@@ -152,7 +155,7 @@ export function QuotationDetailClient({ quotation, selected, versions, items, re
         : await addQuotationItemAction(selected.id, quotation.id, input);
       if (result.success) resetItem();
       return result;
-    }, editingItemId ? 'Item diperbarui.' : 'Item ditambahkan; subtotal dihitung ulang oleh database.');
+    }, editingItemId ? 'Item diperbarui.' : 'Item ditambahkan dan total dihitung ulang.');
   }
 
   function issue() {
@@ -163,7 +166,20 @@ export function QuotationDetailClient({ quotation, selected, versions, items, re
       return;
     }
     if (!window.confirm('Terbitkan versi ini sebagai dokumen resmi? Nomor akan dialokasikan otomatis, dan isi komersial versi ini tidak dapat diedit setelah diterbitkan.')) return;
-    run(() => issueQuotationVersionAction(selected.id), 'Penawaran resmi diterbitkan. Nomor dan status tersimpan secara atomik.');
+    run(() => issueQuotationVersionAction(selected.id), 'Penawaran resmi diterbitkan. Isi versi ini sekarang terkunci.');
+  }
+
+  // Paper shows the saved version, so unsaved inputs must be saved first.
+  function printDocument() {
+    if (hasUnsavedChanges) {
+      setError('Ada perubahan yang belum disimpan. Simpan dulu supaya ikut tercetak.');
+      setNotice('');
+      return;
+    }
+    const pageTitle = document.title;
+    document.title = `Penawaran ${quotation.quotation_number || 'Draft'} V${selected.version_number}`;
+    window.addEventListener('afterprint', () => { document.title = pageTitle; }, { once: true });
+    window.print();
   }
 
   function createVersion() {
@@ -183,43 +199,44 @@ export function QuotationDetailClient({ quotation, selected, versions, items, re
   }
 
   return (
-    <div className="space-y-6">
+    <>
+    <QuotationPrintDocument quotation={quotation} selected={selected} items={items} referenceName={referenceName} business={business} />
+    <div className="space-y-6 print:hidden">
       <div className="flex flex-wrap items-center justify-between gap-3 print:hidden">
-        <Link className="text-sm text-muted-foreground hover:text-foreground" href="/sales/quotations">
-          ← Kembali ke penawaran
+        <Link className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground" href="/sales/quotations">
+          <ArrowLeft className="size-4" aria-hidden="true" /> Kembali ke penawaran
         </Link>
         <div className="flex flex-wrap gap-2">
-          <Button variant="outline" disabled={pending} onClick={createVersion}>+ Versi baru</Button>
-          <Button variant="outline" onClick={() => window.print()}>
+          <Button variant="outline" disabled={pending} onClick={createVersion}><CopyPlus aria-hidden="true" />Versi baru</Button>
+          <Button variant="outline" onClick={printDocument}><Printer aria-hidden="true" />
             {isDraft ? 'Cetak pratinjau draft' : 'Cetak / Simpan PDF'}
           </Button>
-          {isDraft && <Button disabled={pending} onClick={issue}>{pending ? 'Memproses...' : 'Terbitkan resmi'}</Button>}
+          {isDraft && <Button disabled={pending} onClick={issue}><Send aria-hidden="true" />{pending ? 'Memproses...' : 'Terbitkan resmi'}</Button>}
         </div>
       </div>
 
       <div className="rounded-lg border border-border bg-surface p-5 sm:p-6 print:border-0 print:p-0">
         <div className="flex flex-wrap justify-between gap-3 border-b border-border pb-4">
           <div>
-            <span className="text-xs font-semibold uppercase tracking-widest text-muted-foreground">Ruang Digital / Quotation</span>
-            <h1 className="mt-2 text-xl font-semibold text-foreground sm:text-2xl">
+            <h1 className="text-xl font-semibold text-foreground sm:text-2xl">
               {quotation.quotation_number || 'Draft — belum memiliki nomor resmi'}
             </h1>
             <p className="mt-1 text-sm text-muted-foreground">Versi {selected.version_number} · Status {selected.status} · Dibuat {new Date(selected.created_at).toLocaleDateString('id-ID')}</p>
             <p className="mt-2 text-sm text-foreground">Ditujukan kepada: <strong>{referenceName}</strong></p>
-            {isDraft && <p className="mt-2 text-sm font-bold uppercase tracking-wide text-amber-600">
+            {isDraft && <p className="mt-2 text-sm font-bold text-warning">
               DRAFT — BELUM DITERBITKAN RESMI
             </p>}
           </div>
-          <div className="rounded-md border border-border px-4 py-2 text-sm">
+          <div className="self-start rounded-md border border-border px-4 py-3 text-sm">
             <p className="text-muted-foreground">Nilai penawaran</p>
             <p className="mt-1 text-xl font-bold text-foreground">{idr(selected.total)}</p>
           </div>
         </div>
 
-        {(error || notice) && <div role={error ? 'alert' : 'status'} className={`mt-4 rounded-md border p-3 text-sm ${error ? 'border-rose-500/40 text-rose-500' : 'border-emerald-500/40 text-emerald-500'}`}>{error || notice}</div>}
+        {(error || notice) && <div role={error ? 'alert' : 'status'} className={`mt-4 rounded-md border p-3 text-sm ${error ? 'border-danger/40 text-danger' : 'border-success/40 text-success'}`}>{error || notice}</div>}
 
         <div className="mt-5 grid gap-5 lg:grid-cols-[minmax(0,1.8fr)_minmax(220px,0.8fr)]">
-          <div className="space-y-5">
+          <div className="min-w-0 space-y-5">
             <form onSubmit={saveVersion} className="space-y-4 rounded-lg border border-border p-4 print:border-0 print:p-0">
               <h2 className="font-semibold text-foreground">Syarat dan ruang lingkup</h2>
               <label className="block text-sm text-muted-foreground">Ruang lingkup
@@ -264,16 +281,16 @@ export function QuotationDetailClient({ quotation, selected, versions, items, re
                     <td className="py-3 pr-3 text-right">{idr(item.discount)}</td>
                     <td className="py-3 text-right font-medium text-foreground">{idr(item.total)}</td>
                     {isDraft && <td className="py-3 text-right print:hidden"><div className="flex items-center justify-end gap-3">
-                    <button type="button" disabled={pending} className="text-xs text-primary disabled:opacity-50" onClick={() => editItem(item)}>Ubah</button>
+                    <button type="button" disabled={pending} className="inline-flex items-center gap-1 text-sm text-accent-text hover:underline disabled:opacity-50" onClick={() => editItem(item)}><Pencil className="size-3.5" aria-hidden="true" />Ubah</button>
                     <button type="button" disabled={pending}
-                      className="text-xs text-rose-500 disabled:opacity-50" onClick={() => {
+                      className="inline-flex items-center gap-1 text-sm text-danger hover:underline disabled:opacity-50" onClick={() => {
                         if (window.confirm('Hapus item dari draft ini?')) run(() => deleteQuotationItemAction(item.id, quotation.id), 'Item dihapus.');
-                      }}>Hapus</button></div></td>}
+                      }}><Trash2 className="size-3.5" aria-hidden="true" />Hapus</button></div></td>}
                   </tr>)}</tbody></table>
                 </div>
               )}
               {isDraft && <form id="item-editor" onSubmit={addItem} className="grid gap-3 border-t border-border pt-4 sm:grid-cols-2 print:hidden">
-                {editingItemId && <p className="sm:col-span-2 text-sm font-semibold text-primary">Mengubah item terpilih</p>}
+                {editingItemId && <p className="sm:col-span-2 text-sm font-semibold text-accent-text">Mengubah item terpilih</p>}
                 <label className="text-sm text-muted-foreground sm:col-span-2">Deskripsi item
                   <input required maxLength={500} value={description} onChange={(e) => setDescription(e.target.value)} className={fieldStyle}/></label>
                 <label className="text-sm text-muted-foreground">Kuantitas
@@ -299,7 +316,7 @@ export function QuotationDetailClient({ quotation, selected, versions, items, re
                 <div className="flex justify-between"><dt className="text-muted-foreground">Pajak</dt><dd>+{idr(selected.tax)}</dd></div>
                 <div className="flex justify-between border-t border-border pt-3 font-bold"><dt>Total</dt><dd>{idr(selected.total)}</dd></div>
               </dl>
-              <p className="mt-3 text-xs text-muted-foreground print:hidden">Nilai dihitung PostgreSQL; belum termasuk pembayaran atau invoice.</p>
+              <p className="mt-3 text-xs text-muted-foreground print:hidden">Dihitung otomatis dari item yang tersimpan.</p>
             </div>
             <div className="rounded-lg border border-border p-4 print:hidden">
               <h2 className="mb-3 font-semibold text-foreground">Riwayat versi</h2>
@@ -317,5 +334,6 @@ export function QuotationDetailClient({ quotation, selected, versions, items, re
         </div>
       </div>
     </div>
+    </>
   );
 }

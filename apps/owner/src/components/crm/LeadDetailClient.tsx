@@ -7,6 +7,7 @@
 
 import * as React from 'react';
 import Link from 'next/link';
+import { Mail, MessageCircle } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { Button } from '@ruang-digital/ui/components/button';
 import { Input } from '@ruang-digital/ui/components/input';
@@ -256,7 +257,7 @@ export function LeadDetailClient({ lead, clients }: LeadDetailClientProps) {
   return (
     <div className="space-y-6">
       {/* Breadcrumb navigation */}
-      <nav aria-label="Breadcrumb" className="text-xs font-mono text-muted-foreground flex items-center gap-1.5">
+      <nav aria-label="Breadcrumb" className="text-xs text-muted-foreground flex items-center gap-1.5">
         <Link href="/crm/leads" className="hover:text-foreground">
           Leads
         </Link>
@@ -269,13 +270,13 @@ export function LeadDetailClient({ lead, clients }: LeadDetailClientProps) {
         <ConflictAlert message={conflictError} onReload={() => router.refresh()} />
       )}
       {actionError && (
-        <div className="rounded-md border border-rose-500/30 bg-rose-500/10 p-3 text-xs text-rose-300 flex items-center justify-between">
+        <div className="rounded-md border border-danger/30 bg-danger/10 p-3 text-xs text-danger flex items-center justify-between">
           <span>{actionError}</span>
           <button type="button" onClick={() => setActionError(null)} className="text-xs opacity-75 hover:opacity-100">✕</button>
         </div>
       )}
       {actionSuccess && (
-        <div className="rounded-md border border-emerald-500/30 bg-emerald-500/10 p-3 text-xs text-emerald-300 flex items-center justify-between">
+        <div className="rounded-md border border-success/30 bg-success/10 p-3 text-xs text-success flex items-center justify-between">
           <span>{actionSuccess}</span>
           <button type="button" onClick={() => setActionSuccess(null)} className="text-xs opacity-75 hover:opacity-100">✕</button>
         </div>
@@ -288,13 +289,13 @@ export function LeadDetailClient({ lead, clients }: LeadDetailClientProps) {
             <div className="flex flex-wrap items-center gap-2">
               <h1 className="text-2xl font-bold tracking-tight text-foreground">{lead.title}</h1>
               <LeadStatusBadge status={lead.status} />
-              <Badge variant="outline" className="font-mono text-[11px] text-muted-foreground">
+              <Badge variant="outline" className="text-xs text-muted-foreground">
                 Source: {lead.source}
               </Badge>
               {isOverdue && (
                 <Badge
                   variant="outline"
-                  className="border-amber-500/50 bg-amber-500/10 text-amber-400 font-mono text-[11px] tracking-wider"
+                  className="border-warning/50 bg-warning/10 text-warning text-xs tracking-wider"
                 >
                   Follow-up overdue
                 </Badge>
@@ -304,15 +305,15 @@ export function LeadDetailClient({ lead, clients }: LeadDetailClientProps) {
             <div className="flex flex-wrap items-center gap-4 text-xs text-muted-foreground">
               <span className="text-foreground font-medium">PIC: {lead.contact_name}</span>
               {lead.company_name && <span>• {lead.company_name}</span>}
-              {lead.contact_email && <span className="font-mono">✉ {lead.contact_email}</span>}
-              {lead.contact_phone && <span className="font-mono">✆ {lead.contact_phone}</span>}
+              {lead.contact_email && <span className="font-mono"><Mail className="mr-1.5 inline size-4" aria-hidden="true" />{lead.contact_email}</span>}
+              {lead.contact_phone && <span className="font-mono"><MessageCircle className="mr-1.5 inline size-4" aria-hidden="true" />{lead.contact_phone}</span>}
             </div>
 
             {lead.inbound_request_id && (
               <div className="pt-1">
                 <Link
                   href={`/inbox/${lead.inbound_request_id}`}
-                  className="inline-flex items-center gap-1.5 text-xs font-mono text-sky-400 hover:underline"
+                  className="inline-flex items-center gap-1.5 text-xs text-info hover:underline"
                 >
                   <span>↳ Asal Inbox Request:</span> {lead.inbound_request_id.slice(0, 8)}... →
                 </Link>
@@ -336,7 +337,7 @@ export function LeadDetailClient({ lead, clients }: LeadDetailClientProps) {
                 type="button"
                 variant="outline"
                 size="sm"
-                className="border-slate-700 text-slate-400 hover:text-rose-400 hover:border-rose-500/40"
+                className="border-border text-muted-foreground hover:text-danger hover:border-danger/40"
                 onClick={() => setIsArchiveConfirmOpen(true)}
               >
                 Arsipkan
@@ -346,7 +347,7 @@ export function LeadDetailClient({ lead, clients }: LeadDetailClientProps) {
                 type="button"
                 variant="outline"
                 size="sm"
-                className="border-emerald-500/40 text-emerald-400 hover:bg-emerald-500/10"
+                className="border-success/40 text-success hover:bg-success/10"
                 onClick={() => setIsReactivateConfirmOpen(true)}
               >
                 Aktifkan Kembali
@@ -357,7 +358,7 @@ export function LeadDetailClient({ lead, clients }: LeadDetailClientProps) {
 
         {/* PIPELINE PROGRESS BAR */}
         <div className="mt-8 border-t border-border/80 pt-6">
-          <span className="text-[11px] font-mono uppercase text-muted-foreground tracking-wider">
+          <span className="text-xs uppercase text-muted-foreground tracking-wider">
             Pipeline Progression
           </span>
 
@@ -371,14 +372,14 @@ export function LeadDetailClient({ lead, clients }: LeadDetailClientProps) {
                   key={step}
                   className={`rounded-md border p-2.5 text-center transition-colors ${
                     isCurrent
-                      ? 'border-[#B7F34A] bg-[#B7F34A]/10 text-[#B7F34A] font-bold'
+                      ? 'border-accent-text/40 bg-accent/10 text-accent-text font-bold'
                       : isPassed
-                        ? 'border-emerald-500/30 bg-emerald-500/5 text-emerald-400'
+                        ? 'border-success/30 bg-success/5 text-success'
                         : 'border-border/60 bg-surface/30 text-muted-foreground'
                   }`}
                 >
-                  <div className="text-[10px] font-mono opacity-70">0{idx + 1}</div>
-                  <div className="text-xs font-mono mt-0.5">{step}</div>
+                  <div className="text-xs opacity-70">0{idx + 1}</div>
+                  <div className="text-xs mt-0.5">{step}</div>
                 </div>
               );
             })}
@@ -386,7 +387,7 @@ export function LeadDetailClient({ lead, clients }: LeadDetailClientProps) {
 
           {/* Quick status transition action bar */}
           <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-border/50 pt-4">
-            <span className="text-xs text-muted-foreground font-mono">Ubah Tahapan:</span>
+            <span className="text-xs text-muted-foreground">Ubah Tahapan:</span>
 
             {/* Allowed transitions depending on current state */}
             {lead.status === 'NEW' && (
@@ -394,7 +395,7 @@ export function LeadDetailClient({ lead, clients }: LeadDetailClientProps) {
                 <Button
                   size="sm"
                   variant="outline"
-                  className="border-sky-500/40 text-sky-400 hover:bg-sky-500/10"
+                  className="border-info/40 text-info hover:bg-info/10"
                   onClick={() => setTargetTransitionStatus('CONTACTED')}
                 >
                   → Lanjut ke CONTACTED
@@ -402,7 +403,7 @@ export function LeadDetailClient({ lead, clients }: LeadDetailClientProps) {
                 <Button
                   size="sm"
                   variant="outline"
-                  className="border-zinc-700 text-zinc-400 hover:text-zinc-300"
+                  className="border-border text-muted-foreground hover:text-muted-foreground"
                   onClick={() => setTargetTransitionStatus('NOT_QUALIFIED')}
                 >
                   Tandai NOT QUALIFIED
@@ -414,7 +415,7 @@ export function LeadDetailClient({ lead, clients }: LeadDetailClientProps) {
                 <Button
                   size="sm"
                   variant="outline"
-                  className="border-indigo-500/40 text-indigo-400 hover:bg-indigo-500/10"
+                  className="border-indigo-500/40 text-indigo-700 dark:text-indigo-300 hover:bg-indigo-500/10"
                   onClick={() => setTargetTransitionStatus('DISCUSSION')}
                 >
                   → Lanjut ke DISCUSSION
@@ -422,7 +423,7 @@ export function LeadDetailClient({ lead, clients }: LeadDetailClientProps) {
                 <Button
                   size="sm"
                   variant="outline"
-                  className="border-zinc-700 text-zinc-400 hover:text-zinc-300"
+                  className="border-border text-muted-foreground hover:text-muted-foreground"
                   onClick={() => setTargetTransitionStatus('NOT_QUALIFIED')}
                 >
                   Tandai NOT QUALIFIED
@@ -434,7 +435,7 @@ export function LeadDetailClient({ lead, clients }: LeadDetailClientProps) {
                 <Button
                   size="sm"
                   variant="outline"
-                  className="border-amber-500/40 text-amber-400 hover:bg-amber-500/10"
+                  className="border-warning/40 text-warning hover:bg-warning/10"
                   onClick={() => setTargetTransitionStatus('QUALIFIED')}
                 >
                   → Lanjut ke QUALIFIED
@@ -442,7 +443,7 @@ export function LeadDetailClient({ lead, clients }: LeadDetailClientProps) {
                 <Button
                   size="sm"
                   variant="outline"
-                  className="border-zinc-700 text-zinc-400 hover:text-zinc-300"
+                  className="border-border text-muted-foreground hover:text-muted-foreground"
                   onClick={() => setTargetTransitionStatus('NOT_QUALIFIED')}
                 >
                   Tandai NOT QUALIFIED
@@ -450,7 +451,7 @@ export function LeadDetailClient({ lead, clients }: LeadDetailClientProps) {
                 <Button
                   size="sm"
                   variant="outline"
-                  className="border-rose-500/40 text-rose-400 hover:bg-rose-500/10"
+                  className="border-danger/40 text-danger hover:bg-danger/10"
                   onClick={() => setTargetTransitionStatus('LOST')}
                 >
                   Tandai LOST
@@ -462,7 +463,7 @@ export function LeadDetailClient({ lead, clients }: LeadDetailClientProps) {
                 <Button
                   size="sm"
                   variant="outline"
-                  className="border-purple-500/40 text-purple-400 hover:bg-purple-500/10"
+                  className="border-purple-500/40 text-purple-700 dark:text-purple-300 hover:bg-purple-500/10"
                   onClick={() => setTargetTransitionStatus('QUOTATION')}
                 >
                   → Lanjut ke QUOTATION
@@ -470,7 +471,7 @@ export function LeadDetailClient({ lead, clients }: LeadDetailClientProps) {
                 <Button
                   size="sm"
                   variant="outline"
-                  className="border-rose-500/40 text-rose-400 hover:bg-rose-500/10"
+                  className="border-danger/40 text-danger hover:bg-danger/10"
                   onClick={() => setTargetTransitionStatus('LOST')}
                 >
                   Tandai LOST
@@ -482,7 +483,7 @@ export function LeadDetailClient({ lead, clients }: LeadDetailClientProps) {
                 <Button
                   size="sm"
                   variant="outline"
-                  className="border-emerald-500/40 text-emerald-400 hover:bg-emerald-500/10"
+                  className="border-success/40 text-success hover:bg-success/10"
                   onClick={() => setTargetTransitionStatus('CONVERTED')}
                 >
                   ★ Lanjut ke CONVERTED
@@ -490,7 +491,7 @@ export function LeadDetailClient({ lead, clients }: LeadDetailClientProps) {
                 <Button
                   size="sm"
                   variant="outline"
-                  className="border-rose-500/40 text-rose-400 hover:bg-rose-500/10"
+                  className="border-danger/40 text-danger hover:bg-danger/10"
                   onClick={() => setTargetTransitionStatus('LOST')}
                 >
                   Tandai LOST
@@ -499,12 +500,12 @@ export function LeadDetailClient({ lead, clients }: LeadDetailClientProps) {
             )}
 
             {lead.status === 'LOST' && (
-              <span className="text-xs font-mono text-rose-400">
+              <span className="text-xs text-danger">
                 Alasan Lost: &quot;{lead.lost_reason}&quot;
               </span>
             )}
             {lead.status === 'CONVERTED' && (
-              <span className="text-xs font-mono text-emerald-400">
+              <span className="text-xs text-success">
                 ✓ Prospek berhasil dikonversi.
               </span>
             )}
@@ -523,19 +524,19 @@ export function LeadDetailClient({ lead, clients }: LeadDetailClientProps) {
             <div className="grid grid-cols-2 gap-4 text-xs">
               <div>
                 <span className="text-muted-foreground">Estimasi Nilai Prospek:</span>
-                <p className="font-mono text-base font-bold text-[#B7F34A] mt-0.5">
+                <p className="text-base font-bold text-accent-text mt-0.5">
                   {formatIDR(lead.estimated_value)}
                 </p>
               </div>
               <div>
                 <span className="text-muted-foreground">Target Tanggal Follow-up:</span>
-                <p className="font-mono text-foreground mt-0.5">
+                <p className="text-foreground mt-0.5">
                   {lead.follow_up_date || '-'}
                 </p>
               </div>
               <div>
                 <span className="text-muted-foreground">Sumber (Lead Source):</span>
-                <p className="font-mono text-foreground mt-0.5">{lead.source}</p>
+                <p className="text-foreground mt-0.5">{lead.source}</p>
               </div>
               <div>
                 <span className="text-muted-foreground">Perusahaan / Brand:</span>
@@ -562,13 +563,13 @@ export function LeadDetailClient({ lead, clients }: LeadDetailClientProps) {
                 <div className="font-semibold text-foreground text-sm">
                   {linkedClient.name}
                 </div>
-                <div className="text-[11px] font-mono text-muted-foreground">
+                <div className="text-xs text-muted-foreground">
                   Tipe: {linkedClient.type} • Status: {linkedClient.status}
                 </div>
                 <div className="pt-2">
                   <Link
                     href={`/crm/clients/${linkedClient.id}`}
-                    className="inline-flex items-center text-xs text-primary font-mono hover:underline"
+                    className="inline-flex items-center text-xs text-accent-text hover:underline"
                   >
                     Buka Profil Client 360 →
                   </Link>
@@ -589,7 +590,7 @@ export function LeadDetailClient({ lead, clients }: LeadDetailClientProps) {
             )}
           </div>
 
-          <div className="rounded-lg border border-border bg-surface p-5 space-y-3 text-[11px] font-mono text-muted-foreground">
+          <div className="rounded-lg border border-border bg-surface p-5 space-y-3 text-xs text-muted-foreground">
             <h3 className="text-xs font-semibold text-foreground border-b border-border pb-2 font-sans">
               Metadata Sistem
             </h3>
@@ -610,7 +611,7 @@ export function LeadDetailClient({ lead, clients }: LeadDetailClientProps) {
               </p>
             </div>
             {lead.archived_at && (
-              <div className="text-rose-400">
+              <div className="text-danger">
                 <span>Diarsipkan pada:</span>
                 <p>{new Date(lead.archived_at).toLocaleString('id-ID')}</p>
               </div>
@@ -624,9 +625,9 @@ export function LeadDetailClient({ lead, clients }: LeadDetailClientProps) {
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-xs overflow-y-auto"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs overflow-y-auto"
         >
-          <div className="my-8 w-full max-w-lg rounded-lg border border-border bg-[#0D1117] p-6 shadow-2xl">
+          <div className="my-8 w-full max-w-lg rounded-lg border border-border bg-surface p-6 shadow-2xl">
             <h2 className="text-base font-semibold text-foreground border-b border-border pb-3">
               Edit Informasi Lead
             </h2>
@@ -782,9 +783,9 @@ export function LeadDetailClient({ lead, clients }: LeadDetailClientProps) {
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs"
         >
-          <div className="w-full max-w-md rounded-lg border border-border bg-[#0D1117] p-6 shadow-2xl">
+          <div className="w-full max-w-md rounded-lg border border-border bg-surface p-6 shadow-2xl">
             <h3 className="text-base font-semibold text-foreground">
               Transisi Status ke {targetTransitionStatus}
             </h3>
@@ -796,7 +797,7 @@ export function LeadDetailClient({ lead, clients }: LeadDetailClientProps) {
             {targetTransitionStatus === 'LOST' && (
               <div className="mt-4 space-y-2">
                 <label htmlFor="detail-lost-reason" className="text-xs font-medium text-foreground">
-                  Alasan Penolakan (Lost Reason) <span className="text-rose-400">*</span>
+                  Alasan Penolakan (Lost Reason) <span className="text-danger">*</span>
                 </label>
                 <textarea
                   id="detail-lost-reason"

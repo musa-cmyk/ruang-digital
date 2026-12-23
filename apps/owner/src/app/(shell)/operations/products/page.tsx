@@ -1,8 +1,5 @@
-export default function ProductsPage() {
-  return (
-    <section>
-      <h1>Products (Product Registry)</h1>
-      <p>Module foundation only.</p>
-    </section>
-  );
+import { UpcomingModule } from '@/components/page';
+
+export default function OperationsProductsPage() {
+  return <UpcomingModule title="Products" purpose="Produk yang sudah diserahkan ke klien." />;
 }

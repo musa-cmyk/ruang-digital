@@ -1,8 +1,5 @@
-export default function HandoversPage() {
-  return (
-    <section>
-      <h1>Handovers</h1>
-      <p>Module foundation only.</p>
-    </section>
-  );
+import { UpcomingModule } from '@/components/page';
+
+export default function OperationsHandoversPage() {
+  return <UpcomingModule title="Handovers" purpose="Serah terima hasil pekerjaan." />;
 }

@@ -9,7 +9,6 @@ export default function ClientsLoading() {
   return (
     <PageLayout>
       <PageHeader
-        eyebrow="CRM"
         title="Clients"
         description="database klien dan organisasi Ruang Digital."
       />
@@ -18,12 +17,12 @@ export default function ClientsLoading() {
         {[1, 2, 3].map((i) => (
           <div
             key={i}
-            className="h-20 animate-pulse rounded-lg border border-border bg-surface/50 p-4"
+            className="h-20 rounded-lg border border-border bg-surface/50 p-4"
           />
         ))}
       </div>
 
-      <div className="h-96 animate-pulse rounded-lg border border-border bg-surface/50" />
+      <div className="h-96 rounded-lg border border-border bg-surface/50" />
     </PageLayout>
   );
 }

@@ -1,8 +1,5 @@
-export default function CashFlowPage() {
-  return (
-    <section>
-      <h1>Cash Flow</h1>
-      <p>Module foundation only.</p>
-    </section>
-  );
+import { UpcomingModule } from '@/components/page';
+
+export default function FinanceCashFlowPage() {
+  return <UpcomingModule title="Cash Flow" purpose="Uang masuk dan keluar." />;
 }

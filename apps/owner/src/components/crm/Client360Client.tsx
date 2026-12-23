@@ -7,6 +7,7 @@
 
 import * as React from 'react';
 import Link from 'next/link';
+import { Mail, MessageCircle } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { Button } from '@ruang-digital/ui/components/button';
 import { Input } from '@ruang-digital/ui/components/input';
@@ -389,7 +390,7 @@ export function Client360Client({
   return (
     <div className="space-y-6">
       {/* Breadcrumb navigation */}
-      <nav aria-label="Breadcrumb" className="text-xs font-mono text-muted-foreground flex items-center gap-1.5">
+      <nav aria-label="Breadcrumb" className="text-xs text-muted-foreground flex items-center gap-1.5">
         <Link href="/crm/clients" className="hover:text-foreground">
           Clients
         </Link>
@@ -399,12 +400,12 @@ export function Client360Client({
 
       {/* Alerts */}
       {actionError && (
-        <div className="rounded-md border border-rose-500/30 bg-rose-500/10 p-3 text-xs text-rose-300">
+        <div className="rounded-md border border-danger/30 bg-danger/10 p-3 text-xs text-danger">
           {actionError}
         </div>
       )}
       {actionSuccess && (
-        <div className="rounded-md border border-emerald-500/30 bg-emerald-500/10 p-3 text-xs text-emerald-300 flex items-center justify-between">
+        <div className="rounded-md border border-success/30 bg-success/10 p-3 text-xs text-success flex items-center justify-between">
           <span>{actionSuccess}</span>
           <button type="button" onClick={() => setActionSuccess(null)} className="text-xs opacity-70 hover:opacity-100">✕</button>
         </div>
@@ -417,7 +418,7 @@ export function Client360Client({
             <div className="flex flex-wrap items-center gap-2">
               <h1 className="text-2xl font-bold tracking-tight text-foreground">{client.name}</h1>
               <ClientStatusBadge status={client.status} />
-              <Badge variant="outline" className="font-mono text-[11px] text-muted-foreground">
+              <Badge variant="outline" className="text-xs text-muted-foreground">
                 {client.type}
               </Badge>
             </div>
@@ -427,9 +428,9 @@ export function Client360Client({
               {client.email && (
                 <a
                   href={`mailto:${client.email}`}
-                  className="flex items-center gap-1.5 text-foreground hover:text-primary transition-colors font-mono"
+                  className="flex items-center gap-1.5 text-foreground hover:text-accent-text transition-colors"
                 >
-                  <span>✉</span> {client.email}
+                  <Mail className="size-4" aria-hidden="true" /> {client.email}
                 </a>
               )}
               {client.phone && (
@@ -437,9 +438,9 @@ export function Client360Client({
                   href={`https://wa.me/${client.phone.replace(/[^0-9]/g, '')}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-1.5 text-foreground hover:text-emerald-400 transition-colors font-mono"
+                  className="flex items-center gap-1.5 text-foreground hover:text-success transition-colors"
                 >
-                  <span>✆</span> {client.phone}
+                  <MessageCircle className="size-4" aria-hidden="true" /> {client.phone}
                 </a>
               )}
               {client.tax_id && (
@@ -448,7 +449,7 @@ export function Client360Client({
             </div>
 
             {client.status === 'ARCHIVED' && (
-              <p className="text-xs text-slate-400 italic">
+              <p className="text-xs text-muted-foreground italic">
                 * Client ini berstatus diarsipkan. Semua riwayat kontak dan log komunikasi tetap tersimpan.
               </p>
             )}
@@ -470,7 +471,7 @@ export function Client360Client({
                 type="button"
                 variant="outline"
                 size="sm"
-                className="border-slate-700 text-slate-400 hover:text-rose-400 hover:border-rose-500/40"
+                className="border-border text-muted-foreground hover:text-danger hover:border-danger/40"
                 onClick={() => setIsArchiveConfirmOpen(true)}
               >
                 Arsipkan
@@ -480,7 +481,7 @@ export function Client360Client({
                 type="button"
                 variant="outline"
                 size="sm"
-                className="border-emerald-500/40 text-emerald-400 hover:bg-emerald-500/10"
+                className="border-success/40 text-success hover:bg-success/10"
                 onClick={() => setIsReactivateConfirmOpen(true)}
               >
                 Aktifkan Kembali
@@ -496,9 +497,9 @@ export function Client360Client({
           <button
             type="button"
             onClick={() => setActiveTab('overview')}
-            className={`pb-3 text-xs font-medium uppercase font-mono tracking-wider border-b-2 transition-colors ${
+            className={`pb-3 text-xs font-medium uppercase tracking-wider border-b-2 transition-colors ${
               activeTab === 'overview'
-                ? 'border-primary text-primary font-bold'
+                ? 'border-primary text-accent-text font-bold'
                 : 'border-transparent text-muted-foreground hover:text-foreground'
             }`}
           >
@@ -507,9 +508,9 @@ export function Client360Client({
           <button
             type="button"
             onClick={() => setActiveTab('contacts')}
-            className={`pb-3 text-xs font-medium uppercase font-mono tracking-wider border-b-2 transition-colors ${
+            className={`pb-3 text-xs font-medium uppercase tracking-wider border-b-2 transition-colors ${
               activeTab === 'contacts'
-                ? 'border-primary text-primary font-bold'
+                ? 'border-primary text-accent-text font-bold'
                 : 'border-transparent text-muted-foreground hover:text-foreground'
             }`}
           >
@@ -518,9 +519,9 @@ export function Client360Client({
           <button
             type="button"
             onClick={() => setActiveTab('communications')}
-            className={`pb-3 text-xs font-medium uppercase font-mono tracking-wider border-b-2 transition-colors ${
+            className={`pb-3 text-xs font-medium uppercase tracking-wider border-b-2 transition-colors ${
               activeTab === 'communications'
-                ? 'border-primary text-primary font-bold'
+                ? 'border-primary text-accent-text font-bold'
                 : 'border-transparent text-muted-foreground hover:text-foreground'
             }`}
           >
@@ -529,9 +530,9 @@ export function Client360Client({
           <button
             type="button"
             onClick={() => setActiveTab('activity')}
-            className={`pb-3 text-xs font-medium uppercase font-mono tracking-wider border-b-2 transition-colors ${
+            className={`pb-3 text-xs font-medium uppercase tracking-wider border-b-2 transition-colors ${
               activeTab === 'activity'
-                ? 'border-primary text-primary font-bold'
+                ? 'border-primary text-accent-text font-bold'
                 : 'border-transparent text-muted-foreground hover:text-foreground'
             }`}
           >
@@ -554,15 +555,15 @@ export function Client360Client({
               </div>
               <div>
                 <span className="text-muted-foreground">Tipe Entitas:</span>
-                <p className="font-mono text-foreground mt-0.5">{client.type}</p>
+                <p className="text-foreground mt-0.5">{client.type}</p>
               </div>
               <div>
                 <span className="text-muted-foreground">Email:</span>
-                <p className="font-mono text-foreground mt-0.5">{client.email || '-'}</p>
+                <p className="text-foreground mt-0.5">{client.email || '-'}</p>
               </div>
               <div>
                 <span className="text-muted-foreground">Telepon:</span>
-                <p className="font-mono text-foreground mt-0.5">{client.phone || '-'}</p>
+                <p className="text-foreground mt-0.5">{client.phone || '-'}</p>
               </div>
               <div className="col-span-2">
                 <span className="text-muted-foreground">Alamat:</span>
@@ -570,7 +571,7 @@ export function Client360Client({
               </div>
               <div className="col-span-2">
                 <span className="text-muted-foreground">NPWP / Tax ID:</span>
-                <p className="font-mono text-foreground mt-0.5">{client.tax_id || '-'}</p>
+                <p className="text-foreground mt-0.5">{client.tax_id || '-'}</p>
               </div>
             </div>
           </div>
@@ -586,7 +587,7 @@ export function Client360Client({
                   {client.notes || 'Tidak ada catatan internal.'}
                 </p>
               </div>
-              <div className="grid grid-cols-2 gap-4 border-t border-border/50 pt-3 text-[11px] font-mono text-muted-foreground">
+              <div className="grid grid-cols-2 gap-4 border-t border-border/50 pt-3 text-xs text-muted-foreground">
                 <div>
                   <span>Dibuat:</span>
                   <p className="text-foreground mt-0.5">
@@ -638,7 +639,7 @@ export function Client360Client({
                         {contact.is_primary && (
                           <Badge
                             variant="outline"
-                            className="border-primary/50 bg-primary/10 text-primary text-[10px] font-mono px-1.5 py-0"
+                            className="border-primary/50 bg-primary/10 text-accent-text text-xs px-1.5 py-0"
                           >
                             PRIMARY
                           </Badge>
@@ -660,18 +661,18 @@ export function Client360Client({
                       <button
                         type="button"
                         onClick={() => setDeletingContactId(contact.id)}
-                        className="text-xs text-rose-400 hover:text-rose-300 px-1.5 py-0.5 rounded"
+                        className="text-xs text-danger hover:text-danger px-1.5 py-0.5 rounded"
                       >
                         Hapus
                       </button>
                     </div>
                   </div>
 
-                  <div className="text-xs font-mono space-y-1 text-muted-foreground border-t border-border/50 pt-2">
-                    {contact.email && <div>✉ {contact.email}</div>}
-                    {contact.phone && <div>✆ {contact.phone}</div>}
+                  <div className="text-xs space-y-1 text-muted-foreground border-t border-border/50 pt-2">
+                    {contact.email && <div><Mail className="mr-1.5 inline size-4" aria-hidden="true" />{contact.email}</div>}
+                    {contact.phone && <div><MessageCircle className="mr-1.5 inline size-4" aria-hidden="true" />{contact.phone}</div>}
                     {contact.notes && (
-                      <p className="text-[11px] font-sans text-muted-foreground italic mt-1">
+                      <p className="text-xs font-sans text-muted-foreground italic mt-1">
                         &quot;{contact.notes}&quot;
                       </p>
                     )}
@@ -716,38 +717,38 @@ export function Client360Client({
                     {/* Timeline bullet */}
                     <span
                       className={`absolute -left-[23px] top-1 h-3 w-3 rounded-full border-2 border-surface ${
-                        comm.type === 'INBOUND' ? 'bg-sky-400' : 'bg-primary'
+                        comm.type === 'INBOUND' ? 'bg-info' : 'bg-primary'
                       }`}
                     />
 
                     <div className="flex flex-wrap items-center gap-2">
                       <Badge
                         variant="outline"
-                        className={`text-[10px] font-mono ${
+                        className={`text-xs ${
                           comm.type === 'INBOUND'
-                            ? 'border-sky-500/40 text-sky-400 bg-sky-500/10'
-                            : 'border-primary/40 text-primary bg-primary/10'
+                            ? 'border-info/40 text-info bg-info/10'
+                            : 'border-primary/40 text-accent-text bg-primary/10'
                         }`}
                       >
                         {comm.type}
                       </Badge>
 
-                      <span className="font-mono text-xs font-semibold text-foreground">
+                      <span className="text-xs font-semibold text-foreground">
                         {comm.channel}
                       </span>
 
-                      <span className="text-[11px] font-mono text-muted-foreground">
+                      <span className="text-xs text-muted-foreground">
                         {commDate}
                       </span>
 
                       {comm.follow_up_date && (
-                        <Badge variant="outline" className="border-amber-500/40 text-amber-400 bg-amber-500/10 text-[10px] font-mono">
+                        <Badge variant="outline" className="border-warning/40 text-warning bg-warning/10 text-xs">
                           Follow-up: {comm.follow_up_date}
                         </Badge>
                       )}
 
                       {comm.lead_id && (
-                        <span className="text-[10px] font-mono text-indigo-400">
+                        <span className="text-xs text-indigo-700 dark:text-indigo-300">
                           (Linked Lead: {comm.lead_id.slice(0, 8)}...)
                         </span>
                       )}
@@ -755,7 +756,7 @@ export function Client360Client({
                       <button
                         type="button"
                         onClick={() => openEditComm(comm)}
-                        className="ml-auto text-xs text-muted-foreground hover:text-foreground px-2 py-0.5 rounded border border-border/40 hover:border-border font-mono text-[11px]"
+                        className="ml-auto text-xs text-muted-foreground hover:text-foreground px-2 py-0.5 rounded border border-border/40 hover:border-border text-xs"
                       >
                         Edit
                       </button>
@@ -787,9 +788,9 @@ export function Client360Client({
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-xs overflow-y-auto"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs overflow-y-auto"
         >
-          <div className="my-8 w-full max-w-lg rounded-lg border border-border bg-[#0D1117] p-6 shadow-2xl">
+          <div className="my-8 w-full max-w-lg rounded-lg border border-border bg-surface p-6 shadow-2xl">
             <h2 className="text-base font-semibold text-foreground border-b border-border pb-3">
               Edit Informasi Client
             </h2>
@@ -892,9 +893,9 @@ export function Client360Client({
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-xs overflow-y-auto"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs overflow-y-auto"
         >
-          <div className="my-8 w-full max-w-md rounded-lg border border-border bg-[#0D1117] p-6 shadow-2xl">
+          <div className="my-8 w-full max-w-md rounded-lg border border-border bg-surface p-6 shadow-2xl">
             <h2 className="text-base font-semibold text-foreground border-b border-border pb-3">
               {editingContact ? 'Edit Kontak' : 'Tambah Kontak Baru'}
             </h2>
@@ -951,7 +952,7 @@ export function Client360Client({
                   id="contact-primary"
                   checked={contactForm.is_primary}
                   onChange={(e) => setContactForm({ ...contactForm, is_primary: e.target.checked })}
-                  className="rounded border-border bg-surface text-primary"
+                  className="rounded border-border bg-surface text-accent-text"
                   disabled={isSubmitting}
                 />
                 <label htmlFor="contact-primary" className="text-xs text-foreground cursor-pointer">
@@ -988,9 +989,9 @@ export function Client360Client({
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-xs overflow-y-auto"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs overflow-y-auto"
         >
-          <div className="my-8 w-full max-w-lg rounded-lg border border-border bg-[#0D1117] p-6 shadow-2xl">
+          <div className="my-8 w-full max-w-lg rounded-lg border border-border bg-surface p-6 shadow-2xl">
             <h2 className="text-base font-semibold text-foreground border-b border-border pb-3">
               {editingComm ? 'Edit Log Komunikasi' : 'Catat Log Komunikasi'}
             </h2>

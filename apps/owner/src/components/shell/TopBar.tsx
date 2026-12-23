@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import { Bell, LogOut } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 import { NAVIGATION_DOMAINS } from './navigation';
 import { Badge } from '@ruang-digital/ui/components/badge';
@@ -50,7 +51,7 @@ export function TopBar() {
       {/* Left Context / Breadcrumb Area */}
       <div
         data-shell-slot="breadcrumb"
-        className="flex min-w-0 flex-1 items-center gap-1.5 sm:gap-2 text-xs"
+        className="flex min-w-0 flex-1 items-center gap-1.5 sm:gap-2 text-sm"
       >
         <span className="hidden sm:inline shrink-0 text-muted-foreground">
           Ruang Digital
@@ -71,36 +72,15 @@ export function TopBar() {
         data-shell-slot="actions"
         className="flex shrink-0 items-center gap-2 sm:gap-2.5"
       >
-        {/* Search Placeholder (restored at md+) */}
-        <div data-shell-slot="search" className="hidden md:block">
-          <input
-            type="search"
-            placeholder="Cari entitas..."
-            disabled
-            aria-label="Cari entitas"
-            className="h-8 w-44 rounded-md border border-border bg-background px-2.5 text-xs text-muted-foreground placeholder:text-muted-foreground/50 focus:outline-none disabled:cursor-not-allowed disabled:opacity-60"
-          />
-        </div>
-
-        {/* Quick Create Placeholder (restored at md+) */}
-        <div data-shell-slot="quick-create" className="hidden md:block">
-          <button
-            type="button"
-            disabled
-            aria-label="Quick create action placeholder"
-            className="inline-flex h-8 items-center justify-center rounded-md border border-border bg-surface-elevated px-2.5 text-xs font-medium text-muted-foreground opacity-60 disabled:cursor-not-allowed"
-          >
-            + Buat
-          </button>
-        </div>
-
         {/* Notifications Link */}
         <div data-shell-slot="notifications">
           <Link
             href="/notifications"
-            className="inline-flex h-8 items-center rounded-md px-2 sm:px-2.5 text-xs font-medium text-muted-foreground transition-colors duration-fast hover:bg-surface-elevated hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary"
+            aria-label="Notifikasi"
+            className="inline-flex h-9 items-center gap-2 rounded-md px-2.5 text-sm font-medium text-muted-foreground transition-colors duration-fast hover:bg-surface-elevated hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary"
           >
-            Notifikasi
+            <Bell className="size-4" aria-hidden="true" />
+            <span className="hidden sm:inline">Notifikasi</span>
           </Link>
         </div>
 
@@ -108,7 +88,7 @@ export function TopBar() {
         <div data-shell-slot="profile" className="flex items-center gap-1.5 sm:gap-2">
           <Badge
             variant="outline"
-            className="h-7 rounded border-border bg-surface-elevated/50 px-2 text-xs font-semibold tracking-wider text-muted-foreground"
+            className="hidden h-7 rounded sm:inline-flex border-border bg-surface-elevated/50 px-2 text-xs font-semibold tracking-wider text-muted-foreground"
           >
             OWNER
           </Badge>
@@ -117,8 +97,9 @@ export function TopBar() {
             onClick={handleSignOut}
             disabled={isSigningOut}
             aria-label="Keluar dari sesi Owner"
-            className="inline-flex h-7 items-center justify-center rounded border border-border bg-surface-elevated/40 px-2 text-xs font-medium text-muted-foreground transition-colors hover:bg-surface-elevated hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary disabled:opacity-50"
+            className="inline-flex h-9 items-center justify-center gap-2 rounded-md border border-border px-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-surface-elevated hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary disabled:opacity-50"
           >
+            <LogOut className="size-4" aria-hidden="true" />
             {isSigningOut ? 'Keluar...' : 'Keluar'}
           </button>
         </div>

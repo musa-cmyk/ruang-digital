@@ -88,7 +88,7 @@ export function QuotationListClient({ rows, clients, leads, clientsLoaded, leads
           </select>
         </label>
         {!canCreate ? (
-          <p role="alert" className="text-sm text-amber-500">Daftar {source === 'CLIENT' ? 'client' : 'lead'} belum dapat dimuat. Gunakan sumber yang tersedia atau muat ulang halaman.</p>
+          <p role="alert" className="text-sm text-warning">Daftar {source === 'CLIENT' ? 'client' : 'lead'} belum dapat dimuat. Gunakan sumber yang tersedia atau muat ulang halaman.</p>
         ) : (
           <div className="grid gap-3 sm:grid-cols-[minmax(160px,2fr)_auto] sm:items-end">
             <label className="text-sm text-muted-foreground">{source === 'CLIENT' ? 'Client aktif' : 'Lead'}
@@ -105,7 +105,7 @@ export function QuotationListClient({ rows, clients, leads, clientsLoaded, leads
             </Button>
           </div>
         )}
-        {error && <p role="alert" className="text-sm text-rose-500">{error}</p>}
+        {error && <p role="alert" className="text-sm text-danger">{error}</p>}
         {canCreate && options.length === 0 && (
           <p className="text-sm text-muted-foreground">Belum ada {source.toLowerCase()}. Tambahkan melalui modul CRM terlebih dahulu.</p>
         )}
@@ -132,7 +132,7 @@ export function QuotationListClient({ rows, clients, leads, clientsLoaded, leads
                     {latestVersion ? `${latestVersion.status} · V${latestVersion.version_number}` : 'Tanpa versi'}
                   </span>
                   <span className="font-semibold text-foreground">{latestVersion ? new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 2 }).format(latestVersion.total) : '—'}</span>
-                  <span className="text-primary">→</span>
+                  <span className="text-accent-text">→</span>
                 </div>
               </Link>
             ))}

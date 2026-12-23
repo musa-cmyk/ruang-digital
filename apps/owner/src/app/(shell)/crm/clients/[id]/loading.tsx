@@ -10,17 +10,17 @@ export default function ClientDetailLoading() {
     <PageLayout>
       <div className="flex flex-col gap-4 border-b border-border pb-6 sm:flex-row sm:items-center sm:justify-between">
         <div className="space-y-2">
-          <div className="h-4 w-20 animate-pulse rounded bg-slate-800" />
-          <div className="h-8 w-64 animate-pulse rounded bg-slate-800" />
+          <div className="h-4 w-20 rounded bg-muted" />
+          <div className="h-8 w-64 rounded bg-muted" />
         </div>
         <div className="flex gap-2">
-          <div className="h-9 w-24 animate-pulse rounded bg-slate-800" />
-          <div className="h-9 w-24 animate-pulse rounded bg-slate-800" />
+          <div className="h-9 w-24 rounded bg-muted" />
+          <div className="h-9 w-24 rounded bg-muted" />
         </div>
       </div>
 
-      <div className="h-10 w-80 animate-pulse rounded bg-slate-800" />
-      <div className="h-80 animate-pulse rounded-lg border border-border bg-surface/50" />
+      <div className="h-10 w-80 rounded bg-muted" />
+      <div className="h-80 rounded-lg border border-border bg-surface/50" />
     </PageLayout>
   );
 }

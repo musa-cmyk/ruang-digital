@@ -8,7 +8,7 @@ import { getOwnerLoginContext } from '@/lib/supabase/owner-context';
 import { Input } from '@ruang-digital/ui/components/input';
 import { Button } from '@ruang-digital/ui/components/button';
 import { Label } from '@ruang-digital/ui/components/label';
-import { Badge } from '@ruang-digital/ui/components/badge';
+import { Logo } from '@ruang-digital/ui/components/logo';
 
 function LoginForm() {
   const searchParams = useSearchParams();
@@ -107,20 +107,12 @@ function LoginForm() {
         <div className="rounded-lg border border-border bg-surface p-6 shadow-sm sm:p-8">
           {/* Header & Identification */}
           <div className="mb-6 flex flex-col items-center text-center">
-            <div className="mb-3 flex items-center gap-2">
-              <span className="h-2 w-2 rounded-full bg-accent" aria-hidden="true" />
-              <Badge
-                variant="outline"
-                className="border-border bg-surface-elevated/60 px-2 py-0.5 text-[10px] font-semibold tracking-wider text-muted-foreground"
-              >
-                OWNER CONTROL
-              </Badge>
-            </div>
+            <Logo className="mb-6 h-16 w-auto" />
             <h1 className="text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
-              Masuk ke Ruang Digital
+              Masuk ke aplikasi kontrol
             </h1>
             <p className="mt-1 text-xs text-muted-foreground">
-              Portal internal manajemen bisnis developer
+              Khusus pemilik Ruang Digital
             </p>
           </div>
 
@@ -231,7 +223,7 @@ function LoginForm() {
         </div>
 
         {/* Footer info */}
-        <p className="mt-4 text-center text-[11px] text-muted-foreground/60">
+        <p className="mt-4 text-center text-xs text-muted-foreground/60">
           Ruang Digital &copy; 2026. Akses terbatas untuk pemilik bisnis.
         </p>
       </main>

@@ -145,7 +145,7 @@ export function InboxPageClient({
         <ConflictAlert message={conflictError} onReload={() => router.refresh()} />
       )}
       {generalError && (
-        <div className="rounded-md border border-rose-500/30 bg-rose-500/10 p-3 text-xs text-rose-300 flex items-center justify-between">
+        <div className="rounded-md border border-danger/30 bg-danger/10 p-3 text-xs text-danger flex items-center justify-between">
           <span>{generalError}</span>
           <button type="button" onClick={() => setGeneralError(null)} className="text-xs opacity-75 hover:opacity-100">✕</button>
         </div>
@@ -154,20 +154,20 @@ export function InboxPageClient({
       {/* METRICS */}
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         <div className="rounded-lg border border-border bg-surface px-4 py-2.5">
-          <span className="text-[11px] font-mono uppercase text-muted-foreground">Total Inbounds</span>
-          <p className="text-xl font-bold font-mono text-foreground">{totalCount}</p>
+          <span className="text-xs uppercase text-muted-foreground">Total Inbounds</span>
+          <p className="text-xl font-bold text-foreground">{totalCount}</p>
         </div>
-        <div className="rounded-lg border border-[#B7F34A]/20 bg-[#B7F34A]/5 px-4 py-2.5">
-          <span className="text-[11px] font-mono uppercase text-[#B7F34A]">Perlu Review</span>
-          <p className="text-xl font-bold font-mono text-[#B7F34A]">{newCount}</p>
+        <div className="rounded-lg border border-accent-text/40 bg-accent/5 px-4 py-2.5">
+          <span className="text-xs uppercase text-accent-text">Perlu Review</span>
+          <p className="text-xl font-bold text-accent-text">{newCount}</p>
         </div>
-        <div className="rounded-lg border border-sky-500/20 bg-sky-500/5 px-4 py-2.5">
-          <span className="text-[11px] font-mono uppercase text-sky-400">Reviewed</span>
-          <p className="text-xl font-bold font-mono text-sky-400">{reviewedCount}</p>
+        <div className="rounded-lg border border-info/20 bg-info/5 px-4 py-2.5">
+          <span className="text-xs uppercase text-info">Reviewed</span>
+          <p className="text-xl font-bold text-info">{reviewedCount}</p>
         </div>
-        <div className="rounded-lg border border-emerald-500/20 bg-emerald-500/5 px-4 py-2.5">
-          <span className="text-[11px] font-mono uppercase text-emerald-400">Converted</span>
-          <p className="text-xl font-bold font-mono text-emerald-400">{convertedCount}</p>
+        <div className="rounded-lg border border-success/20 bg-success/5 px-4 py-2.5">
+          <span className="text-xs uppercase text-success">Converted</span>
+          <p className="text-xl font-bold text-success">{convertedCount}</p>
         </div>
       </div>
 
@@ -181,9 +181,9 @@ export function InboxPageClient({
                 key={tab.status}
                 type="button"
                 onClick={() => setActiveTab(tab.status)}
-                className={`rounded-md px-3 py-1.5 text-xs font-mono transition-colors ${
+                className={`rounded-md px-3 py-1.5 text-xs transition-colors ${
                   isActive
-                    ? 'bg-primary text-black font-semibold'
+                    ? 'bg-primary text-accent-foreground font-semibold'
                     : 'border border-border bg-surface text-muted-foreground hover:text-foreground'
                 }`}
               >
@@ -220,12 +220,12 @@ export function InboxPageClient({
             <Table>
               <TableHeader>
                 <TableRow className="border-b border-border bg-surface/80">
-                  <TableHead className="font-mono text-xs uppercase w-[24%]">Sender / Org</TableHead>
-                  <TableHead className="font-mono text-xs uppercase w-[12%]">Status</TableHead>
-                  <TableHead className="font-mono text-xs uppercase w-[12%]">Source</TableHead>
-                  <TableHead className="font-mono text-xs uppercase w-[26%]">Message Preview</TableHead>
-                  <TableHead className="font-mono text-xs uppercase w-[12%]">Received</TableHead>
-                  <TableHead className="text-right font-mono text-xs uppercase w-[14%]">Action</TableHead>
+                  <TableHead className="text-xs uppercase w-[20%]">Sender / Org</TableHead>
+                  <TableHead className="text-xs uppercase w-[12%]">Status</TableHead>
+                  <TableHead className="text-xs uppercase w-[10%]">Source</TableHead>
+                  <TableHead className="text-xs uppercase w-[24%]">Message Preview</TableHead>
+                  <TableHead className="text-xs uppercase w-[10%]">Received</TableHead>
+                  <TableHead className="text-right text-xs uppercase w-[24%]">Action</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -245,7 +245,7 @@ export function InboxPageClient({
                     >
                       <TableCell className="font-medium text-foreground py-3.5">
                         <div className="font-semibold text-sm">{item.sender_name}</div>
-                        <div className="text-[11px] font-mono text-muted-foreground mt-0.5">
+                        <div className="text-xs text-muted-foreground mt-0.5">
                           {item.company_name || item.sender_email || item.sender_phone || '-'}
                         </div>
                       </TableCell>
@@ -254,61 +254,61 @@ export function InboxPageClient({
                         <InboundStatusBadge status={item.status} />
                       </TableCell>
 
-                      <TableCell className="text-xs font-mono text-muted-foreground">
+                      <TableCell className="text-xs text-muted-foreground">
                         {item.source}
                       </TableCell>
 
                       <TableCell className="text-xs text-muted-foreground">
                         <p className="line-clamp-2 max-w-sm">
-                          {item.message || <span className="italic text-slate-500">Tidak ada pesan terlampir.</span>}
+                          {item.message || <span className="italic text-muted-foreground">Tidak ada pesan terlampir.</span>}
                         </p>
                       </TableCell>
 
-                      <TableCell className="text-xs font-mono text-muted-foreground">
+                      <TableCell className="text-xs text-muted-foreground">
                         {receivedDate}
                       </TableCell>
 
                       <TableCell className="text-right">
                         <div
-                          className="inline-flex items-center gap-1.5"
+                          className="inline-flex items-center gap-1.5 whitespace-nowrap"
                           onClick={(e) => e.stopPropagation()}
                         >
                           {isConvertible && (
                             <Button
                               size="sm"
-                              className="bg-[#B7F34A] text-black hover:bg-[#a6e03d] text-xs font-mono h-7 px-2"
+                              className="bg-accent text-accent-foreground hover:bg-accent/85 text-xs h-7 px-2"
                               onClick={() => setConvertingInbound(item)}
                             >
-                              Convert → Lead
+                              Jadikan lead
                             </Button>
                           )}
                           {item.status === 'NEW' && (
                             <Button
                               size="sm"
                               variant="outline"
-                              className="border-sky-500/40 text-sky-400 hover:bg-sky-500/10 text-xs font-mono h-7 px-2"
+                              className="border-info/40 text-info hover:bg-info/10 text-xs h-7 px-2"
                               onClick={() => setReviewingId(item.id)}
                               disabled={isActionLoading}
                             >
-                              Review
+                              Tandai ditinjau
                             </Button>
                           )}
                           {isConvertible && (
                             <Button
                               size="sm"
                               variant="outline"
-                              className="border-rose-500/40 text-rose-400 hover:bg-rose-500/10 text-xs font-mono h-7 px-2"
+                              className="border-danger/40 text-danger hover:bg-danger/10 text-xs h-7 px-2"
                               onClick={() => setRejectingId(item.id)}
                               disabled={isActionLoading}
                             >
-                              Reject
+                              Tolak
                             </Button>
                           )}
                           <Link
                             href={`/inbox/${item.id}`}
-                            className="text-xs text-primary font-mono hover:underline px-1"
+                            className="text-xs text-accent-text hover:underline px-1"
                           >
-                            Detail →
+                            Detail
                           </Link>
                         </div>
                       </TableCell>
@@ -333,7 +333,7 @@ export function InboxPageClient({
                 <div
                   key={item.id}
                   onClick={() => router.push(`/inbox/${item.id}`)}
-                  className="cursor-pointer rounded-lg border border-border bg-surface p-4 space-y-3 hover:border-slate-700 transition-colors"
+                  className="cursor-pointer rounded-lg border border-border bg-surface p-4 space-y-3 hover:border-border transition-colors"
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div>
@@ -347,7 +347,7 @@ export function InboxPageClient({
                     <InboundStatusBadge status={item.status} />
                   </div>
 
-                  <div className="text-xs font-mono text-muted-foreground flex items-center justify-between">
+                  <div className="text-xs text-muted-foreground flex items-center justify-between">
                     <span>Source: {item.source}</span>
                     <span>{receivedDate}</span>
                   </div>
@@ -366,38 +366,38 @@ export function InboxPageClient({
                       <Button
                         size="sm"
                         variant="outline"
-                        className="border-sky-500/40 text-sky-400 hover:bg-sky-500/10 text-xs font-mono h-7 px-2"
+                        className="border-info/40 text-info hover:bg-info/10 text-xs h-7 px-2"
                         onClick={() => setReviewingId(item.id)}
                         disabled={isActionLoading}
                       >
-                        Review
+                        Tandai ditinjau
                       </Button>
                     )}
                     {isConvertible && (
                       <Button
                         size="sm"
                         variant="outline"
-                        className="border-rose-500/40 text-rose-400 hover:bg-rose-500/10 text-xs font-mono h-7 px-2"
+                        className="border-danger/40 text-danger hover:bg-danger/10 text-xs h-7 px-2"
                         onClick={() => setRejectingId(item.id)}
                         disabled={isActionLoading}
                       >
-                        Reject
+                        Tolak
                       </Button>
                     )}
                     {isConvertible && (
                       <Button
                         size="sm"
-                        className="bg-[#B7F34A] text-black hover:bg-[#a6e03d] text-xs font-mono h-7 px-2"
+                        className="bg-accent text-accent-foreground hover:bg-accent/85 text-xs h-7 px-2"
                         onClick={() => setConvertingInbound(item)}
                       >
-                        Convert
+                        Jadikan lead
                       </Button>
                     )}
                     <Link
                       href={`/inbox/${item.id}`}
-                      className="text-xs text-primary font-mono hover:underline px-1"
+                      className="text-xs text-accent-text hover:underline px-1"
                     >
-                      Detail →
+                      Detail
                     </Link>
                   </div>
                 </div>

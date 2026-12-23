@@ -1,8 +1,5 @@
-export default function OrdersPage() {
-  return (
-    <section>
-      <h1>Orders</h1>
-      <p>Module foundation only.</p>
-    </section>
-  );
+import { UpcomingModule } from '@/components/page';
+
+export default function SalesOrdersPage() {
+  return <UpcomingModule title="Orders" purpose="Pesanan dari penawaran yang disetujui." />;
 }

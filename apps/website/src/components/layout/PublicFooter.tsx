@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { SITE, whatsappLink } from '@/lib/site';
-import { Logo } from './Logo';
+import { Logo } from '@ruang-digital/ui/components/logo';
 
 export function PublicFooter() {
   return (

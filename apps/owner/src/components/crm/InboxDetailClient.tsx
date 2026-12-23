@@ -7,6 +7,7 @@
 
 import * as React from 'react';
 import Link from 'next/link';
+import { Archive, Ban, Building2, Eye, Mail, MessageCircle, UserPlus } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { Button } from '@ruang-digital/ui/components/button';
 import { Badge } from '@ruang-digital/ui/components/badge';
@@ -127,7 +128,7 @@ export function InboxDetailClient({
   return (
     <div className="space-y-6">
       {/* Breadcrumbs */}
-      <nav aria-label="Breadcrumb" className="text-xs font-mono text-muted-foreground flex items-center gap-1.5">
+      <nav aria-label="Breadcrumb" className="text-xs text-muted-foreground flex items-center gap-1.5">
         <Link href="/inbox" className="hover:text-foreground">
           Inbox
         </Link>
@@ -142,13 +143,13 @@ export function InboxDetailClient({
         <ConflictAlert message={conflictError} onReload={() => router.refresh()} />
       )}
       {actionError && (
-        <div className="rounded-md border border-rose-500/30 bg-rose-500/10 p-3 text-xs text-rose-300 flex items-center justify-between">
+        <div className="rounded-md border border-danger/30 bg-danger/10 p-3 text-xs text-danger flex items-center justify-between">
           <span>{actionError}</span>
           <button type="button" onClick={() => setActionError(null)} className="text-xs opacity-75 hover:opacity-100">✕</button>
         </div>
       )}
       {actionSuccess && (
-        <div className="rounded-md border border-emerald-500/30 bg-emerald-500/10 p-3 text-xs text-emerald-300 flex items-center justify-between">
+        <div className="rounded-md border border-success/30 bg-success/10 p-3 text-xs text-success flex items-center justify-between">
           <span>{actionSuccess}</span>
           <button type="button" onClick={() => setActionSuccess(null)} className="text-xs opacity-75 hover:opacity-100">✕</button>
         </div>
@@ -163,21 +164,21 @@ export function InboxDetailClient({
                 {inbound.sender_name}
               </h1>
               <InboundStatusBadge status={inbound.status} />
-              <Badge variant="outline" className="font-mono text-[11px] text-muted-foreground">
-                Source: {inbound.source}
+              <Badge variant="outline" className="text-xs text-muted-foreground">
+                Sumber: {inbound.source}
               </Badge>
             </div>
 
             <div className="flex flex-wrap items-center gap-4 text-xs text-muted-foreground">
               {inbound.company_name && (
-                <span className="text-foreground font-semibold">🏢 {inbound.company_name}</span>
+                <span className="text-foreground font-semibold"><Building2 className="mr-1.5 inline size-4" aria-hidden="true" />{inbound.company_name}</span>
               )}
               {inbound.sender_email && (
                 <a
                   href={`mailto:${inbound.sender_email}`}
-                  className="font-mono text-foreground hover:text-primary transition-colors"
+                  className="text-foreground hover:text-accent-text transition-colors"
                 >
-                  ✉ {inbound.sender_email}
+                  <Mail className="mr-1.5 inline size-4" aria-hidden="true" />{inbound.sender_email}
                 </a>
               )}
               {inbound.sender_phone && (
@@ -185,9 +186,9 @@ export function InboxDetailClient({
                   href={`https://wa.me/${inbound.sender_phone.replace(/[^0-9]/g, '')}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-mono text-foreground hover:text-emerald-400 transition-colors"
+                  className="text-foreground hover:text-success transition-colors"
                 >
-                  ✆ {inbound.sender_phone}
+                  <MessageCircle className="mr-1.5 inline size-4" aria-hidden="true" />{inbound.sender_phone}
                 </a>
               )}
             </div>
@@ -197,7 +198,7 @@ export function InboxDetailClient({
               <div className="pt-2">
                 <Link
                   href={`/crm/leads/${inbound.converted_lead_id}`}
-                  className="inline-flex items-center gap-1.5 text-xs font-mono text-emerald-400 hover:underline"
+                  className="inline-flex items-center gap-1.5 text-xs text-success hover:underline"
                 >
                   <span>✓ Telah Dikonversi Menjadi Lead:</span> {inbound.converted_lead_id.slice(0, 8)}... →
                 </Link>
@@ -210,10 +211,11 @@ export function InboxDetailClient({
             {isConvertible && (
               <Button
                 type="button"
-                className="bg-[#B7F34A] text-black hover:bg-[#a6e03d] font-semibold text-xs"
+                className="bg-accent text-accent-foreground hover:bg-accent/85 font-semibold text-xs"
                 onClick={() => setIsConvertOpen(true)}
               >
-                Convert → Lead
+                <UserPlus aria-hidden="true" />
+                Jadikan lead
               </Button>
             )}
 
@@ -222,10 +224,11 @@ export function InboxDetailClient({
                 type="button"
                 variant="outline"
                 size="sm"
-                className="border-sky-500/40 text-sky-400 hover:bg-sky-500/10 text-xs"
+                className="border-info/40 text-info hover:bg-info/10 text-xs"
                 onClick={() => setIsReviewConfirmOpen(true)}
               >
-                Tandai Reviewed
+                <Eye aria-hidden="true" />
+                Tandai ditinjau
               </Button>
             )}
 
@@ -234,10 +237,11 @@ export function InboxDetailClient({
                 type="button"
                 variant="outline"
                 size="sm"
-                className="border-rose-500/40 text-rose-400 hover:bg-rose-500/10 text-xs"
+                className="border-danger/40 text-danger hover:bg-danger/10 text-xs"
                 onClick={() => setIsRejectConfirmOpen(true)}
               >
-                Tolak (Reject)
+                <Ban aria-hidden="true" />
+                Tolak
               </Button>
             )}
 
@@ -246,9 +250,10 @@ export function InboxDetailClient({
                 type="button"
                 variant="outline"
                 size="sm"
-                className="border-slate-700 text-slate-400 hover:text-foreground text-xs"
+                className="border-border text-muted-foreground hover:text-foreground text-xs"
                 onClick={() => setIsArchiveConfirmOpen(true)}
               >
+                <Archive aria-hidden="true" />
                 Arsipkan
               </Button>
             )}
@@ -264,7 +269,7 @@ export function InboxDetailClient({
             <h3 className="text-sm font-semibold text-foreground border-b border-border pb-2">
               Isi Formulir / Pesan Masuk
             </h3>
-            <div className="text-xs text-foreground whitespace-pre-wrap rounded-md bg-background/60 p-4 border border-border/50 font-sans leading-relaxed">
+            <div className="text-sm text-foreground whitespace-pre-wrap rounded-md bg-background/60 p-4 border border-border/50 font-sans leading-relaxed">
               {inbound.message || <span className="italic text-muted-foreground">Tidak ada pesan teks yang disertakan dalam permohonan ini.</span>}
             </div>
 
@@ -272,10 +277,10 @@ export function InboxDetailClient({
             {inbound.raw_payload && Object.keys(inbound.raw_payload).length > 0 && (
               <div className="pt-2">
                 <details className="group rounded-md border border-border/60 bg-surface/30 p-2.5 text-xs">
-                  <summary className="cursor-pointer font-mono text-[11px] uppercase text-muted-foreground hover:text-foreground select-none">
-                    Developer payload
+                  <summary className="cursor-pointer text-xs uppercase text-muted-foreground hover:text-foreground select-none">
+                    Data teknis
                   </summary>
-                  <pre className="mt-2 max-h-64 overflow-auto rounded bg-[#080B10] p-3 text-[11px] font-mono text-slate-300 border border-border/50">
+                  <pre className="mt-2 max-h-64 overflow-auto rounded bg-background p-3 text-xs text-muted-foreground border border-border/50">
                     {JSON.stringify(inbound.raw_payload, null, 2)}
                   </pre>
                 </details>
@@ -286,16 +291,16 @@ export function InboxDetailClient({
 
         {/* Audit & System Metadata */}
         <div className="space-y-6">
-          <div className="rounded-lg border border-border bg-surface p-5 space-y-3 text-[11px] font-mono text-muted-foreground">
+          <div className="rounded-lg border border-border bg-surface p-5 space-y-3 text-xs text-muted-foreground">
             <h3 className="text-xs font-semibold text-foreground border-b border-border pb-2 font-sans">
-              Metadata Intake
+              Catatan sistem
             </h3>
             <div>
               <span>Request ID:</span>
               <p className="text-foreground truncate">{inbound.id}</p>
             </div>
             <div>
-              <span>Diterima (Received):</span>
+              <span>Diterima:</span>
               <p className="text-foreground">
                 {new Date(inbound.created_at).toLocaleString('id-ID')}
               </p>

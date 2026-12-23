@@ -1,16 +1,5 @@
-import { PageLayout, PageHeader } from '@/components/page';
+import { UpcomingModule } from '@/components/page';
 
 export default function ProjectsPage() {
-  return (
-    <PageLayout>
-      <PageHeader
-        eyebrow="PROJECTS"
-        title="Projects"
-        description="Pantau pekerjaan dan progres project."
-      />
-      <div className="text-sm text-muted-foreground">
-        <p>Module foundation only.</p>
-      </div>
-    </PageLayout>
-  );
+  return <UpcomingModule title="All Projects" purpose="Semua proyek beserta status dan tenggatnya." />;
 }

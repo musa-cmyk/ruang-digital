@@ -141,9 +141,9 @@ export function CreateLeadDialog({
       role="dialog"
       aria-modal="true"
       aria-labelledby="create-lead-title"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-xs overflow-y-auto"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs overflow-y-auto"
     >
-      <div className="my-8 w-full max-w-lg rounded-lg border border-border bg-[#0D1117] p-6 shadow-2xl">
+      <div className="my-8 w-full max-w-lg rounded-lg border border-border bg-surface p-6 shadow-2xl">
         <div className="flex items-center justify-between border-b border-border pb-4">
           <div>
             <h2 id="create-lead-title" className="text-base font-semibold text-foreground">
@@ -164,7 +164,7 @@ export function CreateLeadDialog({
         </div>
 
         {errorMessage && (
-          <div className="mt-4 rounded-md border border-rose-500/30 bg-rose-500/10 p-3 text-xs text-rose-300">
+          <div className="mt-4 rounded-md border border-danger/30 bg-danger/10 p-3 text-xs text-danger">
             {errorMessage}
           </div>
         )}
@@ -172,7 +172,7 @@ export function CreateLeadDialog({
         <form onSubmit={handleSubmit} className="mt-4 space-y-4">
           <Field>
             <FieldLabel htmlFor="create-lead-title-input">
-              Judul Prospek <span className="text-rose-400">*</span>
+              Judul Prospek <span className="text-danger">*</span>
             </FieldLabel>
             <Input
               id="create-lead-title-input"
@@ -184,7 +184,7 @@ export function CreateLeadDialog({
               disabled={isSubmitting}
             />
             {fieldErrors.title && (
-              <p className="text-xs text-rose-400 mt-1">{fieldErrors.title}</p>
+              <p className="text-xs text-danger mt-1">{fieldErrors.title}</p>
             )}
           </Field>
 
@@ -210,7 +210,7 @@ export function CreateLeadDialog({
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <Field>
               <FieldLabel htmlFor="create-lead-contact-name">
-                Nama Kontak <span className="text-rose-400">*</span>
+                Nama Kontak <span className="text-danger">*</span>
               </FieldLabel>
               <Input
                 id="create-lead-contact-name"
@@ -222,7 +222,7 @@ export function CreateLeadDialog({
                 disabled={isSubmitting}
               />
               {fieldErrors.contact_name && (
-                <p className="text-xs text-rose-400 mt-1">{fieldErrors.contact_name}</p>
+                <p className="text-xs text-danger mt-1">{fieldErrors.contact_name}</p>
               )}
             </Field>
 

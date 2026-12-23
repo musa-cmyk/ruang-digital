@@ -1,8 +1,5 @@
-export default function RevenuePage() {
-  return (
-    <section>
-      <h1>Revenue</h1>
-      <p>Module foundation only.</p>
-    </section>
-  );
+import { UpcomingModule } from '@/components/page';
+
+export default function FinanceRevenuePage() {
+  return <UpcomingModule title="Revenue" purpose="Pendapatan yang sudah diterima." />;
 }

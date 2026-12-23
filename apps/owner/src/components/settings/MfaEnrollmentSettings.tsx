@@ -312,7 +312,7 @@ export function MfaEnrollmentSettings({ restricted = false }: { restricted?: boo
             <span className="font-medium text-foreground">Tingkat Jaminan (AAL):</span>
             <span className="font-mono">{aalState?.currentLevel?.toUpperCase() ?? 'Belum terkonfirmasi'}</span>
           </div>
-          <p className="text-[11px] pt-1 text-muted-foreground">
+          <p className="text-xs pt-1 text-muted-foreground">
             Autentikasi dua faktor aktif. Sesuai kebijakan keamanan, penghapusan faktor memerlukan otorisasi bertingkat.
           </p>
         </div>
@@ -334,7 +334,7 @@ export function MfaEnrollmentSettings({ restricted = false }: { restricted?: boo
           {/* Step 1: QR Code Scan */}
           <div className="space-y-3">
             <div className="flex items-center gap-2 text-xs font-medium text-foreground">
-              <span className="flex size-5 items-center justify-center rounded-full bg-primary text-primary-foreground font-mono text-[11px]">
+              <span className="flex size-5 items-center justify-center rounded-full bg-primary text-primary-foreground text-xs">
                 1
               </span>
               <span>Pindai Kode QR</span>
@@ -365,18 +365,18 @@ export function MfaEnrollmentSettings({ restricted = false }: { restricted?: boo
                 <button
                   type="button"
                   onClick={() => setShowManualKey((prev) => !prev)}
-                  className="text-xs font-medium text-primary hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary rounded"
+                  className="text-xs font-medium text-accent-text hover:underline focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary rounded"
                 >
                   {showManualKey ? 'Sembunyikan kode penyiapan manual' : 'Tidak dapat memindai? Tampilkan kode manual'}
                 </button>
 
                 {showManualKey && enrollmentSession.secret && (
                   <div className="rounded border border-border bg-muted/50 p-2.5 space-y-2">
-                    <Label className="text-[11px] text-muted-foreground">
+                    <Label className="text-xs text-muted-foreground">
                       Kunci Rahasia Penyiapan Manual
                     </Label>
                     <div className="flex items-center gap-2">
-                      <code className="block flex-1 break-all rounded bg-background px-2 py-1 font-mono text-xs text-foreground">
+                      <code className="block flex-1 break-all rounded bg-background px-2 py-1 text-xs text-foreground">
                         {enrollmentSession.secret}
                       </code>
                       <Button
@@ -398,7 +398,7 @@ export function MfaEnrollmentSettings({ restricted = false }: { restricted?: boo
           {/* Step 2: Verification Code Form */}
           <div className="space-y-3 pt-2">
             <div className="flex items-center gap-2 text-xs font-medium text-foreground">
-              <span className="flex size-5 items-center justify-center rounded-full bg-primary text-primary-foreground font-mono text-[11px]">
+              <span className="flex size-5 items-center justify-center rounded-full bg-primary text-primary-foreground text-xs">
                 2
               </span>
               <span>Masukkan Kode 6 Digit</span>
@@ -424,7 +424,7 @@ export function MfaEnrollmentSettings({ restricted = false }: { restricted?: boo
                   placeholder="000000"
                   value={verificationCode}
                   onChange={(e) => setVerificationCode(e.target.value)}
-                  className="font-mono tracking-widest text-center text-lg"
+                  className="tracking-widest text-center text-lg"
                   disabled={isVerifying}
                   data-testid="mfa-verification-input"
                 />

@@ -1,8 +1,5 @@
-export default function CreditNotesPage() {
-  return (
-    <section>
-      <h1>Credit Notes</h1>
-      <p>Module foundation only.</p>
-    </section>
-  );
+import { UpcomingModule } from '@/components/page';
+
+export default function FinanceCreditNotesPage() {
+  return <UpcomingModule title="Credit Notes" purpose="Koreksi atas invoice yang sudah terbit." />;
 }

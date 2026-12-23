@@ -1,8 +1,5 @@
+import { UpcomingModule } from '@/components/page';
+
 export default function NotificationsPage() {
-  return (
-    <section>
-      <h1>Notifications</h1>
-      <p>Module foundation only.</p>
-    </section>
-  );
+  return <UpcomingModule title="Notifications" purpose="Pemberitahuan yang perlu ditindaklanjuti." />;
 }

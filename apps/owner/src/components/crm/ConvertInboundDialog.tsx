@@ -119,9 +119,9 @@ export function ConvertInboundDialog({
       role="dialog"
       aria-modal="true"
       aria-labelledby="convert-inbound-title"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-xs overflow-y-auto"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs overflow-y-auto"
     >
-      <div className="my-8 w-full max-w-lg rounded-lg border border-border bg-[#0D1117] p-6 shadow-2xl">
+      <div className="my-8 w-full max-w-lg rounded-lg border border-border bg-surface p-6 shadow-2xl">
         <div className="flex items-center justify-between border-b border-border pb-4">
           <div>
             <h2 id="convert-inbound-title" className="text-base font-semibold text-foreground">
@@ -148,18 +148,18 @@ export function ConvertInboundDialog({
         )}
 
         {errorMessage && (
-          <div className="mt-4 rounded-md border border-rose-500/30 bg-rose-500/10 p-3 text-xs text-rose-300">
+          <div className="mt-4 rounded-md border border-danger/30 bg-danger/10 p-3 text-xs text-danger">
             {errorMessage}
           </div>
         )}
 
         {/* Source Inbound Information Preview */}
         <div className="mt-4 rounded-md border border-border/70 bg-surface/40 p-3 text-xs space-y-1">
-          <div className="font-semibold text-slate-300">Data Pemohon (Inbox):</div>
+          <div className="font-semibold text-muted-foreground">Data Pemohon (Inbox):</div>
           <div className="text-foreground">
             {inbound.sender_name} {inbound.company_name ? `(${inbound.company_name})` : ''}
           </div>
-          <div className="text-muted-foreground font-mono text-[11px]">
+          <div className="text-muted-foreground text-xs">
             {inbound.sender_email || ''} {inbound.sender_phone ? `• ${inbound.sender_phone}` : ''}
           </div>
         </div>
@@ -167,7 +167,7 @@ export function ConvertInboundDialog({
         <form onSubmit={handleSubmit} className="mt-4 space-y-4">
           <Field>
             <FieldLabel htmlFor="convert-title">
-              Judul Lead Prospek <span className="text-rose-400">*</span>
+              Judul Lead Prospek <span className="text-danger">*</span>
             </FieldLabel>
             <Input
               id="convert-title"
@@ -179,7 +179,7 @@ export function ConvertInboundDialog({
               disabled={isSubmitting}
             />
             {fieldErrors.title && (
-              <p className="text-xs text-rose-400 mt-1">{fieldErrors.title}</p>
+              <p className="text-xs text-danger mt-1">{fieldErrors.title}</p>
             )}
           </Field>
 
@@ -257,7 +257,7 @@ export function ConvertInboundDialog({
               type="submit"
               size="sm"
               disabled={isSubmitting}
-              className="bg-[#B7F34A] text-black hover:bg-[#a6e03d] font-semibold"
+              className="bg-accent text-accent-foreground hover:bg-accent/85 font-semibold"
             >
               {isSubmitting ? 'Mengonversi...' : 'Konversi Jadi Lead'}
             </Button>

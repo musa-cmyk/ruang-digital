@@ -1,8 +1,5 @@
-export default function TasksPage() {
-  return (
-    <section>
-      <h1>Tasks</h1>
-      <p>Module foundation only.</p>
-    </section>
-  );
+import { UpcomingModule } from '@/components/page';
+
+export default function ProjectsTasksPage() {
+  return <UpcomingModule title="Tasks" purpose="Tugas per proyek." />;
 }

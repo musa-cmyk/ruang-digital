@@ -1,8 +1,5 @@
-export default function InvoicesPage() {
-  return (
-    <section>
-      <h1>Invoices</h1>
-      <p>Module foundation only.</p>
-    </section>
-  );
+import { UpcomingModule } from '@/components/page';
+
+export default function FinanceInvoicesPage() {
+  return <UpcomingModule title="Invoices" purpose="Tagihan ke klien." />;
 }

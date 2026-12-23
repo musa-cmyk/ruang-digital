@@ -1,8 +1,5 @@
-export default function DocumentsPage() {
-  return (
-    <section>
-      <h1>Documents</h1>
-      <p>Module foundation only.</p>
-    </section>
-  );
+import { UpcomingModule } from '@/components/page';
+
+export default function OperationsDocumentsPage() {
+  return <UpcomingModule title="Documents" purpose="Dokumen bisnis dan proyek." />;
 }

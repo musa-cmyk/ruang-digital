@@ -11,7 +11,6 @@ export default function DashboardPage() {
   return (
     <PageLayout>
       <PageHeader
-        eyebrow="OVERVIEW"
         title="Dashboard"
         description="Ringkasan operasional Ruang Digital."
       />

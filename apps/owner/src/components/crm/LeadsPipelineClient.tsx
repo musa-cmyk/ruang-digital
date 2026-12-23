@@ -30,12 +30,12 @@ export interface LeadsPipelineClientProps {
 }
 
 const PIPELINE_COLUMNS: { status: LeadStatus; label: string; accentColor: string }[] = [
-  { status: 'NEW', label: 'New', accentColor: 'border-[#B7F34A]/50 bg-[#B7F34A]/5 text-[#B7F34A]' },
-  { status: 'CONTACTED', label: 'Contacted', accentColor: 'border-sky-500/40 bg-sky-500/5 text-sky-400' },
-  { status: 'DISCUSSION', label: 'Discussion', accentColor: 'border-indigo-500/40 bg-indigo-500/5 text-indigo-400' },
-  { status: 'QUALIFIED', label: 'Qualified', accentColor: 'border-amber-500/40 bg-amber-500/5 text-amber-400' },
-  { status: 'QUOTATION', label: 'Quotation', accentColor: 'border-purple-500/40 bg-purple-500/5 text-purple-400' },
-  { status: 'CONVERTED', label: 'Converted', accentColor: 'border-emerald-500/40 bg-emerald-500/5 text-emerald-400' },
+  { status: 'NEW', label: 'New', accentColor: 'border-accent-text/40 bg-accent/5 text-accent-text' },
+  { status: 'CONTACTED', label: 'Contacted', accentColor: 'border-info/40 bg-info/5 text-info' },
+  { status: 'DISCUSSION', label: 'Discussion', accentColor: 'border-indigo-500/40 bg-indigo-500/5 text-indigo-700 dark:text-indigo-300' },
+  { status: 'QUALIFIED', label: 'Qualified', accentColor: 'border-warning/40 bg-warning/5 text-warning' },
+  { status: 'QUOTATION', label: 'Quotation', accentColor: 'border-purple-500/40 bg-purple-500/5 text-purple-700 dark:text-purple-300' },
+  { status: 'CONVERTED', label: 'Converted', accentColor: 'border-success/40 bg-success/5 text-success' },
 ];
 
 function getLocalDateString(date = new Date()): string {
@@ -110,7 +110,7 @@ export function LeadsPipelineClient({
         <ConflictAlert message={conflictError} onReload={() => router.refresh()} />
       )}
       {generalError && (
-        <div className="rounded-md border border-rose-500/30 bg-rose-500/10 p-3 text-xs text-rose-300 flex items-center justify-between">
+        <div className="rounded-md border border-danger/30 bg-danger/10 p-3 text-xs text-danger flex items-center justify-between">
           <span>{generalError}</span>
           <button type="button" onClick={() => setGeneralError(null)} className="text-xs opacity-75 hover:opacity-100">✕</button>
         </div>
@@ -120,20 +120,20 @@ export function LeadsPipelineClient({
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           <div className="rounded-lg border border-border bg-surface px-4 py-2.5">
-            <span className="text-[11px] font-mono uppercase text-muted-foreground">Total Leads</span>
-            <p className="text-xl font-bold font-mono text-foreground">{totalLeads}</p>
+            <span className="text-xs uppercase text-muted-foreground">Total Leads</span>
+            <p className="text-xl font-bold text-foreground">{totalLeads}</p>
           </div>
-          <div className="rounded-lg border border-sky-500/20 bg-sky-500/5 px-4 py-2.5">
-            <span className="text-[11px] font-mono uppercase text-sky-400">In Pipeline</span>
-            <p className="text-xl font-bold font-mono text-sky-400">{activeLeads}</p>
+          <div className="rounded-lg border border-info/20 bg-info/5 px-4 py-2.5">
+            <span className="text-xs uppercase text-info">In Pipeline</span>
+            <p className="text-xl font-bold text-info">{activeLeads}</p>
           </div>
-          <div className="rounded-lg border border-emerald-500/20 bg-emerald-500/5 px-4 py-2.5">
-            <span className="text-[11px] font-mono uppercase text-emerald-400">Converted</span>
-            <p className="text-xl font-bold font-mono text-emerald-400">{convertedLeads}</p>
+          <div className="rounded-lg border border-success/20 bg-success/5 px-4 py-2.5">
+            <span className="text-xs uppercase text-success">Converted</span>
+            <p className="text-xl font-bold text-success">{convertedLeads}</p>
           </div>
-          <div className="rounded-lg border border-[#B7F34A]/20 bg-[#B7F34A]/5 px-4 py-2.5">
-            <span className="text-[11px] font-mono uppercase text-[#B7F34A]">Pipeline Value</span>
-            <p className="text-sm font-bold font-mono text-[#B7F34A] truncate">{formatIDR(totalPipelineValue)}</p>
+          <div className="rounded-lg border border-accent-text/40 bg-accent/5 px-4 py-2.5">
+            <span className="text-xs uppercase text-accent-text">Pipeline Value</span>
+            <p className="text-sm font-bold text-accent-text truncate">{formatIDR(totalPipelineValue)}</p>
           </div>
         </div>
 
@@ -143,9 +143,9 @@ export function LeadsPipelineClient({
             <button
               type="button"
               onClick={() => setViewMode('kanban')}
-              className={`rounded px-3 py-1 text-xs font-mono transition-colors ${
+              className={`rounded px-3 py-1 text-xs transition-colors ${
                 viewMode === 'kanban'
-                  ? 'bg-primary text-black font-semibold'
+                  ? 'bg-primary text-accent-foreground font-semibold'
                   : 'text-muted-foreground hover:text-foreground'
               }`}
             >
@@ -154,9 +154,9 @@ export function LeadsPipelineClient({
             <button
               type="button"
               onClick={() => setViewMode('list')}
-              className={`rounded px-3 py-1 text-xs font-mono transition-colors ${
+              className={`rounded px-3 py-1 text-xs transition-colors ${
                 viewMode === 'list'
-                  ? 'bg-primary text-black font-semibold'
+                  ? 'bg-primary text-accent-foreground font-semibold'
                   : 'text-muted-foreground hover:text-foreground'
               }`}
             >
@@ -185,7 +185,7 @@ export function LeadsPipelineClient({
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="rounded-md border border-border bg-surface px-3 py-2 text-xs text-foreground focus:outline-none focus:ring-1 focus:ring-primary font-mono"
+            className="rounded-md border border-border bg-surface px-3 py-2 text-xs text-foreground focus:outline-none focus:ring-1 focus:ring-primary"
             aria-label="Filter Status"
           >
             <option value="ALL">Semua Status</option>
@@ -216,21 +216,21 @@ export function LeadsPipelineClient({
       ) : viewMode === 'kanban' ? (
         <>
           {/* 6 CANONICAL PIPELINE COLUMNS */}
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-6 overflow-x-auto pb-4">
+          <div className="flex gap-4 overflow-x-auto pb-4">
             {PIPELINE_COLUMNS.map((col) => {
               const columnLeads = filteredLeads.filter((l) => l.status === col.status);
 
               return (
                 <div
                   key={col.status}
-                  className="flex flex-col rounded-lg border border-border bg-surface/40 min-h-[450px]"
+                  className="flex min-h-[450px] w-64 shrink-0 flex-col rounded-lg border border-border bg-surface/40"
                 >
                   {/* Column Header */}
                   <div className={`flex items-center justify-between border-b px-3 py-2.5 rounded-t-lg ${col.accentColor}`}>
-                    <span className="text-xs font-bold font-mono tracking-wider">
+                    <span className="text-xs font-bold tracking-wider">
                       {col.label}
                     </span>
-                    <span className="rounded-full bg-surface px-2 py-0.5 text-[10px] font-mono font-bold text-foreground">
+                    <span className="rounded-full bg-surface px-2 py-0.5 text-xs font-bold text-foreground">
                       {columnLeads.length}
                     </span>
                   </div>
@@ -241,49 +241,49 @@ export function LeadsPipelineClient({
                       <div
                         key={lead.id}
                         onClick={() => router.push(`/crm/leads/${lead.id}`)}
-                        className="group cursor-pointer rounded-lg border border-border bg-surface p-3.5 space-y-2.5 hover:border-slate-600 transition-all shadow-xs"
+                        className="group cursor-pointer rounded-lg border border-border bg-surface p-3.5 space-y-2.5 hover:border-border transition-all shadow-xs"
                       >
                         <div className="flex items-start justify-between gap-2">
-                          <h4 className="text-xs font-semibold text-foreground line-clamp-2 group-hover:text-primary transition-colors">
+                          <h4 className="text-xs font-semibold text-foreground line-clamp-2 group-hover:text-accent-text transition-colors">
                             {lead.title}
                           </h4>
                         </div>
 
                         {isLeadOverdue(lead) && (
-                          <div className="inline-flex items-center gap-1 rounded bg-amber-500/10 px-1.5 py-0.5 text-[10px] font-mono text-amber-400 border border-amber-500/30">
-                            Follow-up overdue
+                          <div className="inline-flex items-center gap-1 rounded bg-warning/10 px-1.5 py-0.5 text-xs text-warning border border-warning/30">
+                            Terlambat ditindaklanjuti
                           </div>
                         )}
 
-                        <div className="text-[11px] text-muted-foreground space-y-0.5">
-                          <div className="font-medium text-slate-300 truncate">
+                        <div className="text-xs text-muted-foreground space-y-0.5">
+                          <div className="font-medium text-muted-foreground truncate">
                             {lead.contact_name}
                           </div>
                           {lead.company_name && (
-                            <div className="truncate text-slate-400">{lead.company_name}</div>
+                            <div className="truncate text-muted-foreground">{lead.company_name}</div>
                           )}
                         </div>
 
-                        <div className="flex items-center justify-between border-t border-border/50 pt-2 text-[10px] font-mono">
+                        <div className="flex flex-wrap items-center justify-between gap-x-3 border-t border-border/50 pt-2 text-xs">
                           <span className="text-muted-foreground">{lead.source}</span>
                           {lead.estimated_value && (
-                            <span className="font-semibold text-[#B7F34A]">
+                            <span className="font-semibold text-accent-text">
                               {formatIDR(lead.estimated_value)}
                             </span>
                           )}
                         </div>
 
                         {/* Quick stage action affordance */}
-                        <div className="flex items-center justify-between border-t border-border/40 pt-1.5 text-[10px]">
-                          <span className="text-muted-foreground font-mono">
-                            {lead.follow_up_date ? `FU: ${lead.follow_up_date}` : ''}
+                        <div className="flex items-center justify-between border-t border-border/40 pt-1.5 text-xs">
+                          <span className="text-muted-foreground">
+                            {lead.follow_up_date ? `Tindak lanjut ${new Date(lead.follow_up_date).toLocaleDateString('id-ID', { day: 'numeric', month: 'short' })}` : ''}
                           </span>
                           <Link
                             href={`/crm/leads/${lead.id}`}
                             onClick={(e) => e.stopPropagation()}
-                            className="font-mono text-primary hover:underline"
+                            className="text-accent-text hover:underline"
                           >
-                            Detail →
+                            Detail
                           </Link>
                         </div>
                       </div>
@@ -298,10 +298,10 @@ export function LeadsPipelineClient({
           {(notQualifiedLeads.length > 0 || lostLeads.length > 0) && (
             <div className="rounded-lg border border-border bg-surface/30 p-4 space-y-4">
               <div className="flex items-center justify-between border-b border-border/60 pb-2">
-                <h3 className="text-xs font-bold font-mono uppercase tracking-wider text-muted-foreground">
+                <h3 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
                   Terminal Leads
                 </h3>
-                <span className="text-[11px] font-mono text-muted-foreground">
+                <span className="text-xs text-muted-foreground">
                   Total: {notQualifiedLeads.length + lostLeads.length}
                 </span>
               </div>
@@ -309,34 +309,34 @@ export function LeadsPipelineClient({
               <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                 {/* NOT_QUALIFIED GROUP */}
                 <div className="space-y-2">
-                  <div className="flex items-center justify-between text-xs font-mono font-semibold text-zinc-400">
+                  <div className="flex items-center justify-between text-xs font-semibold text-muted-foreground">
                     <span>NOT QUALIFIED ({notQualifiedLeads.length})</span>
                   </div>
                   {notQualifiedLeads.length === 0 ? (
-                    <p className="text-[11px] text-muted-foreground italic">Tidak ada lead NOT QUALIFIED.</p>
+                    <p className="text-xs text-muted-foreground italic">Tidak ada lead NOT QUALIFIED.</p>
                   ) : (
                     <div className="space-y-2">
                       {notQualifiedLeads.map((lead) => (
                         <div
                           key={lead.id}
                           onClick={() => router.push(`/crm/leads/${lead.id}`)}
-                          className="cursor-pointer rounded border border-border bg-surface p-2.5 hover:border-zinc-500 transition-colors space-y-1 text-xs"
+                          className="cursor-pointer rounded border border-border bg-surface p-2.5 hover:border-border transition-colors space-y-1 text-xs"
                         >
                           <div className="flex items-start justify-between gap-2">
                             <span className="font-semibold text-foreground line-clamp-1">{lead.title}</span>
                             <LeadStatusBadge status={lead.status} />
                           </div>
-                          <div className="text-[11px] text-muted-foreground truncate">
+                          <div className="text-xs text-muted-foreground truncate">
                             {lead.contact_name} {lead.company_name ? `• ${lead.company_name}` : ''}
                           </div>
-                          <div className="flex items-center justify-between pt-1 border-t border-border/40 text-[10px] font-mono">
+                          <div className="flex items-center justify-between pt-1 border-t border-border/40 text-xs">
                             <span className="text-muted-foreground">{lead.source}</span>
                             <Link
                               href={`/crm/leads/${lead.id}`}
                               onClick={(e) => e.stopPropagation()}
-                              className="text-primary hover:underline"
+                              className="text-accent-text hover:underline"
                             >
-                              Detail →
+                              Detail
                             </Link>
                           </div>
                         </div>
@@ -347,39 +347,39 @@ export function LeadsPipelineClient({
 
                 {/* LOST GROUP */}
                 <div className="space-y-2">
-                  <div className="flex items-center justify-between text-xs font-mono font-semibold text-rose-400">
+                  <div className="flex items-center justify-between text-xs font-semibold text-danger">
                     <span>LOST ({lostLeads.length})</span>
                   </div>
                   {lostLeads.length === 0 ? (
-                    <p className="text-[11px] text-muted-foreground italic">Tidak ada lead LOST.</p>
+                    <p className="text-xs text-muted-foreground italic">Tidak ada lead LOST.</p>
                   ) : (
                     <div className="space-y-2">
                       {lostLeads.map((lead) => (
                         <div
                           key={lead.id}
                           onClick={() => router.push(`/crm/leads/${lead.id}`)}
-                          className="cursor-pointer rounded border border-border bg-surface p-2.5 hover:border-rose-500/50 transition-colors space-y-1 text-xs"
+                          className="cursor-pointer rounded border border-border bg-surface p-2.5 hover:border-danger/50 transition-colors space-y-1 text-xs"
                         >
                           <div className="flex items-start justify-between gap-2">
                             <span className="font-semibold text-foreground line-clamp-1">{lead.title}</span>
                             <LeadStatusBadge status={lead.status} />
                           </div>
-                          <div className="text-[11px] text-muted-foreground truncate">
+                          <div className="text-xs text-muted-foreground truncate">
                             {lead.contact_name} {lead.company_name ? `• ${lead.company_name}` : ''}
                           </div>
                           {lead.lost_reason && (
-                            <div className="text-[10px] font-mono text-rose-300 italic truncate">
+                            <div className="text-xs text-danger italic truncate">
                               &quot;{lead.lost_reason}&quot;
                             </div>
                           )}
-                          <div className="flex items-center justify-between pt-1 border-t border-border/40 text-[10px] font-mono">
+                          <div className="flex items-center justify-between pt-1 border-t border-border/40 text-xs">
                             <span className="text-muted-foreground">{lead.source}</span>
                             <Link
                               href={`/crm/leads/${lead.id}`}
                               onClick={(e) => e.stopPropagation()}
-                              className="text-primary hover:underline"
+                              className="text-accent-text hover:underline"
                             >
-                              Detail →
+                              Detail
                             </Link>
                           </div>
                         </div>
@@ -399,13 +399,13 @@ export function LeadsPipelineClient({
             <Table>
               <TableHeader>
                 <TableRow className="border-b border-border bg-surface/80">
-                  <TableHead className="font-mono text-xs uppercase">Title / Lead</TableHead>
-                  <TableHead className="font-mono text-xs uppercase">Contact & Company</TableHead>
-                  <TableHead className="font-mono text-xs uppercase">Status</TableHead>
-                  <TableHead className="font-mono text-xs uppercase">Source</TableHead>
-                  <TableHead className="font-mono text-xs uppercase">Est. Value</TableHead>
-                  <TableHead className="font-mono text-xs uppercase">Follow-up</TableHead>
-                  <TableHead className="text-right font-mono text-xs uppercase">Action</TableHead>
+                  <TableHead className="text-xs uppercase">Title / Lead</TableHead>
+                  <TableHead className="text-xs uppercase">Contact & Company</TableHead>
+                  <TableHead className="text-xs uppercase">Status</TableHead>
+                  <TableHead className="text-xs uppercase">Source</TableHead>
+                  <TableHead className="text-xs uppercase">Est. Value</TableHead>
+                  <TableHead className="text-xs uppercase">Follow-up</TableHead>
+                  <TableHead className="text-right text-xs uppercase">Action</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -418,7 +418,7 @@ export function LeadsPipelineClient({
                     <TableCell className="font-medium text-foreground py-3">
                       <div className="font-semibold text-sm">{lead.title}</div>
                       {lead.inbound_request_id && (
-                        <span className="text-[10px] font-mono text-sky-400">
+                        <span className="text-xs text-info">
                           (Origin: Inbound Request)
                         </span>
                       )}
@@ -426,7 +426,7 @@ export function LeadsPipelineClient({
 
                     <TableCell className="text-xs">
                       <div className="font-medium text-foreground">{lead.contact_name}</div>
-                      <div className="text-muted-foreground text-[11px]">
+                      <div className="text-muted-foreground text-xs">
                         {lead.company_name || lead.contact_email || lead.contact_phone || '-'}
                       </div>
                     </TableCell>
@@ -435,19 +435,19 @@ export function LeadsPipelineClient({
                       <LeadStatusBadge status={lead.status} />
                     </TableCell>
 
-                    <TableCell className="text-xs font-mono text-muted-foreground">
+                    <TableCell className="text-xs text-muted-foreground">
                       {lead.source}
                     </TableCell>
 
-                    <TableCell className="text-xs font-mono font-medium text-foreground">
+                    <TableCell className="text-xs font-medium text-foreground">
                       {formatIDR(lead.estimated_value)}
                     </TableCell>
 
-                    <TableCell className="text-xs font-mono text-muted-foreground">
+                    <TableCell className="text-xs text-muted-foreground">
                       <div>{lead.follow_up_date || '-'}</div>
                       {isLeadOverdue(lead) && (
-                        <span className="inline-block mt-0.5 rounded bg-amber-500/10 px-1.5 py-0.2 text-[10px] text-amber-400 border border-amber-500/30">
-                          Overdue
+                        <span className="inline-block mt-0.5 rounded bg-warning/10 px-1.5 py-0.2 text-xs text-warning border border-warning/30">
+                          Terlambat
                         </span>
                       )}
                     </TableCell>
@@ -456,9 +456,9 @@ export function LeadsPipelineClient({
                       <Link
                         href={`/crm/leads/${lead.id}`}
                         onClick={(e) => e.stopPropagation()}
-                        className="inline-flex items-center text-xs text-primary hover:underline font-mono"
+                        className="inline-flex items-center text-xs text-accent-text hover:underline"
                       >
-                        Buka →
+                        Detail
                       </Link>
                     </TableCell>
                   </TableRow>
@@ -473,7 +473,7 @@ export function LeadsPipelineClient({
               <div
                 key={lead.id}
                 onClick={() => router.push(`/crm/leads/${lead.id}`)}
-                className="cursor-pointer rounded-lg border border-border bg-surface p-4 space-y-2.5 hover:border-slate-700 transition-colors"
+                className="cursor-pointer rounded-lg border border-border bg-surface p-4 space-y-2.5 hover:border-border transition-colors"
               >
                 <div className="flex items-start justify-between gap-2">
                   <div>
@@ -488,28 +488,28 @@ export function LeadsPipelineClient({
                 </div>
 
                 {isLeadOverdue(lead) && (
-                  <div className="inline-flex items-center gap-1 rounded bg-amber-500/10 px-1.5 py-0.5 text-[10px] font-mono text-amber-400 border border-amber-500/30">
-                    Follow-up overdue
+                  <div className="inline-flex items-center gap-1 rounded bg-warning/10 px-1.5 py-0.5 text-xs text-warning border border-warning/30">
+                    Terlambat ditindaklanjuti
                   </div>
                 )}
 
-                <div className="flex flex-wrap items-center justify-between border-t border-border/50 pt-2 text-xs font-mono text-muted-foreground">
+                <div className="flex flex-wrap items-center justify-between border-t border-border/50 pt-2 text-xs text-muted-foreground">
                   <span>Source: {lead.source}</span>
                   {lead.estimated_value && (
-                    <span className="font-semibold text-[#B7F34A]">
+                    <span className="font-semibold text-accent-text">
                       {formatIDR(lead.estimated_value)}
                     </span>
                   )}
                 </div>
 
-                <div className="flex items-center justify-between border-t border-border/50 pt-2 text-[11px] font-mono text-muted-foreground">
-                  <span>FU: {lead.follow_up_date || '-'}</span>
+                <div className="flex items-center justify-between border-t border-border/50 pt-2 text-xs text-muted-foreground">
+                  <span>Tindak lanjut: {lead.follow_up_date || '-'}</span>
                   <Link
                     href={`/crm/leads/${lead.id}`}
                     onClick={(e) => e.stopPropagation()}
-                    className="text-primary font-medium hover:underline"
+                    className="text-accent-text font-medium hover:underline"
                   >
-                    Buka Detail →
+                    Buka Detail
                   </Link>
                 </div>
               </div>

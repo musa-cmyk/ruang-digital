@@ -1,8 +1,5 @@
-export default function ProjectRequestsPage() {
-  return (
-    <section>
-      <h1>Requests (Revisions, Bugs, Change Requests)</h1>
-      <p>Module foundation only.</p>
-    </section>
-  );
+import { UpcomingModule } from '@/components/page';
+
+export default function ProjectsRequestsPage() {
+  return <UpcomingModule title="Requests" purpose="Permintaan bahan dan data dari klien." />;
 }

@@ -29,7 +29,7 @@ export function AppShell({ children }: AppShellProps) {
       >
         {/* TopBar Region */}
         <header
-          className="flex h-14 min-h-14 shrink-0 items-center border-b border-border bg-surface px-4 lg:px-6"
+          className="flex h-16 min-h-16 shrink-0 items-center border-b border-border bg-surface px-4 lg:px-6"
           data-shell-header="true"
         >
           <div className="flex w-full min-w-0 items-center gap-3 lg:gap-0">

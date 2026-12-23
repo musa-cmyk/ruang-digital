@@ -62,16 +62,16 @@ export function ClientsPageClient({ initialClients }: ClientsPageClientProps) {
         {/* Compact metrics */}
         <div className="grid grid-cols-3 gap-3">
           <div className="rounded-lg border border-border bg-surface px-4 py-2.5">
-            <span className="text-[11px] font-mono uppercase text-muted-foreground">Total</span>
-            <p className="text-xl font-bold font-mono text-foreground">{totalCount}</p>
+            <span className="text-xs uppercase text-muted-foreground">Total</span>
+            <p className="text-xl font-bold text-foreground">{totalCount}</p>
           </div>
-          <div className="rounded-lg border border-emerald-500/20 bg-emerald-500/5 px-4 py-2.5">
-            <span className="text-[11px] font-mono uppercase text-emerald-400">Active</span>
-            <p className="text-xl font-bold font-mono text-emerald-400">{activeCount}</p>
+          <div className="rounded-lg border border-success/20 bg-success/5 px-4 py-2.5">
+            <span className="text-xs uppercase text-success">Active</span>
+            <p className="text-xl font-bold text-success">{activeCount}</p>
           </div>
-          <div className="rounded-lg border border-slate-700/50 bg-slate-800/20 px-4 py-2.5">
-            <span className="text-[11px] font-mono uppercase text-slate-400">Archived</span>
-            <p className="text-xl font-bold font-mono text-slate-400">{archivedCount}</p>
+          <div className="rounded-lg border border-border bg-muted px-4 py-2.5">
+            <span className="text-xs uppercase text-muted-foreground">Archived</span>
+            <p className="text-xl font-bold text-muted-foreground">{archivedCount}</p>
           </div>
         </div>
 
@@ -138,12 +138,12 @@ export function ClientsPageClient({ initialClients }: ClientsPageClientProps) {
             <Table>
               <TableHeader>
                 <TableRow className="border-b border-border bg-surface/80 hover:bg-surface/80">
-                  <TableHead className="w-[28%] font-mono text-xs uppercase">Name</TableHead>
-                  <TableHead className="w-[16%] font-mono text-xs uppercase">Type</TableHead>
-                  <TableHead className="w-[24%] font-mono text-xs uppercase">Contact</TableHead>
-                  <TableHead className="w-[14%] font-mono text-xs uppercase">Status</TableHead>
-                  <TableHead className="w-[12%] font-mono text-xs uppercase">Updated</TableHead>
-                  <TableHead className="w-[6%] text-right font-mono text-xs uppercase">Action</TableHead>
+                  <TableHead className="w-[28%] text-xs uppercase">Name</TableHead>
+                  <TableHead className="w-[16%] text-xs uppercase">Type</TableHead>
+                  <TableHead className="w-[24%] text-xs uppercase">Contact</TableHead>
+                  <TableHead className="w-[14%] text-xs uppercase">Status</TableHead>
+                  <TableHead className="w-[12%] text-xs uppercase">Updated</TableHead>
+                  <TableHead className="w-[6%] text-right text-xs uppercase">Action</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -163,13 +163,13 @@ export function ClientsPageClient({ initialClients }: ClientsPageClientProps) {
                       <TableCell className="font-medium text-foreground py-3.5">
                         <div className="font-semibold">{client.name}</div>
                         {client.tax_id && (
-                          <div className="text-[11px] font-mono text-muted-foreground mt-0.5">
+                          <div className="text-xs text-muted-foreground mt-0.5">
                             NPWP: {client.tax_id}
                           </div>
                         )}
                       </TableCell>
 
-                      <TableCell className="text-xs font-mono text-muted-foreground">
+                      <TableCell className="text-xs text-muted-foreground">
                         {client.type}
                       </TableCell>
 
@@ -178,7 +178,7 @@ export function ClientsPageClient({ initialClients }: ClientsPageClientProps) {
                           <div className="truncate max-w-[200px]">{client.email}</div>
                         ) : null}
                         {client.phone ? (
-                          <div className="text-[11px] font-mono text-muted-foreground mt-0.5">
+                          <div className="text-xs text-muted-foreground mt-0.5">
                             {client.phone}
                           </div>
                         ) : null}
@@ -191,7 +191,7 @@ export function ClientsPageClient({ initialClients }: ClientsPageClientProps) {
                         <ClientStatusBadge status={client.status} />
                       </TableCell>
 
-                      <TableCell className="text-xs font-mono text-muted-foreground">
+                      <TableCell className="text-xs text-muted-foreground">
                         {updatedDate}
                       </TableCell>
 
@@ -199,9 +199,9 @@ export function ClientsPageClient({ initialClients }: ClientsPageClientProps) {
                         <Link
                           href={`/crm/clients/${client.id}`}
                           onClick={(e) => e.stopPropagation()}
-                          className="inline-flex items-center text-xs text-primary hover:underline font-mono"
+                          className="inline-flex items-center text-xs text-accent-text hover:underline"
                         >
-                          Detail →
+                          Detail
                         </Link>
                       </TableCell>
                     </TableRow>
@@ -224,12 +224,12 @@ export function ClientsPageClient({ initialClients }: ClientsPageClientProps) {
                 <div
                   key={client.id}
                   onClick={() => router.push(`/crm/clients/${client.id}`)}
-                  className="cursor-pointer rounded-lg border border-border bg-surface p-4 space-y-3 hover:border-slate-700 transition-colors"
+                  className="cursor-pointer rounded-lg border border-border bg-surface p-4 space-y-3 hover:border-border transition-colors"
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div>
                       <h4 className="font-semibold text-foreground text-sm">{client.name}</h4>
-                      <span className="text-[11px] font-mono text-muted-foreground uppercase">
+                      <span className="text-xs text-muted-foreground uppercase">
                         {client.type}
                       </span>
                     </div>
@@ -240,16 +240,16 @@ export function ClientsPageClient({ initialClients }: ClientsPageClientProps) {
                     <div className="border-t border-border/50 pt-2 text-xs space-y-0.5">
                       {client.email && <div className="text-foreground">{client.email}</div>}
                       {client.phone && (
-                        <div className="font-mono text-muted-foreground text-[11px]">
+                        <div className="text-muted-foreground text-xs">
                           {client.phone}
                         </div>
                       )}
                     </div>
                   )}
 
-                  <div className="flex items-center justify-between border-t border-border/50 pt-2 text-[11px] font-mono text-muted-foreground">
+                  <div className="flex items-center justify-between border-t border-border/50 pt-2 text-xs text-muted-foreground">
                     <span>Updated: {updatedDate}</span>
-                    <span className="text-primary font-medium">Buka Detail →</span>
+                    <span className="text-accent-text font-medium">Detail</span>
                   </div>
                 </div>
               );

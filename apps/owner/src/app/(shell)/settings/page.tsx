@@ -16,7 +16,6 @@ export default async function SettingsPage() {
   return (
     <PageLayout>
       <PageHeader
-        eyebrow="SYSTEM"
         title="Settings"
         description="Konfigurasi aplikasi dan identitas bisnis."
       />

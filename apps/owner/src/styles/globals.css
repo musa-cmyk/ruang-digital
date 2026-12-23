@@ -4,7 +4,8 @@
  */
 
 @import "tailwindcss";
-@source "../../../packages/ui/src";
+@source "../../../../packages/ui/src";
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 @theme {
   --color-background: var(--rd-background);
@@ -23,6 +24,8 @@
 
   --color-accent: var(--rd-accent);
   --color-accent-foreground: var(--rd-accent-foreground);
+
+  --color-accent-text: var(--rd-accent-text);
 
   --color-success: var(--rd-success);
   --color-warning: var(--rd-warning);
@@ -43,8 +46,10 @@
   --color-input: var(--rd-border);
   --color-ring: var(--rd-border-focus);
 
-  --font-sans: var(--rd-font-sans);
-  --font-mono: var(--rd-font-mono);
+  --font-sans: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.45;
 
   --radius-sm: var(--rd-radius-sm);
   --radius-md: var(--rd-radius-md);
@@ -64,6 +69,15 @@
   --duration-relaxed: var(--rd-motion-relaxed);
 }
 
+/* Lime is unreadable as text on light surfaces, so text uses a darker green there. */
+:root { --rd-accent-text: #B7F34A; }
+html[data-theme="light"] { --rd-accent-text: #44700B; }
+
+@layer base {
+  input, button, textarea, select { font: inherit; color: inherit; }
+  button:not(:disabled), summary, select, [role="button"] { cursor: pointer; }
+}
+
 *,
 *::before,
 *::after {
@@ -79,16 +93,24 @@ body {
 body {
   background-color: var(--rd-background);
   color: var(--rd-foreground);
-  font-family: var(--rd-font-sans);
+  font-family: var(--font-sans);
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-input,
-button,
-textarea,
-select {
-  font: inherit;
-  color: inherit;
+
+/* Printing: only [data-print-document] reaches paper, never the app chrome or form fields. */
+[data-print-document] { display: none; }
+
+@page { size: A4; margin: 14mm; }
+/* A zero margin leaves no room for the browser's own URL/date lines; the document supplies its own spacing. */
+@page dokumen { size: A4; margin: 0; }
+
+@media print {
+  html, body { background: #fff !important; }
+  [data-shell-sidebar], [data-shell-header] { display: none !important; }
+  [data-shell-root], [data-shell-body], [data-shell-main] { display: block !important; height: auto !important; min-height: 0 !important; overflow: visible !important; padding: 0 !important; background: #fff !important; }
+  [data-page-layout]:has([data-print-document]) { display: block !important; max-width: none !important; }
+  [data-print-document] { display: table; page: dokumen; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
 }

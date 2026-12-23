@@ -189,7 +189,7 @@ function MfaChallengeForm() {
               <span className="h-2 w-2 rounded-full bg-accent" aria-hidden="true" />
               <Badge
                 variant="outline"
-                className="border-border bg-surface-elevated/60 px-2 py-0.5 text-[10px] font-semibold tracking-wider text-muted-foreground"
+                className="border-border bg-surface-elevated/60 px-2 py-0.5 text-xs font-semibold tracking-wider text-muted-foreground"
               >
                 MFA VERIFICATION
               </Badge>
@@ -230,7 +230,7 @@ function MfaChallengeForm() {
                 placeholder="000000"
                 required
                 disabled={isLoading || isSigningOut}
-                className="h-11 text-center font-mono text-lg tracking-widest"
+                className="h-11 text-center text-lg tracking-widest"
                 autoFocus
               />
             </div>

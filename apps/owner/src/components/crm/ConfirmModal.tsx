@@ -31,13 +31,20 @@ export function ConfirmModal({
   onConfirm,
   onCancel,
 }: ConfirmModalProps) {
+  React.useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => { if (event.key === 'Escape' && !isLoading) onCancel(); };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isOpen, isLoading, onCancel]);
+
   if (!isOpen) return null;
 
   const confirmButtonClass =
     variant === 'danger'
-      ? 'bg-rose-600 hover:bg-rose-700 text-white'
+      ? 'bg-danger text-white hover:bg-danger/90 dark:text-black'
       : variant === 'warning'
-        ? 'bg-amber-600 hover:bg-amber-700 text-white'
+        ? 'bg-warning text-white hover:bg-warning/90 dark:text-black'
         : '';
 
   return (
@@ -45,9 +52,9 @@ export function ConfirmModal({
       role="dialog"
       aria-modal="true"
       aria-labelledby="confirm-modal-title"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-xs"
     >
-      <div className="w-full max-w-md rounded-lg border border-border bg-[#0D1117] p-6 shadow-2xl">
+      <div className="w-full max-w-md rounded-lg border border-border bg-surface p-6 shadow-2xl">
         <h3 id="confirm-modal-title" className="text-base font-semibold text-foreground">
           {title}
         </h3>
@@ -58,6 +65,7 @@ export function ConfirmModal({
             type="button"
             variant="outline"
             size="sm"
+            autoFocus
             onClick={onCancel}
             disabled={isLoading}
           >

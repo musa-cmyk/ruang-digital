@@ -14,15 +14,14 @@ export default async function ClientsPage() {
   return (
     <PageLayout>
       <PageHeader
-        eyebrow="CRM"
         title="Clients"
-        description="database klien dan organisasi Ruang Digital."
+        description="Daftar klien dan organisasi Ruang Digital."
       />
 
       {result.success ? (
         <ClientsPageClient initialClients={clients} />
       ) : (
-        <div className="rounded-lg border border-rose-500/30 bg-rose-500/10 p-4 text-rose-300 text-sm">
+        <div className="rounded-lg border border-danger/30 bg-danger/10 p-4 text-danger text-sm">
           Gagal memuat data client: {result.error.message}
         </div>
       )}

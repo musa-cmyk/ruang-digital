@@ -14,13 +14,13 @@ export function FutureModulePlaceholder({
 }) {
   return (
     <div className="flex min-h-[160px] flex-col items-center justify-center rounded-lg border border-dashed border-border/60 bg-surface/30 p-6 text-center">
-      <div className="mb-2 inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-2.5 py-0.5 text-[11px] font-mono text-muted-foreground">
-        <span className="h-1.5 w-1.5 rounded-full bg-slate-500" />
-        FUTURE MODULE: {moduleName.toUpperCase()}
+      <div className="mb-2 inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-2.5 py-0.5 text-xs text-muted-foreground">
+        <span className="h-1.5 w-1.5 rounded-full bg-muted-foreground" />
+        {moduleName}: belum tersedia
       </div>
       <p className="max-w-md text-xs text-muted-foreground">
         {description ||
-          `Integrasi ${moduleName} akan tersedia pada batch implementasi selanjutnya. Tidak ada data simulasi yang dibuat.`}
+          `Bagian ${moduleName} belum dibuat dan akan ditambahkan pada tahap berikutnya.`}
       </p>
     </div>
   );

@@ -28,11 +28,11 @@ export function ConflictAlert({
   return (
     <div
       role="alert"
-      className="flex flex-col gap-3 rounded-lg border border-amber-500/30 bg-amber-500/10 p-4 text-amber-200 sm:flex-row sm:items-center sm:justify-between"
+      className="flex flex-col gap-3 rounded-lg border border-warning/30 bg-warning/10 p-4 text-warning sm:flex-row sm:items-center sm:justify-between"
     >
       <div className="flex items-center gap-3">
         <svg
-          className="h-5 w-5 shrink-0 text-amber-400"
+          className="h-5 w-5 shrink-0 text-warning"
           fill="none"
           viewBox="0 0 24 24"
           stroke="currentColor"
@@ -52,7 +52,7 @@ export function ConflictAlert({
         variant="outline"
         size="sm"
         onClick={handleReload}
-        className="shrink-0 border-amber-500/40 text-amber-300 hover:bg-amber-500/20"
+        className="shrink-0 border-warning/40 text-warning hover:bg-warning/20"
       >
         Muat Ulang
       </Button>

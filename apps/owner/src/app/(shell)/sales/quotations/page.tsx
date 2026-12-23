@@ -14,12 +14,11 @@ export default async function QuotationsPage() {
   return (
     <PageLayout>
       <PageHeader
-        eyebrow="Sales / Batch 3.FT2"
         title="Penawaran"
         description="Kelola draft, versi dokumen, dan penerbitan nomor resmi secara aman."
       />
       {!quotes.success ? (
-        <div role="alert" className="rounded-lg border border-rose-500/30 bg-rose-500/10 p-4 text-sm text-foreground">
+        <div role="alert" className="rounded-lg border border-danger/30 bg-danger/10 p-4 text-sm text-foreground">
           Tidak dapat memuat penawaran: {quotes.error.message}
         </div>
       ) : (
