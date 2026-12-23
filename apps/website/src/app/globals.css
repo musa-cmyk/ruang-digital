@@ -130,7 +130,6 @@ details p{padding:0 0 24px;color:var(--slate);max-width:38em}
 .offer .fits{color:var(--slate)}
 .offer li{padding:13px 0;border-bottom:1px solid #CBD1DB}
 .offer h3{margin-bottom:10px;font-size:1.1rem}
-.contact .phone{font-size:clamp(2.2rem,7vw,5.2rem);font-weight:800;letter-spacing:-.04em;line-height:1.1;text-decoration-thickness:3px;font-variant-numeric:tabular-nums}
 .contact .social{margin-top:24px;color:var(--slate)}
 .request{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px clamp(40px,7vw,112px);padding-block:clamp(48px,7vw,96px) clamp(72px,10vw,144px);align-items:start}
 .request-intro{display:grid;gap:22px}

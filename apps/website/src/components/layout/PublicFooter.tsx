@@ -15,7 +15,7 @@ export function PublicFooter() {
           <li><Link href="/contact">Kontak</Link></li>
         </ul>
         <ul>
-          <li><a href={whatsappLink()}>WhatsApp {SITE.whatsappDisplay}</a></li>
+          <li><a href={whatsappLink()}>WhatsApp</a></li>
           <li><a href={SITE.instagram}>Instagram</a></li>
           <li><a href={SITE.tiktok}>TikTok</a></li>
         </ul>

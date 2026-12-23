@@ -9,7 +9,6 @@ export default function ContactPage() {
     <section className="wrap page-head contact">
       <h1>Kontak</h1>
       <p className="lead">WhatsApp paling cepat untuk bertanya singkat. Untuk kebutuhan yang lebih rinci, pakai form.</p>
-      <a className="phone" href={whatsappLink()}>{SITE.whatsappDisplay}</a>
       <div className="actions">
         <a className="button button-lime" href={whatsappLink()}>Chat WhatsApp</a>
         <Link className="button button-line" href="/request">Isi form kebutuhan</Link>
