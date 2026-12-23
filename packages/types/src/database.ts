@@ -930,6 +930,30 @@ export type Database = {
           },
         ];
       };
+      invoices: {
+        Row: import('./index').InvoiceRead;
+        Insert: never;
+        Update: never;
+        Relationships: [];
+      };
+      invoice_items: {
+        Row: import('./index').InvoiceItemRead;
+        Insert: never;
+        Update: never;
+        Relationships: [];
+      };
+      payments: {
+        Row: import('./index').PaymentRead;
+        Insert: never;
+        Update: never;
+        Relationships: [];
+      };
+      payment_allocations: {
+        Row: import('./index').PaymentAllocationRead;
+        Insert: never;
+        Update: never;
+        Relationships: [];
+      };
       quotations: {
         Row: {
           id: string;
@@ -1146,9 +1170,27 @@ export type Database = {
       };
     };
     Views: {
-      [_ in never]: never;
+      invoice_overview: {
+        Row: import('./index').InvoiceOverview;
+        Relationships: [];
+      };
     };
     Functions: {
+      save_invoice_draft: {
+        Args: { p_invoice_id: string | null; p_client_id: string | null; p_due_date: string | null; p_notes: string | null; p_items: Json };
+        Returns: string;
+      };
+      create_invoice_from_quotation: {
+        Args: { p_version_id: string; p_percent: number | null; p_due_date: string | null };
+        Returns: string;
+      };
+      issue_invoice: { Args: { p_invoice_id: string }; Returns: string };
+      void_invoice: { Args: { p_invoice_id: string; p_reason: string }; Returns: undefined };
+      record_invoice_payment: {
+        Args: { p_request_id: string; p_invoice_id: string; p_amount: number; p_method: string; p_paid_on: string; p_reference: string | null };
+        Returns: string;
+      };
+      reverse_payment: { Args: { p_payment_id: string; p_reason: string }; Returns: undefined };
       get_owner_auth_context: {
         Args: Record<string, never>;
         Returns: Json;

@@ -697,3 +697,76 @@ export interface UpdateQuotationItemInput {
   service_package_id?: string | null;
 }
 
+// =============================================================================
+// Finance: invoices, payments and gateway settlement
+// =============================================================================
+
+export type InvoiceStatus = 'DRAFT' | 'ISSUED' | 'VOID';
+export type InvoicePaymentStatus = 'DRAFT' | 'ISSUED' | 'PARTIALLY_PAID' | 'PAID' | 'OVERDUE' | 'VOID';
+export type PaymentMethod = 'BANK_TRANSFER' | 'CASH' | 'OTHER' | 'GATEWAY';
+
+export type InvoiceRead = {
+  id: string;
+  workspace_id: string;
+  client_id: string;
+  quotation_version_id: string | null;
+  invoice_number: string | null;
+  status: InvoiceStatus;
+  due_date: string | null;
+  notes: string | null;
+  total: number;
+  public_token: string;
+  issued_at: string | null;
+  voided_at: string | null;
+  void_reason: string | null;
+  created_at: string;
+  updated_at: string;
+  created_by: string | null;
+};
+
+/** Invoice with its derived payment state (view invoice_overview). */
+export type InvoiceOverview = InvoiceRead & {
+  client_name: string;
+  client_phone: string | null;
+  paid: number;
+  balance: number;
+  payment_status: InvoicePaymentStatus;
+};
+
+export type InvoiceItemRead = {
+  id: string;
+  invoice_id: string;
+  description: string;
+  quantity: number;
+  unit: string;
+  unit_price: number;
+  total: number;
+  sort_order: number;
+};
+
+export type PaymentRead = {
+  id: string;
+  workspace_id: string;
+  client_id: string;
+  amount: number;
+  method: PaymentMethod;
+  paid_at: string;
+  reference: string | null;
+  is_test: boolean;
+  status: 'VALID' | 'REVERSED';
+  reversed_at: string | null;
+  reversal_reason: string | null;
+  gateway_order_id: string | null;
+  request_id: string | null;
+  created_at: string;
+  created_by: string | null;
+};
+
+export type PaymentAllocationRead = { id: string; payment_id: string; invoice_id: string; amount: number; created_at: string };
+
+export interface InvoiceItemInput {
+  description: string;
+  quantity: number;
+  unit: string;
+  unit_price: number;
+}

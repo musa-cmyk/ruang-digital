@@ -16,7 +16,8 @@ function getRouteTitle(pathname: string): string {
 
   const prefixMatch = NAVIGATION_DOMAINS.flatMap((g) => g.items)
     .filter((item) => item.href !== '/')
-    .find((item) => pathname.startsWith(item.href + '/'));
+    .filter((item) => pathname.startsWith(item.href + '/'))
+    .sort((a, b) => b.href.length - a.href.length)[0];
   if (prefixMatch) return prefixMatch.title;
 
   return 'Owner Control';

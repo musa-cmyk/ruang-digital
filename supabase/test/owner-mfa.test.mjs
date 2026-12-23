@@ -88,7 +88,7 @@ test('AAL2 active OWNER can create draft and items using existing FT1 SQL', asyn
 
 test('direct Data API table privileges deny AAL1 reads and writes for every business table', async () => {
   const tables = (await pg.query("select tablename from pg_policies where policyname='owner_aal2_required' order by tablename")).rows.map(row => row.tablename);
-  assert.equal(tables.length, 18);
+  assert.equal(tables.length, 23);
   for (const aal of ['aal1', null]) {
     await session(aal, async () => {
       for (const table of tables) assert.equal((await pg.query(`select * from public.${table}`)).rows.length, 0, `${table} must deny ${aal ?? 'missing aal'}`);

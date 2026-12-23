@@ -1,0 +1,147 @@
+'use client';
+
+import { useRef, useState, useTransition, type FormEvent } from 'react';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import { ArrowLeft, Ban, Copy, MessageCircle, Printer, Send, Undo2 } from 'lucide-react';
+import { Button } from '@ruang-digital/ui/components/button';
+import type { BankAccountRead, BusinessProfileRead, CrmResult } from '@ruang-digital/types';
+import type { InvoiceDetail } from '@/lib/finance/service';
+import { issueInvoiceAction, recordPaymentAction, reversePaymentAction, voidInvoiceAction } from '@/lib/finance/actions';
+import { PAYMENT_METHOD, jakartaDate, longDate, paymentLink, rupiah, shortDate } from '@/lib/finance/format';
+import { ConfirmModal } from '@/components/crm/ConfirmModal';
+import { InvoiceForm } from './InvoiceForm';
+import { InvoicePrintDocument } from './InvoicePrintDocument';
+import { InvoiceStatusBadge } from './InvoiceStatusBadge';
+import { ReasonDialog } from './ReasonDialog';
+
+const field = 'mt-1 block w-full min-w-0 rounded-md border border-border bg-background px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring/50';
+type Dialog = { kind: 'issue' } | { kind: 'void' } | { kind: 'reverse'; paymentId: string; amount: number } | null;
+
+export function InvoiceDetailClient({ invoice, items, payments, business, bank }: InvoiceDetail & { business: BusinessProfileRead | null; bank: BankAccountRead | null }) {
+  const router = useRouter();
+  const [pending, start] = useTransition();
+  const [dialog, setDialog] = useState<Dialog>(null);
+  const [dirty, setDirty] = useState(false);
+  const [message, setMessage] = useState<{ error: boolean; text: string } | null>(null);
+  const requestId = useRef('');
+  const balance = Number(invoice.balance);
+  const link = paymentLink(invoice.public_token);
+  const phone = invoice.client_phone?.replace(/\D/g, '').replace(/^0/, '62') ?? '';
+  const chat = `https://wa.me/${phone}?text=${encodeURIComponent(`Halo ${invoice.client_name}, berikut invoice ${invoice.invoice_number} sebesar ${rupiah(balance)}${invoice.due_date ? `, jatuh tempo ${longDate(invoice.due_date)}` : ''}. Rincian dan cara bayarnya ada di sini: ${link}`)}`;
+
+  function run<T>(work: () => Promise<CrmResult<T>>, success: string, after?: () => void) {
+    setMessage(null);
+    start(async () => {
+      try {
+        const result = await work();
+        setDialog(null);
+        setMessage({ error: !result.success, text: result.success ? success : result.error.message });
+        if (result.success) { after?.(); router.refresh(); }
+      } catch { setDialog(null); setMessage({ error: true, text: 'Koneksi terputus. Muat ulang halaman dan periksa hasilnya sebelum mencoba lagi.' }); }
+    });
+  }
+
+  function print() {
+    if (dirty) { setMessage({ error: true, text: 'Simpan draft dulu supaya perubahan ikut tercetak.' }); return; }
+    const title = document.title;
+    document.title = `Invoice ${invoice.invoice_number ?? 'Draft'}`;
+    window.addEventListener('afterprint', () => { document.title = title; }, { once: true });
+    window.print();
+  }
+
+  function record(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const data = new FormData(form);
+    // The same id is sent again after a lost connection, so one payment is never recorded twice.
+    requestId.current ||= crypto.randomUUID();
+    run(() => recordPaymentAction({ requestId: requestId.current, invoiceId: invoice.id, amount: Number(data.get('amount')), method: String(data.get('method')), paidOn: String(data.get('paidOn')), reference: String(data.get('reference') || '') || null }),
+      'Pembayaran tercatat.', () => { requestId.current = ''; form.reset(); });
+  }
+
+  return (
+    <>
+      <InvoicePrintDocument invoice={invoice} items={items} business={business} bank={bank} />
+      <div className="space-y-6 print:hidden">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <Link href="/finance/invoices" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground"><ArrowLeft className="size-4" aria-hidden="true" />Kembali ke invoice</Link>
+          <div className="flex flex-wrap gap-2">
+            {invoice.status !== 'VOID' && Number(invoice.paid) === 0 && <Button variant="outline" disabled={pending} onClick={() => setDialog({ kind: 'void' })}><Ban aria-hidden="true" />Batalkan</Button>}
+            <Button variant="outline" onClick={print}><Printer aria-hidden="true" />Cetak / Simpan PDF</Button>
+            {invoice.status === 'DRAFT' && <Button disabled={pending} onClick={() => (dirty ? setMessage({ error: true, text: 'Simpan draft dulu sebelum menerbitkan.' }) : setDialog({ kind: 'issue' }))}><Send aria-hidden="true" />Terbitkan</Button>}
+          </div>
+        </div>
+        <div className="flex flex-wrap items-start justify-between gap-4 rounded-lg border border-border bg-surface p-5 sm:p-6">
+          <div className="space-y-2">
+            <div className="flex flex-wrap items-center gap-3"><h1 className="text-2xl font-semibold text-foreground">{invoice.invoice_number ?? 'Draft invoice'}</h1><InvoiceStatusBadge status={invoice.payment_status} /></div>
+            <p className="text-sm text-foreground">Untuk <Link href={`/crm/clients/${invoice.client_id}`} className="font-semibold hover:underline">{invoice.client_name}</Link></p>
+            {invoice.due_date && <p className="text-sm text-muted-foreground">Jatuh tempo {longDate(invoice.due_date)}</p>}
+            {invoice.void_reason && <p className="text-sm text-muted-foreground">Alasan dibatalkan: {invoice.void_reason}</p>}
+          </div>
+          <dl className="grid grid-cols-[auto_auto] gap-x-6 gap-y-1 text-sm tabular-nums">
+            <dt className="text-muted-foreground">Total</dt><dd className="text-right font-semibold text-foreground">{rupiah(invoice.total)}</dd>
+            <dt className="text-muted-foreground">Sudah dibayar</dt><dd className="text-right text-foreground">{rupiah(invoice.paid)}</dd>
+            <dt className="self-end text-muted-foreground">Sisa</dt><dd className="text-right text-xl font-bold text-foreground">{rupiah(invoice.status === 'VOID' ? 0 : balance)}</dd>
+          </dl>
+        </div>
+        {message && <p role={message.error ? 'alert' : 'status'} className={`rounded-md border p-3 text-sm ${message.error ? 'border-danger/40 text-danger' : 'border-success/40 text-success'}`}>{message.text}</p>}
+
+        {invoice.status === 'DRAFT' ? <InvoiceForm key={invoice.updated_at} invoice={invoice} items={items} onDirty={setDirty} /> : (
+          <section className="overflow-x-auto rounded-lg border border-border bg-surface p-5 sm:p-6">
+            <table className="w-full text-sm tabular-nums">
+              <thead><tr className="border-b border-border text-left text-xs text-muted-foreground"><th className="py-2 pr-3">Pekerjaan</th><th className="py-2 pr-3 text-right">Jumlah</th><th className="py-2 pr-3 text-right">Harga</th><th className="py-2 text-right">Total</th></tr></thead>
+              <tbody>{items.map((item) => <tr key={item.id} className="border-b border-border/70"><td className="min-w-44 py-3 pr-3 text-foreground">{item.description}</td><td className="whitespace-nowrap py-3 pr-3 text-right">{Number(item.quantity).toLocaleString('id-ID')} {item.unit}</td><td className="whitespace-nowrap py-3 pr-3 text-right">{rupiah(item.unit_price)}</td><td className="whitespace-nowrap py-3 text-right font-medium text-foreground">{rupiah(item.total)}</td></tr>)}</tbody>
+            </table>
+            {invoice.notes && <p className="mt-4 whitespace-pre-wrap text-sm text-muted-foreground">{invoice.notes}</p>}
+          </section>
+        )}
+
+        {invoice.status === 'ISSUED' && (
+          <div className="grid gap-6 lg:grid-cols-2">
+            <section className="min-w-0 space-y-4 rounded-lg border border-border bg-surface p-5 sm:p-6">
+              <h2 className="font-semibold text-foreground">Kirim ke klien</h2>
+              <p className="text-sm text-muted-foreground">Klien membuka tautan ini untuk melihat tagihan dan membayar. Siapa pun yang punya tautannya bisa melihat invoice ini.</p>
+              <p className="break-all rounded-md bg-muted p-3 text-xs text-foreground">{link}</p>
+              <div className="flex flex-wrap gap-2">
+                <Button variant="outline" onClick={() => navigator.clipboard.writeText(link).then(() => setMessage({ error: false, text: 'Tautan disalin.' }), () => setMessage({ error: true, text: 'Tautan tidak bisa disalin otomatis. Salin manual dari kotak di atas.' }))}><Copy aria-hidden="true" />Salin tautan</Button>
+                {phone && balance > 0 && <Button variant="outline" asChild><a href={chat} target="_blank" rel="noopener noreferrer"><MessageCircle aria-hidden="true" />Kirim lewat WhatsApp</a></Button>}
+              </div>
+            </section>
+            {balance > 0 && (
+              <form onSubmit={record} className="min-w-0 space-y-4 rounded-lg border border-border bg-surface p-5 sm:p-6">
+                <h2 className="font-semibold text-foreground">Catat pembayaran di luar tautan</h2>
+                <p className="text-sm text-muted-foreground">Untuk transfer langsung atau tunai. Pembayaran lewat Midtrans tercatat sendiri.</p>
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <label className="text-sm text-muted-foreground">Jumlah (Rp)<input key={balance} name="amount" type="number" required min="1" max={balance} step="1" defaultValue={balance} className={field} /></label>
+                  <label className="text-sm text-muted-foreground">Tanggal diterima<input name="paidOn" type="date" required max={jakartaDate()} defaultValue={jakartaDate()} className={field} /></label>
+                  <label className="text-sm text-muted-foreground">Cara bayar<select name="method" className={field}><option value="BANK_TRANSFER">Transfer bank</option><option value="CASH">Tunai</option><option value="OTHER">Lainnya</option></select></label>
+                  <label className="text-sm text-muted-foreground">Keterangan (boleh kosong)<input name="reference" maxLength={200} className={field} /></label>
+                </div>
+                <Button type="submit" disabled={pending}>{pending ? 'Memproses...' : 'Catat pembayaran'}</Button>
+              </form>
+            )}
+          </div>
+        )}
+
+        {payments.length > 0 && (
+          <section className="rounded-lg border border-border bg-surface p-5 sm:p-6">
+            <h2 className="mb-2 font-semibold text-foreground">Riwayat pembayaran</h2>
+            <ul>{payments.map((payment) => (
+              <li key={payment.id} className="flex flex-wrap items-center justify-between gap-3 border-b border-border/70 py-3 text-sm last:border-0">
+                <div><p className={`font-semibold tabular-nums ${payment.status === 'REVERSED' ? 'text-muted-foreground line-through' : 'text-foreground'}`}>{rupiah(payment.allocated)}</p>
+                  <p className="text-muted-foreground">{shortDate(payment.paid_at)}, {PAYMENT_METHOD[payment.method]}{payment.reference ? ` (${payment.reference})` : ''}</p>
+                  {payment.is_test && <p className="font-medium text-warning">Uji coba, bukan uang sungguhan</p>}
+                  {payment.reversal_reason && <p className="text-muted-foreground">Dibatalkan: {payment.reversal_reason}</p>}</div>
+                {payment.status === 'VALID' && <Button variant="outline" size="sm" disabled={pending} onClick={() => setDialog({ kind: 'reverse', paymentId: payment.id, amount: payment.allocated })}><Undo2 aria-hidden="true" />Batalkan catatan</Button>}
+              </li>
+            ))}</ul>
+          </section>
+        )}
+      </div>
+      <ConfirmModal isOpen={dialog?.kind === 'issue'} title="Terbitkan invoice ini?" description="Invoice mendapat nomor resmi dan isinya tidak bisa diubah lagi. Setelah itu tautan bayarnya aktif." confirmLabel="Terbitkan" isLoading={pending} onCancel={() => setDialog(null)} onConfirm={() => run(() => issueInvoiceAction(invoice.id), 'Invoice terbit. Tautan bayarnya siap dikirim.')} />
+      {dialog?.kind === 'void' && <ReasonDialog title="Batalkan invoice ini?" description="Invoice tetap ada di riwayat dengan status dibatalkan. Tindakan ini tidak bisa diurungkan." confirmLabel="Batalkan invoice" pending={pending} onCancel={() => setDialog(null)} onConfirm={(reason) => run(() => voidInvoiceAction(invoice.id, reason), 'Invoice dibatalkan.')} />}
+      {dialog?.kind === 'reverse' && <ReasonDialog title={`Batalkan catatan ${rupiah(dialog.amount)}?`} description="Pakai ini hanya kalau pencatatannya salah. Sisa tagihan akan bertambah lagi. Uang di bank atau Midtrans tidak ikut dikembalikan." confirmLabel="Batalkan catatan" pending={pending} onCancel={() => setDialog(null)} onConfirm={(reason) => run(() => reversePaymentAction(dialog.paymentId, reason), 'Catatan pembayaran dibatalkan.')} />}
+    </>
+  );
+}

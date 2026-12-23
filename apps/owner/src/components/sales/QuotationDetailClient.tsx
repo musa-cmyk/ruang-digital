@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import { ArrowLeft, CopyPlus, Pencil, Printer, Send, Trash2 } from 'lucide-react';
 import { Button } from '@ruang-digital/ui/components/button';
 import type { BusinessProfileRead, QuotationRead, QuotationVersionRead, QuotationItemRead } from '@ruang-digital/types';
+import { BillQuotation } from '@/components/finance/BillQuotation';
 import { QuotationPrintDocument } from './QuotationPrintDocument';
 import { installUnsavedNavigationGuard } from '@/lib/sales/unsaved-navigation';
 import {
@@ -318,6 +319,9 @@ export function QuotationDetailClient({ quotation, selected, versions, items, re
               </dl>
               <p className="mt-3 text-xs text-muted-foreground print:hidden">Dihitung otomatis dari item yang tersimpan.</p>
             </div>
+            {['ISSUED', 'SENT', 'NEGOTIATION', 'ACCEPTED'].includes(selected.status) && (quotation.client_id
+              ? <BillQuotation key={selected.id} versionId={selected.id} total={Number(selected.total)} />
+              : <p className="rounded-lg border border-border p-4 text-sm text-muted-foreground">Penawaran ini masih untuk lead. Untuk menagih, buat penawaran atas nama klien.</p>)}
             <div className="rounded-lg border border-border p-4 print:hidden">
               <h2 className="mb-3 font-semibold text-foreground">Riwayat versi</h2>
               <ol className="space-y-2">{versions.map((version) =>

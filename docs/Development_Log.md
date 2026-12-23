@@ -3288,3 +3288,12 @@ If implementation reveals a genuine need to change approved behavior, use the ch
 - **OWNER report:** every test required email, password and MFA code again. Cause: each preview deployment has a new hostname, so its login cookies did not carry over.
 - **Changes:** a fixed preview hostname for all future Owner deployments, and a login checkbox that keeps the session on this device (on by default) or ends it with the browser. AAL2 requirements, RLS and sign-out are unchanged.
 - **Evidence:** 16 app security tests; browser test against a mock server covers remembered, not remembered and signed out.
+
+## Invoices, payments and Midtrans gateway (23 Desember 2026)
+
+- **Change control:** `MASTER_PRD.md` lists a payment gateway outside the baseline. The OWNER chose automatic payments on this date ("buat otomatis saja"). The controlled documents still need a matching update.
+- **Database (`20261223100000_invoices_payments_gateway.sql`, additive, NOT yet applied remotely):** invoices, items, payments, allocations, gateway transactions and `invoice_overview`. OWNER/AAL2 read access only; every write goes through checked functions. Issued invoices are immutable; corrections use void or reversal with a reason.
+- **Owner:** Invoices and Payments menus, invoice from an issued quotation (percentage or remainder, never above the quotation total), manual payments, pay link, WhatsApp text and printed invoice.
+- **Website:** `/bayar/[token]`, `POST /api/bayar` (amount always from the database) and `POST /api/midtrans` (signature checked, state read back from Midtrans, idempotent). Without `MIDTRANS_SERVER_KEY` the page shows bank transfer details. Sandbox is the default and its payments are marked as tests.
+- **Evidence:** 158 business, 16 app security, 10 MFA database, 13 finance database and 3 gateway tests pass. A browser run covered quotation, invoice, payment, notification, duplicate and forged notification, manual payment and gateway outage against the real migrations in PGlite and a mock Midtrans.
+- **Not verified:** the real Midtrans sandbox, and partial refunds, which are only logged for the OWNER.

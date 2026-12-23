@@ -67,8 +67,8 @@ export const NAVIGATION_DOMAINS: NavGroup[] = [
     items: [
       { title: 'Overview', href: '/finance', icon: Landmark, upcoming: true },
       { title: 'Revenue', href: '/finance/revenue', icon: TrendingUp, upcoming: true },
-      { title: 'Invoices', href: '/finance/invoices', icon: ReceiptText, upcoming: true },
-      { title: 'Payments', href: '/finance/payments', icon: CreditCard, upcoming: true },
+      { title: 'Invoices', href: '/finance/invoices', icon: ReceiptText },
+      { title: 'Payments', href: '/finance/payments', icon: CreditCard },
       { title: 'Expenses', href: '/finance/expenses', icon: Wallet, upcoming: true },
       { title: 'Credit Notes', href: '/finance/credit-notes', icon: Undo2, upcoming: true },
       { title: 'Cash Flow', href: '/finance/cash-flow', icon: ArrowLeftRight, upcoming: true },
