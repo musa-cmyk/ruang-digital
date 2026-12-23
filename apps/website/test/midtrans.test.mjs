@@ -1,7 +1,7 @@
 import { strict as assert } from 'node:assert';
 import { createHash } from 'node:crypto';
 import { test } from 'node:test';
-import { gatewayConfig, gatewayOutcome, gatewayTime, hasValidSignature } from '../src/lib/midtrans.ts';
+import { gatewayConfig, gatewayOutcome, gatewayTime, hasValidSignature, keyShape } from '../src/lib/midtrans.ts';
 
 const key = 'test-only-key';
 const base = { order_id: 'INV-0001-abc', status_code: '200', gross_amount: '750000.00' };
@@ -49,4 +49,10 @@ test('times and environment', () => {
   assert.equal(gatewayConfig().environment, 'SANDBOX');
   process.env.MIDTRANS_ENVIRONMENT = 'production';
   assert.equal(gatewayConfig().environment, 'PRODUCTION');
+});
+
+test('key descriptions never contain the key', () => {
+  for (const key of ['SB-Mid-server-abcDEF123', 'Mid-server-abcDEF123', 'xyz abcDEF123', '"abcDEF123"']) assert.equal(keyShape(key).includes('abcDEF123'), false);
+  assert.match(keyShape('SB-Mid-server-abc'), /^old sandbox server key/);
+  assert.match(keyShape('SB-Mid-client-abc'), /^client key/);
 });

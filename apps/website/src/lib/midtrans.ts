@@ -68,6 +68,27 @@ export function gatewayTime(status: Pick<MidtransStatus, 'settlement_time' | 'tr
   return value && /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/.test(value) ? `${value.replace(' ', 'T')}+07:00` : null;
 }
 
+/** Tells the owner which key is wrong without ever logging a key. */
+export function keyShape(key: string): string {
+  const kind = /^SB-Mid-server-/.test(key) ? 'old sandbox server key' : /^Mid-server-/.test(key) ? 'server key without SB prefix'
+    : /client/i.test(key.slice(0, 16)) ? 'client key' : 'unknown format';
+  return `${kind}, ${key.length} characters${/[^\x21-\x7e]/.test(key) ? ', contains spaces or hidden characters' : ''}${/^["']|["']$/.test(key) ? ', has quotes' : ''}`;
+}
+
+/** Asks both environments for an order that does not exist: 401 means the key is unknown there. */
+async function describeKey(config: GatewayConfig): Promise<string> {
+  const probe = async (host: string, key: string) => {
+    try {
+      const response = await fetch(`https://${host}/v2/RD-KEY-CHECK/status`, { cache: 'no-store', signal: AbortSignal.timeout(4000), headers: headers({ ...config, serverKey: key }) });
+      const body = (await response.json().catch(() => null)) as { status_code?: string } | null;
+      return body?.status_code ?? String(response.status);
+    } catch { return 'no answer'; }
+  };
+  const results = await Promise.all([probe('api.sandbox.midtrans.com', config.serverKey), probe('api.midtrans.com', config.serverKey)]);
+  const swapped = config.signatureKeys[0] === config.serverKey;
+  return `server key: ${keyShape(config.serverKey)}; sandbox ${results[0]}, production ${results[1]}; signature key: ${swapped ? 'same or missing' : keyShape(config.signatureKeys[0]!)}`;
+}
+
 export interface PaymentPageInput { orderId: string; amount: number; description: string; clientName: string; clientEmail: string | null; clientPhone: string | null; finishUrl: string; notificationUrl: string }
 
 export async function createPaymentPage(config: GatewayConfig, input: PaymentPageInput): Promise<string> {
@@ -85,7 +106,10 @@ export async function createPaymentPage(config: GatewayConfig, input: PaymentPag
       expiry: { duration: 24, unit: 'hours' },
     }),
   });
-  if (!response.ok) throw new Error(`midtrans_create_${response.status}`);
+  if (!response.ok) {
+    console.error('gateway_rejected', response.status, (await response.text()).slice(0, 300), await describeKey(config));
+    throw new Error(`midtrans_create_${response.status}`);
+  }
   const { redirect_url: url } = (await response.json()) as { redirect_url?: string };
   if (!url || new URL(url).protocol !== 'https:' || !new URL(url).hostname.endsWith('.midtrans.com')) throw new Error('midtrans_create_invalid');
   return url;
