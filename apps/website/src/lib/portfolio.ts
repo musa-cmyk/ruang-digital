@@ -1,0 +1,21 @@
+import { unstable_cache } from 'next/cache';
+import type { WebsiteServiceId } from '@ruang-digital/business';
+import { callDatabase } from './database';
+
+export interface Work { id: string; title: string; category: WebsiteServiceId; summary: string; live_url: string | null; image: string }
+type Row = Omit<Work, 'image'> & { image_path: string };
+
+const load = unstable_cache(async (): Promise<Work[]> => {
+  const base = process.env.SUPABASE_URL?.replace(/\/$/, '');
+  const rows = await callDatabase<Row[]>('get_public_portfolio', {});
+  return rows.map(({ image_path, ...work }) => ({ ...work, image: `${base}/storage/v1/object/public/portfolio/${image_path}` }));
+}, ['portfolio'], { revalidate: 300 });
+
+/** Works published from the control app. A failed refresh throws, so visitors keep the last good page. */
+export async function getWorks(): Promise<Work[]> {
+  try { return await load(); } catch (error) {
+    if (process.env.NEXT_PHASE !== 'phase-production-build') throw error;
+    console.error('portfolio_unavailable_at_build', error instanceof Error ? error.message : 'unknown');
+    return [];
+  }
+}

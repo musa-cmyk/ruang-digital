@@ -3,7 +3,7 @@
 import { useState, useTransition, type FormEvent } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { ArrowLeft, Pencil, Plus, Trash2 } from 'lucide-react';
+import { ArrowLeft, Images, Pencil, Plus, Trash2 } from 'lucide-react';
 import { Button } from '@ruang-digital/ui/components/button';
 import type { CrmResult, MilestoneRead, ProjectStatus, TaskPriority } from '@ruang-digital/types';
 import type { ProjectDetail } from '@/lib/projects/service';
@@ -71,7 +71,10 @@ export function ProjectDetailClient({ project, stages, tasks, today, quotation }
               <p className={`text-sm ${project.is_overdue ? 'font-medium text-danger' : 'text-muted-foreground'}`}>{project.deadline ? `${project.is_overdue ? 'Lewat tenggat' : 'Tenggat'} ${longDate(project.deadline)}` : 'Belum ada tenggat'}</p>
               {project.description && <p className="max-w-prose whitespace-pre-wrap pt-2 text-sm text-muted-foreground">{project.description}</p>}
             </div>
-            {!locked && <Button variant="outline" disabled={pending} onClick={() => setEditing(true)}><Pencil aria-hidden="true" />Ubah</Button>}
+            <div className="flex flex-wrap gap-2">
+              {['DEPLOYED', 'HANDOVER', 'COMPLETED'].includes(project.status) && <Button asChild variant="outline"><Link href={`/projects/portfolio?proyek=${project.id}`}><Images aria-hidden="true" />Jadikan karya</Link></Button>}
+              {!locked && <Button variant="outline" disabled={pending} onClick={() => setEditing(true)}><Pencil aria-hidden="true" />Ubah</Button>}
+            </div>
           </div>
         )}
         <div className="mt-5 max-w-xl"><ProgressBar value={project.progress} label="Kemajuan proyek" /></div>

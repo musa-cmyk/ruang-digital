@@ -3322,3 +3322,11 @@ If implementation reveals a genuine need to change approved behavior, use the ch
 - **Dashboard:** live date and time (WIB) and a line chart of received and billed money for six months, without test payments or void invoices, with keyboard and table access. Notifications now shows the real attention list.
 - **Core:** the client page shows its projects, invoices and quotations; statuses are in Indonesian; money fields show thousand separators; confirmations use the app's own dialog; client WhatsApp links convert 08 to 628.
 - **Evidence:** 158 business (three text assertions follow the new wording), 16 app security and 5 dashboard tests; browser run over all preview pages, menu preferences, money entry, issuing and payment, on desktop and phone. No database changes.
+
+## Portfolio (23 Desember 2026)
+
+- **OWNER idea:** Ruang Digital is its own portfolio, with a section that shows work running by itself and fed from the control app.
+- **Website:** home and `/portfolio` play a five-step tour of the real control app (screens captured with invented data). Published works follow; tall screenshots scroll by themselves. Playback runs only while visible, can be paused, and is off for visitors who prefer reduced motion. `/portfolio` no longer redirects.
+- **Owner:** menu Portfolio, also reachable from finished projects. Pictures are resized to WebP in the browser, which removes hidden photo data.
+- **Database (`20261223140000_portfolio.sql`, additive, NOT yet applied remotely):** `portfolio_items`, public Storage bucket `portfolio` (writes need OWNER with MFA), and `get_public_portfolio` for the website server. Publishing requires a picture and the recorded permission of the work's owner, and is audited.
+- **Evidence:** 5 portfolio, 10 MFA, 13 finance, 9 project and 5 intake database tests; browser run from upload to the public page with a mock Storage server. Real Storage is not tested yet.

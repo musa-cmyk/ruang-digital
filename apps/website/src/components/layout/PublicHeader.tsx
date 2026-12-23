@@ -6,6 +6,7 @@ import { useEffect, useState } from 'react';
 import { Logo } from '@ruang-digital/ui/components/logo';
 
 const LINKS = [
+  { href: '/portfolio', label: 'Karya' },
   { href: '/services', label: 'Layanan' },
   { href: '/#cara-kerja', label: 'Cara kerja' },
   { href: '/contact', label: 'Kontak' },

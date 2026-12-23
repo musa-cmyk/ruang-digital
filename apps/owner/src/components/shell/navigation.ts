@@ -10,6 +10,7 @@ import {
   FolderKanban,
   Handshake,
   History,
+  Images,
   Inbox,
   Landmark,
   Layers,
@@ -59,6 +60,7 @@ export const NAVIGATION_DOMAINS: NavGroup[] = [
     items: [
       { title: 'All Projects', href: '/projects', icon: FolderKanban },
       { title: 'Tasks', href: '/projects/tasks', icon: ListChecks },
+      { title: 'Portfolio', href: '/projects/portfolio', icon: Images },
       { title: 'Requests', href: '/projects/requests', icon: MessageSquareText, upcoming: true },
     ],
   },

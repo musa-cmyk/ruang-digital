@@ -11,6 +11,7 @@ export function PublicFooter() {
           <p>{SITE.tagline}</p>
         </div>
         <ul>
+          <li><Link href="/portfolio">Karya</Link></li>
           <li><Link href="/services">Layanan</Link></li>
           <li><Link href="/request">Kirim kebutuhan</Link></li>
           <li><Link href="/contact">Kontak</Link></li>

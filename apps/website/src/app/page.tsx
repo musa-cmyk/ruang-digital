@@ -1,9 +1,13 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Showroom } from '@/components/home/Showroom';
+import { AppTour } from '@/components/work/AppTour';
+import { WorkCard } from '@/components/work/WorkCard';
+import { getWorks } from '@/lib/portfolio';
 import { SERVICES } from '@/lib/services';
 import { whatsappLink } from '@/lib/site';
 
+export const revalidate = 300;
 export const metadata: Metadata = { alternates: { canonical: '/' } };
 
 const STEPS = [
@@ -21,7 +25,8 @@ const QUESTIONS = [
   { q: 'Apa yang perlu disiapkan?', a: 'Cukup cerita singkat soal usaha atau lembagamu dan masalah yang mau dibereskan. Foto, logo, dan data barang bisa menyusul.' },
 ];
 
-export default function HomePage() {
+export default async function HomePage() {
+  const works = (await getWorks()).slice(0, 2);
   return (
     <>
       <section className="wrap hero">
@@ -42,6 +47,17 @@ export default function HomePage() {
             <li key={service.id}><Link href={`/services#${service.id}`}><h3>{service.title}</h3><p>{service.summary}</p></Link></li>
           ))}
         </ul>
+      </section>
+      <section className="tour-band" aria-labelledby="karya">
+        <div className="wrap section">
+          <div className="tour-head">
+            <h2 id="karya">Kami pakai buatan sendiri</h2>
+            <p className="lead">Ini Ruang Digital, aplikasi yang mengurus pekerjaan kami. Lihat satu pesanan berjalan dari pesan masuk sampai dibayar.</p>
+          </div>
+          <AppTour />
+          {works.length > 0 && <ul className="works">{works.map((work) => <li key={work.id}><WorkCard work={work} /></li>)}</ul>}
+          <Link href="/portfolio" className="button button-line tour-more">Lihat semua karya</Link>
+        </div>
       </section>
       <section className="steps-band" id="cara-kerja" aria-labelledby="judul-cara">
         <div className="wrap section">

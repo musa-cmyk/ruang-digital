@@ -811,3 +811,21 @@ export type TaskRead = {
   completed_at: string | null;
   created_at: string;
 };
+
+/** Work shown on the public website once published. */
+export type PortfolioCategory = 'website' | 'kasir' | 'sekolah' | 'template';
+export type PortfolioItemRead = {
+  id: string;
+  workspace_id: string;
+  project_id: string | null;
+  title: string;
+  category: PortfolioCategory;
+  summary: string;
+  live_url: string | null;
+  image_path: string | null;
+  client_allowed: boolean;
+  is_published: boolean;
+  published_at: string | null;
+  created_at: string;
+  updated_at: string;
+};
