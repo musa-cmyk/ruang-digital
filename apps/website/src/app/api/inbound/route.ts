@@ -1,0 +1,32 @@
+import { NextResponse, type NextRequest } from 'next/server';
+import { validateWebsiteInquiry } from '@ruang-digital/business';
+import { saveInquiry } from '@/lib/inbound';
+
+export const runtime = 'nodejs';
+export const maxDuration = 15;
+const MAX_BYTES = 16_000;
+const reply = (status: number, body: object) => NextResponse.json(body, { status, headers: { 'Cache-Control': 'no-store' } });
+
+export async function POST(request: NextRequest) {
+  const origin = request.headers.get('origin');
+  let sameSite = false;
+  try { sameSite = !!origin && new URL(origin).host === request.headers.get('host'); } catch { /* malformed origin */ }
+  if (!sameSite) return reply(403, { message: 'Kirim form langsung dari situs Ruang Digital.' });
+  if (!request.headers.get('content-type')?.startsWith('application/json')) return reply(415, { message: 'Format kiriman tidak didukung.' });
+  if (Number(request.headers.get('content-length') ?? 0) > MAX_BYTES) return reply(413, { message: 'Kiriman terlalu besar.' });
+  let input: unknown;
+  try {
+    const raw = await request.text();
+    if (Buffer.byteLength(raw) > MAX_BYTES) return reply(413, { message: 'Kiriman terlalu besar.' });
+    input = JSON.parse(raw);
+  } catch { return reply(400, { message: 'Isi form tidak terbaca.' }); }
+  // Honeypot: people never see this field, so a filled one is discarded silently.
+  if (input && typeof input === 'object' && (input as Record<string, unknown>).situs) return reply(200, { status: 'accepted' });
+  const checked = validateWebsiteInquiry(input);
+  if (!checked.valid) return reply(422, { message: 'Ada isian yang perlu diperbaiki.', errors: checked.errors });
+  const ip = request.headers.get('x-real-ip') ?? request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ?? 'unknown';
+  const outcome = await saveInquiry(checked.value, ip);
+  if (outcome === 'accepted') return reply(200, { status: 'accepted' });
+  if (outcome === 'rate_limited') return reply(429, { message: 'Sudah terlalu banyak kiriman dalam satu jam terakhir.' });
+  return reply(503, { message: 'Form belum bisa terkirim.' });
+}

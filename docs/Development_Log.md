@@ -3258,3 +3258,12 @@ If implementation reveals a genuine need to change approved behavior, use the ch
 - **Source UI:** Quotation list/detail/editor/actions implemented. Full UI deployment not yet performed; this is a patched exported source snapshot, not a live AI Studio workspace.
 - **Tests:** 151 business tests PASS; TypeScript/TSX parsing 0 errors. Full typecheck, Next build, and browser E2E remain NOT VERIFIED because runtime dependencies are incomplete. See `docs/Batch_3_FT2_Execution_Report.md`.
 - **Guardrail:** FT1 migration remains unchanged; do not reapply FT1 or FT2.
+
+## Public Website — first release candidate (23 Desember 2026)
+
+- **Branch:** `feat/website-publik`, based on `fix/ft2-owner-mfa-e2e` (`f2b686c`). OWNER confirmed checkpoint `886f6a4` cannot be located; work continues from GitHub.
+- **Website:** Home with interactive examples, services, contact and inquiry form. No prices (OWNER decision). `/packages` and `/portfolio` redirect to `/services` until approved content exists.
+- **Intake:** `POST /api/inbound` validates, checks origin and honeypot, then calls `submit_website_inbound_request` (service_role only, 5/visitor/hour and 60/hour). If unavailable, the form offers WhatsApp with the text already filled in.
+- **NOT APPLIED remotely:** migration `20261223080000_website_inbound_intake.sql`. Supabase Dev timed out on every query (platform reported it hibernated), so remote state of `20261010060000` is also unverified.
+- **Evidence:** 158 business, 13 app security, 10 MFA database and 5 intake database tests pass locally; typecheck and both builds pass; browser checks ran against a mock intake server.
+- **Unchanged:** FT2 full gate remains BLOCKED; FT3 remains CLOSED.

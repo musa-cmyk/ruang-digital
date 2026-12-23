@@ -11,7 +11,7 @@
   },
   "scripts": {
     "test:ft2-ui": "node --test test/quotation-crm-availability.test.mjs",
-    "test": "node --experimental-strip-types --test test/lead-validation.test.ts test/client-validation.test.ts test/inbound-validation.test.ts test/crm-service-integrity.test.ts test/services-quotations-foundation.test.ts test/quotation-issuance-ft2.test.ts test/quotation-ui-integration-ft2.test.ts",
+    "test": "node --experimental-strip-types --test test/lead-validation.test.ts test/client-validation.test.ts test/inbound-validation.test.ts test/crm-service-integrity.test.ts test/services-quotations-foundation.test.ts test/quotation-issuance-ft2.test.ts test/quotation-ui-integration-ft2.test.ts test/website-inquiry.test.ts",
     "typecheck": "tsc --noEmit"
   }
 }

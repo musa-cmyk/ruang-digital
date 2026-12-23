@@ -1,25 +1,16 @@
 'use client';
 
-import { useEffect } from 'react';
+import { whatsappLink } from '@/lib/site';
 
-export default function PublicError({
-  error,
-  reset,
-}: {
-  error: Error & { digest?: string };
-  reset: () => void;
-}) {
-  useEffect(() => {
-    console.error('Public website error:', error);
-  }, [error]);
-
+export default function ErrorPage({ reset }: { error: Error & { digest?: string }; reset: () => void }) {
   return (
-    <div role="alert">
-      <h2>Terjadi kendala saat memuat halaman</h2>
-      <p>{error.message || 'Mohon coba beberapa saat lagi.'}</p>
-      <button type="button" onClick={() => reset()}>
-        Muat Ulang
-      </button>
-    </div>
+    <section className="wrap page-head">
+      <h1>Halaman gagal dimuat</h1>
+      <p className="lead">Coba muat lagi. Kalau masih gagal, hubungi kami lewat WhatsApp.</p>
+      <div className="actions">
+        <button type="button" className="button button-dark" onClick={reset}>Muat lagi</button>
+        <a className="button button-line" href={whatsappLink()}>Chat WhatsApp</a>
+      </div>
+    </section>
   );
 }

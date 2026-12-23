@@ -1,32 +1,29 @@
+'use client';
+
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { useEffect, useState } from 'react';
+
+const LINKS = [
+  { href: '/services', label: 'Layanan' },
+  { href: '/#cara-kerja', label: 'Cara kerja' },
+  { href: '/contact', label: 'Kontak' },
+];
 
 export function PublicHeader() {
+  const pathname = usePathname();
+  const [open, setOpen] = useState(false);
+  useEffect(() => setOpen(false), [pathname]);
   return (
-    <header data-website-slot="header">
-      <nav aria-label="Navigasi Utama">
-        <div data-website-slot="brand">
-          <Link href="/">
-            <strong>Ruang Digital</strong>
-          </Link>
-        </div>
-        <ul>
-          <li>
-            <Link href="/services">Layanan</Link>
-          </li>
-          <li>
-            <Link href="/packages">Paket Solusi</Link>
-          </li>
-          <li>
-            <Link href="/portfolio">Portfolio</Link>
-          </li>
-          <li>
-            <Link href="/contact">Kontak</Link>
-          </li>
-          <li>
-            <Link href="/request">Kirim Kebutuhan</Link>
-          </li>
-        </ul>
-      </nav>
+    <header className="header">
+      <div className="wrap header-row">
+        <Link href="/" className="wordmark">Ruang Digital</Link>
+        <button type="button" className="menu-button" aria-expanded={open} aria-controls="menu" onClick={() => setOpen(!open)}>{open ? 'Tutup' : 'Menu'}</button>
+        <nav id="menu" className={open ? 'nav is-open' : 'nav'} aria-label="Navigasi utama">
+          {LINKS.map(link => <Link key={link.href} href={link.href} aria-current={pathname === link.href ? 'page' : undefined} onClick={() => setOpen(false)}>{link.label}</Link>)}
+          <Link href="/request" className="button button-dark" onClick={() => setOpen(false)}>Kirim kebutuhan</Link>
+        </nav>
+      </div>
     </header>
   );
 }

@@ -24,7 +24,8 @@
       "@/*": ["./src/*"],
       "@ruang-digital/ui": ["../../packages/ui/src"],
       "@ruang-digital/types": ["../../packages/types/src"],
-      "@ruang-digital/config": ["../../packages/config/src"]
+      "@ruang-digital/config": ["../../packages/config/src"],
+      "@ruang-digital/business": ["../../packages/business/src"]
     }
   },
   "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],

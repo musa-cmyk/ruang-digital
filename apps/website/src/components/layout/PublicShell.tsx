@@ -8,10 +8,11 @@ export interface PublicShellProps {
 
 export function PublicShell({ children }: PublicShellProps) {
   return (
-    <div data-website-shell="root">
+    <>
+      <a className="skip-link" href="#isi">Langsung ke isi</a>
       <PublicHeader />
-      <main data-website-slot="main">{children}</main>
+      <main id="isi">{children}</main>
       <PublicFooter />
-    </div>
+    </>
   );
 }

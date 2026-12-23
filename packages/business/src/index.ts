@@ -61,3 +61,4 @@ export {
 export * from './service-validation';
 export * from './quotation-validation';
 
+export * from './website-inquiry';
