@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
+import { Logo } from './Logo';
 
 const LINKS = [
   { href: '/services', label: 'Layanan' },
@@ -17,7 +18,7 @@ export function PublicHeader() {
   return (
     <header className="header">
       <div className="wrap header-row">
-        <Link href="/" className="wordmark">Ruang Digital</Link>
+        <Link href="/" className="logo-link"><Logo /></Link>
         <button type="button" className="menu-button" aria-expanded={open} aria-controls="menu" onClick={() => setOpen(!open)}>{open ? 'Tutup' : 'Menu'}</button>
         <nav id="menu" className={open ? 'nav is-open' : 'nav'} aria-label="Navigasi utama">
           {LINKS.map(link => <Link key={link.href} href={link.href} aria-current={pathname === link.href ? 'page' : undefined} onClick={() => setOpen(false)}>{link.label}</Link>)}

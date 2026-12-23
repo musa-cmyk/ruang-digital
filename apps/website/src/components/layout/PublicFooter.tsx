@@ -1,12 +1,13 @@
 import Link from 'next/link';
 import { SITE, whatsappLink } from '@/lib/site';
+import { Logo } from './Logo';
 
 export function PublicFooter() {
   return (
     <footer className="footer">
       <div className="wrap footer-row">
         <div>
-          <p className="footer-name">{SITE.name}</p>
+          <div className="footer-logo"><Logo /></div>
           <p>{SITE.tagline}</p>
         </div>
         <ul>

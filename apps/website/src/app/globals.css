@@ -27,8 +27,9 @@ button{cursor:pointer}
 .button:disabled{opacity:.45;cursor:not-allowed;text-decoration:none}
 .actions{display:flex;flex-wrap:wrap;gap:12px}
 .header{position:sticky;top:0;z-index:10;background:var(--white);border-bottom:1px solid var(--mist)}
-.header-row{display:flex;align-items:center;justify-content:space-between;min-height:72px}
-.wordmark{font-weight:800;font-size:1.3rem;letter-spacing:-.04em;text-decoration:none}
+.header-row{display:flex;align-items:center;justify-content:space-between;min-height:80px}
+.logo{display:block;width:auto;height:100%}
+.logo-link{height:52px;color:#061221}
 .nav{display:flex;align-items:center;gap:34px}
 .nav a{text-decoration:none;font-weight:600}
 .nav a:hover,.nav a[aria-current]{text-decoration:underline;text-decoration-thickness:2px}
@@ -118,7 +119,7 @@ details p{padding:0 0 24px;color:var(--slate);max-width:38em}
 .footer{background:var(--navy);color:#C6CEDA}
 .footer :focus-visible{outline-color:var(--lime)}
 .footer-row{display:grid;grid-template-columns:2fr 1fr 1fr;gap:36px;padding-block:56px}
-.footer-name{color:var(--white);font-size:1.6rem;font-weight:800;letter-spacing:-.04em}
+.footer-logo{height:76px;margin-bottom:18px;color:var(--white)}
 .footer li{padding:5px 0}
 .footer a{text-decoration:none}
 .footer a:hover{text-decoration:underline;color:var(--white)}
