@@ -7,11 +7,13 @@ import type { MilestoneRead, TaskPriority, TaskRead, TaskStatus } from '@ruang-d
 import type { TaskChange } from '@/lib/projects/service';
 import { TASK_PRIORITY, TASK_STATUS } from '@/lib/projects/labels';
 import { shortDate } from '@/lib/finance/format';
+import { useConfirm } from '@/components/crm/useConfirm';
 
 const field = 'mt-1 block w-full min-w-0 rounded-md border border-border bg-background px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring/50';
 interface Props { task: TaskRead; today: string; locked?: boolean; pending: boolean; context?: ReactNode; stages?: MilestoneRead[]; onChange: (change: TaskChange) => void; onDelete?: () => void }
 
 export function TaskRow({ task, today, locked, pending, context, stages, onChange, onDelete }: Props) {
+  const { ask, dialog } = useConfirm();
   const [editing, setEditing] = useState(false);
   const [status, setStatus] = useState<TaskStatus>(task.status);
   const closed = task.status === 'DONE' || task.status === 'CANCELLED';
@@ -33,7 +35,8 @@ export function TaskRow({ task, today, locked, pending, context, stages, onChang
       {status === 'BLOCKED' && <label className="text-sm text-muted-foreground sm:col-span-3">Kenapa macet?<input name="reason" required minLength={3} maxLength={500} defaultValue={task.blocker_reason ?? ''} className={field} /></label>}
       {stages && <label className="text-sm text-muted-foreground sm:col-span-3">Tahap<select name="stage" defaultValue={task.milestone_id} className={field}>{stages.map((stage) => <option key={stage.id} value={stage.id}>{stage.name}</option>)}</select></label>}
       <div className="flex flex-wrap gap-2 sm:col-span-3"><Button type="submit" size="sm" disabled={pending}>Simpan</Button><Button type="button" size="sm" variant="outline" onClick={() => setEditing(false)}>Batal</Button>
-        {onDelete && <Button type="button" size="sm" variant="ghost" className="ml-auto text-danger" disabled={pending} onClick={() => { if (window.confirm('Hapus tugas ini? Tidak bisa dikembalikan.')) onDelete(); }}><Trash2 aria-hidden="true" />Hapus</Button>}</div>
+        {onDelete && <Button type="button" size="sm" variant="ghost" className="ml-auto text-danger" disabled={pending} onClick={async () => { if (await ask({ title: 'Hapus tugas ini?', description: `${task.title}. Tugas yang dihapus tidak bisa dikembalikan.`, confirmLabel: 'Hapus', variant: 'danger' })) onDelete(); }}><Trash2 aria-hidden="true" />Hapus</Button>}</div>
+      {dialog}
     </form>
   );
 

@@ -14,6 +14,7 @@ import { InvoiceForm } from './InvoiceForm';
 import { InvoicePrintDocument } from './InvoicePrintDocument';
 import { InvoiceStatusBadge } from './InvoiceStatusBadge';
 import { ReasonDialog } from './ReasonDialog';
+import { MoneyInput } from '@/components/form/MoneyInput';
 
 const field = 'mt-1 block w-full min-w-0 rounded-md border border-border bg-background px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring/50';
 type Dialog = { kind: 'issue' } | { kind: 'void' } | { kind: 'reverse'; paymentId: string; amount: number } | null;
@@ -113,7 +114,7 @@ export function InvoiceDetailClient({ invoice, items, payments, business, bank }
                 <h2 className="font-semibold text-foreground">Catat pembayaran di luar tautan</h2>
                 <p className="text-sm text-muted-foreground">Untuk transfer langsung atau tunai. Pembayaran lewat Midtrans tercatat sendiri.</p>
                 <div className="grid gap-3 sm:grid-cols-2">
-                  <label className="text-sm text-muted-foreground">Jumlah (Rp)<input key={balance} name="amount" type="number" required min="1" max={balance} step="1" defaultValue={balance} className={field} /></label>
+                  <label className="text-sm text-muted-foreground">Jumlah (Rp)<MoneyInput key={balance} name="amount" required defaultValue={balance} className={field} /></label>
                   <label className="text-sm text-muted-foreground">Tanggal diterima<input name="paidOn" type="date" required max={jakartaDate()} defaultValue={jakartaDate()} className={field} /></label>
                   <label className="text-sm text-muted-foreground">Cara bayar<select name="method" className={field}><option value="BANK_TRANSFER">Transfer bank</option><option value="CASH">Tunai</option><option value="OTHER">Lainnya</option></select></label>
                   <label className="text-sm text-muted-foreground">Keterangan (boleh kosong)<input name="reference" maxLength={200} className={field} /></label>

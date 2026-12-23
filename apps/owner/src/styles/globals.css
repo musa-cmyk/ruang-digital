@@ -70,8 +70,9 @@
 }
 
 /* Lime is unreadable as text on light surfaces, so text uses a darker green there. */
-:root { --rd-accent-text: #B7F34A; }
-html[data-theme="light"] { --rd-accent-text: #44700B; }
+/* Chart pairs were checked for color-blind separation on each theme's surface. */
+:root { --rd-accent-text: #B7F34A; --rd-chart-1: #6B9A22; --rd-chart-2: #3987e5; }
+html[data-theme="light"] { --rd-accent-text: #44700B; --rd-chart-1: #44700B; --rd-chart-2: #2a78d6; }
 
 @layer base {
   input, button, textarea, select { font: inherit; color: inherit; }

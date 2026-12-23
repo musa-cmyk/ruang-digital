@@ -12,6 +12,7 @@ import { PROJECT_STATUS, TASK_PRIORITY, isClosed, needsReason } from '@/lib/proj
 import { longDate } from '@/lib/finance/format';
 import { ProgressBar, ProjectStatusBadge } from './ProjectParts';
 import { TaskRow } from './TaskRow';
+import { useConfirm } from '@/components/crm/useConfirm';
 
 const field = 'mt-1 block w-full min-w-0 rounded-md border border-border bg-background px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring/50';
 
@@ -129,13 +130,15 @@ export function ProjectDetailClient({ project, stages, tasks, today, quotation }
 }
 
 function StageForm({ stage, pending, onSave, onCancel, onDelete }: { stage?: MilestoneRead; pending: boolean; onSave: (name: string, weight: number) => void; onCancel: () => void; onDelete?: () => void }) {
+  const { ask, dialog } = useConfirm();
   return (
     <form className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_12rem]" onSubmit={(event) => { event.preventDefault(); const data = new FormData(event.currentTarget); onSave(String(data.get('name')).trim(), Number(data.get('weight'))); }}>
       <label className="text-sm text-muted-foreground">Nama tahap<input autoFocus name="name" required maxLength={100} defaultValue={stage?.name} className={field} /></label>
       <label className="text-sm text-muted-foreground">Besar pekerjaan<input name="weight" type="number" required min="1" max="100" step="1" defaultValue={stage?.weight ?? 1} className={field} /></label>
       <p className="text-sm text-muted-foreground sm:col-span-2">Angka 2 berarti dua kali lebih besar dari tahap yang angkanya 1. Persentasenya dihitung otomatis.</p>
       <div className="flex flex-wrap gap-2 sm:col-span-2"><Button type="submit" size="sm" disabled={pending}>Simpan tahap</Button><Button type="button" size="sm" variant="outline" onClick={onCancel}>Batal</Button>
-        {onDelete && <Button type="button" size="sm" variant="ghost" className="ml-auto text-danger" disabled={pending} onClick={() => { if (window.confirm('Hapus tahap ini?')) onDelete(); }}><Trash2 aria-hidden="true" />Hapus tahap</Button>}</div>
+        {onDelete && <Button type="button" size="sm" variant="ghost" className="ml-auto text-danger" disabled={pending} onClick={async () => { if (await ask({ title: 'Hapus tahap ini?', description: stage?.name ?? '', confirmLabel: 'Hapus', variant: 'danger' })) onDelete(); }}><Trash2 aria-hidden="true" />Hapus tahap</Button>}</div>
+      {dialog}
     </form>
   );
 }

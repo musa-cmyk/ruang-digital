@@ -1,5 +1,8 @@
 import type { ReactNode } from 'react';
-import { Sidebar } from './Sidebar';
+import { cookies } from 'next/headers';
+import { MenuPreferencesProvider } from './MenuPreferences';
+import { SidebarRegion } from './Sidebar';
+import { COMPACT_COOKIE, MENU_COOKIE, parseArchived } from './navigation';
 import { TopBar } from './TopBar';
 import { MobileNavigation } from './MobileNavigation';
 
@@ -7,20 +10,15 @@ export interface AppShellProps {
   children: ReactNode;
 }
 
-export function AppShell({ children }: AppShellProps) {
+export async function AppShell({ children }: AppShellProps) {
+  const saved = await cookies();
   return (
+    <MenuPreferencesProvider archived={parseArchived(saved.get(MENU_COOKIE)?.value)} compact={saved.get(COMPACT_COOKIE)?.value === '1'}>
     <div
       className="flex h-dvh min-h-screen w-full overflow-hidden bg-background text-foreground"
       data-shell-root="true"
     >
-      {/* Sidebar Region (Desktop: 256px / w-64) */}
-      <aside
-        className="hidden h-dvh w-64 shrink-0 flex-col overflow-y-auto border-r border-border bg-surface lg:flex"
-        data-shell-sidebar="true"
-        aria-label="Sidebar Navigation"
-      >
-        <Sidebar />
-      </aside>
+      <SidebarRegion />
 
       {/* Main Region (TopBar + Main Content) */}
       <div
@@ -49,6 +47,7 @@ export function AppShell({ children }: AppShellProps) {
         </main>
       </div>
     </div>
+    </MenuPreferencesProvider>
   );
 }
 

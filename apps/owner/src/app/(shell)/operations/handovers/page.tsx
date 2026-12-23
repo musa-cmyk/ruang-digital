@@ -1,5 +1,5 @@
-import { UpcomingModule } from '@/components/page';
+import { PreviewModule } from '@/components/preview/PreviewModule';
 
 export default function OperationsHandoversPage() {
-  return <UpcomingModule title="Handovers" purpose="Serah terima hasil pekerjaan." />;
+  return <PreviewModule id="handovers" />;
 }

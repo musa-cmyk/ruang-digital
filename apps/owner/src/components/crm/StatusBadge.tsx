@@ -23,11 +23,16 @@ const STATUS_TONES: Record<string, keyof typeof TONES> = {
   ACTIVE: 'success', CONVERTED: 'success', LOST: 'danger', REJECTED: 'danger', NOT_QUALIFIED: 'neutral', ARCHIVED: 'neutral',
 };
 
-function StatusBadge({ status }: { status: string }) {
+export const CRM_STATUS: Record<string, string> = {
+  NEW: 'Baru', CONTACTED: 'Sudah dihubungi', REVIEWED: 'Sudah dibaca', DISCUSSION: 'Diskusi', QUALIFIED: 'Cocok', QUOTATION: 'Penawaran',
+  ACTIVE: 'Aktif', CONVERTED: 'Jadi klien', LOST: 'Tidak jadi', REJECTED: 'Ditolak', NOT_QUALIFIED: 'Tidak cocok', ARCHIVED: 'Diarsipkan',
+};
+
+function StatusBadge({ status, label = CRM_STATUS[status] }: { status: string; label?: string }) {
   return (
     <Badge variant="outline" className={TONES[STATUS_TONES[status] ?? 'neutral']}>
       <span className="mr-1.5 inline-block size-1.5 rounded-full bg-current" aria-hidden="true" />
-      {status.replace('_', ' ')}
+      {label ?? status}
     </Badge>
   );
 }
@@ -41,5 +46,5 @@ export function LeadStatusBadge({ status }: { status: LeadStatus }) {
 }
 
 export function InboundStatusBadge({ status }: { status: InboundRequestStatus }) {
-  return <StatusBadge status={status} />;
+  return <StatusBadge status={status} label={status === 'CONVERTED' ? 'Jadi lead' : undefined} />;
 }

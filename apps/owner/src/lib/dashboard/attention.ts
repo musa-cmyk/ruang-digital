@@ -61,8 +61,20 @@ export function attentionItems({ today, invoices, requests, leads, quotations, p
   return items.sort((a, b) => a.order - b.order).map(({ order: _order, ...item }) => item);
 }
 
-/** Money really received in the month of `today`. Test and reversed payments never count. */
-export function receivedThisMonth(payments: PaymentRead[], today: string): number {
-  const month = (value: string) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jakarta' }).format(new Date(value)).slice(0, 7);
-  return payments.filter((payment) => payment.status === 'VALID' && !payment.is_test && month(payment.paid_at) === today.slice(0, 7)).reduce((sum, payment) => sum + Number(payment.amount), 0);
+const jakartaMonth = (value: string) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jakarta' }).format(new Date(value)).slice(0, 7);
+
+export interface MonthlyMoney { labels: string[]; received: number[]; billed: number[] }
+
+/** Received and billed money per month, oldest first, ending with the month of `today`. Test and reversed payments and void invoices never count. */
+export function monthlyMoney(payments: PaymentRead[], invoices: InvoiceOverview[], today: string, count = 6): MonthlyMoney {
+  const year = Number(today.slice(0, 4));
+  const month = Number(today.slice(5, 7));
+  const months = Array.from({ length: count }, (_, index) => new Date(Date.UTC(year, month - count + index, 1)));
+  const keys = months.map((date) => date.toISOString().slice(0, 7));
+  const total = (rows: Array<{ at: string; amount: number }>) => keys.map((key) => rows.filter((row) => jakartaMonth(row.at) === key).reduce((sum, row) => sum + Number(row.amount), 0));
+  return {
+    labels: months.map((date) => new Intl.DateTimeFormat('id-ID', { month: 'short', year: '2-digit', timeZone: 'UTC' }).format(date)),
+    received: total(payments.filter((payment) => payment.status === 'VALID' && !payment.is_test).map((payment) => ({ at: payment.paid_at, amount: payment.amount }))),
+    billed: total(invoices.flatMap((invoice) => (invoice.status === 'ISSUED' && invoice.issued_at ? [{ at: invoice.issued_at, amount: invoice.total }] : []))),
+  };
 }

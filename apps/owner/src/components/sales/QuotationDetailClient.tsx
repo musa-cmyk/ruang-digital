@@ -17,6 +17,10 @@ import {
   issueQuotationVersionAction,
   createNewQuotationVersionAction,
 } from '@/lib/sales/actions';
+import { MoneyInput } from '@/components/form/MoneyInput';
+import { useConfirm } from '@/components/crm/useConfirm';
+import { quotationStatus } from '@/lib/sales/labels';
+import { shortDate } from '@/lib/finance/format';
 
 interface Props {
   quotation: QuotationRead;
@@ -39,6 +43,7 @@ const fieldStyle = 'mt-1 block w-full min-w-0 rounded-md border border-border bg
 
 export function QuotationDetailClient({ quotation, selected, versions, items, referenceName, business, catalog }: Props) {
   const router = useRouter();
+  const { ask, dialog } = useConfirm();
   const isDraft = selected.status === 'DRAFT';
   const [pending, startTransition] = React.useTransition();
   const [error, setError] = React.useState('');
@@ -78,12 +83,6 @@ export function QuotationDetailClient({ quotation, selected, versions, items, re
     if (!hasUnsavedChanges) return;
     return installUnsavedNavigationGuard();
   }, [hasUnsavedChanges]);
-
-  function confirmDiscardChanges(): boolean {
-    return !hasUnsavedChanges || window.confirm(
-      'Masih ada perubahan draft yang belum disimpan. Tinggalkan halaman dan abaikan perubahan tersebut?'
-    );
-  }
 
   // A fresh server response switches the selected version, so reset the editor.
   React.useEffect(() => {
@@ -163,14 +162,14 @@ export function QuotationDetailClient({ quotation, selected, versions, items, re
     }, editingItemId ? 'Item diperbarui.' : 'Item ditambahkan dan total dihitung ulang.');
   }
 
-  function issue() {
+  async function issue() {
     if (!isDraft) return;
     if (hasUnsavedChanges) {
       setError('Ada perubahan draft atau item yang belum disimpan. Simpan perubahan atau batalkan isian sebelum menerbitkan dokumen.');
       setNotice('');
       return;
     }
-    if (!window.confirm('Terbitkan versi ini sebagai dokumen resmi? Nomor akan dialokasikan otomatis, dan isi komersial versi ini tidak dapat diedit setelah diterbitkan.')) return;
+    if (!(await ask({ title: 'Terbitkan penawaran ini?', description: 'Penawaran mendapat nomor resmi. Setelah terbit, isi versi ini tidak bisa diubah lagi. Kalau perlu perubahan, buat versi baru.', confirmLabel: 'Terbitkan' }))) return;
     run(() => issueQuotationVersionAction(selected.id), 'Penawaran resmi diterbitkan. Isi versi ini sekarang terkunci.');
   }
 
@@ -187,9 +186,8 @@ export function QuotationDetailClient({ quotation, selected, versions, items, re
     window.print();
   }
 
-  function createVersion() {
-    if (!confirmDiscardChanges()) return;
-    if (!window.confirm('Buat versi DRAFT baru dari versi yang sedang dibuka? Versi lama tetap tersimpan.')) return;
+  async function createVersion() {
+    if (!(await ask({ title: 'Buat versi baru?', description: `Isinya disalin dari versi ini menjadi draft baru. Versi lama tetap tersimpan.${hasUnsavedChanges ? ' Perubahan yang belum disimpan tidak ikut tersalin.' : ''}`, confirmLabel: 'Buat versi baru' }))) return;
     setError(''); setNotice('');
     startTransition(async () => {
       try {
@@ -205,6 +203,7 @@ export function QuotationDetailClient({ quotation, selected, versions, items, re
 
   return (
     <>
+    {dialog}
     <QuotationPrintDocument quotation={quotation} selected={selected} items={items} referenceName={referenceName} business={business} />
     <div className="space-y-6 print:hidden">
       <div className="flex flex-wrap items-center justify-between gap-3 print:hidden">
@@ -216,7 +215,7 @@ export function QuotationDetailClient({ quotation, selected, versions, items, re
           <Button variant="outline" onClick={printDocument}><Printer aria-hidden="true" />
             {isDraft ? 'Cetak pratinjau draft' : 'Cetak / Simpan PDF'}
           </Button>
-          {isDraft && <Button disabled={pending} onClick={issue}><Send aria-hidden="true" />{pending ? 'Memproses...' : 'Terbitkan resmi'}</Button>}
+          {isDraft && <Button disabled={pending} onClick={issue}><Send aria-hidden="true" />{pending ? 'Memproses...' : 'Terbitkan'}</Button>}
         </div>
       </div>
 
@@ -224,13 +223,11 @@ export function QuotationDetailClient({ quotation, selected, versions, items, re
         <div className="flex flex-wrap justify-between gap-3 border-b border-border pb-4">
           <div>
             <h1 className="text-xl font-semibold text-foreground sm:text-2xl">
-              {quotation.quotation_number || 'Draft — belum memiliki nomor resmi'}
+              {quotation.quotation_number || 'Penawaran baru'}
             </h1>
-            <p className="mt-1 text-sm text-muted-foreground">Versi {selected.version_number} · Status {selected.status} · Dibuat {new Date(selected.created_at).toLocaleDateString('id-ID')}</p>
+            <p className="mt-1 text-sm text-muted-foreground">Versi {selected.version_number}, {quotationStatus(selected.status).toLowerCase()}, dibuat {shortDate(selected.created_at)}</p>
             <p className="mt-2 text-sm text-foreground">Ditujukan kepada: <strong>{referenceName}</strong></p>
-            {isDraft && <p className="mt-2 text-sm font-bold text-warning">
-              DRAFT — BELUM DITERBITKAN RESMI
-            </p>}
+            {isDraft && <p className="mt-2 text-sm font-semibold text-warning">Masih draft. Terbitkan dulu sebelum dikirim ke klien.</p>}
           </div>
           <div className="self-start rounded-md border border-border px-4 py-3 text-sm">
             <p className="text-muted-foreground">Nilai penawaran</p>
@@ -263,10 +260,10 @@ export function QuotationDetailClient({ quotation, selected, versions, items, re
                   <input type="date" value={validUntil} onChange={(e) => setValidUntil(e.target.value)} disabled={!isDraft || pending} className={fieldStyle}/>
                 </label>
                 <label className="text-sm text-muted-foreground">Diskon dokumen (Rp)
-                  <input type="number" min="0" step="0.01" required value={discount} onChange={(e) => setDiscount(e.target.value)} disabled={!isDraft || pending} className={fieldStyle}/>
+                  <MoneyInput required value={discount} onChange={setDiscount} disabled={!isDraft || pending} className={fieldStyle}/>
                 </label>
                 <label className="text-sm text-muted-foreground">Pajak nominal (Rp)
-                  <input type="number" min="0" step="0.01" required value={tax} onChange={(e) => setTax(e.target.value)} disabled={!isDraft || pending} className={fieldStyle}/>
+                  <MoneyInput required value={tax} onChange={setTax} disabled={!isDraft || pending} className={fieldStyle}/>
                 </label>
               </div>
               {isDraft ? <Button type="submit" disabled={pending} className="print:hidden">Simpan detail draft</Button> :
@@ -288,8 +285,8 @@ export function QuotationDetailClient({ quotation, selected, versions, items, re
                     {isDraft && <td className="py-3 text-right print:hidden"><div className="flex items-center justify-end gap-3">
                     <button type="button" disabled={pending} className="inline-flex items-center gap-1 text-sm text-accent-text hover:underline disabled:opacity-50" onClick={() => editItem(item)}><Pencil className="size-3.5" aria-hidden="true" />Ubah</button>
                     <button type="button" disabled={pending}
-                      className="inline-flex items-center gap-1 text-sm text-danger hover:underline disabled:opacity-50" onClick={() => {
-                        if (window.confirm('Hapus item dari draft ini?')) run(() => deleteQuotationItemAction(item.id, quotation.id), 'Item dihapus.');
+                      className="inline-flex items-center gap-1 text-sm text-danger hover:underline disabled:opacity-50" onClick={async () => {
+                        if (await ask({ title: 'Hapus item ini?', description: item.description, confirmLabel: 'Hapus', variant: 'danger' })) run(() => deleteQuotationItemAction(item.id, quotation.id), 'Item dihapus.');
                       }}><Trash2 className="size-3.5" aria-hidden="true" />Hapus</button></div></td>}
                   </tr>)}</tbody></table>
                 </div>
@@ -311,10 +308,10 @@ export function QuotationDetailClient({ quotation, selected, versions, items, re
                 <label className="text-sm text-muted-foreground">Satuan
                   <input required value={unit} onChange={(e) => setUnit(e.target.value)} className={fieldStyle}/></label>
                 <label className="text-sm text-muted-foreground">Harga satuan (Rp)
-                  <input required type="number" min="0" step="0.01" value={unitPrice} onChange={(e) => setUnitPrice(e.target.value)} className={fieldStyle}/></label>
+                  <MoneyInput required value={unitPrice} onChange={setUnitPrice} className={fieldStyle}/></label>
                 <label className="text-sm text-muted-foreground">Diskon item (Rp)
-                  <input required type="number" min="0" step="0.01" value={itemDiscount} onChange={(e) => setItemDiscount(e.target.value)} className={fieldStyle}/></label>
-                <div className="flex flex-wrap gap-2 sm:col-span-2"><Button type="submit" disabled={pending}>{editingItemId ? 'Simpan perubahan item' : '+ Tambah item'}</Button>
+                  <MoneyInput required value={itemDiscount} onChange={setItemDiscount} className={fieldStyle}/></label>
+                <div className="flex flex-wrap gap-2 sm:col-span-2"><Button type="submit" disabled={pending}>{editingItemId ? 'Simpan perubahan item' : 'Tambah item'}</Button>
                   {editingItemId && <Button type="button" variant="outline" disabled={pending} onClick={resetItem}>Batal ubah</Button>}</div>
               </form>}
             </section>
@@ -341,7 +338,7 @@ export function QuotationDetailClient({ quotation, selected, versions, items, re
                   href={`/sales/quotations/${quotation.id}?version=${version.id}`}
                   aria-current={selected.id === version.id ? 'page' : undefined}
                   className={`flex justify-between rounded-md border p-3 text-sm ${selected.id === version.id ? 'border-primary bg-primary/5' : 'border-border hover:bg-background'}`}>
-                  <span className="font-medium">V{version.version_number} · {version.status}</span>
+                  <span className="font-medium">Versi {version.version_number}, {quotationStatus(version.status).toLowerCase()}</span>
                   <span className="text-muted-foreground">{idr(version.total)}</span>
                 </Link></li>)}</ol>
               <p className="mt-3 text-xs text-muted-foreground">Penerbitan tidak menghapus atau menimpa versi sebelumnya.</p>

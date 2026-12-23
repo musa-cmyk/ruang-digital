@@ -1,5 +1,5 @@
-import { UpcomingModule } from '@/components/page';
+import { PreviewModule } from '@/components/preview/PreviewModule';
 
 export default function FinanceCreditNotesPage() {
-  return <UpcomingModule title="Credit Notes" purpose="Koreksi atas invoice yang sudah terbit." />;
+  return <PreviewModule id="credit-notes" />;
 }

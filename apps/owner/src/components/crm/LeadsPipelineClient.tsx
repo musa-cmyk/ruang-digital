@@ -30,12 +30,12 @@ export interface LeadsPipelineClientProps {
 }
 
 const PIPELINE_COLUMNS: { status: LeadStatus; label: string; accentColor: string }[] = [
-  { status: 'NEW', label: 'New', accentColor: 'border-accent-text/40 bg-accent/5 text-accent-text' },
-  { status: 'CONTACTED', label: 'Contacted', accentColor: 'border-info/40 bg-info/5 text-info' },
-  { status: 'DISCUSSION', label: 'Discussion', accentColor: 'border-indigo-500/40 bg-indigo-500/5 text-indigo-700 dark:text-indigo-300' },
-  { status: 'QUALIFIED', label: 'Qualified', accentColor: 'border-warning/40 bg-warning/5 text-warning' },
-  { status: 'QUOTATION', label: 'Quotation', accentColor: 'border-purple-500/40 bg-purple-500/5 text-purple-700 dark:text-purple-300' },
-  { status: 'CONVERTED', label: 'Converted', accentColor: 'border-success/40 bg-success/5 text-success' },
+  { status: 'NEW', label: 'Baru', accentColor: 'border-accent-text/40 bg-accent/5 text-accent-text' },
+  { status: 'CONTACTED', label: 'Sudah dihubungi', accentColor: 'border-info/40 bg-info/5 text-info' },
+  { status: 'DISCUSSION', label: 'Diskusi', accentColor: 'border-indigo-500/40 bg-indigo-500/5 text-indigo-700 dark:text-indigo-300' },
+  { status: 'QUALIFIED', label: 'Cocok', accentColor: 'border-warning/40 bg-warning/5 text-warning' },
+  { status: 'QUOTATION', label: 'Penawaran', accentColor: 'border-purple-500/40 bg-purple-500/5 text-purple-700 dark:text-purple-300' },
+  { status: 'CONVERTED', label: 'Jadi klien', accentColor: 'border-success/40 bg-success/5 text-success' },
 ];
 
 function getLocalDateString(date = new Date()): string {

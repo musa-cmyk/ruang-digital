@@ -53,8 +53,8 @@ export function MobileNavigation() {
             </div>
 
             {/* Scrollable navigation body reusing existing Sidebar */}
-            <div className="flex-1 min-h-0 overflow-y-auto">
-              <Sidebar onNavigate={() => setOpen(false)} />
+            <div className="min-h-0 flex-1">
+              <Sidebar drawer onNavigate={() => setOpen(false)} />
             </div>
           </div>
         </SheetContent>

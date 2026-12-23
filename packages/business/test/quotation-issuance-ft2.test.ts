@@ -40,5 +40,5 @@ test('FT2 issuance controls concurrency, numbers, audit and idempotent retries',
   assert.match(migration, /insert into public\.audit_logs\s*\(/i);
   assert.match(migration, /'ISSUE',\s*'quotation_versions'/i);
   assert.doesNotMatch(migration, /max\(.*\)\s*\+\s*1/i);
-  assert.match(page, /window\.confirm\('Terbitkan versi ini/i);
+  assert.match(page, /await ask\(\{ title: 'Terbitkan penawaran ini\?'/);
 });

@@ -9,3 +9,13 @@ export function Logo({ className = 'logo' }: { className?: string }) {
     </svg>
   );
 }
+
+/** Only the door symbol, for narrow spaces. */
+export function LogoMark({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="150 429 337 429" role="img" aria-label="Ruang Digital">
+      <path fill="currentColor" d="M150 462.5 218.7 429 486.4 548.5V778L298 857.3V792L413.2 742.5V582L219.3 498.3V729.8L150 761Z" />
+      <path fill="#A8F843" d="M295.2 560 388 600V721L295.2 762Z" />
+    </svg>
+  );
+}

@@ -1,5 +1,5 @@
-import { UpcomingModule } from '@/components/page';
+import { PreviewModule } from '@/components/preview/PreviewModule';
 
 export default function FinanceProfitabilityPage() {
-  return <UpcomingModule title="Profitability" purpose="Keuntungan per proyek." />;
+  return <PreviewModule id="profitability" />;
 }

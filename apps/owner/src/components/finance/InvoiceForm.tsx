@@ -7,6 +7,7 @@ import { Button } from '@ruang-digital/ui/components/button';
 import type { ClientRead, InvoiceItemRead, InvoiceOverview } from '@ruang-digital/types';
 import { saveInvoiceDraftAction } from '@/lib/finance/actions';
 import { jakartaDate, rupiah } from '@/lib/finance/format';
+import { MoneyInput } from '@/components/form/MoneyInput';
 
 const field = 'mt-1 block w-full min-w-0 rounded-md border border-border bg-background px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring/50';
 interface Row { key: number; description: string; quantity: string; unit: string; price: string }
@@ -63,7 +64,7 @@ export function InvoiceForm({ clients = [], invoice, items = [], onDirty }: Prop
             <label className="col-span-2 text-sm text-muted-foreground sm:col-span-1">Pekerjaan<input required maxLength={500} value={row.description} onChange={(e) => change(row.key, { description: e.target.value })} className={field} /></label>
             <label className="text-sm text-muted-foreground">Jumlah<input required type="number" min="0.001" step="0.001" value={row.quantity} onChange={(e) => change(row.key, { quantity: e.target.value })} className={field} /></label>
             <label className="text-sm text-muted-foreground">Satuan<input required maxLength={30} value={row.unit} onChange={(e) => change(row.key, { unit: e.target.value })} className={field} /></label>
-            <label className="text-sm text-muted-foreground">Harga (Rp)<input required type="number" min="0" step="1" value={row.price} onChange={(e) => change(row.key, { price: e.target.value })} className={field} /></label>
+            <label className="text-sm text-muted-foreground">Harga (Rp)<MoneyInput required value={row.price} onChange={(price) => change(row.key, { price })} className={field} /></label>
             <Button type="button" variant="ghost" size="icon" disabled={rows.length === 1} aria-label={`Hapus baris ${index + 1}`} onClick={() => { onDirty?.(true); setRows(rows.filter((item) => item.key !== row.key)); }}><Trash2 aria-hidden="true" /></Button>
           </div>
         ))}

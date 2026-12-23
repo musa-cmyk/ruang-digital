@@ -22,7 +22,7 @@ test('FT2 UI: issuing a quotation refuses to silently discard unsaved inputs', (
   assert.match(detailClient, /const hasUnsavedDetails = isDraft &&/);
   assert.match(detailClient, /const hasUnsubmittedItem = isDraft &&/);
   assert.match(detailClient, /function issue\(\)[\s\S]*if \(hasUnsavedChanges\)[\s\S]*issueQuotationVersionAction\(selected\.id\)/);
-  assert.match(detailClient, /function createVersion\(\)[\s\S]*confirmDiscardChanges\(\)/);
+  assert.match(detailClient, /function createVersion\(\)[\s\S]*await ask\([\s\S]*hasUnsavedChanges \? ' Perubahan yang belum disimpan tidak ikut tersalin/);
   // Navigation/reload behavior is exercised by the real event guard in
   // apps/owner/test/mfa-boundaries.test.mjs, including sidebar navigation.
 });
@@ -31,7 +31,7 @@ test('FT2 UI: printed draft is visibly a draft and recipient is source-backed', 
   assert.match(detailPage, /getClientById/);
   assert.match(detailPage, /getLeadById/);
   assert.match(detailClient, /Ditujukan kepada:/);
-  assert.match(detailClient, /DRAFT — BELUM DITERBITKAN RESMI/);
+  assert.match(detailClient, /Masih draft\. Terbitkan dulu sebelum dikirim ke klien\./);
   assert.match(detailClient, /Cetak pratinjau draft/);
 });
 

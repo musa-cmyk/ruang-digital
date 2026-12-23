@@ -9,6 +9,7 @@ import { Badge } from '@ruang-digital/ui/components/badge';
 import { createClient, isSupabaseConfigured } from '@/lib/supabase/client';
 
 function getRouteTitle(pathname: string): string {
+  if (pathname === '/menu') return 'Atur menu';
   const match = NAVIGATION_DOMAINS.flatMap((g) => g.items).find(
     (item) => item.href === pathname
   );

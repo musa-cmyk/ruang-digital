@@ -4,7 +4,8 @@ import { listClients } from '@/lib/crm/clients-service';
 import { listLeads } from '@/lib/crm/leads-service';
 import { QuotationListClient } from '@/components/sales/QuotationListClient';
 
-export default async function QuotationsPage() {
+export default async function QuotationsPage({ searchParams }: { searchParams: Promise<{ klien?: string }> }) {
+  const { klien } = await searchParams;
   const [quotes, clients, leads] = await Promise.all([
     listQuotationSummaries(),
     listClients({ includeArchived: true }),
@@ -15,7 +16,7 @@ export default async function QuotationsPage() {
     <PageLayout>
       <PageHeader
         title="Penawaran"
-        description="Kelola draft, versi dokumen, dan penerbitan nomor resmi secara aman."
+        description="Harga dan lingkup kerja untuk klien, dari draft sampai terbit."
       />
       {!quotes.success ? (
         <div role="alert" className="rounded-lg border border-danger/30 bg-danger/10 p-4 text-sm text-foreground">
@@ -28,6 +29,7 @@ export default async function QuotationsPage() {
           leads={leads.success ? leads.data : []}
           clientsLoaded={clients.success}
           leadsLoaded={leads.success}
+          initialClientId={clients.success ? clients.data.find((client) => client.id === klien && client.status === 'ACTIVE')?.id : undefined}
         />
       )}
     </PageLayout>

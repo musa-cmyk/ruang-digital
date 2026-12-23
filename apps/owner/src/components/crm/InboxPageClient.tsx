@@ -42,11 +42,11 @@ export interface InboxPageClientProps {
 
 const STATUS_TABS: { status: 'ALL' | InboundRequestStatus; label: string }[] = [
   { status: 'ALL', label: 'Semua' },
-  { status: 'NEW', label: 'New' },
-  { status: 'REVIEWED', label: 'Reviewed' },
-  { status: 'CONVERTED', label: 'Converted' },
-  { status: 'REJECTED', label: 'Rejected' },
-  { status: 'ARCHIVED', label: 'Archived' },
+  { status: 'NEW', label: 'Baru' },
+  { status: 'REVIEWED', label: 'Sudah dibaca' },
+  { status: 'CONVERTED', label: 'Jadi lead' },
+  { status: 'REJECTED', label: 'Ditolak' },
+  { status: 'ARCHIVED', label: 'Diarsipkan' },
 ];
 
 export function InboxPageClient({

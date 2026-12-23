@@ -91,9 +91,24 @@ export const NAVIGATION_DOMAINS: NavGroup[] = [
     groupTitle: 'Sistem',
     items: [
       { title: 'Reports', href: '/reports', icon: ChartColumn, upcoming: true },
-      { title: 'Notifications', href: '/notifications', icon: Bell, upcoming: true },
+      { title: 'Notifications', href: '/notifications', icon: Bell },
       { title: 'Activity', href: '/activity', icon: History, upcoming: true },
       { title: 'Settings', href: '/settings', icon: Settings },
     ],
   },
 ];
+
+const ALL_ITEMS = NAVIGATION_DOMAINS.flatMap((group) => group.items);
+/** Always visible: without these the owner could lose the way back. */
+export const FIXED_MENUS = ['/dashboard', '/settings'];
+/** Archived until the owner decides otherwise: unbuilt menus, and Notifications, which the bell already opens. */
+export const DEFAULT_ARCHIVED = ALL_ITEMS.filter((item) => item.upcoming || item.href === '/notifications').map((item) => item.href);
+export const MENU_COOKIE = 'rd_menu_archived';
+export const COMPACT_COOKIE = 'rd_menu_compact';
+
+/** Reads the saved choice; anything unknown is ignored and fixed menus can never be archived. */
+export function parseArchived(value: string | undefined): string[] {
+  if (value === undefined) return DEFAULT_ARCHIVED;
+  const saved = decodeURIComponent(value).split(',');
+  return ALL_ITEMS.map((item) => item.href).filter((href) => saved.includes(href) && !FIXED_MENUS.includes(href));
+}

@@ -37,7 +37,6 @@ import {
 } from '@/lib/crm/actions';
 import { ClientStatusBadge } from './StatusBadge';
 import { ConfirmModal } from './ConfirmModal';
-import { FutureModulePlaceholder } from './FutureModulePlaceholder';
 import { EmptyState } from './EmptyState';
 
 function toLocalDateTimeInputValue(value: Date | string = new Date()): string {
@@ -57,7 +56,11 @@ function toLocalDateTimeInputValue(value: Date | string = new Date()): string {
   );
 }
 
+const CLIENT_TYPE: Record<string, string> = { COMPANY: 'Perusahaan', INDIVIDUAL: 'Perorangan', PERSON: 'Perorangan', ORGANIZATION: 'Organisasi', SCHOOL: 'Sekolah' };
+
 export interface Client360ClientProps {
+  /** Quotations, invoices and projects, rendered on the server. */
+  work: React.ReactNode;
   client: ClientRead;
   contacts: ClientContactRead[];
   communications: ClientCommunicationRead[];
@@ -67,9 +70,10 @@ export function Client360Client({
   client,
   contacts,
   communications,
+  work,
 }: Client360ClientProps) {
   const router = useRouter();
-  const [activeTab, setActiveTab] = React.useState<'overview' | 'contacts' | 'communications' | 'activity'>('overview');
+  const [activeTab, setActiveTab] = React.useState<'overview' | 'contacts' | 'communications' | 'work'>('work');
 
   // Modal states
   const [isEditClientOpen, setIsEditClientOpen] = React.useState(false);
@@ -86,7 +90,7 @@ export function Client360Client({
   const [actionError, setActionError] = React.useState<string | null>(null);
   const [actionSuccess, setActionSuccess] = React.useState<string | null>(null);
 
-  // Edit Client Form State
+  // Ubah klien Form State
   const [clientForm, setClientForm] = React.useState<{
     name: string;
     type: ClientType;
@@ -105,7 +109,7 @@ export function Client360Client({
     notes: client.notes || '',
   });
 
-  // Handle Edit Client Submit
+  // Handle Ubah klien Submit
   const handleUpdateClient = async (e: React.FormEvent) => {
     e.preventDefault();
     setActionError(null);
@@ -419,7 +423,7 @@ export function Client360Client({
               <h1 className="text-2xl font-bold tracking-tight text-foreground">{client.name}</h1>
               <ClientStatusBadge status={client.status} />
               <Badge variant="outline" className="text-xs text-muted-foreground">
-                {client.type}
+                {CLIENT_TYPE[client.type] ?? client.type}
               </Badge>
             </div>
 
@@ -435,7 +439,7 @@ export function Client360Client({
               )}
               {client.phone && (
                 <a
-                  href={`https://wa.me/${client.phone.replace(/[^0-9]/g, '')}`}
+                  href={`https://wa.me/${client.phone.replace(/\D/g, '').replace(/^0/, '62')}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center gap-1.5 text-foreground hover:text-success transition-colors"
@@ -463,7 +467,7 @@ export function Client360Client({
               size="sm"
               onClick={() => setIsEditClientOpen(true)}
             >
-              Edit Client
+              Ubah klien
             </Button>
 
             {client.status === 'ACTIVE' ? (
@@ -493,50 +497,50 @@ export function Client360Client({
 
       {/* SEGMENTED TABS */}
       <div className="border-b border-border">
-        <nav aria-label="Tabs" className="flex gap-4">
+        <nav aria-label="Tabs" className="flex gap-5 overflow-x-auto">
+          <button
+            type="button"
+            onClick={() => setActiveTab('work')}
+            className={`pb-3 whitespace-nowrap text-sm font-medium border-b-2 transition-colors ${
+              activeTab === 'work'
+                ? 'border-primary text-accent-text font-bold'
+                : 'border-transparent text-muted-foreground hover:text-foreground'
+            }`}
+          >
+            Pekerjaan
+          </button>
           <button
             type="button"
             onClick={() => setActiveTab('overview')}
-            className={`pb-3 text-xs font-medium uppercase tracking-wider border-b-2 transition-colors ${
+            className={`pb-3 whitespace-nowrap text-sm font-medium border-b-2 transition-colors ${
               activeTab === 'overview'
                 ? 'border-primary text-accent-text font-bold'
                 : 'border-transparent text-muted-foreground hover:text-foreground'
             }`}
           >
-            Overview
+            Profil
           </button>
           <button
             type="button"
             onClick={() => setActiveTab('contacts')}
-            className={`pb-3 text-xs font-medium uppercase tracking-wider border-b-2 transition-colors ${
+            className={`pb-3 whitespace-nowrap text-sm font-medium border-b-2 transition-colors ${
               activeTab === 'contacts'
                 ? 'border-primary text-accent-text font-bold'
                 : 'border-transparent text-muted-foreground hover:text-foreground'
             }`}
           >
-            Contacts ({contacts.length})
+            Kontak ({contacts.length})
           </button>
           <button
             type="button"
             onClick={() => setActiveTab('communications')}
-            className={`pb-3 text-xs font-medium uppercase tracking-wider border-b-2 transition-colors ${
+            className={`pb-3 whitespace-nowrap text-sm font-medium border-b-2 transition-colors ${
               activeTab === 'communications'
                 ? 'border-primary text-accent-text font-bold'
                 : 'border-transparent text-muted-foreground hover:text-foreground'
             }`}
           >
-            Communications ({communications.length})
-          </button>
-          <button
-            type="button"
-            onClick={() => setActiveTab('activity')}
-            className={`pb-3 text-xs font-medium uppercase tracking-wider border-b-2 transition-colors ${
-              activeTab === 'activity'
-                ? 'border-primary text-accent-text font-bold'
-                : 'border-transparent text-muted-foreground hover:text-foreground'
-            }`}
-          >
-            Activity
+            Komunikasi ({communications.length})
           </button>
         </nav>
       </div>
@@ -555,7 +559,7 @@ export function Client360Client({
               </div>
               <div>
                 <span className="text-muted-foreground">Tipe Entitas:</span>
-                <p className="text-foreground mt-0.5">{client.type}</p>
+                <p className="text-foreground mt-0.5">{CLIENT_TYPE[client.type] ?? client.type}</p>
               </div>
               <div>
                 <span className="text-muted-foreground">Email:</span>
@@ -641,7 +645,7 @@ export function Client360Client({
                             variant="outline"
                             className="border-primary/50 bg-primary/10 text-accent-text text-xs px-1.5 py-0"
                           >
-                            PRIMARY
+                            Utama
                           </Badge>
                         )}
                       </div>
@@ -730,7 +734,7 @@ export function Client360Client({
                             : 'border-primary/40 text-accent-text bg-primary/10'
                         }`}
                       >
-                        {comm.type}
+                        {comm.type === 'INBOUND' ? 'Masuk' : 'Keluar'}
                       </Badge>
 
                       <span className="text-xs font-semibold text-foreground">
@@ -773,15 +777,7 @@ export function Client360Client({
         </div>
       )}
 
-      {/* TAB 4: ACTIVITY (Future module placeholder) */}
-      {activeTab === 'activity' && (
-        <div className="space-y-4">
-          <FutureModulePlaceholder
-            moduleName="Activity & Timeline Stream"
-            description="Layanan activity stream terpusat akan dikonsolidasikan pada batch selanjutnya. Tidak ada mock data yang dibuat."
-          />
-        </div>
-      )}
+      {activeTab === 'work' && work}
 
       {/* EDIT CLIENT DIALOG */}
       {isEditClientOpen && (

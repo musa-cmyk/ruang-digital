@@ -1,6 +1,6 @@
 import { strict as assert } from 'node:assert';
 import { test } from 'node:test';
-import { attentionItems, receivedThisMonth } from '../attention.ts';
+import { attentionItems, monthlyMoney } from '../attention.ts';
 
 const today = '2026-12-23';
 const invoice = (id, payment_status, due_date) => ({ id, status: payment_status === 'DRAFT' ? 'DRAFT' : 'ISSUED', payment_status, due_date, invoice_number: id, client_name: 'Toko', total: '100', balance: '40' });
@@ -39,7 +39,15 @@ test('projects show when late, nearly due or blocked; tasks when due', () => {
   assert.deepEqual(items.map((item) => item.id), ['late', 't-late', 'stuck', 't-today', 'soon']);
 });
 
-test('received money ignores tests, reversals and other months, by Jakarta date', () => {
+test('monthly money ignores tests, reversals, void invoices and other months, by Jakarta date', () => {
   const pay = (amount, paid_at, more = {}) => ({ amount, paid_at, status: 'VALID', is_test: false, ...more });
-  assert.equal(receivedThisMonth([pay('100', '2026-11-30T17:30:00Z'), pay('10', '2026-12-31T17:30:00Z'), pay('5', '2026-12-10T00:00:00Z', { is_test: true }), pay('7', '2026-12-10T00:00:00Z', { status: 'REVERSED' })], today), 100);
+  const bill = (total, issued_at, status = 'ISSUED') => ({ total, issued_at, status });
+  const money = monthlyMoney(
+    [pay('100', '2026-11-30T17:30:00Z'), pay('10', '2026-12-31T17:30:00Z'), pay('5', '2026-12-10T00:00:00Z', { is_test: true }), pay('7', '2026-12-10T00:00:00Z', { status: 'REVERSED' }), pay('3', '2026-10-05T00:00:00Z'), pay('9', '2026-06-05T00:00:00Z')],
+    [bill('40', '2026-12-01T00:00:00Z'), bill('8', '2026-12-01T00:00:00Z', 'VOID'), bill('6', null, 'DRAFT')], today);
+  assert.deepEqual(money.received, [0, 0, 0, 3, 0, 100]);
+  assert.deepEqual(money.billed, [0, 0, 0, 0, 0, 40]);
+  assert.equal(money.labels.length, 6);
+  assert.match(money.labels[5], /^Des/);
+  assert.match(monthlyMoney([], [], '2027-02-01').labels[0], /^Sep 26/);
 });

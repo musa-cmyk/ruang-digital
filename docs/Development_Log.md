@@ -3314,3 +3314,11 @@ If implementation reveals a genuine need to change approved behavior, use the ch
 - **Owner:** project list, creation from a client or an issued quotation, project page, cross-project task list, and project/task deadlines on the dashboard.
 - **Deviation from `MASTER_PRD.md`:** Orders do not exist yet, so a project links directly to its client and quotation version. Checklists, project requests and timeline proposals are not built. The controlled documents list the BR-PRJ/MILE/TASK rules only by number, so the rules above come from PRD §19 and §20.
 - **Evidence:** 9 project database, 10 MFA database, 13 finance database, 158 business, 16 app security and 5 dashboard tests; full browser flow against the real migrations in PGlite.
+
+## Menu archive, dashboard chart and clock, core polish (23 Desember 2026)
+
+- **OWNER decision:** every menu gets a designed screen, rarely used menus are archived, and the OWNER restores them without a developer.
+- **Menu:** `/menu` archives or restores each menu, all menus, or only working ones; Dashboard and Settings always stay. The choice and the icon-only sidebar are saved in cookies on the device. The 17 unbuilt menus are archived by default, marked "Belum aktif", and open a preview with invented data, a warning and disabled actions. They read and save nothing.
+- **Dashboard:** live date and time (WIB) and a line chart of received and billed money for six months, without test payments or void invoices, with keyboard and table access. Notifications now shows the real attention list.
+- **Core:** the client page shows its projects, invoices and quotations; statuses are in Indonesian; money fields show thousand separators; confirmations use the app's own dialog; client WhatsApp links convert 08 to 628.
+- **Evidence:** 158 business (three text assertions follow the new wording), 16 app security and 5 dashboard tests; browser run over all preview pages, menu preferences, money entry, issuing and payment, on desktop and phone. No database changes.

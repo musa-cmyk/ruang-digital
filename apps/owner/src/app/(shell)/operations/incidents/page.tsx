@@ -1,5 +1,5 @@
-import { UpcomingModule } from '@/components/page';
+import { PreviewModule } from '@/components/preview/PreviewModule';
 
 export default function OperationsIncidentsPage() {
-  return <UpcomingModule title="Incidents" purpose="Gangguan pada produk yang sudah diserahkan." />;
+  return <PreviewModule id="incidents" />;
 }

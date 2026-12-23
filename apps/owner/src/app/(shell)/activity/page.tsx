@@ -1,5 +1,5 @@
-import { UpcomingModule } from '@/components/page';
+import { PreviewModule } from '@/components/preview/PreviewModule';
 
 export default function ActivityPage() {
-  return <UpcomingModule title="Activity" purpose="Riwayat perubahan penting di aplikasi." />;
+  return <PreviewModule id="activity" />;
 }

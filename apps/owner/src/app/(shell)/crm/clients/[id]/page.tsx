@@ -11,16 +11,23 @@ import {
   listClientCommunications,
 } from '@/lib/crm/clients-service';
 import { Client360Client } from '@/components/crm/Client360Client';
+import { ClientWork } from '@/components/crm/ClientWork';
+import { listInvoices } from '@/lib/finance/service';
+import { listProjects } from '@/lib/projects/service';
+import { listQuotationSummaries } from '@/lib/sales/quotations-service';
 
 export default async function ClientDetailPage(props: {
   params: Promise<{ id: string }>;
 }) {
   const { id } = await props.params;
 
-  const [clientRes, contactsRes, commsRes] = await Promise.all([
+  const [clientRes, contactsRes, commsRes, quotations, invoices, projects] = await Promise.all([
     getClientById(id),
     listClientContacts(id),
     listClientCommunications(id),
+    listQuotationSummaries(),
+    listInvoices(),
+    listProjects(),
   ]);
 
   if (!clientRes.success) {
@@ -47,6 +54,10 @@ export default async function ClientDetailPage(props: {
         client={client}
         contacts={contacts}
         communications={communications}
+        work={<ClientWork clientId={id} active={client.status === 'ACTIVE'}
+          quotations={quotations.success ? quotations.data.filter((row) => row.quotation.client_id === id) : null}
+          invoices={invoices.success ? invoices.data.filter((row) => row.client_id === id) : null}
+          projects={projects.success ? projects.data.filter((row) => row.client_id === id) : null} />}
       />
     </PageLayout>
   );

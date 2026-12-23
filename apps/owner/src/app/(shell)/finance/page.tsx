@@ -1,5 +1,5 @@
-import { UpcomingModule } from '@/components/page';
+import { PreviewModule } from '@/components/preview/PreviewModule';
 
 export default function FinancePage() {
-  return <UpcomingModule title="Finance" purpose="Gambaran keuangan bisnis." />;
+  return <PreviewModule id="finance" />;
 }

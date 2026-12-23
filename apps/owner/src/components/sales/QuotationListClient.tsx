@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import { Button } from '@ruang-digital/ui/components/button';
 import type { ClientRead, LeadRead, QuotationRead, QuotationVersionRead } from '@ruang-digital/types';
 import { createQuotationAction } from '@/lib/sales/actions';
+import { quotationStatus } from '@/lib/sales/labels';
 
 interface Props {
   rows: Array<{ quotation: QuotationRead; latestVersion: QuotationVersionRead | null }>;
@@ -13,12 +14,13 @@ interface Props {
   leads: LeadRead[];
   clientsLoaded: boolean;
   leadsLoaded: boolean;
+  initialClientId?: string;
 }
 
-export function QuotationListClient({ rows, clients, leads, clientsLoaded, leadsLoaded }: Props) {
+export function QuotationListClient({ rows, clients, leads, clientsLoaded, leadsLoaded, initialClientId }: Props) {
   const router = useRouter();
   const [source, setSource] = React.useState<'CLIENT' | 'LEAD'>('CLIENT');
-  const [referenceId, setReferenceId] = React.useState('');
+  const [referenceId, setReferenceId] = React.useState(initialClientId ?? '');
   const [isPending, startTransition] = React.useTransition();
   const [error, setError] = React.useState('');
   const [search, setSearch] = React.useState('');
@@ -41,7 +43,7 @@ export function QuotationListClient({ rows, clients, leads, clientsLoaded, leads
   function createDraft(event: React.FormEvent) {
     event.preventDefault();
     if (!referenceId) {
-      setError('Pilih client atau lead terlebih dahulu.');
+      setError('Pilih klien atau lead dulu.');
       return;
     }
     setError('');
@@ -70,31 +72,31 @@ export function QuotationListClient({ rows, clients, leads, clientsLoaded, leads
           <div className="mt-1 text-2xl font-semibold text-foreground">{rows.length}</div>
         </div>
         <div className="rounded-lg border border-border bg-surface p-4">
-          <div className="text-xs text-muted-foreground">Draft terbaru</div>
+          <div className="text-xs text-muted-foreground">Masih draft</div>
           <div className="mt-1 text-2xl font-semibold text-foreground">{rows.filter((r) => r.latestVersion?.status === 'DRAFT').length}</div>
         </div>
         <div className="col-span-2 rounded-lg border border-border bg-surface p-4 sm:col-span-1">
-          <div className="text-xs text-muted-foreground">Sudah bernomor resmi</div>
+          <div className="text-xs text-muted-foreground">Sudah terbit</div>
           <div className="mt-1 text-2xl font-semibold text-foreground">{rows.filter((r) => r.quotation.quotation_number).length}</div>
         </div>
       </div>
 
       <form onSubmit={createDraft} className="space-y-3 rounded-lg border border-border bg-surface p-4">
         <h2 className="text-base font-semibold text-foreground">Buat draft penawaran</h2>
-        <label className="block text-sm text-muted-foreground">Sumber
+        <label className="block text-sm text-muted-foreground">Untuk
           <select value={source} onChange={(e) => { setSource(e.target.value as 'CLIENT' | 'LEAD'); setReferenceId(''); setError(''); }}
             className="mt-1 block w-full rounded-md border border-border bg-background px-3 py-2 text-foreground">
-            <option value="CLIENT">Client</option><option value="LEAD">Lead</option>
+            <option value="CLIENT">Klien</option><option value="LEAD">Lead</option>
           </select>
         </label>
         {!canCreate ? (
-          <p role="alert" className="text-sm text-warning">Daftar {source === 'CLIENT' ? 'client' : 'lead'} belum dapat dimuat. Gunakan sumber yang tersedia atau muat ulang halaman.</p>
+          <p role="alert" className="text-sm text-warning">Daftar {source === 'CLIENT' ? 'klien' : 'lead'} belum dapat dimuat. Gunakan sumber yang tersedia atau muat ulang halaman.</p>
         ) : (
           <div className="grid gap-3 sm:grid-cols-[minmax(160px,2fr)_auto] sm:items-end">
-            <label className="text-sm text-muted-foreground">{source === 'CLIENT' ? 'Client aktif' : 'Lead'}
+            <label className="text-sm text-muted-foreground">{source === 'CLIENT' ? 'Klien' : 'Lead'}
               <select value={referenceId} onChange={(e) => setReferenceId(e.target.value)} required
                 className="mt-1 block w-full rounded-md border border-border bg-background px-3 py-2 text-foreground">
-                <option value="">— Pilih {source.toLowerCase()} —</option>
+                <option value="">{source === 'CLIENT' ? 'Pilih klien' : 'Pilih lead'}</option>
                 {options.map((o) => (
                   <option key={o.id} value={o.id}>{'name' in o ? o.name : o.title}</option>
                 ))}
@@ -107,7 +109,7 @@ export function QuotationListClient({ rows, clients, leads, clientsLoaded, leads
         )}
         {error && <p role="alert" className="text-sm text-danger">{error}</p>}
         {canCreate && options.length === 0 && (
-          <p className="text-sm text-muted-foreground">Belum ada {source.toLowerCase()}. Tambahkan melalui modul CRM terlebih dahulu.</p>
+          <p className="text-sm text-muted-foreground">Belum ada {source === 'CLIENT' ? 'klien' : 'lead'}. Tambahkan dulu di menu {source === 'CLIENT' ? 'Clients' : 'Leads'}.</p>
         )}
       </form>
 
@@ -115,7 +117,7 @@ export function QuotationListClient({ rows, clients, leads, clientsLoaded, leads
         <div className="mb-4 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
           <h2 className="font-semibold text-foreground">Daftar penawaran</h2>
           <input aria-label="Cari penawaran" value={search} onChange={(e) => setSearch(e.target.value)}
-            placeholder="Cari nomor atau client..." className="rounded-md border border-border bg-background px-3 py-2 text-sm text-foreground" />
+            placeholder="Cari nomor atau klien" className="rounded-md border border-border bg-background px-3 py-2 text-sm text-foreground" />
         </div>
         {!visible.length ? <p className="text-sm text-muted-foreground">Tidak ada penawaran yang cocok.</p> : (
           <div className="space-y-2">
@@ -123,16 +125,15 @@ export function QuotationListClient({ rows, clients, leads, clientsLoaded, leads
               <Link key={quotation.id} href={`/sales/quotations/${quotation.id}`}
                 className="flex flex-col gap-2 rounded-md border border-border px-4 py-3 transition-colors hover:bg-background sm:flex-row sm:items-center sm:justify-between">
                 <div>
-                  <div className="font-semibold text-foreground">{quotation.quotation_number || 'Draft — belum bernomor'}</div>
+                  <div className="font-semibold text-foreground">{quotation.quotation_number || 'Penawaran baru'}</div>
                   <div className="text-xs text-muted-foreground">{clients.find((c) => c.id === quotation.client_id)?.name ||
-                    leads.find((l) => l.id === quotation.lead_id)?.title || 'Referensi client/lead'} · {new Date(quotation.created_at).toLocaleDateString('id-ID')}</div>
+                    leads.find((l) => l.id === quotation.lead_id)?.title || 'Penerima tidak ditemukan'}, {new Date(quotation.created_at).toLocaleDateString('id-ID')}</div>
                 </div>
                 <div className="flex items-center gap-3 text-sm">
                   <span className="rounded-full border border-border px-2 py-1 text-xs text-muted-foreground">
-                    {latestVersion ? `${latestVersion.status} · V${latestVersion.version_number}` : 'Tanpa versi'}
+                    {latestVersion ? `${quotationStatus(latestVersion.status)}, versi ${latestVersion.version_number}` : 'Tanpa versi'}
                   </span>
                   <span className="font-semibold text-foreground">{latestVersion ? new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 2 }).format(latestVersion.total) : '—'}</span>
-                  <span className="text-accent-text">→</span>
                 </div>
               </Link>
             ))}

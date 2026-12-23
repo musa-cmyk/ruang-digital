@@ -10,6 +10,7 @@ import {
   reactivateServiceAction, reactivateServicePackageAction, updateServiceAction, updateServicePackageAction,
 } from '@/lib/sales/actions';
 import { PRICING, priceLabel } from '@/lib/sales/price';
+import { MoneyInput } from '@/components/form/MoneyInput';
 
 const field = 'mt-1 block w-full min-w-0 rounded-md border border-border bg-background px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring/50';
 /** The form is open for a new service, one service, a new package of a service, or one package. */
@@ -131,7 +132,7 @@ function ServiceForm({ initial, withCategory, pending, onSave, onCancel }: { ini
       <label className={`text-sm text-muted-foreground ${withCategory ? '' : 'sm:col-span-2'}`}>{withCategory ? 'Nama layanan' : 'Nama paket'}<input autoFocus name="name" required maxLength={150} defaultValue={initial.name} className={field} /></label>
       {withCategory && <label className="text-sm text-muted-foreground">Kategori<input name="category" required maxLength={80} defaultValue={initial.category} placeholder="Website" className={field} /></label>}
       <label className="text-sm text-muted-foreground">Cara menentukan harga<select value={pricing} onChange={(e) => setPricing(e.target.value as ServicePricingType)} className={field}>{Object.entries(PRICING).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label>
-      {pricing !== 'REQUEST_QUOTATION' && <label className="text-sm text-muted-foreground">Harga (Rp)<input name="price" type="number" required min="0" step="1" defaultValue={initial.price ?? ''} className={field} /></label>}
+      {pricing !== 'REQUEST_QUOTATION' && <label className="text-sm text-muted-foreground">Harga (Rp)<MoneyInput name="price" required defaultValue={initial.price ?? ''} className={field} /></label>}
       <label className="text-sm text-muted-foreground">Lama pengerjaan (hari, boleh kosong)<input name="days" type="number" min="1" step="1" defaultValue={initial.days ?? ''} className={field} /></label>
       <label className="text-sm text-muted-foreground">Jatah revisi<input name="revisions" type="number" required min="0" step="1" defaultValue={initial.revisions ?? 3} className={field} /></label>
       <label className="text-sm text-muted-foreground sm:col-span-2">Catatan untukmu sendiri (boleh kosong)<textarea name="note" rows={2} maxLength={2000} defaultValue={initial.note ?? ''} className={field} /></label>
