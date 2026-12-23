@@ -3306,3 +3306,11 @@ If implementation reveals a genuine need to change approved behavior, use the ch
 - **Dashboard:** real figures (money received this month without test or reversed payments, unpaid, overdue, open leads) and one list of what needs attention, late items first. Placeholder widgets were removed.
 - **Services:** services and packages can be added, edited, archived and restored through the existing service layer; draft quotations can fill an item from them. `is_public` stays false because the website does not use this catalog.
 - **Evidence:** 158 business, 16 app security, 5 website and 4 dashboard tests pass; screens checked in a browser against the real migrations in PGlite. No database changes.
+
+## Projects, milestones and tasks (23 Desember 2026)
+
+- **Database (`20261223120000_projects_milestones_tasks.sql`, additive, NOT yet applied remotely):** `projects`, `milestones`, `tasks` and view `project_overview`. OWNER/AAL2 only; status changes go through `set_project_status`, creation through `create_project`; status and deadline changes are audited.
+- **Rules:** progress is calculated from tasks and relative stage weight and is rounded down; lateness is derived. WAITING_CLIENT, BLOCKED, ON_HOLD, CANCELLED and reopening need a reason. COMPLETED needs 100% progress. Closed projects are read-only.
+- **Owner:** project list, creation from a client or an issued quotation, project page, cross-project task list, and project/task deadlines on the dashboard.
+- **Deviation from `MASTER_PRD.md`:** Orders do not exist yet, so a project links directly to its client and quotation version. Checklists, project requests and timeline proposals are not built. The controlled documents list the BR-PRJ/MILE/TASK rules only by number, so the rules above come from PRD §19 and §20.
+- **Evidence:** 9 project database, 10 MFA database, 13 finance database, 158 business, 16 app security and 5 dashboard tests; full browser flow against the real migrations in PGlite.

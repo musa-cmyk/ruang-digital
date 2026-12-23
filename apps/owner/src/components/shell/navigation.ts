@@ -57,8 +57,8 @@ export const NAVIGATION_DOMAINS: NavGroup[] = [
   {
     groupTitle: 'Projects',
     items: [
-      { title: 'All Projects', href: '/projects', icon: FolderKanban, upcoming: true },
-      { title: 'Tasks', href: '/projects/tasks', icon: ListChecks, upcoming: true },
+      { title: 'All Projects', href: '/projects', icon: FolderKanban },
+      { title: 'Tasks', href: '/projects/tasks', icon: ListChecks },
       { title: 'Requests', href: '/projects/requests', icon: MessageSquareText, upcoming: true },
     ],
   },

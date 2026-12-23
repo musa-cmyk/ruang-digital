@@ -770,3 +770,44 @@ export interface InvoiceItemInput {
   unit: string;
   unit_price: number;
 }
+
+// =============================================================================
+// Projects, milestones and tasks
+// =============================================================================
+
+export type ProjectStatus = 'PLANNED' | 'IN_PROGRESS' | 'WAITING_CLIENT' | 'BLOCKED' | 'REVIEW' | 'REVISION' | 'READY_TO_DEPLOY' | 'DEPLOYED' | 'HANDOVER' | 'COMPLETED' | 'ON_HOLD' | 'CANCELLED';
+export type TaskStatus = 'TODO' | 'IN_PROGRESS' | 'BLOCKED' | 'DONE' | 'CANCELLED';
+export type TaskPriority = 'LOW' | 'NORMAL' | 'HIGH' | 'URGENT';
+
+export type ProjectRead = {
+  id: string;
+  workspace_id: string;
+  client_id: string;
+  quotation_version_id: string | null;
+  name: string;
+  description: string | null;
+  status: ProjectStatus;
+  status_note: string | null;
+  status_changed_at: string;
+  start_date: string | null;
+  deadline: string | null;
+  created_at: string;
+  updated_at: string;
+  created_by: string | null;
+};
+
+/** Project with calculated progress and lateness (view project_overview). */
+export type ProjectOverview = ProjectRead & { client_name: string; progress: number; open_tasks: number; total_tasks: number; is_overdue: boolean };
+export type MilestoneRead = { id: string; project_id: string; name: string; weight: number; is_done: boolean; sort_order: number; created_at: string };
+export type TaskRead = {
+  id: string;
+  project_id: string;
+  milestone_id: string;
+  title: string;
+  status: TaskStatus;
+  priority: TaskPriority;
+  due_date: string | null;
+  blocker_reason: string | null;
+  completed_at: string | null;
+  created_at: string;
+};

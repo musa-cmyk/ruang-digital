@@ -1,6 +1,6 @@
-import type { InboundRequestRead, InvoiceOverview, LeadRead, PaymentRead, QuotationRead, QuotationVersionRead } from '@ruang-digital/types';
+import type { InboundRequestRead, InvoiceOverview, LeadRead, PaymentRead, ProjectOverview, QuotationRead, QuotationVersionRead } from '@ruang-digital/types';
 
-export type AttentionKind = 'invoice' | 'inbox' | 'lead' | 'quotation';
+export type AttentionKind = 'invoice' | 'inbox' | 'lead' | 'quotation' | 'project' | 'task';
 export interface AttentionItem { id: string; kind: AttentionKind; title: string; detail: string; href: string; late: boolean; amount?: number }
 
 export interface DashboardInput {
@@ -8,6 +8,8 @@ export interface DashboardInput {
   invoices: InvoiceOverview[];
   requests: InboundRequestRead[];
   leads: LeadRead[];
+  projects: ProjectOverview[];
+  tasks: Array<{ id: string; project_id: string; title: string; due_date: string | null; project_name: string }>;
   quotations: Array<{ quotation: QuotationRead; latestVersion: QuotationVersionRead | null }>;
 }
 
@@ -22,7 +24,7 @@ const when = (today: string, date: string) => {
 export const isOpenInvoice = (invoice: InvoiceOverview) => OPEN_INVOICE.includes(invoice.payment_status);
 
 /** What the owner should act on now: late first, then today, then the rest. Dates are Jakarta YYYY-MM-DD. */
-export function attentionItems({ today, invoices, requests, leads, quotations }: DashboardInput): AttentionItem[] {
+export function attentionItems({ today, invoices, requests, leads, quotations, projects, tasks }: DashboardInput): AttentionItem[] {
   const items: Array<AttentionItem & { order: number }> = [];
   for (const invoice of invoices) {
     const href = `/finance/invoices/${invoice.id}`;
@@ -48,6 +50,14 @@ export function attentionItems({ today, invoices, requests, leads, quotations }:
       if (left >= 0 && left <= 3) items.push({ id: quotation.id, kind: 'quotation', title: `${name} hampir habis masa berlakunya`, detail: `Berlaku sampai ${when(today, latestVersion.valid_until)}`, href, late: false, amount: Number(latestVersion.total), order: left });
     }
   }
+  for (const project of projects) {
+    const href = `/projects/${project.id}`;
+    if (['COMPLETED', 'CANCELLED', 'ON_HOLD'].includes(project.status)) continue;
+    const left = project.deadline ? days(today, project.deadline) : null;
+    if (project.status === 'BLOCKED') items.push({ id: project.id, kind: 'project', title: `${project.name} macet`, detail: project.status_note ?? '', href, late: true, order: Math.min(left ?? 0, 0) });
+    else if (left !== null && left <= 3) items.push({ id: project.id, kind: 'project', title: project.name, detail: `Tenggat proyek ${when(today, project.deadline!)}, baru ${project.progress}%`, href, late: left < 0, order: left });
+  }
+  for (const task of tasks) if (task.due_date && days(today, task.due_date) <= 0) items.push({ id: task.id, kind: 'task', title: task.title, detail: `${task.project_name}, tenggat ${when(today, task.due_date)}`, href: `/projects/${task.project_id}`, late: days(today, task.due_date) < 0, order: days(today, task.due_date) });
   return items.sort((a, b) => a.order - b.order).map(({ order: _order, ...item }) => item);
 }
 

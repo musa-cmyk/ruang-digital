@@ -3,7 +3,7 @@
 import * as React from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { ArrowLeft, CopyPlus, Pencil, Printer, Send, Trash2 } from 'lucide-react';
+import { ArrowLeft, CopyPlus, Pencil, Printer, Send, Trash2, FolderKanban } from 'lucide-react';
 import { Button } from '@ruang-digital/ui/components/button';
 import type { BusinessProfileRead, QuotationRead, QuotationVersionRead, QuotationItemRead } from '@ruang-digital/types';
 import { BillQuotation } from '@/components/finance/BillQuotation';
@@ -332,7 +332,7 @@ export function QuotationDetailClient({ quotation, selected, versions, items, re
               <p className="mt-3 text-xs text-muted-foreground print:hidden">Dihitung otomatis dari item yang tersimpan.</p>
             </div>
             {['ISSUED', 'SENT', 'NEGOTIATION', 'ACCEPTED'].includes(selected.status) && (quotation.client_id
-              ? <BillQuotation key={selected.id} versionId={selected.id} total={Number(selected.total)} />
+              ? <><BillQuotation key={selected.id} versionId={selected.id} total={Number(selected.total)} /><Button asChild variant="outline" className="w-full print:hidden"><Link href={`/projects/new?penawaran=${selected.id}`}><FolderKanban aria-hidden="true" />Buat proyek</Link></Button></>
               : <p className="rounded-lg border border-border p-4 text-sm text-muted-foreground">Penawaran ini masih untuk lead. Untuk menagih, buat penawaran atas nama klien.</p>)}
             <div className="rounded-lg border border-border p-4 print:hidden">
               <h2 className="mb-3 font-semibold text-foreground">Riwayat versi</h2>

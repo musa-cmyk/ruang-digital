@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { ChevronRight, FileText, Inbox, ReceiptText, UserPlus } from 'lucide-react';
+import { ChevronRight, FileText, FolderKanban, Inbox, ListChecks, ReceiptText, UserPlus } from 'lucide-react';
 import { Button } from '@ruang-digital/ui/components/button';
 import { PageHeader, PageLayout } from '@/components/page';
 import { listInboundRequests } from '@/lib/crm/inbox-service';
@@ -7,29 +7,31 @@ import { listLeads } from '@/lib/crm/leads-service';
 import { attentionItems, isOpenInvoice, receivedThisMonth, type AttentionKind } from '@/lib/dashboard/attention';
 import { jakartaDate, rupiah } from '@/lib/finance/format';
 import { listInvoices, listPayments } from '@/lib/finance/service';
+import { isClosed } from '@/lib/projects/labels';
+import { listOpenTasks, listProjects } from '@/lib/projects/service';
 import { listQuotationSummaries } from '@/lib/sales/quotations-service';
 
-const ICONS: Record<AttentionKind, typeof Inbox> = { invoice: ReceiptText, inbox: Inbox, lead: UserPlus, quotation: FileText };
+const ICONS: Record<AttentionKind, typeof Inbox> = { invoice: ReceiptText, inbox: Inbox, lead: UserPlus, quotation: FileText, project: FolderKanban, task: ListChecks };
 
 export default async function DashboardPage() {
-  const [invoices, payments, requests, leads, quotations] = await Promise.all([listInvoices(), listPayments(), listInboundRequests(), listLeads(), listQuotationSummaries()]);
-  const failed = [[invoices, 'invoice'], [payments, 'pembayaran'], [requests, 'inbox'], [leads, 'leads'], [quotations, 'penawaran']] as const;
+  const [invoices, payments, requests, leads, quotations, projects, tasks] = await Promise.all([listInvoices(), listPayments(), listInboundRequests(), listLeads(), listQuotationSummaries(), listProjects(), listOpenTasks()]);
+  const failed = [[invoices, 'invoice'], [payments, 'pembayaran'], [requests, 'inbox'], [leads, 'leads'], [quotations, 'penawaran'], [projects, 'proyek'], [tasks, 'tugas']] as const;
   const missing = failed.filter(([result]) => !result.success).map(([, name]) => name);
   const today = jakartaDate();
   const open = invoices.success ? invoices.data.filter(isOpenInvoice) : [];
   const overdue = open.filter((invoice) => invoice.payment_status === 'OVERDUE');
   const sum = (rows: typeof open) => rows.reduce((total, invoice) => total + Number(invoice.balance), 0);
-  const openLeads = leads.success ? leads.data.filter((lead) => !['CONVERTED', 'NOT_QUALIFIED', 'LOST'].includes(lead.status)).length : 0;
   const items = attentionItems({
     today,
     invoices: invoices.success ? invoices.data : [], requests: requests.success ? requests.data : [],
     leads: leads.success ? leads.data : [], quotations: quotations.success ? quotations.data : [],
+    projects: projects.success ? projects.data : [], tasks: tasks.success ? tasks.data : [],
   });
   const figures = [
     { label: 'Uang masuk bulan ini', value: payments.success ? rupiah(receivedThisMonth(payments.data.map((row) => row.payment), today)) : null, href: '/finance/payments' },
     { label: 'Belum dibayar klien', value: invoices.success ? rupiah(sum(open)) : null, href: '/finance/invoices' },
     { label: 'Lewat jatuh tempo', value: invoices.success ? rupiah(sum(overdue)) : null, href: '/finance/invoices', alert: overdue.length > 0 },
-    { label: 'Leads berjalan', value: leads.success ? String(openLeads) : null, href: '/crm/leads' },
+    { label: 'Proyek berjalan', value: projects.success ? String(projects.data.filter((project) => !isClosed(project.status)).length) : null, href: '/projects' },
   ];
   return (
     <PageLayout>
@@ -47,7 +49,7 @@ export default async function DashboardPage() {
         <h2 id="attention" className="text-lg font-semibold text-foreground">Perlu ditangani{items.length > 0 && ` (${items.length})`}</h2>
         {items.length === 0 ? (missing.length === 0 && (
           <div className="space-y-4 rounded-lg border border-dashed border-border bg-surface p-6 sm:p-8">
-            <p className="text-sm text-muted-foreground">Tidak ada yang menunggu. Permintaan baru, follow-up, dan tagihan yang mendekati jatuh tempo akan muncul di sini.</p>
+            <p className="text-sm text-muted-foreground">Tidak ada yang menunggu. Permintaan baru, follow-up, tagihan, proyek, dan tugas yang mendekati tenggat akan muncul di sini.</p>
             <div className="flex flex-wrap gap-2"><Button asChild variant="outline"><Link href="/crm/leads">Lihat leads</Link></Button><Button asChild variant="outline"><Link href="/sales/quotations">Lihat penawaran</Link></Button></div>
           </div>
         )) : (

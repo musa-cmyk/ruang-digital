@@ -930,6 +930,24 @@ export type Database = {
           },
         ];
       };
+      projects: {
+        Row: import('./index').ProjectRead;
+        Insert: never;
+        Update: Partial<Pick<import('./index').ProjectRead, 'name' | 'description' | 'start_date' | 'deadline'>>;
+        Relationships: [];
+      };
+      milestones: {
+        Row: import('./index').MilestoneRead;
+        Insert: Pick<import('./index').MilestoneRead, 'project_id' | 'name' | 'weight' | 'sort_order'>;
+        Update: Partial<Pick<import('./index').MilestoneRead, 'name' | 'weight' | 'is_done' | 'sort_order'>>;
+        Relationships: [];
+      };
+      tasks: {
+        Row: import('./index').TaskRead;
+        Insert: Pick<import('./index').TaskRead, 'project_id' | 'milestone_id' | 'title' | 'priority' | 'due_date'>;
+        Update: Partial<Pick<import('./index').TaskRead, 'milestone_id' | 'title' | 'status' | 'priority' | 'due_date' | 'blocker_reason'>>;
+        Relationships: [];
+      };
       invoices: {
         Row: import('./index').InvoiceRead;
         Insert: never;
@@ -1170,12 +1188,21 @@ export type Database = {
       };
     };
     Views: {
+      project_overview: {
+        Row: import('./index').ProjectOverview;
+        Relationships: [];
+      };
       invoice_overview: {
         Row: import('./index').InvoiceOverview;
         Relationships: [];
       };
     };
     Functions: {
+      create_project: {
+        Args: { p_client_id: string; p_quotation_version_id: string | null; p_name: string; p_description: string | null; p_start_date: string | null; p_deadline: string | null; p_milestones: string[] };
+        Returns: string;
+      };
+      set_project_status: { Args: { p_project_id: string; p_status: string; p_note: string | null }; Returns: undefined };
       save_invoice_draft: {
         Args: { p_invoice_id: string | null; p_client_id: string | null; p_due_date: string | null; p_notes: string | null; p_items: Json };
         Returns: string;

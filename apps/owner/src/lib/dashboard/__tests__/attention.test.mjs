@@ -6,7 +6,7 @@ const today = '2026-12-23';
 const invoice = (id, payment_status, due_date) => ({ id, status: payment_status === 'DRAFT' ? 'DRAFT' : 'ISSUED', payment_status, due_date, invoice_number: id, client_name: 'Toko', total: '100', balance: '40' });
 const lead = (id, follow_up_date, status = 'NEW', archived_at = null) => ({ id, follow_up_date, status, archived_at, title: 'Situs', contact_name: id });
 const quote = (id, status, valid_until = null) => ({ quotation: { id, quotation_number: id }, latestVersion: { status, valid_until, total: '5' } });
-const run = (part) => attentionItems({ today, invoices: [], requests: [], leads: [], quotations: [], ...part });
+const run = (part) => attentionItems({ today, invoices: [], requests: [], leads: [], quotations: [], projects: [], tasks: [], ...part });
 
 test('late work comes first, drafts last, settled work never', () => {
   const items = run({
@@ -27,6 +27,16 @@ test('follow-ups show when due and only for open leads', () => {
 test('quotations need attention as draft or just before expiry', () => {
   const items = run({ quotations: [quote('draft', 'DRAFT'), quote('ending', 'ISSUED', '2026-12-25'), quote('ended', 'ISSUED', '2026-12-01'), quote('won', 'ACCEPTED', '2026-12-25'), quote('open', 'ISSUED')] });
   assert.deepEqual(items.map((item) => item.id), ['ending', 'draft']);
+});
+
+test('projects show when late, nearly due or blocked; tasks when due', () => {
+  const project = (id, status, deadline, status_note = null) => ({ id, name: id, status, deadline, status_note, progress: 40 });
+  const task = (id, due_date) => ({ id, project_id: 'p', title: id, due_date, project_name: 'Situs' });
+  const items = run({
+    projects: [project('soon', 'IN_PROGRESS', '2026-12-25'), project('late', 'REVIEW', '2026-12-20'), project('stuck', 'BLOCKED', null, 'Akses'), project('far', 'IN_PROGRESS', '2027-02-01'), project('done', 'COMPLETED', '2026-12-01'), project('paused', 'ON_HOLD', '2026-12-01')],
+    tasks: [task('t-late', '2026-12-22'), task('t-today', today), task('t-next', '2026-12-24'), task('t-none', null)],
+  });
+  assert.deepEqual(items.map((item) => item.id), ['late', 't-late', 'stuck', 't-today', 'soon']);
 });
 
 test('received money ignores tests, reversals and other months, by Jakarta date', () => {
