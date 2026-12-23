@@ -3309,7 +3309,7 @@ If implementation reveals a genuine need to change approved behavior, use the ch
 
 ## Projects, milestones and tasks (23 Desember 2026)
 
-- **Database (`20261223120000_projects_milestones_tasks.sql`, additive, NOT yet applied remotely):** `projects`, `milestones`, `tasks` and view `project_overview`. OWNER/AAL2 only; status changes go through `set_project_status`, creation through `create_project`; status and deadline changes are audited.
+- **Database (`20261223113228_projects_milestones_tasks.sql`, additive, applied to Ruang Digital Dev with OWNER approval; function source and grants verified):** `projects`, `milestones`, `tasks` and view `project_overview`. OWNER/AAL2 only; status changes go through `set_project_status`, creation through `create_project`; status and deadline changes are audited.
 - **Rules:** progress is calculated from tasks and relative stage weight and is rounded down; lateness is derived. WAITING_CLIENT, BLOCKED, ON_HOLD, CANCELLED and reopening need a reason. COMPLETED needs 100% progress. Closed projects are read-only.
 - **Owner:** project list, creation from a client or an issued quotation, project page, cross-project task list, and project/task deadlines on the dashboard.
 - **Deviation from `MASTER_PRD.md`:** Orders do not exist yet, so a project links directly to its client and quotation version. Checklists, project requests and timeline proposals are not built. The controlled documents list the BR-PRJ/MILE/TASK rules only by number, so the rules above come from PRD §19 and §20.
