@@ -9,6 +9,7 @@ import { getSupabaseEnv, isSupabaseConfigured } from '../env';
 import { getOwnerMfaDestination } from './mfa-policy';
 import { getOwnerLoginContext } from './owner-context';
 import type { Database } from '@ruang-digital/types';
+import { REMEMBER_COOKIE, authCookieOptions, isRemembered } from './remember';
 
 /**
  * Updates user session and enforces authoritative server-side OWNER route protection.
@@ -55,6 +56,7 @@ export async function updateSession(request: NextRequest): Promise<NextResponse>
         return request.cookies.getAll();
       },
       setAll(cookiesToSet) {
+        const remembered = isRemembered(request.cookies.getAll().find(({ name }) => name === REMEMBER_COOKIE)?.value);
         cookiesToSet.forEach(({ name, value }) =>
           request.cookies.set(name, value)
         );
@@ -62,7 +64,7 @@ export async function updateSession(request: NextRequest): Promise<NextResponse>
           request,
         });
         cookiesToSet.forEach(({ name, value, options }) =>
-          supabaseResponse.cookies.set(name, value, options)
+          supabaseResponse.cookies.set(name, value, authCookieOptions(options, remembered))
         );
       },
     },

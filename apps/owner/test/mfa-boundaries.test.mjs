@@ -20,6 +20,7 @@ function load(relativePath, overrides = {}) {
 }
 
 const policy = load('../src/lib/supabase/mfa-policy.ts');
+const remember = load('../src/lib/supabase/remember.ts');
 const context = load('../src/lib/supabase/owner-context.ts');
 const { installUnsavedNavigationGuard } = load('../src/lib/sales/unsaved-navigation.ts');
 const errors = load('../src/lib/crm/errors.ts');
@@ -67,6 +68,7 @@ async function route(path, options = {}, configured = true) {
   const { updateSession } = load('../src/lib/supabase/middleware.ts', {
     './mfa-policy': policy,
     './owner-context': context,
+    './remember': remember,
     '../env': { isSupabaseConfigured: () => configured, getSupabaseEnv: () => ({ url: 'https://example.supabase.co', anonKey: 'public-fixture' }) },
     '@supabase/ssr': {
       createServerClient(_url, _key, { cookies }) {

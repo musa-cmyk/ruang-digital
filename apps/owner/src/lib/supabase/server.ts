@@ -9,6 +9,7 @@ import { cookies } from 'next/headers';
 import { getSupabaseEnv } from '../env';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from '@ruang-digital/types';
+import { REMEMBER_COOKIE, authCookieOptions, isRemembered } from './remember';
 
 /**
  * Creates a server-side Supabase client using Next.js cookies API.
@@ -26,9 +27,10 @@ export const createClient = cache(async (): Promise<SupabaseClient<Database>> =>
         return cookieStore.getAll();
       },
       setAll(cookiesToSet) {
+        const remembered = isRemembered(cookieStore.get(REMEMBER_COOKIE)?.value);
         try {
           cookiesToSet.forEach(({ name, value, options }) =>
-            cookieStore.set(name, value, options)
+            cookieStore.set(name, value, authCookieOptions(options, remembered))
           );
         } catch {
           // The `setAll` method was called from a Server Component.

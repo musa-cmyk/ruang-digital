@@ -4,6 +4,7 @@ import { useState, useEffect, type FormEvent, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { createClient, isSupabaseConfigured } from '@/lib/supabase/client';
 import { getOwnerMfaDestination } from '@/lib/supabase/mfa-policy';
+import { rememberCookie } from '@/lib/supabase/remember';
 import { getOwnerLoginContext } from '@/lib/supabase/owner-context';
 import { Input } from '@ruang-digital/ui/components/input';
 import { Button } from '@ruang-digital/ui/components/button';
@@ -14,6 +15,7 @@ function LoginForm() {
   const searchParams = useSearchParams();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [remember, setRemember] = useState(true);
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
@@ -66,6 +68,8 @@ function LoginForm() {
 
     try {
       const supabase = createClient();
+
+      document.cookie = rememberCookie(remember, window.location.protocol === 'https:');
 
       // Step 1: Authenticate credentials with Supabase
       const { data: authData, error: authError } = await supabase.auth.signInWithPassword({
@@ -211,6 +215,11 @@ function LoginForm() {
                 </button>
               </div>
             </div>
+
+            <label className="flex cursor-pointer items-start gap-3 text-sm text-foreground">
+              <input type="checkbox" name="remember" checked={remember} onChange={(e) => setRemember(e.target.checked)} disabled={isLoading} className="mt-0.5 size-4 shrink-0 accent-accent-text" />
+              <span>Ingat perangkat ini<span className="block text-xs text-muted-foreground">Tetap masuk sampai kamu menekan Keluar. Jangan dipakai di komputer bersama.</span></span>
+            </label>
 
             <Button
               type="submit"

@@ -3,10 +3,11 @@
  * @description Browser-side Supabase client for Ruang Digital Owner application
  */
 
-import { createBrowserClient } from '@supabase/ssr';
+import { createBrowserClient, parseCookieHeader, serializeCookieHeader } from '@supabase/ssr';
 import { getSupabaseEnv, isSupabaseConfigured } from '../env';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { Database } from '@ruang-digital/types';
+import { REMEMBER_COOKIE, authCookieOptions, isRemembered } from './remember';
 
 let browserClient: SupabaseClient<Database> | null = null;
 
@@ -21,7 +22,17 @@ export function createClient(): SupabaseClient<Database> {
   }
 
   const { url, anonKey } = getSupabaseEnv();
-  browserClient = createBrowserClient<Database>(url, anonKey);
+  browserClient = createBrowserClient<Database>(url, anonKey, {
+    cookies: {
+      getAll: () => parseCookieHeader(document.cookie).map(({ name, value }) => ({ name, value: value ?? '' })),
+      setAll(cookiesToSet) {
+        const remembered = isRemembered(parseCookieHeader(document.cookie).find(({ name }) => name === REMEMBER_COOKIE)?.value);
+        cookiesToSet.forEach(({ name, value, options }) => {
+          document.cookie = serializeCookieHeader(name, value, authCookieOptions(options, remembered));
+        });
+      },
+    },
+  });
   return browserClient;
 }
 
