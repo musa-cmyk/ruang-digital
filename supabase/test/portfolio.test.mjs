@@ -76,6 +76,12 @@ test('unsafe links, paths and categories are refused', async () => {
   await fails(add({ project: crypto.randomUUID() }), /row-level security|foreign key/);
 });
 
+test('Android works may use a picture shipped with the website, but no other path', async () => {
+  const id = await add({ category: 'android', image: 'karya/konverta.webp' }); await publish(id);
+  assert.equal((await shown()).find(item => item.id === id).image_path, 'karya/konverta.webp');
+  for (const path of ['karya/../rahasia.webp', 'karya/a/b.webp', 'karya/a.svg', 'karya/.webp', 'lain/a.webp', 'karya/a.webp\nx']) await fails(add({ image: path }), /image_path/);
+});
+
 test('one project appears at most once', async () => {
   const project = await o("select public.create_project($1,null,'Situs',null,null,null,array['A'])", [client]);
   await add({ project });

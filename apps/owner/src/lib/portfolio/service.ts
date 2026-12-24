@@ -5,6 +5,7 @@
 
 import type { CrmError, CrmResult, PortfolioCategory, PortfolioItemRead } from '@ruang-digital/types';
 import { getAuthorizedWorkspace } from '../crm/auth';
+import { WEBSITE_URL } from '../finance/format';
 import { createClient } from '../supabase/server';
 
 export const PORTFOLIO_BUCKET = 'portfolio';
@@ -27,7 +28,7 @@ export async function listPortfolio(): Promise<CrmResult<PortfolioItem[]>> {
   if (!owner.success) return owner;
   const { data, error } = await supabase.from('portfolio_items').select('*').eq('workspace_id', owner.data.workspaceId).order('created_at', { ascending: false });
   if (error) return { success: false, error: portfolioError(error) };
-  return { success: true, data: (data ?? []).map((item) => ({ ...item, image_url: item.image_path ? supabase.storage.from(PORTFOLIO_BUCKET).getPublicUrl(item.image_path).data.publicUrl : null })) };
+  return { success: true, data: (data ?? []).map((item) => ({ ...item, image_url: !item.image_path ? null : item.image_path.startsWith('karya/') ? `${WEBSITE_URL}/${item.image_path}` : supabase.storage.from(PORTFOLIO_BUCKET).getPublicUrl(item.image_path).data.publicUrl })) };
 }
 
 export interface PortfolioInput { projectId: string | null; title: string; category: PortfolioCategory; summary: string; liveUrl: string | null; imagePath: string | null; clientAllowed: boolean }

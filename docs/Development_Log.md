@@ -3330,3 +3330,10 @@ If implementation reveals a genuine need to change approved behavior, use the ch
 - **Owner:** menu Portfolio, also reachable from finished projects. Pictures are resized to WebP in the browser, which removes hidden photo data.
 - **Database (`20261223131123_portfolio.sql`, additive, applied to Ruang Digital Dev with OWNER approval; function source, grants and bucket verified):** `portfolio_items`, public Storage bucket `portfolio` (writes need OWNER with MFA), and `get_public_portfolio` for the website server. Publishing requires a picture and the recorded permission of the work's owner, and is audited.
 - **Evidence:** 5 portfolio, 10 MFA, 13 finance, 9 project and 5 intake database tests; browser run from upload to the public page with a mock Storage server. Real Storage is not tested yet.
+
+## Karya from GitHub (24 Desember 2026)
+
+- **OWNER idea:** the assistant finds the OWNER's apps on GitHub, photographs them and shows them on the website, controlled from chat. Workflow and rules: `karya/README.md`.
+- **Photo robot:** GitHub Actions opens the public sites and installs the released APKs in an emulator. Pictures wait on the branch `karya-foto` and are checked before use.
+- **Database (`20261224100000_portfolio_robot_pictures.sql`, NOT yet applied remotely):** category `android`, and `image_path` may be `karya/<slug>.webp`, shipped with the website.
+- **Website:** home shows at most four works; `/portfolio` shows all.

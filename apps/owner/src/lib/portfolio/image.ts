@@ -28,5 +28,6 @@ export async function uploadPicture(file: File): Promise<string> {
 
 /** Best effort: a leftover file is harmless, a failed cleanup must not undo saved work. */
 export async function removePicture(path: string): Promise<void> {
+  if (path.startsWith('karya/')) return; // shipped with the website, not in Storage
   await createClient().storage.from('portfolio').remove([path]).catch(() => undefined);
 }

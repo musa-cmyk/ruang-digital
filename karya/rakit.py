@@ -12,7 +12,10 @@ for site in config["web"]:
     if source.exists(): Image.open(source).convert("RGB").save(OUT / f"{site['slug']}.webp", quality=82, method=6)
 
 for app in config["android"]:
-    shots = sorted(RAW.glob(f"{app['slug']}-[0-9].png"))[:3]
+    shots, seen = [], set()
+    for shot in sorted(RAW.glob(f"{app['slug']}-[0-9].png")):  # a step that changed nothing gives the same picture twice
+        if shot.read_bytes() not in seen: seen.add(shot.read_bytes()); shots.append(shot)
+    shots = shots[:3]
     if not shots: continue
     canvas, height, gap = Image.new("RGB", (1600, 1000), app["latar"]), 900, 70
     screens = [Image.open(s).convert("RGB") for s in shots]

@@ -22,9 +22,9 @@ export function WorkCard({ work }: { work: Work }) {
         {tall && <button type="button" className="play-button" onClick={() => setWanted(!wanted)} aria-label={`${wanted ? 'Jeda' : 'Putar'} tampilan ${work.title}`}>{wanted ? 'Jeda' : 'Putar'}</button>}
       </div>
       <h3>{work.title}</h3>
-      <p className="work-kind">{SERVICES.find((service) => service.id === work.category)?.title}</p>
+      <p className="work-kind">{work.category === 'android' ? 'Aplikasi Android' : SERVICES.find((service) => service.id === work.category)?.title}</p>
       <p>{work.summary}</p>
-      {work.live_url && <a href={work.live_url} target="_blank" rel="noopener noreferrer">Buka karyanya</a>}
+      {work.live_url && <a href={work.live_url} target="_blank" rel="noopener noreferrer">{work.category === 'android' ? 'Unduh aplikasinya' : 'Buka karyanya'}</a>}
     </article>
   );
 }

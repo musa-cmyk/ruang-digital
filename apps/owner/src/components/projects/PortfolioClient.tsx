@@ -11,7 +11,7 @@ import { removePicture, uploadPicture } from '@/lib/portfolio/image';
 import type { PortfolioInput, PortfolioItem } from '@/lib/portfolio/service';
 
 const field = 'mt-1 block w-full min-w-0 rounded-md border border-border bg-background px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring/50';
-const CATEGORY: Record<PortfolioCategory, string> = { website: 'Website', kasir: 'Aplikasi kasir dan toko', sekolah: 'Aplikasi sekolah', template: 'Template dan produk digital' };
+const CATEGORY: Record<PortfolioCategory, string> = { website: 'Website', kasir: 'Aplikasi kasir dan toko', sekolah: 'Aplikasi sekolah', template: 'Template dan produk digital', android: 'Aplikasi Android' };
 interface Finished { id: string; name: string }
 type Editing = { item: PortfolioItem } | { project: Finished | null } | null;
 

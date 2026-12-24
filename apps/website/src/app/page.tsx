@@ -55,7 +55,7 @@ export default async function HomePage() {
             <p className="lead">Ini Ruang Digital, aplikasi yang mengurus pekerjaan kami. Lihat satu pesanan berjalan dari pesan masuk sampai dibayar.</p>
           </div>
           <AppTour />
-          {works.length > 0 && <ul className="works">{works.map((work) => <li key={work.id}><WorkCard work={work} /></li>)}</ul>}
+          {works.length > 0 && <ul className="works">{works.slice(0, 4).map((work) => <li key={work.id}><WorkCard work={work} /></li>)}</ul>}
           <Link href="/portfolio" className="button button-line tour-more">Lihat semua karya</Link>
         </div>
       </section>

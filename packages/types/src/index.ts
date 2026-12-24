@@ -813,7 +813,7 @@ export type TaskRead = {
 };
 
 /** Work shown on the public website once published. */
-export type PortfolioCategory = 'website' | 'kasir' | 'sekolah' | 'template';
+export type PortfolioCategory = 'website' | 'kasir' | 'sekolah' | 'template' | 'android';
 export type PortfolioItemRead = {
   id: string;
   workspace_id: string;

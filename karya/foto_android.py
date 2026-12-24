@@ -56,9 +56,13 @@ def run(app, step, shots):
     elif name == "tunggu": wait(value, 120); time.sleep(2)
     elif name == "tulis": shell("input text '" + value.replace(" ", "%s") + "'"); time.sleep(2)
     elif name == "kembali": shell("input keyevent 4"); time.sleep(2)
+    elif name == "jeda": time.sleep(int(value))
     elif name == "gulir": shell("input swipe 540 1700 540 800 400"); time.sleep(2)
+    elif name == "gulir-atas":
+        for _ in range(3): shell("input swipe 540 900 540 1900 200")
+        time.sleep(2)
     elif name == "kirim-gambar":
-        shell(f"am start -n {package}/.MainActivity -a android.intent.action.SEND -t image/jpeg --eu android.intent.extra.STREAM content://media/external/images/media/{sample_picture()} --grant-read-uri-permission"); time.sleep(7)
+        shell(f"su shell am start -n {package}/.MainActivity -a android.intent.action.SEND -t image/jpeg --eu android.intent.extra.STREAM content://media/external/images/media/{sample_picture()} --grant-read-uri-permission"); time.sleep(7)
     elif name == "kirim-teks": shell(f"am start -n {package}/.MainActivity -a android.intent.action.SEND -t text/plain --es android.intent.extra.TEXT '{value}'"); time.sleep(3)
     else: raise RuntimeError(f"langkah tidak dikenal: {step}")
 

@@ -28,7 +28,7 @@
     },
     {
       "slug": "ambilin", "repo": "musa-cmyk/ambilin", "apk": "Ambilin-HP-universal-*.apk", "paket": "com.musacmyk.ambilin", "latar": "#f0eaf4",
-      "langkah": ["buka", "foto", "kirim-teks:https://raw.githubusercontent.com/musa-cmyk/ambilin/main/desktop-app/tests/media/klip.mp4", "tunggu:Bahan ajar", "foto", "ketuk:Hasil", "foto"]
+      "langkah": ["buka", "foto", "kirim-teks:https://raw.githubusercontent.com/musa-cmyk/ambilin/main/desktop-app/tests/media/klip.mp4", "tunggu:Bahan ajar", "gulir", "foto", "ketuk:Bahan ajar", "jeda:45", "gulir-atas", "ketuk:Hasil", "foto"]
     }
   ]
 }

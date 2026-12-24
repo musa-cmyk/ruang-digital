@@ -1,14 +1,14 @@
 import { unstable_cache } from 'next/cache';
-import type { WebsiteServiceId } from '@ruang-digital/business';
+import type { PortfolioCategory } from '@ruang-digital/types';
 import { callDatabase } from './database';
 
-export interface Work { id: string; title: string; category: WebsiteServiceId; summary: string; live_url: string | null; image: string }
+export interface Work { id: string; title: string; category: PortfolioCategory; summary: string; live_url: string | null; image: string }
 type Row = Omit<Work, 'image'> & { image_path: string };
 
 const load = unstable_cache(async (): Promise<Work[]> => {
   const base = process.env.SUPABASE_URL?.replace(/\/$/, '');
   const rows = await callDatabase<Row[]>('get_public_portfolio', {});
-  return rows.map(({ image_path, ...work }) => ({ ...work, image: `${base}/storage/v1/object/public/portfolio/${image_path}` }));
+  return rows.map(({ image_path, ...work }) => ({ ...work, image: image_path.startsWith('karya/') ? `/${image_path}` : `${base}/storage/v1/object/public/portfolio/${image_path}` }));
 }, ['portfolio'], { revalidate: 300 });
 
 /** Works published from the control app. A failed refresh throws, so visitors keep the last good page. */
