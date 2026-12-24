@@ -14,7 +14,7 @@ export default async function ProjectsPage() {
   const closed = result.success ? result.data.filter((project) => isClosed(project.status)) : [];
   return (
     <PageLayout>
-      <PageHeader title="Projects" description="Pekerjaan untuk klien, tahapnya, dan tenggatnya." actions={<Button asChild><Link href="/projects/new"><Plus aria-hidden="true" />Buat proyek</Link></Button>} />
+      <PageHeader title="Proyek" description="Pekerjaan untuk klien, tahapnya, dan tenggatnya." actions={<Button asChild><Link href="/projects/new"><Plus aria-hidden="true" />Buat proyek</Link></Button>} />
       {!result.success ? <p role="alert" className="rounded-lg border border-danger/30 bg-danger/10 p-4 text-sm text-danger">Proyek gagal dimuat: {result.error.message}</p>
         : active.length === 0 ? <p className="rounded-lg border border-dashed border-border bg-surface p-8 text-sm text-muted-foreground">Tidak ada proyek berjalan. Buat dari penawaran yang sudah terbit, atau tekan Buat proyek.</p>
         : <ProjectList projects={active} />}

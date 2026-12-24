@@ -933,7 +933,7 @@ export type Database = {
       portfolio_items: {
         Row: import('./index').PortfolioItemRead;
         Insert: Pick<import('./index').PortfolioItemRead, 'workspace_id' | 'project_id' | 'title' | 'category' | 'summary' | 'live_url' | 'image_path' | 'client_allowed'>;
-        Update: Partial<Pick<import('./index').PortfolioItemRead, 'title' | 'category' | 'summary' | 'live_url' | 'image_path' | 'client_allowed' | 'is_published'>>;
+        Update: Partial<Pick<import('./index').PortfolioItemRead, 'title' | 'category' | 'summary' | 'live_url' | 'image_path' | 'client_allowed' | 'is_published' | 'is_featured'>>;
         Relationships: [];
       };
       projects: {

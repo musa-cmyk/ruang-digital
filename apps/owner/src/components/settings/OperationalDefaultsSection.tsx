@@ -216,7 +216,7 @@ export function OperationalDefaultsSection({
               {revisionLimit} kali revisi
             </Badge>
             <span className="text-xs text-muted-foreground">
-              Batas revisi canonical yang berlaku pada kontrak pengerjaan aplikasi klien (hanya-baca)
+              Berlaku untuk setiap proyek klien.
             </span>
           </div>
         </div>

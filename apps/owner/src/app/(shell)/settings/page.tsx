@@ -2,6 +2,7 @@ import { PageLayout, PageHeader } from '@/components/page';
 import { FormSection } from '@/components/form';
 import {
   AppearanceSettings,
+  BackupSection,
   MfaEnrollmentSettings,
   BusinessProfileSection,
   BankAccountsSection,
@@ -16,7 +17,7 @@ export default async function SettingsPage() {
   return (
     <PageLayout>
       <PageHeader
-        title="Settings"
+        title="Pengaturan"
         description="Konfigurasi aplikasi dan identitas bisnis."
       />
       <div className="w-full max-w-4xl space-y-6">
@@ -48,7 +49,7 @@ export default async function SettingsPage() {
 
             {/* 3. Operational Defaults */}
             <FormSection
-              title="Operational Defaults"
+              title="Aturan kerja"
               description="Pengaturan default workspace, mata uang, zona waktu, dan batas revisi proyek."
             >
               <OperationalDefaultsSection
@@ -58,6 +59,10 @@ export default async function SettingsPage() {
             </FormSection>
           </>
         )}
+
+        <FormSection title="Cadangan data" description="Simpan salinan semua datamu. Paket database gratis tidak menyimpankannya untukmu.">
+          <BackupSection />
+        </FormSection>
 
         {/* 4. Keamanan */}
         <FormSection
@@ -69,7 +74,7 @@ export default async function SettingsPage() {
 
         {/* 5. Appearance */}
         <FormSection
-          title="Appearance"
+          title="Tampilan"
           description="Atur tampilan antarmuka Owner Ruang Digital."
         >
           <AppearanceSettings />

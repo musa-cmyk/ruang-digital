@@ -12,4 +12,5 @@ async function refreshed<T>(work: Promise<CrmResult<T>>): Promise<CrmResult<T>> 
 
 export async function savePortfolioAction(id: string | null, input: service.PortfolioInput) { return refreshed(service.savePortfolio(id, input)); }
 export async function publishPortfolioAction(id: string, published: boolean) { return refreshed(service.publishPortfolio(id, published)); }
+export async function featurePortfolioAction(id: string, featured: boolean) { return refreshed(service.featurePortfolio(id, featured)); }
 export async function deletePortfolioAction(id: string) { return refreshed(service.deletePortfolio(id)); }

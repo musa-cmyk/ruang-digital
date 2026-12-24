@@ -3337,3 +3337,12 @@ If implementation reveals a genuine need to change approved behavior, use the ch
 - **Photo robot:** GitHub Actions opens the public sites and installs the released APKs in an emulator. Pictures wait on the branch `karya-foto` and are checked before use.
 - **Database (`20261224093237_portfolio_robot_pictures.sql`, applied to Ruang Digital Dev):** category `android`, and `image_path` may be `karya/<slug>.webp`, shipped with the website.
 - **Website:** home shows the two newest works; `/portfolio` shows all.
+
+## Website redesign, quotation link, alerts, backup (25 Desember 2026)
+
+- **OWNER request:** a site in the spirit of codecuy.my.id without copying it, a link to Lynk.id, then the suggested improvements in order.
+- **Website:** the published works hang on the walls of a room on the home page; the first five works fill it, featured ones first. Each work has "Minta yang seperti ini", which opens the form pre-filled. New: `/privasi`, a share image, Lynk.id in the header, footer and contact page.
+- **Quotation link (`20261225010000_quotation_links_featured_works.sql`, additive, NOT applied yet):** every issued version has a secret link `/penawaran/<token>`. The client reads it and accepts with a name. Only the newest issued version that has not expired can be accepted; drafts are invisible; acceptance is audited as `CLIENT_ACCEPT` and cannot be changed. Both functions are for `service_role` only.
+- **Owner:** send the link through WhatsApp or copy it, "disetujui klien" on the quotation and the dashboard until an invoice exists, choose featured works, download all data as JSON (Settings), Indonesian menu names, installable on a phone. No service worker: the app needs a connection.
+- **Telegram:** the website tells the OWNER about a new inquiry or an accepted quotation when `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` are set. It sends name, business and service or quotation number, never the phone number or message.
+- **Waiting for the OWNER:** the "about" page and the answers on guarantee, code ownership and yearly costs.

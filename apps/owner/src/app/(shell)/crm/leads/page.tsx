@@ -20,8 +20,8 @@ export default async function LeadsPage() {
   return (
     <PageLayout>
       <PageHeader
-        title="Leads"
-        description="Pipeline prospek dan peluang bisnis Ruang Digital."
+        title="Calon klien"
+        description="Orang yang bertanya dan mungkin jadi klien."
       />
 
       {leadsRes.success ? (

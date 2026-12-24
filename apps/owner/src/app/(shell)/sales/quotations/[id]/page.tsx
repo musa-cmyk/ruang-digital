@@ -44,19 +44,19 @@ export default async function QuotationDetailPage(props: {
   if (!selected) {
     return <PageLayout><div role="alert">Penawaran tidak memiliki versi. Hubungi administrator.</div></PageLayout>;
   }
-  const [items, catalog, referenceName] = await Promise.all([
+  const [items, catalog, reference] = await Promise.all([
     listQuotationItems(selected.id),
     selected.status === 'DRAFT' ? loadCatalog() : [],
     (async () => {
       if (quotation.data.client_id) {
         const client = await getClientById(quotation.data.client_id);
-        return client.success ? client.data.name : 'Klien tidak tersedia';
+        return client.success ? { name: client.data.name, phone: client.data.phone } : { name: 'Klien tidak tersedia', phone: null };
       }
       if (quotation.data.lead_id) {
         const lead = await getLeadById(quotation.data.lead_id);
-        return lead.success ? lead.data.contact_name : 'Prospek tidak tersedia';
+        return lead.success ? { name: lead.data.contact_name, phone: lead.data.contact_phone } : { name: 'Prospek tidak tersedia', phone: null };
       }
-      return 'Penerima belum ditentukan';
+      return { name: 'Penerima belum ditentukan', phone: null };
     })(),
   ]);
   if (!items.success) {
@@ -70,7 +70,8 @@ export default async function QuotationDetailPage(props: {
     selected={selected}
     versions={versions.data}
     items={items.data}
-    referenceName={referenceName}
+    referenceName={reference.name}
+    referencePhone={reference.phone}
     business={settings.success ? settings.data.businessProfile : null}
     catalog={catalog}
   /></PageLayout>;

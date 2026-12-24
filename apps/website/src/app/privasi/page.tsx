@@ -1,0 +1,24 @@
+import type { Metadata } from 'next';
+import { whatsappLink } from '@/lib/site';
+
+export const metadata: Metadata = { title: 'Privasi', description: 'Data yang diterima Ruang Digital dari situs ini dan untuk apa dipakai.', alternates: { canonical: '/privasi' } };
+
+const PARTS = [
+  { title: 'Data yang kami terima', text: 'Hanya yang kamu tulis sendiri di form kebutuhan: nama, nomor WhatsApp, usaha atau lembaga, perkiraan anggaran, dan ceritamu. Kalau kamu menyetujui penawaran, nama dan waktu persetujuannya juga tercatat.' },
+  { title: 'Dipakai untuk apa', text: 'Untuk membalas pesanmu, membuat penawaran, mengerjakan proyek, dan menagihnya. Datamu tidak kami jual dan tidak kami pakai untuk iklan.' },
+  { title: 'Di mana disimpannya', text: 'Di aplikasi kontrol Ruang Digital yang hanya bisa dibuka pengelolanya. Situs dan datanya berjalan di layanan Vercel dan Supabase. Saat ada pesan baru, pengelola mendapat pemberitahuan lewat Telegram berisi nama, usaha, dan jenis kebutuhanmu, tanpa nomor dan ceritamu.' },
+  { title: 'Pencegah spam', text: 'Alamat internet pengirim form diubah menjadi kode acak untuk membatasi kiriman berulang. Situs ini tidak memasang iklan atau pelacak pengunjung.' },
+];
+
+export default function PrivacyPage() {
+  return (
+    <section className="wrap page-head">
+      <h1>Privasi</h1>
+      <p className="lead">Singkatnya: kami hanya memakai datamu untuk mengerjakan kebutuhanmu.</p>
+      <div className="plain">
+        {PARTS.map((part) => <div key={part.title}><h2>{part.title}</h2><p>{part.text}</p></div>)}
+        <div><h2>Mau datamu dilihat atau dihapus?</h2><p>Kabari kami <a href={whatsappLink('Halo Ruang Digital, saya mau bertanya soal data saya.')}>lewat WhatsApp</a>. Catatan pembayaran bisa jadi tetap perlu kami simpan.</p></div>
+      </div>
+    </section>
+  );
+}

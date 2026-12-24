@@ -23,6 +23,8 @@ import { ClientStatusBadge } from './StatusBadge';
 import { EmptyState } from './EmptyState';
 import { CreateClientDialog } from './CreateClientDialog';
 
+const CLIENT_TYPE = { COMPANY: 'Perusahaan', INDIVIDUAL: 'Perorangan', ORGANIZATION: 'Organisasi' } as const;
+
 export interface ClientsPageClientProps {
   initialClients: ClientRead[];
 }
@@ -66,17 +68,17 @@ export function ClientsPageClient({ initialClients }: ClientsPageClientProps) {
             <p className="text-xl font-bold text-foreground">{totalCount}</p>
           </div>
           <div className="rounded-lg border border-success/20 bg-success/5 px-4 py-2.5">
-            <span className="text-xs uppercase text-success">Active</span>
+            <span className="text-xs uppercase text-success">Aktif</span>
             <p className="text-xl font-bold text-success">{activeCount}</p>
           </div>
           <div className="rounded-lg border border-border bg-muted px-4 py-2.5">
-            <span className="text-xs uppercase text-muted-foreground">Archived</span>
+            <span className="text-xs uppercase text-muted-foreground">Diarsipkan</span>
             <p className="text-xl font-bold text-muted-foreground">{archivedCount}</p>
           </div>
         </div>
 
         <Button onClick={() => setIsCreateOpen(true)} className="shrink-0 self-start sm:self-auto">
-          + Tambah Client
+          + Tambah klien
         </Button>
       </div>
 
@@ -138,12 +140,12 @@ export function ClientsPageClient({ initialClients }: ClientsPageClientProps) {
             <Table>
               <TableHeader>
                 <TableRow className="border-b border-border bg-surface/80 hover:bg-surface/80">
-                  <TableHead className="w-[28%] text-xs uppercase">Name</TableHead>
-                  <TableHead className="w-[16%] text-xs uppercase">Type</TableHead>
-                  <TableHead className="w-[24%] text-xs uppercase">Contact</TableHead>
+                  <TableHead className="w-[28%] text-xs uppercase">Nama</TableHead>
+                  <TableHead className="w-[16%] text-xs uppercase">Jenis</TableHead>
+                  <TableHead className="w-[24%] text-xs uppercase">Kontak</TableHead>
                   <TableHead className="w-[14%] text-xs uppercase">Status</TableHead>
-                  <TableHead className="w-[12%] text-xs uppercase">Updated</TableHead>
-                  <TableHead className="w-[6%] text-right text-xs uppercase">Action</TableHead>
+                  <TableHead className="w-[12%] text-xs uppercase">Diperbarui</TableHead>
+                  <TableHead className="w-[6%] text-right text-xs uppercase">Buka</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -170,7 +172,7 @@ export function ClientsPageClient({ initialClients }: ClientsPageClientProps) {
                       </TableCell>
 
                       <TableCell className="text-xs text-muted-foreground">
-                        {client.type}
+                        {CLIENT_TYPE[client.type]}
                       </TableCell>
 
                       <TableCell className="text-xs text-foreground">
@@ -230,7 +232,7 @@ export function ClientsPageClient({ initialClients }: ClientsPageClientProps) {
                     <div>
                       <h4 className="font-semibold text-foreground text-sm">{client.name}</h4>
                       <span className="text-xs text-muted-foreground uppercase">
-                        {client.type}
+                        {CLIENT_TYPE[client.type]}
                       </span>
                     </div>
                     <ClientStatusBadge status={client.status} />

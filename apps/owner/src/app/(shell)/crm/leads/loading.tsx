@@ -9,8 +9,8 @@ export default function LeadsLoading() {
   return (
     <PageLayout>
       <PageHeader
-        title="Leads"
-        description="Pipeline prospek dan peluang bisnis Ruang Digital."
+        title="Calon klien"
+        description="Orang yang bertanya dan mungkin jadi klien."
       />
 
       <div className="flex gap-2">

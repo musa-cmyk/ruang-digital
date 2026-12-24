@@ -77,7 +77,7 @@ export function RequestForm({ initialService, initialMessage }: { initialService
         </div>
       )}
       <button type="submit" className="button button-dark" disabled={status.kind === 'sending'}>{status.kind === 'sending' ? 'Mengirim…' : 'Kirim kebutuhan'}</button>
-      <p className="form-note">Nama dan nomormu hanya dipakai untuk membalas dan membahas kebutuhan ini.</p>
+      <p className="form-note">Nama dan nomormu hanya dipakai untuk membalas dan membahas kebutuhan ini. <a href="/privasi">Baca soal privasi</a></p>
     </form>
   );
 }

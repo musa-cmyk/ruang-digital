@@ -7,7 +7,7 @@ export default async function ServicesPage() {
   const failed = !services.success ? services.error : !packages.success ? packages.error : null;
   return (
     <PageLayout>
-      <PageHeader title="Services" description="Layanan dan paketmu. Isi sekali, lalu pilih saat membuat penawaran. Daftar ini tidak tampil di situs." />
+      <PageHeader title="Layanan" description="Layanan dan paketmu. Isi sekali, lalu pilih saat membuat penawaran. Daftar ini tidak tampil di situs." />
       {!services.success || !packages.success
         ? <p role="alert" className="rounded-lg border border-danger/30 bg-danger/10 p-4 text-sm text-danger">Layanan gagal dimuat: {failed?.message}</p>
         : <ServicesClient services={services.data} packages={packages.data} />}

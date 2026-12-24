@@ -9,7 +9,7 @@ export default function ClientsLoading() {
   return (
     <PageLayout>
       <PageHeader
-        title="Clients"
+        title="Klien"
         description="database klien dan organisasi Ruang Digital."
       />
 

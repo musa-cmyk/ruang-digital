@@ -44,7 +44,8 @@ export function attentionItems({ today, invoices, requests, leads, quotations, p
     if (!latestVersion) continue;
     const name = quotation.quotation_number ?? 'Penawaran baru';
     const href = `/sales/quotations/${quotation.id}`;
-    if (latestVersion.status === 'DRAFT') items.push({ id: quotation.id, kind: 'quotation', title: `${name} masih draft`, detail: 'Selesaikan lalu terbitkan.', href, late: false, amount: Number(latestVersion.total), order: 7 });
+    if (latestVersion.accepted_at && !invoices.some((invoice) => invoice.quotation_version_id === latestVersion.id && invoice.payment_status !== 'VOID')) items.push({ id: quotation.id, kind: 'quotation', title: `${name} disetujui klien`, detail: 'Buat invoice untuk memulai.', href, late: false, amount: Number(latestVersion.total), order: 0 });
+    else if (latestVersion.status === 'DRAFT') items.push({ id: quotation.id, kind: 'quotation', title: `${name} masih draft`, detail: 'Selesaikan lalu terbitkan.', href, late: false, amount: Number(latestVersion.total), order: 7 });
     else if (['ISSUED', 'SENT', 'NEGOTIATION'].includes(latestVersion.status) && latestVersion.valid_until) {
       const left = days(today, latestVersion.valid_until);
       if (left >= 0 && left <= 3) items.push({ id: quotation.id, kind: 'quotation', title: `${name} hampir habis masa berlakunya`, detail: `Berlaku sampai ${when(today, latestVersion.valid_until)}`, href, late: false, amount: Number(latestVersion.total), order: left });

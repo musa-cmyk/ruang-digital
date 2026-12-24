@@ -10,7 +10,7 @@ export default async function PortfolioPage({ searchParams }: { searchParams: Pr
   const finished = projects.success ? projects.data.filter((project) => ['DEPLOYED', 'HANDOVER', 'COMPLETED'].includes(project.status) && !used.has(project.id)).map(({ id, name }) => ({ id, name })) : [];
   return (
     <PageLayout>
-      <PageHeader title="Portofolio" description="Karya yang tampil otomatis di situs Ruang Digital." />
+      <PageHeader title="Karya" description="Karya yang tampil otomatis di situs Ruang Digital." />
       {!items.success ? <p role="alert" className="rounded-lg border border-danger/30 bg-danger/10 p-4 text-sm text-danger">Portofolio gagal dimuat: {items.error.message}</p>
         : <PortfolioClient items={items.data} finished={finished} startWith={proyek ?? null} siteUrl={WEBSITE_URL} />}
     </PageLayout>

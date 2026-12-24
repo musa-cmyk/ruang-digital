@@ -3,7 +3,7 @@
 import * as React from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { ArrowLeft, CopyPlus, Pencil, Printer, Send, Trash2, FolderKanban } from 'lucide-react';
+import { ArrowLeft, CopyPlus, Pencil, Printer, Send, MessageCircle, Link2, Trash2, FolderKanban } from 'lucide-react';
 import { Button } from '@ruang-digital/ui/components/button';
 import type { BusinessProfileRead, QuotationRead, QuotationVersionRead, QuotationItemRead } from '@ruang-digital/types';
 import { BillQuotation } from '@/components/finance/BillQuotation';
@@ -20,7 +20,7 @@ import {
 import { MoneyInput } from '@/components/form/MoneyInput';
 import { useConfirm } from '@/components/crm/useConfirm';
 import { quotationStatus } from '@/lib/sales/labels';
-import { shortDate } from '@/lib/finance/format';
+import { quotationLink, rupiah, shortDate, whatsappNumber } from '@/lib/finance/format';
 
 interface Props {
   quotation: QuotationRead;
@@ -28,6 +28,7 @@ interface Props {
   versions: QuotationVersionRead[];
   items: QuotationItemRead[];
   referenceName: string;
+  referencePhone: string | null;
   business: BusinessProfileRead | null;
   catalog: CatalogChoice[];
 }
@@ -41,7 +42,7 @@ const idr = (amount: number) => new Intl.NumberFormat('id-ID', {
 
 const fieldStyle = 'mt-1 block w-full min-w-0 rounded-md border border-border bg-background px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary/50';
 
-export function QuotationDetailClient({ quotation, selected, versions, items, referenceName, business, catalog }: Props) {
+export function QuotationDetailClient({ quotation, selected, versions, items, referenceName, referencePhone, business, catalog }: Props) {
   const router = useRouter();
   const { ask, dialog } = useConfirm();
   const isDraft = selected.status === 'DRAFT';
@@ -77,6 +78,11 @@ export function QuotationDetailClient({ quotation, selected, versions, items, re
     editingItemId !== null || description.trim() !== '' || quantity !== '1' ||
     unit !== 'item' || unitPrice !== '0' || itemDiscount !== '0'
   );
+  // Older versions cannot be accepted any more, so only the newest issued one is worth sending.
+  const newest = versions.filter((version) => version.status !== 'DRAFT').every((version) => version.version_number <= selected.version_number);
+  const link = newest && ['ISSUED', 'SENT', 'NEGOTIATION'].includes(selected.status) && selected.public_token ? quotationLink(selected.public_token) : null;
+  const phone = whatsappNumber(referencePhone);
+  const chat = `https://wa.me/${phone}?text=${encodeURIComponent(`Halo ${referenceName}, ini penawaran ${quotation.quotation_number ?? ''} sebesar ${rupiah(Number(selected.total))} dari Ruang Digital. Isinya bisa dibaca dan disetujui di sini: ${link}`)}`;
   const hasUnsavedChanges = hasUnsavedDetails || hasUnsubmittedItem;
 
   React.useEffect(() => {
@@ -215,6 +221,8 @@ export function QuotationDetailClient({ quotation, selected, versions, items, re
           <Button variant="outline" onClick={printDocument}><Printer aria-hidden="true" />
             {isDraft ? 'Cetak pratinjau draft' : 'Cetak / Simpan PDF'}
           </Button>
+          {link && <Button variant="outline" onClick={async () => { try { await navigator.clipboard.writeText(link); setError(''); setNotice('Tautan penawaran disalin.'); } catch { setError(`Tautan belum bisa disalin otomatis. Salin sendiri: ${link}`); } }}><Link2 aria-hidden="true" />Salin tautan</Button>}
+          {link && <Button asChild><a href={chat} target="_blank" rel="noopener noreferrer"><MessageCircle aria-hidden="true" />Kirim lewat WhatsApp</a></Button>}
           {isDraft && <Button disabled={pending} onClick={issue}><Send aria-hidden="true" />{pending ? 'Memproses...' : 'Terbitkan'}</Button>}
         </div>
       </div>
@@ -227,6 +235,8 @@ export function QuotationDetailClient({ quotation, selected, versions, items, re
             </h1>
             <p className="mt-1 text-sm text-muted-foreground">Versi {selected.version_number}, {quotationStatus(selected.status).toLowerCase()}, dibuat {shortDate(selected.created_at)}</p>
             <p className="mt-2 text-sm text-foreground">Ditujukan kepada: <strong>{referenceName}</strong></p>
+            {selected.accepted_at && <p className="mt-2 text-sm font-semibold text-success">Disetujui oleh {selected.accepted_name} pada {shortDate(selected.accepted_at)}. Langkah berikutnya: buat invoice, lalu proyeknya.</p>}
+            {link && !phone && <p className="mt-2 text-sm text-muted-foreground">Nomor WhatsApp penerima belum diisi, jadi pilih kontaknya sendiri setelah WhatsApp terbuka.</p>}
             {isDraft && <p className="mt-2 text-sm font-semibold text-warning">Masih draft. Terbitkan dulu sebelum dikirim ke klien.</p>}
           </div>
           <div className="self-start rounded-md border border-border px-4 py-3 text-sm">
@@ -293,7 +303,7 @@ export function QuotationDetailClient({ quotation, selected, versions, items, re
               )}
               {isDraft && <form id="item-editor" onSubmit={addItem} className="grid gap-3 border-t border-border pt-4 sm:grid-cols-2 print:hidden">
                 {editingItemId && <p className="sm:col-span-2 text-sm font-semibold text-accent-text">Mengubah item terpilih</p>}
-                {catalog.length > 0 && <label className="text-sm text-muted-foreground sm:col-span-2">Isi dari Services (boleh dilewati)
+                {catalog.length > 0 && <label className="text-sm text-muted-foreground sm:col-span-2">Isi dari daftar layanan (boleh dilewati)
                   <select value="" onChange={(e) => {
                     const choice = catalog.find((entry) => entry.id === e.target.value);
                     if (choice) { setDescription(choice.description); setUnit('paket'); setUnitPrice(String(choice.price)); }

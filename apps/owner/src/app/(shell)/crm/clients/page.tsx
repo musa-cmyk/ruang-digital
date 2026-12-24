@@ -14,7 +14,7 @@ export default async function ClientsPage() {
   return (
     <PageLayout>
       <PageHeader
-        title="Clients"
+        title="Klien"
         description="Daftar klien dan organisasi Ruang Digital."
       />
 

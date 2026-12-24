@@ -13,7 +13,7 @@ export default async function InvoicesPage() {
   const overdue = open.filter((invoice) => invoice.payment_status === 'OVERDUE');
   return (
     <PageLayout>
-      <PageHeader title="Invoices" description="Tagihan ke klien dan status pembayarannya." actions={<Button asChild><Link href="/finance/invoices/new"><Plus aria-hidden="true" />Buat invoice</Link></Button>} />
+      <PageHeader title="Invoice" description="Tagihan ke klien dan status pembayarannya." actions={<Button asChild><Link href="/finance/invoices/new"><Plus aria-hidden="true" />Buat invoice</Link></Button>} />
       {!result.success ? <p role="alert" className="rounded-lg border border-danger/30 bg-danger/10 p-4 text-sm text-danger">Invoice gagal dimuat: {result.error.message}</p> : (
         <>
           <dl className="grid gap-4 sm:grid-cols-2">

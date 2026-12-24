@@ -20,7 +20,7 @@ export default async function InboxPage() {
   return (
     <PageLayout>
       <PageHeader
-        title="Inbox"
+        title="Pesan masuk"
         description="Permintaan masuk dan intake formulir Ruang Digital."
       />
 

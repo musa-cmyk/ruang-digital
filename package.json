@@ -18,6 +18,7 @@
     "test:website-intake": "node --test supabase/test/website-intake.test.mjs",
     "test:finance-db": "node --test supabase/test/finance.test.mjs",
     "test:projects-db": "node --test supabase/test/projects.test.mjs",
+    "test:quotation-link-db": "node --test supabase/test/quotation-link.test.mjs",
     "test:portfolio-db": "node --test supabase/test/portfolio.test.mjs",
     "test:website": "node --experimental-strip-types --test apps/website/test/midtrans.test.mjs",
     "test:dashboard": "node --experimental-strip-types --test apps/owner/src/lib/dashboard/__tests__/attention.test.mjs",

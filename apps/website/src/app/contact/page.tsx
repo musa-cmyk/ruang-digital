@@ -13,7 +13,7 @@ export default function ContactPage() {
         <a className="button button-lime" href={whatsappLink()}>Chat WhatsApp</a>
         <Link className="button button-line" href="/request">Isi form kebutuhan</Link>
       </div>
-      <p className="social">Konten belajar AI kami ada di <a href={SITE.instagram}>Instagram</a> dan <a href={SITE.tiktok}>TikTok</a>. Produk digital kami ada di <a href={SITE.lynk}>Lynk.id</a>.</p>
+      <p className="social">Konten belajar AI kami ada di <a href={SITE.instagram}>Instagram</a> dan <a href={SITE.tiktok}>TikTok</a>. Toko digital kami di <a href={SITE.lynk}>Lynk.id</a>.</p>
     </section>
   );
 }

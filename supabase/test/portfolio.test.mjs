@@ -82,6 +82,13 @@ test('Android works may use a picture shipped with the website, but no other pat
   for (const path of ['karya/../rahasia.webp', 'karya/a/b.webp', 'karya/a.svg', 'karya/.webp', 'lain/a.webp', 'karya/a.webp\nx']) await fails(add({ image: path }), /image_path/);
 });
 
+test('featured works come first', async () => {
+  const first = await add({ title: 'Lama' }); await publish(first);
+  const second = await add({ title: 'Baru' }); await publish(second);
+  await run('update public.portfolio_items set is_featured=true where id=$1', [first]);
+  assert.equal((await shown())[0].id, first);
+});
+
 test('one project appears at most once', async () => {
   const project = await o("select public.create_project($1,null,'Situs',null,null,null,array['A'])", [client]);
   await add({ project });

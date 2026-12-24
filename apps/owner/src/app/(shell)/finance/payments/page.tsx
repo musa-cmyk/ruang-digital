@@ -7,7 +7,7 @@ export default async function PaymentsPage() {
   const result = await listPayments();
   return (
     <PageLayout>
-      <PageHeader title="Payments" description="Semua uang yang tercatat masuk, otomatis maupun dicatat sendiri." />
+      <PageHeader title="Pembayaran" description="Semua uang yang tercatat masuk, otomatis maupun dicatat sendiri." />
       {!result.success ? <p role="alert" className="rounded-lg border border-danger/30 bg-danger/10 p-4 text-sm text-danger">Pembayaran gagal dimuat: {result.error.message}</p>
         : result.data.length === 0 ? <p className="rounded-lg border border-dashed border-border bg-surface p-8 text-sm text-muted-foreground">Belum ada pembayaran. Terbitkan invoice, lalu kirim tautan bayarnya ke klien.</p> : (
           <ul className="divide-y divide-border rounded-lg border border-border bg-surface">

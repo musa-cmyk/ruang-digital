@@ -4,8 +4,11 @@ import { ThemeProvider, themeBootstrapScript } from '@/components/theme';
 import '@fontsource-variable/plus-jakarta-sans';
 import '@/styles/globals.css';
 
+export const viewport = { themeColor: '#0B1220' };
+
 export const metadata = {
-  title: 'Ruang Digital — Aplikasi Kontrol',
+  appleWebApp: { capable: true, title: 'Kontrol RD', statusBarStyle: 'black' },
+  title: 'Aplikasi Kontrol Ruang Digital',
   robots: { index: false, follow: false },
   description: 'Internal developer business management system for Ruang Digital',
 };

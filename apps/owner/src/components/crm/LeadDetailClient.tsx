@@ -259,7 +259,7 @@ export function LeadDetailClient({ lead, clients }: LeadDetailClientProps) {
       {/* Breadcrumb navigation */}
       <nav aria-label="Breadcrumb" className="text-xs text-muted-foreground flex items-center gap-1.5">
         <Link href="/crm/leads" className="hover:text-foreground">
-          Leads
+          Calon klien
         </Link>
         <span>/</span>
         <span className="text-foreground font-semibold truncate max-w-sm">{lead.title}</span>
@@ -290,14 +290,14 @@ export function LeadDetailClient({ lead, clients }: LeadDetailClientProps) {
               <h1 className="text-2xl font-bold tracking-tight text-foreground">{lead.title}</h1>
               <LeadStatusBadge status={lead.status} />
               <Badge variant="outline" className="text-xs text-muted-foreground">
-                Source: {lead.source}
+                Sumber: {lead.source}
               </Badge>
               {isOverdue && (
                 <Badge
                   variant="outline"
                   className="border-warning/50 bg-warning/10 text-warning text-xs tracking-wider"
                 >
-                  Follow-up overdue
+                  Terlambat ditindaklanjuti
                 </Badge>
               )}
             </div>
@@ -501,7 +501,7 @@ export function LeadDetailClient({ lead, clients }: LeadDetailClientProps) {
 
             {lead.status === 'LOST' && (
               <span className="text-xs text-danger">
-                Alasan Lost: &quot;{lead.lost_reason}&quot;
+                Alasan batal: &quot;{lead.lost_reason}&quot;
               </span>
             )}
             {lead.status === 'CONVERTED' && (

@@ -26,7 +26,7 @@ export async function listPortfolio(): Promise<CrmResult<PortfolioItem[]>> {
   const supabase = await createClient();
   const owner = await getAuthorizedWorkspace(supabase);
   if (!owner.success) return owner;
-  const { data, error } = await supabase.from('portfolio_items').select('*').eq('workspace_id', owner.data.workspaceId).order('created_at', { ascending: false });
+  const { data, error } = await supabase.from('portfolio_items').select('*').eq('workspace_id', owner.data.workspaceId).order('is_featured', { ascending: false }).order('created_at', { ascending: false });
   if (error) return { success: false, error: portfolioError(error) };
   return { success: true, data: (data ?? []).map((item) => ({ ...item, image_url: !item.image_path ? null : item.image_path.startsWith('karya/') ? `${WEBSITE_URL}/${item.image_path}` : supabase.storage.from(PORTFOLIO_BUCKET).getPublicUrl(item.image_path).data.publicUrl })) };
 }
@@ -49,6 +49,14 @@ export async function publishPortfolio(id: string, published: boolean): Promise<
   const owner = await getAuthorizedWorkspace(supabase);
   if (!owner.success) return owner;
   const { error } = await supabase.from('portfolio_items').update({ is_published: published }).eq('id', id);
+  return error ? { success: false, error: portfolioError(error) } : { success: true, data: null };
+}
+
+export async function featurePortfolio(id: string, featured: boolean): Promise<CrmResult<null>> {
+  const supabase = await createClient();
+  const owner = await getAuthorizedWorkspace(supabase);
+  if (!owner.success) return owner;
+  const { error } = await supabase.from('portfolio_items').update({ is_featured: featured }).eq('id', id);
   return error ? { success: false, error: portfolioError(error) } : { success: true, data: null };
 }
 

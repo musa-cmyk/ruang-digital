@@ -166,7 +166,7 @@ export function InboxPageClient({
           <p className="text-xl font-bold text-info">{reviewedCount}</p>
         </div>
         <div className="rounded-lg border border-success/20 bg-success/5 px-4 py-2.5">
-          <span className="text-xs uppercase text-success">Converted</span>
+          <span className="text-xs uppercase text-success">Jadi calon klien</span>
           <p className="text-xl font-bold text-success">{convertedCount}</p>
         </div>
       </div>
@@ -222,10 +222,10 @@ export function InboxPageClient({
                 <TableRow className="border-b border-border bg-surface/80">
                   <TableHead className="text-xs uppercase w-[20%]">Sender / Org</TableHead>
                   <TableHead className="text-xs uppercase w-[12%]">Status</TableHead>
-                  <TableHead className="text-xs uppercase w-[10%]">Source</TableHead>
+                  <TableHead className="text-xs uppercase w-[10%]">Sumber</TableHead>
                   <TableHead className="text-xs uppercase w-[24%]">Message Preview</TableHead>
                   <TableHead className="text-xs uppercase w-[10%]">Received</TableHead>
-                  <TableHead className="text-right text-xs uppercase w-[24%]">Action</TableHead>
+                  <TableHead className="text-right text-xs uppercase w-[24%]">Buka</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>

@@ -1,0 +1,35 @@
+import type { SupabaseClient } from '@supabase/supabase-js';
+import { getAuthorizedWorkspace } from '@/lib/crm/auth';
+import { jakartaDate } from '@/lib/finance/format';
+import { createClient } from '@/lib/supabase/server';
+
+export const dynamic = 'force-dynamic';
+
+const TABLES = ['workspaces', 'user_profiles', 'business_profiles', 'bank_accounts', 'app_settings', 'clients', 'client_contacts', 'client_communications', 'inbound_requests', 'leads',
+  'number_sequences', 'services', 'service_packages', 'service_package_features', 'quotations', 'quotation_versions', 'quotation_items', 'invoices', 'invoice_items', 'gateway_transactions',
+  'payments', 'payment_allocations', 'projects', 'milestones', 'tasks', 'portfolio_items', 'audit_logs'] as const;
+const PAGE = 1000;
+
+/** Everything the owner may read, in one file. Read through the owner's own session, so the database rules still decide. */
+export async function GET() {
+  const supabase = await createClient();
+  const owner = await getAuthorizedWorkspace(supabase);
+  if (!owner.success) return new Response('Sesi tidak punya akses. Silakan login kembali.', { status: 401 });
+
+  // The generated types cannot follow a list of table names; the names above are fixed.
+  const database = supabase as unknown as SupabaseClient;
+  const data: Record<string, unknown[]> = {};
+  for (const table of TABLES) {
+    data[table] = [];
+    for (let from = 0; ; from += PAGE) {
+      const { data: rows, error } = await database.from(table).select('*').order(table === 'gateway_transactions' ? 'order_id' : 'id').range(from, from + PAGE - 1);
+      // A backup with a hole in it is worse than none.
+      if (error) { console.error('backup_failed', table, error.code); return new Response(`Cadangan belum bisa dibuat (bagian ${table}). Coba lagi sebentar.`, { status: 502 }); }
+      data[table].push(...rows);
+      if (rows.length < PAGE) break;
+    }
+  }
+  return new Response(JSON.stringify({ aplikasi: 'Ruang Digital', dibuat: new Date().toISOString(), jumlah: Object.fromEntries(TABLES.map((table) => [table, data[table]!.length])), data }, null, 2), {
+    headers: { 'Content-Type': 'application/json; charset=utf-8', 'Content-Disposition': `attachment; filename="cadangan-ruang-digital-${jakartaDate()}.json"`, 'Cache-Control': 'no-store' },
+  });
+}

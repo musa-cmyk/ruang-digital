@@ -14,6 +14,7 @@ export function PublicFooter() {
             <li><Link href="/services">Layanan</Link></li>
             <li><Link href="/request">Kirim kebutuhan</Link></li>
             <li><Link href="/contact">Kontak</Link></li>
+            <li><Link href="/privasi">Privasi</Link></li>
           </ul>
         </div>
         <div>
@@ -22,7 +23,7 @@ export function PublicFooter() {
             <li><a href={whatsappLink()}>WhatsApp</a></li>
             <li><a href={SITE.instagram}>Instagram</a></li>
             <li><a href={SITE.tiktok}>TikTok</a></li>
-            <li><a href={SITE.lynk}>Produk digital di Lynk.id</a></li>
+            <li><a href={SITE.lynk}>Toko digital di Lynk.id</a></li>
           </ul>
         </div>
       </div>

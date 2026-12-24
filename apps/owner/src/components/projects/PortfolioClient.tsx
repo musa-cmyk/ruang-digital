@@ -2,11 +2,11 @@
 
 import { useEffect, useState, useTransition, type FormEvent } from 'react';
 import { useRouter } from 'next/navigation';
-import { ExternalLink, Eye, EyeOff, ImageIcon, Pencil, Plus, Trash2 } from 'lucide-react';
+import { ExternalLink, Eye, EyeOff, ImageIcon, Pencil, Plus, Star, Trash2 } from 'lucide-react';
 import { Button } from '@ruang-digital/ui/components/button';
 import type { CrmResult, PortfolioCategory } from '@ruang-digital/types';
 import { useConfirm } from '@/components/crm/useConfirm';
-import { deletePortfolioAction, publishPortfolioAction, savePortfolioAction } from '@/lib/portfolio/actions';
+import { deletePortfolioAction, featurePortfolioAction, publishPortfolioAction, savePortfolioAction } from '@/lib/portfolio/actions';
 import { removePicture, uploadPicture } from '@/lib/portfolio/image';
 import type { PortfolioInput, PortfolioItem } from '@/lib/portfolio/service';
 
@@ -49,6 +49,11 @@ export function PortfolioClient({ items, finished, startWith, siteUrl }: { items
     run(() => publishPortfolioAction(item.id, !item.is_published), item.is_published ? 'Disembunyikan. Karya hilang dari situs dalam beberapa menit.' : 'Ditampilkan. Karya muncul di situs paling lama 5 menit lagi.');
   }
 
+  const featured = items.filter((item) => item.is_featured && item.is_published).length;
+  function feature(item: PortfolioItem) {
+    run(() => featurePortfolioAction(item.id, !item.is_featured), item.is_featured ? `${item.title} tidak lagi diunggulkan.` : `${item.title} diunggulkan. Lima karya pertama tampil di ruangan beranda.`);
+  }
+
   async function remove(item: PortfolioItem) {
     if (!(await ask({ title: 'Hapus karya ini?', description: `${item.title}. Gambar dan ceritanya ikut terhapus. Proyeknya tidak.`, confirmLabel: 'Hapus', variant: 'danger' }))) return;
     run(() => deletePortfolioAction(item.id), 'Karya dihapus.', () => { if (item.image_path) void removePicture(item.image_path); });
@@ -63,6 +68,7 @@ export function PortfolioClient({ items, finished, startWith, siteUrl }: { items
         <Button disabled={pending} onClick={() => setEditing({ project: null })}><Plus aria-hidden="true" />Tambah karya</Button>
         <Button asChild variant="outline"><a href={`${siteUrl}/portfolio`} target="_blank" rel="noopener noreferrer"><ExternalLink aria-hidden="true" />Lihat di situs</a></Button>
       </div>
+      <p className="text-sm text-muted-foreground">Beranda memajang lima karya. Yang diunggulkan tampil lebih dulu{featured > 5 ? `, tapi ${featured} terlalu banyak: hanya lima yang muat` : ''}.</p>
       {message && <p role={message.error ? 'alert' : 'status'} className={`rounded-md border p-3 text-sm ${message.error ? 'border-danger/40 text-danger' : 'border-success/40 text-success'}`}>{message.text}</p>}
       {editing && 'project' in editing && form(undefined, editing.project)}
       {finished.length > 0 && !editing && (
@@ -82,12 +88,13 @@ export function PortfolioClient({ items, finished, startWith, siteUrl }: { items
                   ? <img src={item.image_url} alt="" className="aspect-[16/10] w-full border-b border-border object-cover object-top" />
                   : <div className="flex aspect-[16/10] w-full items-center justify-center border-b border-border bg-muted text-muted-foreground"><ImageIcon className="mr-2 size-5" aria-hidden="true" />Belum ada gambar</div>}
                 <div className="space-y-2 p-4">
-                  <div className="flex items-start justify-between gap-3"><h2 className="font-semibold text-foreground">{item.title}</h2><span className={`shrink-0 text-sm font-medium ${item.is_published ? 'text-success' : 'text-muted-foreground'}`}>{item.is_published ? 'Tampil di situs' : 'Belum tampil'}</span></div>
+                  <div className="flex items-start justify-between gap-3"><h2 className="font-semibold text-foreground">{item.title}</h2><span className={`shrink-0 text-sm font-medium ${item.is_published ? 'text-success' : 'text-muted-foreground'}`}>{item.is_published ? item.is_featured ? 'Tampil, diunggulkan' : 'Tampil di situs' : 'Belum tampil'}</span></div>
                   <p className="text-sm text-muted-foreground">{CATEGORY[item.category]}</p>
                   <p className="text-sm text-foreground">{item.summary}</p>
                   {!item.is_published && (!item.image_path || !item.client_allowed) && <p className="text-sm text-warning">Masih perlu {[!item.image_path && 'gambar', !item.client_allowed && 'izin pemilik'].filter(Boolean).join(' dan ')} sebelum bisa ditampilkan.</p>}
                   <div className="flex flex-wrap gap-2 pt-1">
                     <Button size="sm" variant={item.is_published ? 'outline' : 'default'} disabled={pending || (!item.is_published && (!item.image_path || !item.client_allowed))} onClick={() => publish(item)}>{item.is_published ? <><EyeOff aria-hidden="true" />Sembunyikan</> : <><Eye aria-hidden="true" />Tampilkan di situs</>}</Button>
+                    {item.is_published && <Button size="sm" variant="outline" aria-pressed={item.is_featured} disabled={pending} onClick={() => feature(item)}><Star className={item.is_featured ? 'fill-current' : ''} aria-hidden="true" />{item.is_featured ? 'Batal unggulan' : 'Unggulkan'}</Button>}
                     <Button size="sm" variant="outline" disabled={pending} onClick={() => setEditing({ item })}><Pencil aria-hidden="true" />Ubah</Button>
                     <Button size="sm" variant="ghost" className="text-danger" disabled={pending} onClick={() => remove(item)}><Trash2 aria-hidden="true" />Hapus</Button>
                   </div>

@@ -634,6 +634,9 @@ export interface QuotationVersionRead {
   total: number;
   created_at: string;
   created_by: string | null;
+  public_token: string;
+  accepted_name: string | null;
+  accepted_at: string | null;
 }
 
 export type QuotationVersion = QuotationVersionRead;
@@ -825,6 +828,7 @@ export type PortfolioItemRead = {
   image_path: string | null;
   client_allowed: boolean;
   is_published: boolean;
+  is_featured: boolean;
   published_at: string | null;
   created_at: string;
   updated_at: string;

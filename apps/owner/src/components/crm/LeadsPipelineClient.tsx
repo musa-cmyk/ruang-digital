@@ -120,19 +120,19 @@ export function LeadsPipelineClient({
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
           <div className="rounded-lg border border-border bg-surface px-4 py-2.5">
-            <span className="text-xs uppercase text-muted-foreground">Total Leads</span>
+            <span className="text-xs uppercase text-muted-foreground">Total calon klien</span>
             <p className="text-xl font-bold text-foreground">{totalLeads}</p>
           </div>
           <div className="rounded-lg border border-info/20 bg-info/5 px-4 py-2.5">
-            <span className="text-xs uppercase text-info">In Pipeline</span>
+            <span className="text-xs uppercase text-info">Sedang berjalan</span>
             <p className="text-xl font-bold text-info">{activeLeads}</p>
           </div>
           <div className="rounded-lg border border-success/20 bg-success/5 px-4 py-2.5">
-            <span className="text-xs uppercase text-success">Converted</span>
+            <span className="text-xs uppercase text-success">Jadi klien</span>
             <p className="text-xl font-bold text-success">{convertedLeads}</p>
           </div>
           <div className="rounded-lg border border-accent-text/40 bg-accent/5 px-4 py-2.5">
-            <span className="text-xs uppercase text-accent-text">Pipeline Value</span>
+            <span className="text-xs uppercase text-accent-text">Perkiraan nilai</span>
             <p className="text-sm font-bold text-accent-text truncate">{formatIDR(totalPipelineValue)}</p>
           </div>
         </div>
@@ -149,7 +149,7 @@ export function LeadsPipelineClient({
                   : 'text-muted-foreground hover:text-foreground'
               }`}
             >
-              Pipeline
+              Papan
             </button>
             <button
               type="button"
@@ -160,12 +160,12 @@ export function LeadsPipelineClient({
                   : 'text-muted-foreground hover:text-foreground'
               }`}
             >
-              List
+              Daftar
             </button>
           </div>
 
           <Button onClick={() => setIsCreateOpen(true)} className="shrink-0">
-            + Tambah Lead
+            + Tambah calon klien
           </Button>
         </div>
       </div>
@@ -299,7 +299,7 @@ export function LeadsPipelineClient({
             <div className="rounded-lg border border-border bg-surface/30 p-4 space-y-4">
               <div className="flex items-center justify-between border-b border-border/60 pb-2">
                 <h3 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
-                  Terminal Leads
+                  Sudah selesai
                 </h3>
                 <span className="text-xs text-muted-foreground">
                   Total: {notQualifiedLeads.length + lostLeads.length}
@@ -310,7 +310,7 @@ export function LeadsPipelineClient({
                 {/* NOT_QUALIFIED GROUP */}
                 <div className="space-y-2">
                   <div className="flex items-center justify-between text-xs font-semibold text-muted-foreground">
-                    <span>NOT QUALIFIED ({notQualifiedLeads.length})</span>
+                    <span>Tidak cocok ({notQualifiedLeads.length})</span>
                   </div>
                   {notQualifiedLeads.length === 0 ? (
                     <p className="text-xs text-muted-foreground italic">Tidak ada lead NOT QUALIFIED.</p>
@@ -402,10 +402,10 @@ export function LeadsPipelineClient({
                   <TableHead className="text-xs uppercase">Title / Lead</TableHead>
                   <TableHead className="text-xs uppercase">Contact & Company</TableHead>
                   <TableHead className="text-xs uppercase">Status</TableHead>
-                  <TableHead className="text-xs uppercase">Source</TableHead>
+                  <TableHead className="text-xs uppercase">Sumber</TableHead>
                   <TableHead className="text-xs uppercase">Est. Value</TableHead>
-                  <TableHead className="text-xs uppercase">Follow-up</TableHead>
-                  <TableHead className="text-right text-xs uppercase">Action</TableHead>
+                  <TableHead className="text-xs uppercase">Tindak lanjut</TableHead>
+                  <TableHead className="text-right text-xs uppercase">Buka</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -494,7 +494,7 @@ export function LeadsPipelineClient({
                 )}
 
                 <div className="flex flex-wrap items-center justify-between border-t border-border/50 pt-2 text-xs text-muted-foreground">
-                  <span>Source: {lead.source}</span>
+                  <span>Sumber: {lead.source}</span>
                   {lead.estimated_value && (
                     <span className="font-semibold text-accent-text">
                       {formatIDR(lead.estimated_value)}

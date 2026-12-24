@@ -51,3 +51,10 @@ test('monthly money ignores tests, reversals, void invoices and other months, by
   assert.match(money.labels[5], /^Des/);
   assert.match(monthlyMoney([], [], '2027-02-01').labels[0], /^Sep 26/);
 });
+
+test('an accepted quotation asks for its invoice until there is one', () => {
+  const accepted = { quotation: { id: 'q', quotation_number: 'QT-0002' }, latestVersion: { id: 'v', status: 'ACCEPTED', accepted_at: '2026-12-23T01:00:00Z', valid_until: null, total: '5' } };
+  assert.equal(run({ quotations: [accepted] })[0].title, 'QT-0002 disetujui klien');
+  assert.equal(run({ quotations: [accepted], invoices: [{ ...invoice('done', 'PAID', null), quotation_version_id: 'v' }] }).length, 0);
+  assert.equal(run({ quotations: [accepted], invoices: [{ ...invoice('void', 'VOID', null), quotation_version_id: 'v' }] }).length, 1);
+});

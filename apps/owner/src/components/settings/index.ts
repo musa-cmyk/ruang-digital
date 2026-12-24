@@ -4,6 +4,7 @@
  */
 
 export * from './AppearanceSettings';
+export * from './BackupSection';
 export * from './MfaEnrollmentSettings';
 export * from './BusinessSettingsSections';
 export * from './BusinessProfileForm';
