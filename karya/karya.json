@@ -1,0 +1,34 @@
+{
+  "web": [
+    { "slug": "jaitke", "url": "https://musa-cmyk.github.io/jaitke/katalog/?t=contoh" },
+    { "slug": "bedugin", "url": "https://musa-cmyk.github.io/bedugin/" },
+    { "slug": "pustaka-guru", "url": "https://musa-cmyk.github.io/pustaka-guru/" },
+    { "slug": "pustaka-repo", "url": "https://musa-cmyk.github.io/pustaka-repo/" }
+  ],
+  "android": [
+    {
+      "slug": "konverta", "repo": "musa-cmyk/konverta", "apk": "Konverta-*.apk", "paket": "com.musacmyk.konverta", "latar": "#e8eef6",
+      "langkah": ["buka", "foto", "kirim-gambar", "foto", "gulir", "foto"]
+    },
+    {
+      "slug": "artiin", "repo": "musa-cmyk/artiin", "apk": "Artiin-universal-*.apk", "paket": "com.musacmyk.artiin", "latar": "#e9f1ec",
+      "langkah": ["buka", "foto", "ketuk:Komik", "foto", "ketuk:Bahasa", "foto"]
+    },
+    {
+      "slug": "wovenote", "repo": "musa-cmyk/wovenote", "apk": "Wovenote-uji-*.apk", "paket": "com.musacmyk.wovenote", "latar": "#f1ece6",
+      "langkah": [
+        "buka",
+        "ketuk:Catat", "ketuk:Ada apa hari ini", "tulis:Adik belajar naik sepeda di lapangan. Jatuh dua kali, tetap mau coba lagi.", "foto", "ketuk:Selesai",
+        "ketuk:Belum dirapikan", "ketuk:Cerita", "kembali",
+        "ketuk:Catat", "ketuk:Ada apa hari ini", "tulis:Makan malam bersama nenek. Beliau bercerita tentang masa kecilnya.", "ketuk:Selesai",
+        "ketuk:Belum dirapikan", "ketuk:Cerita", "kembali",
+        "ketuk:Catat", "ketuk:Ada apa hari ini", "tulis:Ide kado ulang tahun: buku gambar dan pensil warna.", "ketuk:Selesai",
+        "foto", "ketuk:Belum dirapikan", "foto"
+      ]
+    },
+    {
+      "slug": "ambilin", "repo": "musa-cmyk/ambilin", "apk": "Ambilin-HP-universal-*.apk", "paket": "com.musacmyk.ambilin", "latar": "#f0eaf4",
+      "langkah": ["buka", "foto", "kirim-teks:https://raw.githubusercontent.com/musa-cmyk/ambilin/main/desktop-app/tests/media/klip.mp4", "tunggu:Bahan ajar", "foto", "ketuk:Hasil", "foto"]
+    }
+  ]
+}

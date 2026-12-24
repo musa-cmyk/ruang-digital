@@ -1,0 +1,60 @@
+name: Foto karya
+
+# Photographs the apps listed in karya/karya.json and leaves the pictures on the branch karya-foto.
+# Nothing reaches the website from here: pictures are checked first, then copied to apps/website/public/karya.
+on:
+  workflow_dispatch:
+  push:
+    branches: ["feat/website-publik", "main"]
+    paths: ["karya/**", ".github/workflows/foto-karya.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: foto-karya
+  cancel-in-progress: true
+
+jobs:
+  foto:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - run: pip install -q playwright pillow && playwright install --with-deps chromium
+      - name: Potret situs
+        run: python3 karya/foto_web.py mentah 2>&1 | tee web.txt
+      - name: Unduh APK rilis terbaru
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import json, subprocess
+          for a in json.load(open("karya/karya.json"))["android"]:
+              tag = subprocess.run(["gh", "release", "list", "-R", a["repo"], "-L", "1", "--json", "tagName", "-q", ".[0].tagName"], capture_output=True, text=True).stdout.strip()
+              r = subprocess.run(["gh", "release", "download", tag, "-R", a["repo"], "-p", a["apk"], "-D", f"apk/{a['slug']}"], capture_output=True, text=True)
+              print(a["slug"], tag, r.returncode, r.stderr[:200])
+          PY
+      - name: Aktifkan KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Potret aplikasi Android
+        uses: reactivecircus/android-emulator-runner@v2
+        continue-on-error: true
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          disk-size: 6000M
+          script: python3 karya/foto_android.py apk mentah > android.txt 2>&1 || true
+      - name: Simpan di cabang karya-foto
+        if: always()
+        run: |
+          python3 karya/rakit.py mentah jadi
+          mkdir -p hasil && cp -r jadi mentah hasil/ && cp web.txt android.txt hasil/ 2>/dev/null || true
+          cd hasil && git init -q -b karya-foto && git add -A
+          git -c user.name="robot foto" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Foto karya ${{ github.sha }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" karya-foto
