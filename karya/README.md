@@ -27,5 +27,6 @@ Langkah Android: `buka`, `foto`, `ketuk:Teks`, `tulis:Teks`, `tunggu:Teks`, `jed
 - Karya milik klien atau sekolah hanya ditampilkan setelah pemiliknya mengizinkan (`client_allowed`).
 - Karya khusus pelanggan (TB Putra SR, IQRAapp) ditampilkan tanpa tautan: `live_url` kosong, dan ceritanya menyebut bahwa aplikasinya tidak dibagikan.
 - TB Putra SR difoto dari uji layarnya sendiri dengan data karangan, bukan dari akun toko.
+- IQRAapp digambar robotnya sendiri di cabang `foto/karya` repo IQRAapp (data karangan); hasilnya di cabang `hasil-foto`.
 - Repo privat tidak difoto dan tidak disebut di situs tanpa persetujuan Musa.
 - Robot tidak menyimpan kata sandi. Aplikasi yang perlu login tidak bisa difoto dengan cara ini.
