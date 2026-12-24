@@ -8,7 +8,7 @@
   "android": [
     {
       "slug": "konverta", "repo": "musa-cmyk/konverta", "apk": "Konverta-*.apk", "paket": "com.musacmyk.konverta", "latar": "#e8eef6",
-      "langkah": ["buka", "foto", "kirim-gambar", "foto", "gulir", "foto"]
+      "langkah": ["siapkan-gambar", "buka", "foto", "ketuk:Pilih file", "ketuk:pemandangan.jpg", "jeda:4", "foto", "gulir", "foto"]
     },
     {
       "slug": "artiin", "repo": "musa-cmyk/artiin", "apk": "Artiin-universal-*.apk", "paket": "com.musacmyk.artiin", "latar": "#e9f1ec",

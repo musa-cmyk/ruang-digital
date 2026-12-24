@@ -3336,4 +3336,4 @@ If implementation reveals a genuine need to change approved behavior, use the ch
 - **OWNER idea:** the assistant finds the OWNER's apps on GitHub, photographs them and shows them on the website, controlled from chat. Workflow and rules: `karya/README.md`.
 - **Photo robot:** GitHub Actions opens the public sites and installs the released APKs in an emulator. Pictures wait on the branch `karya-foto` and are checked before use.
 - **Database (`20261224100000_portfolio_robot_pictures.sql`, NOT yet applied remotely):** category `android`, and `image_path` may be `karya/<slug>.webp`, shipped with the website.
-- **Website:** home shows at most four works; `/portfolio` shows all.
+- **Website:** home shows the two newest works; `/portfolio` shows all.

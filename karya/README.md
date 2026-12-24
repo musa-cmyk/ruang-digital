@@ -19,7 +19,7 @@ Musa juga bisa melakukan semuanya, kecuali memotret, dari menu **Portfolio** di 
 4. `apps/website/public/karya/<slug>.webp`: gambar yang dipakai situs. Disalin ke sini hanya setelah dilihat.
 5. Tabel `portfolio_items`: judul, jenis, cerita, tautan, dan status tampil. `image_path` berisi `karya/<slug>.webp`.
 
-Langkah Android: `buka`, `foto`, `ketuk:Teks`, `tulis:Teks`, `tunggu:Teks`, `jeda:detik`, `gulir`, `gulir-atas`, `kembali`, `kirim-gambar`, `kirim-teks:Teks`. Paling banyak tiga foto dipakai.
+Langkah Android: `buka`, `foto`, `ketuk:Teks`, `tulis:Teks`, `tunggu:Teks`, `jeda:detik`, `gulir`, `gulir-atas`, `kembali`, `siapkan-gambar` (menaruh pemandangan.jpg di HP), `kirim-teks:Teks`. Paling banyak tiga foto dipakai.
 
 ## Aturan
 

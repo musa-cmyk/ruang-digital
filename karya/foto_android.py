@@ -41,8 +41,6 @@ def sample_picture():
     image.save("/tmp/pemandangan.jpg", quality=90)
     adb("push", "/tmp/pemandangan.jpg", "/sdcard/Pictures/pemandangan.jpg")
     shell("am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdcard/Pictures/pemandangan.jpg"); time.sleep(4)
-    rows = shell("content query --uri content://media/external/images/media --projection _id:_display_name")
-    return re.search(r"_id=(\d+), _display_name=pemandangan", rows)[1]
 
 def run(app, step, shots):
     package = app["paket"]; name, _, value = step.partition(":")
@@ -61,8 +59,7 @@ def run(app, step, shots):
     elif name == "gulir-atas":
         for _ in range(3): shell("input swipe 540 900 540 1900 200")
         time.sleep(2)
-    elif name == "kirim-gambar":
-        shell(f"su shell am start -n {package}/.MainActivity -a android.intent.action.SEND -t image/jpeg --eu android.intent.extra.STREAM content://media/external/images/media/{sample_picture()} --grant-read-uri-permission"); time.sleep(7)
+    elif name == "siapkan-gambar": sample_picture()
     elif name == "kirim-teks": shell(f"am start -n {package}/.MainActivity -a android.intent.action.SEND -t text/plain --es android.intent.extra.TEXT '{value}'"); time.sleep(3)
     else: raise RuntimeError(f"langkah tidak dikenal: {step}")
 
