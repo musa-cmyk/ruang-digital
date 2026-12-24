@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
+import { SocialIcons } from './SocialIcons';
 import { Logo } from '@ruang-digital/ui/components/logo';
 
 const LINKS = [
@@ -23,7 +24,10 @@ export function PublicHeader() {
         <button type="button" className="menu-button" aria-expanded={open} aria-controls="menu" onClick={() => setOpen(!open)}>{open ? 'Tutup' : 'Menu'}</button>
         <nav id="menu" className={open ? 'nav is-open' : 'nav'} aria-label="Navigasi utama">
           {LINKS.map(link => <Link key={link.href} href={link.href} aria-current={pathname === link.href ? 'page' : undefined} onClick={() => setOpen(false)}>{link.label}</Link>)}
-          <Link href="/request" className="button button-dark" onClick={() => setOpen(false)}>Kirim kebutuhan</Link>
+          <div className="nav-side">
+            <SocialIcons />
+            <Link href="/request" className="button button-line" onClick={() => setOpen(false)}>Kirim kebutuhan</Link>
+          </div>
         </nav>
       </div>
     </header>

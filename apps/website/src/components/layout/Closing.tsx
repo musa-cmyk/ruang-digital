@@ -1,0 +1,16 @@
+import Link from 'next/link';
+import { whatsappLink } from '@/lib/site';
+
+export function Closing({ title }: { title: string }) {
+  return (
+    <section className="wrap-wide closing-outer">
+      <div className="closing">
+        <h2>{title}</h2>
+        <div className="actions">
+          <Link href="/request" className="button button-dark">Kirim kebutuhan</Link>
+          <a href={whatsappLink()} className="button button-line">Chat WhatsApp</a>
+        </div>
+      </div>
+    </section>
+  );
+}

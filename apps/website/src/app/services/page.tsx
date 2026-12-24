@@ -1,10 +1,14 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { getWorks } from '@/lib/portfolio';
 import { SERVICES } from '@/lib/services';
 
 export const metadata: Metadata = { title: 'Layanan', description: 'Pembuatan website, aplikasi kasir, aplikasi sekolah, dan template digital dari Ruang Digital.', alternates: { canonical: '/services' } };
 
-export default function ServicesPage() {
+export const revalidate = 300;
+
+export default async function ServicesPage() {
+  const works = await getWorks();
   return (
     <>
       <section className="wrap page-head">
@@ -20,7 +24,11 @@ export default function ServicesPage() {
               <p className="fits">Cocok untuk: {service.fits}</p>
               <Link href={`/request?layanan=${service.id}`} className="button button-dark">Minta penawaran</Link>
             </div>
-            <div><h3>Yang bisa dimasukkan</h3><ul>{service.includes.map(item => <li key={item}>{item}</li>)}</ul></div>
+            <div>
+              <h3>Yang bisa dimasukkan</h3>
+              <ul>{service.includes.map(item => <li key={item}>{item}</li>)}</ul>
+              {works.some(work => work.category === service.id) && <div className="offer-works"><h3>Contoh yang sudah jadi</h3>{works.filter(work => work.category === service.id).slice(0, 3).map(work => <Link key={work.id} href={`/portfolio#${work.slug}`}><img src={work.image} alt="" loading="lazy" decoding="async" /><span>{work.title}</span></Link>)}</div>}
+            </div>
           </section>
         ))}
       </div>

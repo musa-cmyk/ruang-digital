@@ -6,22 +6,27 @@ export function PublicFooter() {
   return (
     <footer className="footer">
       <div className="wrap footer-row">
+        <div className="footer-logo"><Logo /></div>
         <div>
-          <div className="footer-logo"><Logo /></div>
-          <p>{SITE.tagline}</p>
+          <h2>Halaman</h2>
+          <ul>
+            <li><Link href="/portfolio">Karya</Link></li>
+            <li><Link href="/services">Layanan</Link></li>
+            <li><Link href="/request">Kirim kebutuhan</Link></li>
+            <li><Link href="/contact">Kontak</Link></li>
+          </ul>
         </div>
-        <ul>
-          <li><Link href="/portfolio">Karya</Link></li>
-          <li><Link href="/services">Layanan</Link></li>
-          <li><Link href="/request">Kirim kebutuhan</Link></li>
-          <li><Link href="/contact">Kontak</Link></li>
-        </ul>
-        <ul>
-          <li><a href={whatsappLink()}>WhatsApp</a></li>
-          <li><a href={SITE.instagram}>Instagram</a></li>
-          <li><a href={SITE.tiktok}>TikTok</a></li>
-        </ul>
+        <div>
+          <h2>Temui kami</h2>
+          <ul>
+            <li><a href={whatsappLink()}>WhatsApp</a></li>
+            <li><a href={SITE.instagram}>Instagram</a></li>
+            <li><a href={SITE.tiktok}>TikTok</a></li>
+            <li><a href={SITE.lynk}>Produk digital di Lynk.id</a></li>
+          </ul>
+        </div>
       </div>
+      <p className="footer-line">{SITE.tagline}</p>
     </footer>
   );
 }
