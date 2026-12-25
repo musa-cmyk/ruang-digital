@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { SITE, whatsappLink } from '@/lib/site';
 import { Room } from '@/components/home/Room';
 import { ServicePanels } from '@/components/home/ServicePanels';
 import { Showroom } from '@/components/home/Showroom';
@@ -62,6 +63,14 @@ export default async function HomePage() {
         <div className="wrap section">
           <h2 id="judul-cara">Dari cerita sampai siap dipakai</h2>
           <ol className="steps">{STEPS.map(step => <li key={step.title}><h3>{step.title}</h3><p>{step.text}</p></li>)}</ol>
+        </div>
+      </section>
+      <section className="wrap section owner" aria-labelledby="pengerja">
+        <h2 id="pengerja">Siapa yang mengerjakan</h2>
+        <div>
+          <p className="owner-name">{SITE.owner}</p>
+          <p>Pembuat dan pengelola Ruang Digital. Kamu bicara langsung dengan orang yang mengerjakan proyekmu, dari pesan pertama sampai serah terima.</p>
+          <p className="owner-links"><a href={whatsappLink()}>Chat WhatsApp</a><a href={SITE.instagram}>Instagram</a><a href={SITE.tiktok}>TikTok</a></p>
         </div>
       </section>
       <section className="wrap section faq" aria-labelledby="tanya">

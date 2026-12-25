@@ -3,6 +3,7 @@ import { FormSection } from '@/components/form';
 import {
   AppearanceSettings,
   BackupSection,
+  TelegramSection,
   MfaEnrollmentSettings,
   BusinessProfileSection,
   BankAccountsSection,
@@ -60,7 +61,11 @@ export default async function SettingsPage() {
           </>
         )}
 
-        <FormSection title="Cadangan data" description="Simpan salinan semua datamu. Paket database gratis tidak menyimpankannya untukmu.">
+        <FormSection title="Notifikasi Telegram" description="Kabar penting langsung ke HP-mu.">
+          <TelegramSection />
+        </FormSection>
+
+        <FormSection title="Cadangan data" description="Simpan salinan semua datamu. Paket database gratis tidak membuatkan cadangan otomatis.">
           <BackupSection />
         </FormSection>
 

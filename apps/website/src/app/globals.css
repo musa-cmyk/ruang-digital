@@ -154,6 +154,11 @@ button{cursor:pointer}
 details{border-bottom:1px solid #CBD1DB}
 summary{padding:20px 0;font-size:1.15rem;font-weight:700;cursor:pointer}
 details p{padding:0 0 24px;color:var(--slate);max-width:38em}
+.owner{display:grid;grid-template-columns:1fr 1.5fr;gap:24px clamp(32px,6vw,96px);padding-bottom:0}
+.owner p{max-width:40em}
+.owner .owner-name{margin-bottom:14px;font-size:clamp(1.6rem,2.8vw,2.3rem);font-weight:700;letter-spacing:-.035em;line-height:1.15}
+.owner-links{display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:20px;font-weight:700}
+@media (max-width:820px){.owner{grid-template-columns:1fr}}
 .closing-outer{padding-bottom:clamp(16px,2vw,32px)}
 .closing{display:grid;justify-items:center;gap:30px;padding:clamp(56px,8vw,120px) var(--gap);border-radius:28px;background:var(--lime);text-align:center}
 .closing h2{max-width:14em;font-size:clamp(2.1rem,4.8vw,4rem)}
