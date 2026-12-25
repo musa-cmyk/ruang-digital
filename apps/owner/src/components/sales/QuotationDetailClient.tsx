@@ -42,6 +42,11 @@ const idr = (amount: number) => new Intl.NumberFormat('id-ID', {
 
 const fieldStyle = 'mt-1 block w-full min-w-0 rounded-md border border-border bg-background px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary/50';
 
+/** The same promises the website makes under "Yang sering ditanyakan". Change both together. */
+const STANDARD_TERMS = `Kesalahan dari pekerjaan kami diperbaiki gratis selama 30 hari setelah serah terima.
+Setelah lunas, kode yang dibuat untuk klien menjadi milik klien, kecuali template yang juga dijual ke orang lain.
+Biaya tahunan domain dan server ditanggung klien.`;
+
 export function QuotationDetailClient({ quotation, selected, versions, items, referenceName, referencePhone, business, catalog }: Props) {
   const router = useRouter();
   const { ask, dialog } = useConfirm();
@@ -261,9 +266,12 @@ export function QuotationDetailClient({ quotation, selected, versions, items, re
                 <label className="block text-sm text-muted-foreground">Syarat pembayaran
                   <textarea rows={3} value={terms} onChange={(e) => setTerms(e.target.value)} disabled={!isDraft || pending} className={fieldStyle}/>
                 </label>
-                <label className="block text-sm text-muted-foreground">Syarat revisi
-                  <textarea rows={3} value={revisions} onChange={(e) => setRevisions(e.target.value)} disabled={!isDraft || pending} className={fieldStyle}/>
-                </label>
+                <div className="text-sm text-muted-foreground">
+                  <label className="block">Revisi dan ketentuan lain
+                    <textarea rows={3} value={revisions} onChange={(e) => setRevisions(e.target.value)} disabled={!isDraft || pending} className={fieldStyle}/>
+                  </label>
+                  {isDraft && !revisions.includes(STANDARD_TERMS) && <button type="button" disabled={pending} onClick={() => setRevisions((now) => [now.trim(), STANDARD_TERMS].filter(Boolean).join('\n'))} className="mt-1 min-h-11 font-semibold text-foreground underline underline-offset-4 print:hidden">Tambahkan ketentuan standar</button>}
+                </div>
               </div>
               <div className="grid gap-3 sm:grid-cols-3">
                 <label className="text-sm text-muted-foreground">Berlaku sampai

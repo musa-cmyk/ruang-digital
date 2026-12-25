@@ -23,6 +23,9 @@ const QUESTIONS = [
   { q: 'Berapa lama pengerjaannya?', a: 'Perkiraan waktunya tertulis di penawaran, karena website satu halaman dan aplikasi kasir jelas berbeda.' },
   { q: 'Saya belum paham teknologi. Bisa?', a: 'Bisa. Ceritakan saja pekerjaan sehari-harimu dengan bahasa biasa. Kami yang menerjemahkannya ke bentuk website atau aplikasi.' },
   { q: 'Apa yang perlu disiapkan?', a: 'Cukup cerita singkat soal usaha atau lembagamu dan masalah yang mau dibereskan. Foto, logo, dan data barang bisa menyusul.' },
+  { q: 'Kalau ada yang rusak setelah selesai?', a: 'Kesalahan dari pekerjaan kami diperbaiki gratis selama 30 hari setelah serah terima. Fitur baru atau perubahan isi dihitung sebagai pekerjaan terpisah.' },
+  { q: 'Kodenya jadi milik siapa?', a: 'Setelah lunas, kode yang dibuat untukmu menjadi milikmu. Pengecualiannya template yang juga kami jual ke orang lain: kamu boleh memakainya, tapi templatenya tetap milik kami.' },
+  { q: 'Apakah ada biaya tahunan?', a: 'Ada kalau kamu memakai domain sendiri atau server berbayar. Biaya itu kamu yang menanggung, dan kami tulis di penawaran sejak awal.' },
 ];
 
 export default async function HomePage() {

@@ -18,7 +18,7 @@ export function QuotationPrintDocument({ quotation, selected, items, referenceNa
     { title: 'Ruang lingkup', text: selected.scope },
     { title: 'Waktu pengerjaan', text: selected.timeline },
     { title: 'Pembayaran', text: selected.payment_terms },
-    { title: 'Revisi', text: selected.revision_terms },
+    { title: 'Revisi dan ketentuan lain', text: selected.revision_terms },
   ].filter((section) => section.text?.trim());
   const meta: Array<[string, string]> = [['Nomor', quotation.quotation_number || 'Belum ada'], ['Versi', String(selected.version_number)], ['Tanggal', longDate(selected.created_at)]];
   if (selected.valid_until) meta.push(['Berlaku sampai', longDate(selected.valid_until)]);

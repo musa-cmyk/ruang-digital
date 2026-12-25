@@ -12,7 +12,7 @@ const date = (value: string) => new Intl.DateTimeFormat('id-ID', { day: 'numeric
 const PROBLEMS: Record<string, string> = { nama: 'Tulis namamu dulu, minimal dua huruf.', setuju: 'Centang kotak persetujuan dulu.', gagal: 'Persetujuanmu belum tersimpan. Coba lagi sebentar, atau hubungi kami.' };
 
 function Terms({ quotation }: { quotation: PublicQuotation }) {
-  const parts = [['Yang dikerjakan', quotation.scope], ['Waktu pengerjaan', quotation.timeline], ['Cara pembayaran', quotation.payment_terms], ['Revisi', quotation.revision_terms]] as const;
+  const parts = [['Yang dikerjakan', quotation.scope], ['Waktu pengerjaan', quotation.timeline], ['Cara pembayaran', quotation.payment_terms], ['Revisi dan ketentuan lain', quotation.revision_terms]] as const;
   return <>{parts.map(([title, text]) => text && <div key={title} className="quote-term"><h2>{title}</h2><p>{text}</p></div>)}</>;
 }
 
