@@ -930,6 +930,12 @@ export type Database = {
           },
         ];
       };
+      testimonials: {
+        Row: import('./index').TestimonialRead;
+        Insert: Pick<import('./index').TestimonialRead, 'workspace_id' | 'recipient_name'> & Partial<Pick<import('./index').TestimonialRead, 'author_name' | 'author_role' | 'quote' | 'avatar' | 'allowed'>>;
+        Update: Partial<Pick<import('./index').TestimonialRead, 'author_name' | 'author_role' | 'quote' | 'avatar' | 'allowed' | 'is_published'>>;
+        Relationships: [];
+      };
       portfolio_items: {
         Row: import('./index').PortfolioItemRead;
         Insert: Pick<import('./index').PortfolioItemRead, 'workspace_id' | 'project_id' | 'title' | 'category' | 'summary' | 'live_url' | 'image_path' | 'client_allowed'>;

@@ -7,7 +7,7 @@ export const dynamic = 'force-dynamic';
 
 const TABLES = ['workspaces', 'user_profiles', 'business_profiles', 'bank_accounts', 'app_settings', 'clients', 'client_contacts', 'client_communications', 'inbound_requests', 'leads',
   'number_sequences', 'services', 'service_packages', 'service_package_features', 'quotations', 'quotation_versions', 'quotation_items', 'invoices', 'invoice_items', 'gateway_transactions',
-  'payments', 'payment_allocations', 'projects', 'milestones', 'tasks', 'portfolio_items', 'audit_logs'] as const;
+  'payments', 'payment_allocations', 'projects', 'milestones', 'tasks', 'portfolio_items', 'testimonials', 'audit_logs'] as const;
 const PAGE = 1000;
 
 /** Everything the owner may read, in one file. Read through the owner's own session, so the database rules still decide. */

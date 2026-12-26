@@ -3356,3 +3356,11 @@ If implementation reveals a genuine need to change approved behavior, use the ch
 - **No animation library.** Anime.js and Motion (both MIT) and GSAP (free, own licence) were considered; browser CSS and one small shader do this with less to download.
 - **Safety:** reduced motion shows every end state at once; without JavaScript or WebGL the pages stay complete.
 - **Fix, same day:** on the OWNER's laptop and phone the water of an opened question showed past its circle. The clipped circle was rotated 45°; now only the plus inside it turns. Rule: never rotate an element that clips moving water.
+
+## Testimonials (26 Desember 2026)
+
+- **OWNER request:** a testimonial section on the website with automatic quotation marks and a character icon.
+- **Two ways in, one gate:** the control app (Pekerjaan, Testimoni) makes a secret link the client fills in on `/testimoni/<token>`, or the OWNER types in what a client sent, with the client's permission ticked. Nothing is public until the OWNER publishes it. The section is absent while there is nothing to show, and the site never carries invented testimonials.
+- **Database (`testimonials`, additive):** a client's own words, name and permission cannot be changed by the OWNER, only hidden or deleted; one answer per link; publishing is audited. The three public functions are for `service_role` only. Waiting for OWNER approval before it is applied.
+- **Characters:** six original drawings in `packages/ui`, shared by both apps.
+- **Address:** `ruang-digital.vercel.app` was refused by Vercel because another account holds it; `ruangdigital.vercel.app` belongs to another developer.

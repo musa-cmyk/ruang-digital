@@ -815,6 +815,25 @@ export type TaskRead = {
   created_at: string;
 };
 
+/** What a client says about the work. Written through a secret link, or typed in by the owner. */
+export type TestimonialRead = {
+  id: string;
+  workspace_id: string;
+  recipient_name: string;
+  public_token: string;
+  source: 'OWNER' | 'CLIENT';
+  author_name: string | null;
+  author_role: string | null;
+  quote: string | null;
+  avatar: 'pria' | 'wanita' | 'hijab' | 'peci' | 'kacamata' | 'topi';
+  allowed: boolean;
+  is_published: boolean;
+  submitted_at: string | null;
+  published_at: string | null;
+  created_at: string;
+  updated_at: string;
+};
+
 /** Work shown on the public website once published. */
 export type PortfolioCategory = 'website' | 'kasir' | 'sekolah' | 'template' | 'android';
 export type PortfolioItemRead = {

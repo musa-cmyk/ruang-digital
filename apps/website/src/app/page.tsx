@@ -4,11 +4,13 @@ import Link from 'next/link';
 import { SITE, whatsappLink } from '@/lib/site';
 import { Room } from '@/components/home/Room';
 import { Steps } from '@/components/home/Steps';
+import { Voice } from '@/components/home/Voice';
 import { ServicePanels } from '@/components/home/ServicePanels';
 import { Showroom } from '@/components/home/Showroom';
 import { Closing } from '@/components/layout/Closing';
 import { AppTour } from '@/components/work/AppTour';
 import { getWorks } from '@/lib/portfolio';
+import { getTestimonials } from '@/lib/testimonials';
 
 export const revalidate = 300;
 export const metadata: Metadata = { alternates: { canonical: '/' } };
@@ -34,7 +36,7 @@ const QUESTIONS = [
 ];
 
 export default async function HomePage() {
-  const works = await getWorks();
+  const [works, voices] = await Promise.all([getWorks(), getTestimonials()]);
   return (
     <>
       <section className="hero">
@@ -69,6 +71,12 @@ export default async function HomePage() {
           <Steps steps={STEPS} />
         </div>
       </section>
+      {voices.length > 0 && (
+        <section className="wrap section" id="kata-pelanggan" aria-labelledby="judul-kata">
+          <h2 id="judul-kata">Kata pelanggan kami</h2>
+          <div className="voices">{voices.map((voice) => <Voice key={voice.id} quote={voice.quote} name={voice.author_name} role={voice.author_role} avatar={voice.avatar} />)}</div>
+        </section>
+      )}
       <section className="wrap section owner" aria-labelledby="pengerja">
         <h2 id="pengerja">Siapa yang mengerjakan</h2>
         <div>

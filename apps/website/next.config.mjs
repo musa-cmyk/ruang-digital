@@ -14,6 +14,7 @@ const nextConfig = {
     { source: '/:path*', headers: securityHeaders },
     // Invoice links are secrets: keep them out of other sites' logs, search engines and shared caches.
     { source: '/bayar/:path*', headers: [{ key: 'Referrer-Policy', value: 'same-origin' }, { key: 'X-Robots-Tag', value: 'noindex, nofollow' }, { key: 'Cache-Control', value: 'private, no-store' }] },
+    { source: '/testimoni/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }, { key: 'Cache-Control', value: 'private, no-store' }] },
   ],
   // Packages return once approved content exists (MASTER_PRD §18).
   redirects: async () => [{ source: '/packages', destination: '/services', permanent: false }],

@@ -58,3 +58,9 @@ test('an accepted quotation asks for its invoice until there is one', () => {
   assert.equal(run({ quotations: [accepted], invoices: [{ ...invoice('done', 'PAID', null), quotation_version_id: 'v' }] }).length, 0);
   assert.equal(run({ quotations: [accepted], invoices: [{ ...invoice('void', 'VOID', null), quotation_version_id: 'v' }] }).length, 1);
 });
+
+test('a testimonial asks for a look for two weeks, until it is published', () => {
+  const item = (id, submitted_at, published_at = null, source = 'CLIENT') => ({ id, source, author_name: id, submitted_at, published_at });
+  const items = run({ testimonials: [item('new', '2026-12-22T03:00:00Z'), item('old', '2026-12-01T03:00:00Z'), item('shown', '2026-12-22T03:00:00Z', '2026-12-22T04:00:00Z'), item('own', null, null, 'OWNER')] });
+  assert.deepEqual(items.map((entry) => entry.id), ['new']);
+});
