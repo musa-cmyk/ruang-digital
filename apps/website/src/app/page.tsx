@@ -79,7 +79,7 @@ export default async function HomePage() {
       </section>
       <section className="wrap section faq" aria-labelledby="tanya">
         <h2 id="tanya">Yang sering ditanyakan</h2>
-        <div>{QUESTIONS.map(item => <details key={item.q}><summary>{item.q}<span className="water faq-mark" aria-hidden="true" /></summary><p>{item.a}</p></details>)}</div>
+        <div>{QUESTIONS.map(item => <details key={item.q}><summary>{item.q}<span className="water faq-mark" aria-hidden="true"><i /></span></summary><p>{item.a}</p></details>)}</div>
       </section>
       <Closing title="Pekerjaan apa yang paling ingin kamu bereskan?" />
     </>

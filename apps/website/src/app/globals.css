@@ -86,7 +86,7 @@ details[open] .water::before,details[open] .water::after{animation-iteration-cou
 @keyframes rise{from{transform:translateY(115%)}}
 .room-wall.is-left,.room-wall.is-right{padding-inline:20px}
 .room-work{position:relative;display:block;overflow:hidden;aspect-ratio:16/10;border-radius:14px;background:var(--panel);box-shadow:0 0 0 1px #0B122022,0 24px 48px -28px #0B122080}
-.room-work img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.room-work img{display:block;border-radius:inherit;width:100%;height:100%;object-fit:cover;object-position:top}
 .room-work span{position:absolute;left:12px;bottom:12px;padding:6px 14px;border-radius:999px;background:var(--navy);color:var(--white);font-size:.95rem;font-weight:700;opacity:0;transform:translateY(10px);transition:opacity .2s,transform .3s cubic-bezier(.23,1,.32,1)}
 .room-work{transition:transform .5s cubic-bezier(.23,1,.32,1)}
 .room-work:hover,.room-work:focus-visible{transform:translateZ(44px)}
@@ -202,9 +202,10 @@ details[open] .water::before,details[open] .water::after{animation-iteration-cou
 details{border-bottom:1px solid #CBD1DB}
 summary{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px 0;font-size:1.15rem;font-weight:700;cursor:pointer;list-style:none}
 summary::-webkit-details-marker{display:none}
-.faq-mark{flex:none;width:44px;height:44px;border:2px solid var(--navy);border-radius:50%;transition:rotate .4s cubic-bezier(.77,0,.175,1);background:linear-gradient(var(--navy) 0 0) 50%/16px 2px no-repeat,linear-gradient(var(--navy) 0 0) 50%/2px 16px no-repeat}
-details[open] .faq-mark{rotate:45deg}
-.faq-mark::before,.faq-mark::after{mix-blend-mode:multiply}
+.faq-mark{flex:none;width:44px;height:44px;border:2px solid var(--navy);border-radius:50%}
+/* Only the plus turns. Turning the circle itself made some graphics cards draw the water past its round edge. */
+.faq-mark i{display:block;width:100%;height:100%;background:linear-gradient(var(--navy) 0 0) 50%/16px 2px no-repeat,linear-gradient(var(--navy) 0 0) 50%/2px 16px no-repeat;transition:rotate .4s cubic-bezier(.77,0,.175,1)}
+details[open] .faq-mark i{rotate:45deg}
 details{interpolate-size:allow-keywords}
 details::details-content{height:0;overflow:clip;transition:height .35s cubic-bezier(.23,1,.32,1),content-visibility .35s allow-discrete}
 details[open]::details-content{height:auto}

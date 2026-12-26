@@ -3355,3 +3355,4 @@ If implementation reveals a genuine need to change approved behavior, use the ch
 - **Phones:** a tap fills with water, the room turns while scrolling, panels move when they reach the middle of the screen, the menu opens as a spreading drop.
 - **No animation library.** Anime.js and Motion (both MIT) and GSAP (free, own licence) were considered; browser CSS and one small shader do this with less to download.
 - **Safety:** reduced motion shows every end state at once; without JavaScript or WebGL the pages stay complete.
+- **Fix, same day:** on the OWNER's laptop and phone the water of an opened question showed past its circle. The clipped circle was rotated 45°; now only the plus inside it turns. Rule: never rotate an element that clips moving water.
