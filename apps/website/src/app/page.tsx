@@ -1,7 +1,9 @@
+import { Fragment, type CSSProperties } from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { SITE, whatsappLink } from '@/lib/site';
 import { Room } from '@/components/home/Room';
+import { Steps } from '@/components/home/Steps';
 import { ServicePanels } from '@/components/home/ServicePanels';
 import { Showroom } from '@/components/home/Showroom';
 import { Closing } from '@/components/layout/Closing';
@@ -10,6 +12,8 @@ import { getWorks } from '@/lib/portfolio';
 
 export const revalidate = 300;
 export const metadata: Metadata = { alternates: { canonical: '/' } };
+
+const HEADLINE = 'Website dan aplikasi yang mengikuti cara kerjamu';
 
 const STEPS = [
   { title: 'Kirim kebutuhan', text: 'Isi form singkat atau chat WhatsApp. Belum perlu tahu istilah teknisnya.' },
@@ -35,11 +39,11 @@ export default async function HomePage() {
     <>
       <section className="hero">
         <div className="wrap hero-text">
-          <h1>Website dan aplikasi yang mengikuti cara kerjamu</h1>
+          <h1>{HEADLINE.split(' ').map((word, index) => <Fragment key={word}><span className="rise"><span style={{ '--n': index } as CSSProperties}>{word}</span></span>{' '}</Fragment>)}</h1>
           <p className="lead">Untuk toko, sekolah, dan usaha yang ingin pekerjaannya lebih rapi. Ceritakan kebutuhanmu, kami yang membuatkan.</p>
           <div className="actions">
-            <Link href="/request" className="button button-dark">Kirim kebutuhan</Link>
-            <Link href="/portfolio" className="button button-line">Lihat karya</Link>
+            <Link href="/request" className="button water button-dark">Kirim kebutuhan</Link>
+            <Link href="/portfolio" className="button water button-line">Lihat karya</Link>
           </div>
         </div>
         <Room works={works.slice(0, 5)} />
@@ -62,7 +66,7 @@ export default async function HomePage() {
       <section className="steps-band" id="cara-kerja" aria-labelledby="judul-cara">
         <div className="wrap section">
           <h2 id="judul-cara">Dari cerita sampai siap dipakai</h2>
-          <ol className="steps">{STEPS.map(step => <li key={step.title}><h3>{step.title}</h3><p>{step.text}</p></li>)}</ol>
+          <Steps steps={STEPS} />
         </div>
       </section>
       <section className="wrap section owner" aria-labelledby="pengerja">
@@ -75,7 +79,7 @@ export default async function HomePage() {
       </section>
       <section className="wrap section faq" aria-labelledby="tanya">
         <h2 id="tanya">Yang sering ditanyakan</h2>
-        <div>{QUESTIONS.map(item => <details key={item.q}><summary>{item.q}</summary><p>{item.a}</p></details>)}</div>
+        <div>{QUESTIONS.map(item => <details key={item.q}><summary>{item.q}<span className="water faq-mark" aria-hidden="true" /></summary><p>{item.a}</p></details>)}</div>
       </section>
       <Closing title="Pekerjaan apa yang paling ingin kamu bereskan?" />
     </>

@@ -2,6 +2,7 @@
 
 import { useRef, useState, type CSSProperties, type KeyboardEvent } from 'react';
 import Link from 'next/link';
+import { useGlide } from '@/components/motion/Glide';
 
 const rupiah = (value: number) => `Rp${value.toLocaleString('id-ID')}`;
 
@@ -37,7 +38,7 @@ function CashierDemo() {
         <ul>{items.map((item, index) => cart[index]! > 0 && <li key={item.name}><span>{item.name}</span><span className="stepper"><button type="button" aria-label={`Kurangi ${item.name}`} onClick={() => change(index, -1)}>−</button>{cart[index]}<button type="button" aria-label={`Tambah ${item.name}`} onClick={() => change(index, 1)}>+</button></span><span>{rupiah(cart[index]! * item.price)}</span></li>)}</ul>
         {total === 0 && <p>{paid ? `Pembayaran ${rupiah(paid)} tercatat.` : 'Ketuk barang untuk mulai mencatat.'}</p>}
         <div className="total" aria-live="polite"><span>Total</span><strong>{rupiah(total)}</strong></div>
-        <button type="button" className="button button-dark" disabled={total === 0} onClick={() => { setPaid(total); setCart(items.map(() => 0)); }}>Bayar</button>
+        <button type="button" className="button water button-dark" disabled={total === 0} onClick={() => { setPaid(total); setCart(items.map(() => 0)); }}>Bayar</button>
       </div>
     </div>
   );
@@ -81,6 +82,8 @@ export function Showroom() {
   const [active, setActive] = useState(0);
   const refs = useRef<(HTMLButtonElement | null)[]>([]);
   const tab = TABS[active]!;
+  const list = useRef<HTMLDivElement>(null);
+  const drop = useGlide(list, '[role=tab]', '[aria-selected=true]', active);
   const onKeyDown = (event: KeyboardEvent) => {
     const step = event.key === 'ArrowDown' || event.key === 'ArrowRight' ? 1 : event.key === 'ArrowUp' || event.key === 'ArrowLeft' ? -1 : 0;
     if (!step) return;
@@ -93,7 +96,8 @@ export function Showroom() {
     <section className="showroom" aria-labelledby="coba">
       <div className="showroom-side">
         <h2 id="coba">Coba dulu, langsung di sini</h2>
-        <div role="tablist" aria-labelledby="coba" onKeyDown={onKeyDown}>
+        <div role="tablist" aria-labelledby="coba" ref={list} onKeyDown={onKeyDown}>
+          {drop}
           {TABS.map((item, index) => <button key={item.id} ref={element => { refs.current[index] = element; }} type="button" role="tab" id={`tab-${item.id}`} aria-selected={active === index} aria-controls="panel-coba" tabIndex={active === index ? 0 : -1} onClick={() => setActive(index)}>{item.label}</button>)}
         </div>
         <p className="showroom-note">Contoh kecil dengan data karangan. Tidak ada yang disimpan.</p>

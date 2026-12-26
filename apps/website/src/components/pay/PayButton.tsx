@@ -13,7 +13,7 @@ export function PayButton({ token, amount }: { token: string; amount: string }) 
   return (
     <form action="/api/bayar" method="post" onSubmit={() => setTimeout(() => setOpening(true))}>
       <input type="hidden" name="token" value={token} />
-      <button type="submit" className="button button-lime pay-button" disabled={opening}>{opening ? 'Membuka halaman bayar…' : `Bayar ${amount}`}</button>
+      <button type="submit" className="button water button-lime pay-button" disabled={opening}>{opening ? 'Membuka halaman bayar…' : `Bayar ${amount}`}</button>
     </form>
   );
 }

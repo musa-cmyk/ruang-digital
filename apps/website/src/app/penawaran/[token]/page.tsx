@@ -54,7 +54,7 @@ export default async function QuotationPage({ params, searchParams }: { params: 
               <input type="hidden" name="token" value={token} />
               <label>Nama yang menyetujui<input name="name" required minLength={2} maxLength={100} autoComplete="name" /></label>
               <label className="quote-agree"><input type="checkbox" name="agree" required />Saya sudah membaca isinya dan berhak menyetujui penawaran ini.</label>
-              <button type="submit" className="button button-lime pay-button">Setujui penawaran</button>
+              <button type="submit" className="button water button-lime pay-button">Setujui penawaran</button>
               <p>Belum ada pembayaran di langkah ini. Mau mengubah isinya? Bahas dulu dengan kami.</p>
             </form>
           )}

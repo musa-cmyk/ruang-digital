@@ -23,7 +23,7 @@ export function PublicFooter() {
             <li><a href={whatsappLink()}>WhatsApp</a></li>
             <li><a href={SITE.instagram}>Instagram</a></li>
             <li><a href={SITE.tiktok}>TikTok</a></li>
-            <li><a href={SITE.lynk}>Toko digital di Lynk.id</a></li>
+            <li><a href={SITE.lynk}>Lynk.id</a></li>
           </ul>
         </div>
       </div>

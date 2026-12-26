@@ -46,7 +46,7 @@ export function RequestForm({ initialService, initialMessage }: { initialService
       <div className="form-sent" ref={outcome} tabIndex={-1}>
         <h2>Kebutuhanmu sudah terkirim</h2>
         <p>Kami akan membalas ke nomor WhatsApp yang kamu tulis.</p>
-        <button type="button" className="button button-line" onClick={() => { submissionId.current = ''; setStatus({ kind: 'idle' }); }}>Kirim kebutuhan lain</button>
+        <button type="button" className="button water button-line" onClick={() => { submissionId.current = ''; setStatus({ kind: 'idle' }); }}>Kirim kebutuhan lain</button>
       </div>
     );
   }
@@ -73,10 +73,10 @@ export function RequestForm({ initialService, initialMessage }: { initialService
       {status.kind === 'failed' && (
         <div className="form-failed" role="alert" ref={outcome} tabIndex={-1}>
           <p>{status.message} Tulisanmu masih ada di sini dan bisa dikirim lewat WhatsApp.</p>
-          <a className="button button-lime" href={status.whatsapp} target="_blank" rel="noopener noreferrer">Kirim lewat WhatsApp</a>
+          <a className="button water button-lime" href={status.whatsapp} target="_blank" rel="noopener noreferrer">Kirim lewat WhatsApp</a>
         </div>
       )}
-      <button type="submit" className="button button-dark" disabled={status.kind === 'sending'}>{status.kind === 'sending' ? 'Mengirim…' : 'Kirim kebutuhan'}</button>
+      <button type="submit" className="button water button-dark" disabled={status.kind === 'sending'}>{status.kind === 'sending' ? 'Mengirim…' : 'Kirim kebutuhan'}</button>
       <p className="form-note">Nama dan nomormu hanya dipakai untuk membalas dan membahas kebutuhan ini. <a href="/privasi">Baca soal privasi</a></p>
     </form>
   );

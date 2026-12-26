@@ -3347,3 +3347,11 @@ If implementation reveals a genuine need to change approved behavior, use the ch
 - **Telegram:** the website tells the OWNER about a new inquiry or an accepted quotation when `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` are set. It sends name, business and service or quotation number, never the phone number or message.
 - **OWNER decisions (25 Desember 2026):** no name or profession on the site, so there is no "about" page; mistakes are fixed free for 30 days after handover; the code belongs to the client once paid, except templates that are also sold to others; the client pays yearly domain and server costs. The home page answers these, and a draft quotation can add the same terms with one button.
 - **Later on 25 Desember 2026:** the OWNER now wants his name on the site, as "Musa Abdullah" (codecuy shows its maker too), and nothing else personal: no profession, address, phone number or GitHub profile. Telegram is postponed; the alerts stay in the code and switch on with the two keys, Settings shows the plan, and `/privasi` mentions Telegram only when the keys are present at build time.
+
+## Water on the website (26 Desember 2026)
+
+- **OWNER request:** the footer says only "Lynk.id"; livelier motion on laptops and phones, such as water filling a button under the pointer, and clearer colours for the chosen menu.
+- **One theme, water:** buttons, social icons, question marks and step numbers fill with a wave (CSS, `translate`/`transform` only); the menu and the demo tabs share one lime drop that flows between choices (`useGlide`); the lime closing panel is a water surface written in GLSL (`Pond`), which stops drawing when still; the hero opens like a room.
+- **Phones:** a tap fills with water, the room turns while scrolling, panels move when they reach the middle of the screen, the menu opens as a spreading drop.
+- **No animation library.** Anime.js and Motion (both MIT) and GSAP (free, own licence) were considered; browser CSS and one small shader do this with less to download.
+- **Safety:** reduced motion shows every end state at once; without JavaScript or WebGL the pages stay complete.
