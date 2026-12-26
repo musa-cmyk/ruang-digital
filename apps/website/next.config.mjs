@@ -17,7 +17,11 @@ const nextConfig = {
     { source: '/testimoni/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }, { key: 'Cache-Control', value: 'private, no-store' }] },
   ],
   // Packages return once approved content exists (MASTER_PRD §18).
-  redirects: async () => [{ source: '/packages', destination: '/services', permanent: false }],
+  redirects: async () => [
+    // Links sent before 26 December 2026 use the old address. /api stays put: payment notices arrive there.
+    { source: '/:path((?!api/).*)', has: [{ type: 'host', value: 'ruang-digital-eta.vercel.app' }], destination: 'https://ruangdigital-id.vercel.app/:path', permanent: false },
+    { source: '/packages', destination: '/services', permanent: false },
+  ],
 };
 
 export default nextConfig;

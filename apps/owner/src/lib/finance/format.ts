@@ -16,7 +16,7 @@ export const INVOICE_STATUS: Record<InvoicePaymentStatus, { label: string; tone:
 };
 export const PAYMENT_METHOD: Record<PaymentMethod, string> = { BANK_TRANSFER: 'Transfer bank', CASH: 'Tunai', OTHER: 'Lainnya', GATEWAY: 'Otomatis (Midtrans)' };
 
-export const WEBSITE_URL = (process.env.NEXT_PUBLIC_WEBSITE_URL || 'https://ruang-digital-eta.vercel.app').replace(/\/$/, '');
+export const WEBSITE_URL = (process.env.NEXT_PUBLIC_WEBSITE_URL || 'https://ruangdigital-id.vercel.app').replace(/\/$/, '');
 export const quotationLink = (token: string) => `${WEBSITE_URL}/penawaran/${token}`;
 export const testimonialLink = (token: string) => `${WEBSITE_URL}/testimoni/${token}`;
 export const whatsappNumber = (phone?: string | null) => phone?.replace(/\D/g, '').replace(/^0/, '62') ?? '';
