@@ -6,7 +6,13 @@ import { whatsappLink } from '@/lib/site';
 
 type Status = { kind: 'idle' | 'sending' | 'sent' } | { kind: 'failed'; message: string; whatsapp: string };
 
-export function RequestForm({ initialService, initialMessage }: { initialService?: WebsiteServiceId; initialMessage?: string }) {
+export function RequestForm({ works }: { works: Array<{ slug: string; title: string }> }) {
+  const [from, setFrom] = useState<{ service?: WebsiteServiceId; message?: string }>({});
+  useEffect(() => {
+    const query = new URLSearchParams(window.location.search);
+    const work = works.find((item) => item.slug === query.get('karya'));
+    setFrom({ service: WEBSITE_SERVICES.find((item) => item.id === query.get('layanan'))?.id, message: work && `Saya mau aplikasi atau situs seperti ${work.title}. ` });
+  }, [works]);
   const submissionId = useRef('');
   const outcome = useRef<HTMLDivElement>(null);
   const [errors, setErrors] = useState<WebsiteInquiryErrors>({});
@@ -57,10 +63,10 @@ export function RequestForm({ initialService, initialMessage }: { initialService
     <form className="form" onSubmit={submit} noValidate>
       <fieldset className="service-picks">
         <legend>Apa yang kamu butuhkan?</legend>
-        {WEBSITE_SERVICES.map(item => <label key={item.id}><input type="radio" name="service" value={item.id} defaultChecked={item.id === initialService} aria-describedby={errors.service ? 'service-error' : undefined} /><span>{item.label}</span></label>)}
+        {WEBSITE_SERVICES.map(item => <label key={item.id}><input key={String(item.id === from.service)} type="radio" name="service" value={item.id} defaultChecked={item.id === from.service} aria-describedby={errors.service ? 'service-error' : undefined} /><span>{item.label}</span></label>)}
         {problem('service')}
       </fieldset>
-      <div className="field"><label htmlFor="message">Ceritakan kebutuhanmu</label><textarea {...field('message')} defaultValue={initialMessage} rows={6} maxLength={2800} placeholder="Contoh: Saya punya toko bangunan. Stok masih dicatat di buku dan sering selisih." />{problem('message')}</div>
+      <div className="field"><label htmlFor="message">Ceritakan kebutuhanmu</label><textarea key={from.message} {...field('message')} defaultValue={from.message} rows={6} maxLength={2800} placeholder="Contoh: Saya punya toko bangunan. Stok masih dicatat di buku dan sering selisih." />{problem('message')}</div>
       <div className="field-pair">
         <div className="field"><label htmlFor="name">Nama</label><input {...field('name')} autoComplete="name" maxLength={100} />{problem('name')}</div>
         <div className="field"><label htmlFor="phone">Nomor WhatsApp</label><input {...field('phone')} type="tel" inputMode="tel" autoComplete="tel" maxLength={25} />{problem('phone')}</div>

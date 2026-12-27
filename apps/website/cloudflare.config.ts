@@ -10,6 +10,7 @@ export default defineConfig({
     entrypoint: "vinext/server/fetch-handler",
     compatibilityDate: "2026-12-27",
     previewUrls: false,
+    observability: { enabled: true },
     assets: {
       htmlHandling: "none",
       notFoundHandling: "none",
@@ -19,7 +20,6 @@ export default defineConfig({
     env: {
       ...cache.env,
       ASSETS: bindings.assets(),
-      VINEXT_KV_CACHE: bindings.kv(),
       SUPABASE_URL: bindings.text("https://kvhpmohathulgpqrltrt.supabase.co"),
       SUPABASE_SECRET_KEY: bindings.secret(),
       // Named on the privacy page.
