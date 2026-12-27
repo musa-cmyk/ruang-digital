@@ -1,8 +1,7 @@
 'use client';
 
-import { useEffect, useState, type FormEvent } from 'react';
+import { useEffect, useState, useTransition, type FormEvent } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
 import { E_WALLET_NAME, E_WALLET_PROVIDERS, type EWalletProvider, type EWalletRead } from '@ruang-digital/types';
 import { Badge } from '@ruang-digital/ui/components/badge';
 import { Button } from '@ruang-digital/ui/components/button';
@@ -12,24 +11,24 @@ import { saveEWalletAction } from '@/lib/settings/actions';
 import { createClient } from '@/lib/supabase/client';
 
 export function EWalletsSection({ wallets }: { wallets: EWalletRead[] }) {
-  const router = useRouter();
   const [editing, setEditing] = useState<EWalletProvider | null>(null);
-  const [busy, setBusy] = useState(false);
+  const [busy, start] = useTransition();
   const [withCode, setWithCode] = useState(true);
   const [message, setMessage] = useState<{ error: boolean; text: string } | null>(null);
   useEffect(() => { void createClient().auth.mfa.getAuthenticatorAssuranceLevel().then(({ data }) => setWithCode(data?.currentLevel === 'aal2')); }, []);
 
-  async function save(event: FormEvent<HTMLFormElement>, provider: EWalletProvider) {
+  function save(event: FormEvent<HTMLFormElement>, provider: EWalletProvider) {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
-    setBusy(true); setMessage(null);
-    try {
-      const result = await saveEWalletAction({ provider, number: String(data.get('number')), holder_name: String(data.get('holder_name')), is_active: data.get('is_active') === 'on' });
-      if (!result.success) { setMessage({ error: true, text: result.error.message }); return; }
-      setEditing(null);
-      setMessage({ error: false, text: 'E-wallet tersimpan.' });
-      router.refresh();
-    } catch { setMessage({ error: true, text: 'Koneksi terputus. Coba lagi.' }); } finally { setBusy(false); }
+    setMessage(null);
+    start(async () => {
+      try {
+        const result = await saveEWalletAction({ provider, number: String(data.get('number')), holder_name: String(data.get('holder_name')), is_active: data.get('is_active') === 'on' });
+        if (!result.success) { setMessage({ error: true, text: result.error.message }); return; }
+        setEditing(null);
+        setMessage({ error: false, text: 'E-wallet tersimpan.' });
+      } catch { setMessage({ error: true, text: 'Koneksi terputus. Coba lagi.' }); }
+    });
   }
 
   return (

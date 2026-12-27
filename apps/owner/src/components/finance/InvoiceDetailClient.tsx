@@ -132,7 +132,7 @@ export function InvoiceDetailClient({ invoice, items, payments, business, bank, 
                 <div className="grid gap-3 sm:grid-cols-2">
                   <label className="text-sm text-muted-foreground">Jumlah (Rp)<MoneyInput key={balance} name="amount" required defaultValue={balance} className={field} /></label>
                   <label className="text-sm text-muted-foreground">Tanggal diterima<input name="paidOn" type="date" required max={jakartaDate()} defaultValue={jakartaDate()} className={field} /></label>
-                  <label className="text-sm text-muted-foreground">Cara bayar<select name="method" className={field}><option value="BANK_TRANSFER">Transfer bank</option><option value="E_WALLET">E-wallet</option><option value="CASH">Tunai</option><option value="OTHER">Lainnya</option></select></label>
+                  <label className="text-sm text-muted-foreground">Cara bayar<select name="method" className={field}><option value="BANK_TRANSFER">Transfer bank</option><option value="E_WALLET">E-wallet atau QRIS</option><option value="CASH">Tunai</option><option value="OTHER">Lainnya</option></select></label>
                   <label className="text-sm text-muted-foreground">Keterangan (boleh kosong)<input name="reference" maxLength={200} className={field} /></label>
                 </div>
                 <Button type="submit" disabled={pending}>{pending ? 'Memproses...' : 'Catat pembayaran'}</Button>

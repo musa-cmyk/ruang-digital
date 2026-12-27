@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { generateRootVariablesCss } from '@/styles/theme-bridge';
 import { Language } from '@/components/language/Language';
+import { RedrawPulse } from '@/components/shell/RedrawPulse';
 import { languageScript } from '@ruang-digital/ui/components/language';
 import { ThemeProvider, themeBootstrapScript } from '@/components/theme';
 import '@fontsource-variable/plus-jakarta-sans';
@@ -38,6 +39,7 @@ export default function RootLayout({
       <body>
         <ThemeProvider>{children}</ThemeProvider>
         <Language />
+        <RedrawPulse />
       </body>
     </html>
   );

@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { AutoRefresh } from '@/components/pay/AutoRefresh';
 import { CopyNumber } from '@/components/pay/CopyNumber';
+import { QrisPay } from '@/components/pay/QrisPay';
 import { PayButton } from '@/components/pay/PayButton';
 import { E_WALLET_NAME } from '@ruang-digital/types';
 import { getInvoice, isInvoiceToken, syncPayment } from '@/lib/invoice';
@@ -61,9 +62,10 @@ export default async function InvoicePage({ params, searchParams }: { params: Pr
               {gagal && <p role="alert" className="invoice-alert">Halaman bayar belum bisa dibuka. Coba lagi sebentar{invoice.bank ? ', atau transfer ke rekening di bawah' : ', atau hubungi kami'}.</p>}
               {config?.environment === 'SANDBOX' && <p className="invoice-alert">Mode uji coba. Jangan membayar dengan uang sungguhan.</p>}
               {config && <><PayButton token={token} amount={rupiah(balance)} /><p>Pilih QRIS, virtual account, atau e-wallet di halaman Midtrans. Status invoice berubah sendiri setelah pembayaran masuk.</p></>}
+              {invoice.qris && <QrisPay payload={invoice.qris.payload} name={invoice.qris.name} amount={rupiah(balance)} heading={config ? 'Atau QRIS' : 'QRIS'} />}
               {invoice.bank && (
                 <div className="invoice-bank">
-                  <h2>{config ? 'Atau transfer bank' : 'Transfer bank'}</h2>
+                  <h2>{config || invoice.qris ? 'Atau transfer bank' : 'Transfer bank'}</h2>
                   <div className="invoice-account">
                     <p translate="no">{invoice.bank.bank_name}<strong>{invoice.bank.account_number}</strong>a.n. {invoice.bank.account_holder_name}</p>
                     <CopyNumber value={invoice.bank.account_number} label="Salin nomor rekening" />
@@ -72,7 +74,7 @@ export default async function InvoicePage({ params, searchParams }: { params: Pr
               )}
               {wallets.length > 0 && (
                 <div className="invoice-bank">
-                  <h2>{config || invoice.bank ? 'Atau e-wallet' : 'E-wallet'}</h2>
+                  <h2>{config || invoice.bank || invoice.qris ? 'Atau e-wallet' : 'E-wallet'}</h2>
                   <ul className="invoice-wallets">
                     {wallets.map((wallet) => (
                       <li key={wallet.provider} className="invoice-account">
@@ -83,8 +85,8 @@ export default async function InvoicePage({ params, searchParams }: { params: Pr
                   </ul>
                 </div>
               )}
-              {(invoice.bank || wallets.length > 0) && <p>Kirim bukti transfernya lewat WhatsApp supaya kami catat.</p>}
-              {!config && !invoice.bank && !wallets.length && <p>Hubungi kami untuk cara pembayarannya.</p>}
+              {(invoice.bank || invoice.qris || wallets.length > 0) && <p>Kirim bukti pembayarannya lewat WhatsApp supaya kami catat.</p>}
+              {!config && !invoice.bank && !invoice.qris && !wallets.length && <p>Hubungi kami untuk cara pembayarannya.</p>}
             </>
           )}
         <a href={ask} className="invoice-ask">Tanya lewat WhatsApp</a>

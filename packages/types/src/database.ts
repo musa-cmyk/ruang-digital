@@ -1241,7 +1241,7 @@ export type Database = {
       delete_invoice: { Args: { p_invoice_id: string }; Returns: undefined };
       delete_quotation: { Args: { p_quotation_id: string }; Returns: undefined };
       mark_practice: { Args: { p_kind: 'invoice' | 'quotation'; p_id: string; p_practice: boolean }; Returns: undefined };
-      save_e_wallet: { Args: { p_provider: import('./index').EWalletProvider; p_number: string; p_holder: string; p_active: boolean }; Returns: undefined };
+      save_e_wallet: { Args: { p_provider: import('./index').EWalletRead['provider']; p_number: string; p_holder: string; p_active: boolean }; Returns: undefined };
       set_owner_mfa_required: { Args: { p_required: boolean }; Returns: boolean };
       set_project_status: { Args: { p_project_id: string; p_status: string; p_note: string | null }; Returns: undefined };
       save_invoice_draft: {

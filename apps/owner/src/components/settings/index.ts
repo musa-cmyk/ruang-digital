@@ -12,4 +12,5 @@ export * from './BusinessSettingsSections';
 export * from './BusinessProfileForm';
 export * from './BankAccountsSection';
 export * from './EWalletsSection';
+export * from './QrisSection';
 export * from './OperationalDefaultsSection';

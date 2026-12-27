@@ -14,9 +14,9 @@ export const INVOICE_STATUS: Record<InvoicePaymentStatus, { label: string; tone:
   OVERDUE: { label: 'Lewat jatuh tempo', tone: 'border-danger/40 bg-danger/10 text-danger' },
   VOID: { label: 'Dibatalkan', tone: 'border-border bg-muted text-muted-foreground' },
 };
-export const PAYMENT_METHOD: Record<PaymentMethod, string> = { BANK_TRANSFER: 'Transfer bank', E_WALLET: 'E-wallet', CASH: 'Tunai', OTHER: 'Lainnya', GATEWAY: 'Otomatis (Midtrans)' };
+export const PAYMENT_METHOD: Record<PaymentMethod, string> = { BANK_TRANSFER: 'Transfer bank', E_WALLET: 'E-wallet atau QRIS', CASH: 'Tunai', OTHER: 'Lainnya', GATEWAY: 'Otomatis (Midtrans)' };
 
-export const WEBSITE_URL = (process.env.NEXT_PUBLIC_WEBSITE_URL || 'https://ruangdigital-id.vercel.app').replace(/\/$/, '');
+export const WEBSITE_URL = (process.env.NEXT_PUBLIC_WEBSITE_URL || 'https://ruangdigital-id.pages.dev').replace(/\/$/, '');
 export const quotationLink = (token: string) => `${WEBSITE_URL}/penawaran/${token}`;
 export const testimonialLink = (token: string) => `${WEBSITE_URL}/testimoni/${token}`;
 export const whatsappNumber = (phone?: string | null) => phone?.replace(/\D/g, '').replace(/^0/, '62') ?? '';

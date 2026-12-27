@@ -90,3 +90,17 @@ test('an e-wallet transfer is recorded as its own way of paying', async () => {
   assert.equal((await row(id)).payment_status, 'PAID');
   await fails(o('select public.record_invoice_payment($1,$2,$3,$4,$5,$6)', [crypto.randomUUID(), await issued(1000), 1000, 'DANA', '2026-01-01', '']), /Invalid payment/);
 });
+
+test('the QRIS code has its own place on the invoice', async () => {
+  const code = '000201' + '0'.repeat(120), id = await issued(200000);
+  const page = async () => s('select public.get_public_invoice($1)', [await token(id)]);
+  assert.equal((await page()).qris, null);
+  await fails(save('QRIS', '081200000001'), /23514|check/);
+  await fails(save('DANA', code), /23514|check/);
+  await fails(save('QRIS', code, 'Toko', true, 'aal1'), RLS);
+  await save('QRIS', code, 'Toko Contoh, Service');
+  assert.deepEqual((await page()).qris, { payload: code, name: 'Toko Contoh, Service' });
+  assert.ok((await page()).wallets.every(wallet => wallet.provider !== 'QRIS'));
+  await save('QRIS', code, 'Toko Contoh, Service', false);
+  assert.equal((await page()).qris, null);
+});

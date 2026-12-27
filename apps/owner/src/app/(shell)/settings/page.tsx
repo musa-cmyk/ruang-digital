@@ -9,6 +9,7 @@ import {
   BusinessProfileSection,
   BankAccountsSection,
   EWalletsSection,
+  QrisSection,
   OperationalDefaultsSection,
 } from '@/components/settings';
 import { getBusinessSettingsSnapshot } from '@/lib/settings';
@@ -52,6 +53,10 @@ export default async function SettingsPage() {
               description="Daftar rekening bank operasional untuk penerimaan pembayaran invoice."
             >
               <BankAccountsSection accounts={snapshotResult.data.bankAccounts} />
+            </FormSection>
+
+            <FormSection title="QRIS" description="Satu gambar yang bisa dibayar dari semua e-wallet dan mobile banking.">
+              {wallets.success ? <QrisSection qris={wallets.data.find((wallet) => wallet.provider === 'QRIS') ?? null} /> : <p role="alert" className="text-sm text-danger">{wallets.error.message}</p>}
             </FormSection>
 
             <FormSection title="E-wallet" description="Klien bisa membayar invoice ke DANA, OVO, atau GoPay milikmu.">
