@@ -8,8 +8,12 @@ OUT.mkdir(parents=True, exist_ok=True)
 config = json.loads((HERE / "karya.json").read_text())
 
 for site in config["web"]:
-    source = RAW / f"{site['slug']}.png"
-    if source.exists(): Image.open(source).convert("RGB").save(OUT / f"{site['slug']}.webp", quality=82, method=6)
+    for suffix, width in (("", 1600), ("-hp", 640)):
+        source = RAW / f"{site['slug']}{suffix}.png"
+        if not source.exists(): continue
+        shot = Image.open(source).convert("RGB")
+        if shot.width > width: shot = shot.resize((width, round(shot.height * width / shot.width)), Image.LANCZOS)
+        shot.save(OUT / f"{site['slug']}{suffix}.webp", quality=82, method=6)
 
 for app in config["android"]:
     shots, seen = [], set()

@@ -1,6 +1,7 @@
 name: Foto karya
 
 # Photographs the apps listed in karya/karya.json and leaves the pictures on the branch karya-foto.
+# A commit message with [situs saja] skips the Android part.
 # Nothing reaches the website from here: pictures are checked first, then copied to apps/website/public/karya.
 on:
   workflow_dispatch:
@@ -25,6 +26,7 @@ jobs:
       - name: Potret situs
         run: python3 karya/foto_web.py mentah 2>&1 | tee web.txt
       - name: Unduh APK rilis terbaru
+        if: ${{ !contains(github.event.head_commit.message, '[situs saja]') }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -36,10 +38,12 @@ jobs:
               print(a["slug"], tag, r.returncode, r.stderr[:200])
           PY
       - name: Aktifkan KVM
+        if: ${{ !contains(github.event.head_commit.message, '[situs saja]') }}
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
       - name: Potret aplikasi Android
+        if: ${{ !contains(github.event.head_commit.message, '[situs saja]') }}
         uses: reactivecircus/android-emulator-runner@v2
         continue-on-error: true
         with:
