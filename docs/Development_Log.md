@@ -3451,3 +3451,12 @@ Checks: database tests store-cash 8, finance 13, quotation-link 4, portfolio 7, 
 
 - The visitors page has "Tandai perangkat ini". It opens the site with `#ini-saya`; the site then keeps a mark in that browser's storage and stops counting it. The hash is removed from the address at once. The site cannot see the control app's session, because the two have different addresses, so each browser is marked once.
 - Visitors still get no cookie and nothing stored.
+
+## 27 December 2026: every menu works, design sheets, Telegram digest
+
+- All twelve sample menus are real now; the preview components are gone. Eight of them (requests, products, contracts, maintenance, releases, incidents, handovers, documents) share one table `work_records` and one screen; `apps/owner/src/lib/records/kinds.ts` holds the texts, fields and statuses per kind. The database checks the status per kind.
+- Orders, Reports and Activity store nothing: they are computed from quotations, invoices, projects, payments and `audit_logs`.
+- Credit notes (`credit_notes`, `issue_credit_note`) lower the balance of an issued invoice and never the invoice or the money received. `private.invoice_paid` now means paid plus credited, so every payment function uses the right balance; `invoice_overview` and `get_public_invoice` report the two apart.
+- Design sheets (`briefs`, menu Rancangan): made from an inbox message or a lead, numbered R-1, R-2. Questions, the WhatsApp text, the first outline and the text for Claude are in `apps/owner/src/lib/briefs/questions.ts`. Saving compares `updated_at`, so a change made by Claude through the Supabase connector is never overwritten by an open tab.
+- Telegram: `get_owner_digest()` (service_role only) feeds the morning message (cron `2 23 * * *` on the site's Worker, 06.02 in Jakarta) and the answers to questions. The texts are in `packages/business/src/owner-digest.ts`. The bot's Worker asks through the entrypoint `OwnerDesk`, which has no public address.
+- Migration `20261227104618_all_menus`; tests `npm run test:all-menus-db`, `npm run test:dashboard` and the business tests.

@@ -18,6 +18,7 @@ import type {
 import { InboundStatusBadge } from './StatusBadge';
 import { ConflictAlert } from './ConflictAlert';
 import { ConfirmModal } from './ConfirmModal';
+import { StartBrief } from '@/components/briefs/StartBrief';
 import { RemoveRecord } from './RemoveRecord';
 import { ConvertInboundDialog } from './ConvertInboundDialog';
 import {
@@ -209,10 +210,11 @@ export function InboxDetailClient({
 
           {/* Action CTAs */}
           <div className="flex flex-wrap items-center gap-2 shrink-0">
+            {inbound.status !== 'ARCHIVED' && inbound.status !== 'REJECTED' && <StartBrief kind="inbox" id={inbound.id} />}
             {isConvertible && (
               <Button
                 type="button"
-                className="bg-accent text-accent-foreground hover:bg-accent/85 font-semibold text-xs"
+                variant="outline"
                 onClick={() => setIsConvertOpen(true)}
               >
                 <UserPlus aria-hidden="true" />

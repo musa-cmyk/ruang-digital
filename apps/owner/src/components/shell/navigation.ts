@@ -5,6 +5,7 @@ import {
   ChartPie,
   Footprints,
   CreditCard,
+  DraftingCompass,
   FileSignature,
   FileText,
   Files,
@@ -56,8 +57,9 @@ export const NAVIGATION_DOMAINS: NavGroup[] = [
     items: [
       { title: 'Layanan', href: '/sales/services', icon: Layers },
       { title: 'Etalase', href: '/sales/store', icon: Store },
+      { title: 'Rancangan', href: '/sales/briefs', icon: DraftingCompass },
       { title: 'Penawaran', href: '/sales/quotations', icon: FileText },
-      { title: 'Pesanan', href: '/sales/orders', icon: ShoppingCart, upcoming: true },
+      { title: 'Pesanan', href: '/sales/orders', icon: ShoppingCart },
     ],
   },
   {
@@ -67,7 +69,7 @@ export const NAVIGATION_DOMAINS: NavGroup[] = [
       { title: 'Tugas', href: '/projects/tasks', icon: ListChecks },
       { title: 'Karya', href: '/projects/portfolio', icon: Images },
       { title: 'Testimoni', href: '/projects/testimonials', icon: Quote },
-      { title: 'Permintaan klien', href: '/projects/requests', icon: MessageSquareText, upcoming: true },
+      { title: 'Permintaan klien', href: '/projects/requests', icon: MessageSquareText },
     ],
   },
   {
@@ -78,7 +80,7 @@ export const NAVIGATION_DOMAINS: NavGroup[] = [
       { title: 'Invoice', href: '/finance/invoices', icon: ReceiptText },
       { title: 'Pembayaran', href: '/finance/payments', icon: CreditCard },
       { title: 'Pengeluaran', href: '/finance/expenses', icon: Wallet },
-      { title: 'Nota kredit', href: '/finance/credit-notes', icon: Undo2, upcoming: true },
+      { title: 'Nota kredit', href: '/finance/credit-notes', icon: Undo2 },
       { title: 'Arus kas', href: '/finance/cash-flow', icon: ArrowLeftRight },
       { title: 'Laba proyek', href: '/finance/profitability', icon: ChartPie },
     ],
@@ -86,21 +88,21 @@ export const NAVIGATION_DOMAINS: NavGroup[] = [
   {
     groupTitle: 'Operasional',
     items: [
-      { title: 'Produk', href: '/operations/products', icon: Package, upcoming: true },
-      { title: 'Kontrak', href: '/operations/contracts', icon: FileSignature, upcoming: true },
-      { title: 'Perawatan', href: '/operations/maintenance', icon: Wrench, upcoming: true },
-      { title: 'Penayangan', href: '/operations/deployments', icon: Rocket, upcoming: true },
-      { title: 'Gangguan', href: '/operations/incidents', icon: TriangleAlert, upcoming: true },
-      { title: 'Serah terima', href: '/operations/handovers', icon: Handshake, upcoming: true },
-      { title: 'Dokumen', href: '/operations/documents', icon: Files, upcoming: true },
+      { title: 'Produk', href: '/operations/products', icon: Package },
+      { title: 'Kontrak', href: '/operations/contracts', icon: FileSignature },
+      { title: 'Perawatan', href: '/operations/maintenance', icon: Wrench },
+      { title: 'Penayangan', href: '/operations/deployments', icon: Rocket },
+      { title: 'Gangguan', href: '/operations/incidents', icon: TriangleAlert },
+      { title: 'Serah terima', href: '/operations/handovers', icon: Handshake },
+      { title: 'Dokumen', href: '/operations/documents', icon: Files },
     ],
   },
   {
     groupTitle: 'Sistem',
     items: [
-      { title: 'Laporan', href: '/reports', icon: ChartColumn, upcoming: true },
+      { title: 'Laporan', href: '/reports', icon: ChartColumn },
       { title: 'Notifikasi', href: '/notifications', icon: Bell },
-      { title: 'Riwayat aktivitas', href: '/activity', icon: History, upcoming: true },
+      { title: 'Riwayat aktivitas', href: '/activity', icon: History },
       { title: 'Pengaturan', href: '/settings', icon: Settings },
     ],
   },
@@ -109,12 +111,12 @@ export const NAVIGATION_DOMAINS: NavGroup[] = [
 const ALL_ITEMS = NAVIGATION_DOMAINS.flatMap((group) => group.items);
 /** Always visible: without these the owner could lose the way back. */
 export const FIXED_MENUS = ['/dashboard', '/settings'];
-/** Archived until the owner decides otherwise: unbuilt menus, and Notifications, which the bell already opens. */
-export const DEFAULT_ARCHIVED = ALL_ITEMS.filter((item) => item.upcoming || item.href === '/notifications').map((item) => item.href);
-export const MENU_COOKIE = 'rd_menu_archived_2';
-/** Choices saved before the money menus worked. Those menus were archived only because they were empty, so they come back once. */
-export const OLD_MENU_COOKIE = 'rd_menu_archived';
-const ACTIVATED = ['/finance', '/finance/revenue', '/finance/expenses', '/finance/cash-flow', '/finance/profitability'];
+/** Notifications is behind the bell already. */
+export const DEFAULT_ARCHIVED = ['/notifications'];
+export const MENU_COOKIE = 'rd_menu_archived_3';
+/** Choices saved while some menus were still empty. Those menus were archived only for that reason, so they come back once. */
+export const OLD_MENU_COOKIE = 'rd_menu_archived_2';
+const ACTIVATED = ['/sales/orders', '/projects/requests', '/finance/credit-notes', '/operations/products', '/operations/contracts', '/operations/maintenance', '/operations/deployments', '/operations/incidents', '/operations/handovers', '/operations/documents', '/reports', '/activity'];
 export const COMPACT_COOKIE = 'rd_menu_compact';
 
 /** Reads the saved choice; anything unknown is ignored and fixed menus can never be archived. */

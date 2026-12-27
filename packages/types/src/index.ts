@@ -751,6 +751,8 @@ export type InvoiceOverview = InvoiceRead & {
   client_name: string;
   client_phone: string | null;
   paid: number;
+  /** Lowered by credit notes; not money received. */
+  credited: number;
   balance: number;
   payment_status: InvoicePaymentStatus;
 };
@@ -926,4 +928,59 @@ export type StoreProductRead = {
   published_at: string | null;
   created_at: string;
   updated_at: string;
+};
+
+export type RecordKind = 'REQUEST' | 'PRODUCT' | 'CONTRACT' | 'MAINTENANCE' | 'DEPLOYMENT' | 'INCIDENT' | 'HANDOVER' | 'DOCUMENT';
+export type ChecklistItem = { text: string; done: boolean };
+/** One row of the lists around a project. What each field means differs per kind; see the owner app's records/kinds.ts. */
+export type WorkRecordRead = {
+  id: string;
+  workspace_id: string;
+  kind: RecordKind;
+  title: string;
+  client_id: string | null;
+  project_id: string | null;
+  product_id: string | null;
+  category: string | null;
+  status: string;
+  amount: number | null;
+  start_date: string | null;
+  end_date: string | null;
+  link: string | null;
+  note: string | null;
+  checklist: ChecklistItem[];
+  created_at: string;
+  updated_at: string;
+  created_by: string | null;
+};
+export type WorkRecordValues = Pick<WorkRecordRead, 'title' | 'client_id' | 'project_id' | 'product_id' | 'category' | 'status' | 'amount' | 'start_date' | 'end_date' | 'link' | 'note' | 'checklist'>;
+
+export type BriefStatus = 'NEW' | 'DISCUSS' | 'READY' | 'OFFERED' | 'DROPPED';
+/** What a client wants: their story, the answers so far, and the outline agreed on. */
+export type BriefRead = {
+  id: string;
+  workspace_id: string;
+  number: number;
+  title: string;
+  service: string;
+  status: BriefStatus;
+  inbound_request_id: string | null;
+  lead_id: string | null;
+  client_id: string | null;
+  answers: Record<string, string>;
+  outline: string | null;
+  created_at: string;
+  updated_at: string;
+  created_by: string | null;
+};
+
+export type CreditNoteRead = {
+  id: string;
+  workspace_id: string;
+  invoice_id: string;
+  credit_number: string;
+  amount: number;
+  reason: string;
+  created_at: string;
+  created_by: string | null;
 };

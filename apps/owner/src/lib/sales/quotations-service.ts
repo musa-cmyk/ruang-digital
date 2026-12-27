@@ -260,6 +260,8 @@ export async function issueQuotationVersion(
 export async function listQuotationSummaries(): Promise<CrmResult<Array<{
   quotation: QuotationRead;
   latestVersion: QuotationVersionRead | null;
+  /** Newest first. */
+  versions: QuotationVersionRead[];
 }>>> {
   const supabase = await createServerClient();
   const owner = await getAuthorizedWorkspace(supabase);
@@ -281,14 +283,11 @@ export async function listQuotationSummaries(): Promise<CrmResult<Array<{
     .order('version_number', { ascending: false });
   if (versionsResult.error) return { success: false, error: mapDatabaseOrAuthError(versionsResult.error) };
 
-  const latest = new Map<string, QuotationVersionRead>();
-  for (const version of (versionsResult.data ?? []) as QuotationVersionRead[]) {
-    if (!latest.has(version.quotation_id)) latest.set(version.quotation_id, version);
-  }
-  return { success: true, data: quotes.map((quotation) => ({
-    quotation,
-    latestVersion: latest.get(quotation.id) ?? null,
-  })) };
+  const all = (versionsResult.data ?? []) as QuotationVersionRead[];
+  return { success: true, data: quotes.map((quotation) => {
+    const versions = all.filter((version) => version.quotation_id === quotation.id);
+    return { quotation, latestVersion: versions[0] ?? null, versions };
+  }) };
 }
 
 // =============================================================================

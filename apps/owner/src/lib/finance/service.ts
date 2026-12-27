@@ -3,7 +3,7 @@
  * @description Owner access to invoices and payments. All writes are checked database functions.
  */
 
-import type { CashDirection, CashEntryRead, CrmError, CrmResult, InvoiceItemInput, InvoiceItemRead, InvoiceOverview, PaymentAllocationRead, PaymentRead } from '@ruang-digital/types';
+import type { CashDirection, CashEntryRead, CreditNoteRead, CrmError, CrmResult, InvoiceItemInput, InvoiceItemRead, InvoiceOverview, PaymentAllocationRead, PaymentRead } from '@ruang-digital/types';
 import { createClient } from '../supabase/server';
 import { getAuthorizedWorkspace } from '../crm/auth';
 import { moneyMoves, projectMoney, type MoneyMove, type PaymentFact, type ProjectMoney } from './money';
@@ -17,6 +17,8 @@ const MESSAGES: Array<[RegExp, string]> = [
   [/between 1 and 100 items/i, 'Isi minimal satu pekerjaan.'],
   [/due date/i, 'Isi tanggal jatuh tempo dulu.'],
   [/invoice total must be/i, 'Total invoice harus lebih dari nol dan tanpa sen.'],
+  [/keeps its mark/i, 'Invoice ini sudah punya nota kredit, jadi tandanya tidak bisa diubah.'],
+  [/accept credit notes/i, 'Nota kredit hanya untuk invoice yang sudah terbit.'],
   [/exceeds the invoice balance/i, 'Jumlahnya melebihi sisa tagihan.'],
   [/payment must be a whole/i, 'Jumlah pembayaran harus lebih dari nol dan tanpa sen.'],
   [/cannot be a practice/i, 'Invoice ini pernah menerima uang sungguhan, jadi tidak bisa ditandai uji coba.'],
@@ -51,17 +53,18 @@ export async function listInvoices(): Promise<CrmResult<InvoiceOverview[]>> {
 }
 
 export type InvoicePayment = PaymentRead & { allocated: number };
-export interface InvoiceDetail { invoice: InvoiceOverview; items: InvoiceItemRead[]; payments: InvoicePayment[] }
+export interface InvoiceDetail { invoice: InvoiceOverview; items: InvoiceItemRead[]; payments: InvoicePayment[]; credits: CreditNoteRead[] }
 
 export async function getInvoice(id: string): Promise<CrmResult<InvoiceDetail>> {
   const { supabase, owner } = await ownerClient();
   if (!owner.success) return owner;
-  const [invoice, items, allocations] = await Promise.all([
+  const [invoice, items, allocations, credits] = await Promise.all([
     supabase.from('invoice_overview').select('*').eq('id', id).eq('workspace_id', owner.data.workspaceId).maybeSingle(),
     supabase.from('invoice_items').select('*').eq('invoice_id', id).order('sort_order'),
     supabase.from('payment_allocations').select('*').eq('invoice_id', id),
+    supabase.from('credit_notes').select('*').eq('invoice_id', id).order('created_at'),
   ]);
-  const failed = invoice.error ?? items.error ?? allocations.error;
+  const failed = invoice.error ?? items.error ?? allocations.error ?? credits.error;
   if (failed) return { success: false, error: financeError(failed) };
   if (!invoice.data) return { success: false, error: { code: 'NOT_FOUND', message: 'Invoice tidak ditemukan.' } };
   const links = (allocations.data ?? []) as PaymentAllocationRead[];
@@ -71,7 +74,7 @@ export async function getInvoice(id: string): Promise<CrmResult<InvoiceDetail>> 
     if (result.error) return { success: false, error: financeError(result.error) };
     payments = ((result.data ?? []) as PaymentRead[]).map((payment) => ({ ...payment, allocated: links.find((link) => link.payment_id === payment.id)!.amount }));
   }
-  return { success: true, data: { invoice: invoice.data, items: items.data ?? [], payments } };
+  return { success: true, data: { invoice: invoice.data, items: items.data ?? [], payments, credits: credits.data ?? [] } };
 }
 
 export interface PaymentRow { payment: PaymentRead; clientName: string; invoices: Array<{ id: string; number: string }>; unallocated: number }
@@ -124,6 +127,9 @@ export const voidInvoice = (id: string, reason: string) => run<undefined>((db) =
 export const deleteInvoice = (id: string) => run<undefined>((db) => db.rpc('delete_invoice', { p_invoice_id: id }));
 export const markInvoicePractice = (id: string, practice: boolean) => run<undefined>((db) => db.rpc('mark_practice', { p_kind: 'invoice', p_id: id, p_practice: practice }));
 export const reversePayment = (id: string, reason: string) => run<undefined>((db) => db.rpc('reverse_payment', { p_payment_id: id, p_reason: reason }));
+
+export const issueCreditNote = (invoiceId: string, amount: number, reason: string) => run<string>((db) => db.rpc('issue_credit_note', { p_invoice_id: invoiceId, p_amount: amount, p_reason: reason }));
+export const listCreditNotes = () => run<CreditNoteRead[]>((db) => db.from('credit_notes').select('*').order('created_at', { ascending: false }));
 
 export interface RecordPaymentInput { requestId: string; invoiceId: string; amount: number; method: string; paidOn: string; reference: string | null }
 

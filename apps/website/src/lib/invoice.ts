@@ -10,6 +10,8 @@ export interface PublicInvoice {
   notes: string | null;
   total: number;
   paid: number;
+  /** Lowered by credit notes. */
+  credited?: number;
   client_name: string;
   items: Array<{ description: string; quantity: number; unit: string; unit_price: number; total: number }>;
   business: { name: string; address: string; phone: string; email: string } | null;

@@ -24,11 +24,12 @@ export default async function InvoicePage({ params, searchParams }: { params: Pr
   let invoice = await getInvoice(token);
   if (!invoice) notFound();
   // Covers a notification that is late or never arrives.
-  if (config && invoice.status === 'ISSUED' && invoice.paid < invoice.total && invoice.pending_orders.length) {
+  if (config && invoice.status === 'ISSUED' && invoice.paid + (invoice.credited ?? 0) < invoice.total && invoice.pending_orders.length) {
     const results = await Promise.allSettled(invoice.pending_orders.map((order) => syncPayment(config, order)));
     if (results.some((result) => result.status === 'fulfilled' && result.value === 'PAID')) invoice = (await getInvoice(token)) ?? invoice;
   }
-  const balance = invoice.total - invoice.paid;
+  const credited = invoice.credited ?? 0;
+  const balance = invoice.total - invoice.paid - credited;
   const wallets = invoice.wallets ?? [];
   const payable = invoice.status === 'ISSUED' && balance > 0;
   const checking = payable && !!selesai && invoice.pending_orders.length > 0;
@@ -46,6 +47,7 @@ export default async function InvoicePage({ params, searchParams }: { params: Pr
         </ul>
         <dl className="invoice-sum">
           <div><dt>Total</dt><dd>{rupiah(invoice.total)}</dd></div>
+          {credited > 0 && <div><dt>Dikurangi nota kredit</dt><dd>{rupiah(credited)}</dd></div>}
           {invoice.paid > 0 && <div><dt>Sudah dibayar</dt><dd>{rupiah(invoice.paid)}</dd></div>}
         </dl>
         {invoice.notes && <p className="invoice-notes">{invoice.notes}</p>}
@@ -53,10 +55,10 @@ export default async function InvoicePage({ params, searchParams }: { params: Pr
       </div>
       <aside className={payable ? 'invoice-pay' : 'invoice-pay is-done'} aria-live="polite">
         {invoice.status === 'VOID' ? <><h2>Invoice dibatalkan</h2><p>Tagihan ini tidak perlu dibayar.</p></>
-          : !payable ? <><h2>Lunas</h2><p>Terima kasih. Pembayaran {rupiah(invoice.paid)} sudah kami terima.</p></>
+          : !payable ? <><h2>Lunas</h2>{invoice.paid > 0 ? <p>Terima kasih. Pembayaran {rupiah(invoice.paid)} sudah kami terima.</p> : <p>Tidak ada lagi yang perlu dibayar.</p>}</>
           : (
             <>
-              <p className="invoice-label">{invoice.paid > 0 ? 'Sisa yang perlu dibayar' : 'Yang perlu dibayar'}</p>
+              <p className="invoice-label">{invoice.paid + credited > 0 ? 'Sisa yang perlu dibayar' : 'Yang perlu dibayar'}</p>
               <p className="invoice-amount">{rupiah(balance)}</p>
               {checking && <><AutoRefresh /><p role="status" className="invoice-alert">Pembayaranmu sedang diperiksa. Halaman ini berubah sendiri begitu masuk. Kalau kamu belum membayar, tekan tombol di bawah untuk melanjutkan.</p></>}
               {gagal && <p role="alert" className="invoice-alert">Halaman bayar belum bisa dibuka. Coba lagi sebentar{invoice.bank ? ', atau transfer ke rekening di bawah' : ', atau hubungi kami'}.</p>}

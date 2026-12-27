@@ -1,6 +1,6 @@
-import type { InboundRequestRead, InvoiceOverview, LeadRead, PaymentRead, ProjectOverview, QuotationRead, QuotationVersionRead, TestimonialRead } from '@ruang-digital/types';
+import type { BriefRead, InboundRequestRead, InvoiceOverview, LeadRead, PaymentRead, ProjectOverview, QuotationRead, QuotationVersionRead, TestimonialRead, WorkRecordRead } from '@ruang-digital/types';
 
-export type AttentionKind = 'invoice' | 'inbox' | 'lead' | 'quotation' | 'project' | 'task' | 'testimonial';
+export type AttentionKind = 'invoice' | 'inbox' | 'lead' | 'quotation' | 'project' | 'task' | 'testimonial' | 'record' | 'brief';
 export interface AttentionItem { id: string; kind: AttentionKind; title: string; detail: string; href: string; late: boolean; amount?: number }
 
 export interface DashboardInput {
@@ -11,6 +11,8 @@ export interface DashboardInput {
   projects: ProjectOverview[];
   tasks: Array<{ id: string; project_id: string; title: string; due_date: string | null; project_name: string }>;
   testimonials?: Array<Pick<TestimonialRead, 'id' | 'source' | 'author_name' | 'submitted_at' | 'published_at' | 'project_id'>>;
+  records?: WorkRecordRead[];
+  briefs?: BriefRead[];
   quotations: Array<{ quotation: QuotationRead; latestVersion: QuotationVersionRead | null }>;
 }
 
@@ -25,7 +27,7 @@ const when = (today: string, date: string) => {
 export const isOpenInvoice = (invoice: InvoiceOverview) => !invoice.is_practice && OPEN_INVOICE.includes(invoice.payment_status);
 
 /** What the owner should act on now: late first, then today, then the rest. Dates are Jakarta YYYY-MM-DD. */
-export function attentionItems({ today, invoices, requests, leads, quotations, projects, tasks, testimonials = [] }: DashboardInput): AttentionItem[] {
+export function attentionItems({ today, invoices, requests, leads, quotations, projects, tasks, testimonials = [], records = [], briefs = [] }: DashboardInput): AttentionItem[] {
   const items: Array<AttentionItem & { order: number }> = [];
   for (const invoice of invoices) {
     if (invoice.is_practice) continue;
@@ -65,6 +67,17 @@ export function attentionItems({ today, invoices, requests, leads, quotations, p
   // A month is enough: after that the memory of the work fades and so does the reminder.
   for (const project of projects) if (project.status === 'COMPLETED' && days(project.status_changed_at.slice(0, 10), today) <= 30 && !testimonials.some((item) => item.project_id === project.id)) items.push({ id: `${project.id}-kata`, kind: 'testimonial', title: `Minta testimoni dari ${project.client_name}`, detail: `${project.name} sudah selesai. Tautannya tinggal dikirim.`, href: `/projects/testimonials?proyek=${project.id}`, late: false, order: 5 });
   for (const task of tasks) if (task.due_date && days(today, task.due_date) <= 0) items.push({ id: task.id, kind: 'task', title: task.title, detail: `${task.project_name}, tenggat ${when(today, task.due_date)}`, href: `/projects/${task.project_id}`, late: days(today, task.due_date) < 0, order: days(today, task.due_date) });
+  for (const record of records) {
+    const left = record.end_date ? days(today, record.end_date) : null;
+    const add = (href: string, detail: string, late = (left ?? 0) < 0, order = left ?? 0) => items.push({ id: record.id, kind: 'record', title: record.title, detail, href, late, order });
+    if (record.kind === 'INCIDENT' && record.status === 'OPEN') add('/operations/incidents', `Gangguan belum beres${record.start_date && record.start_date < today ? `, sejak ${days(record.start_date, today)} hari lalu` : ''}`, true, 0);
+    else if (left === null) continue;
+    else if (record.kind === 'MAINTENANCE' && record.status === 'ACTIVE' && left <= 3) add('/operations/maintenance', `Perawatan terjadwal ${when(today, record.end_date!)}`);
+    else if (record.kind === 'CONTRACT' && record.status === 'ACTIVE' && left <= 30) add('/operations/contracts', `Kontrak berakhir ${when(today, record.end_date!)}`);
+    else if (record.kind === 'PRODUCT' && record.status === 'ACTIVE' && left <= 30) add('/operations/products', `Domain berakhir ${when(today, record.end_date!)}`);
+    else if (record.kind === 'REQUEST' && ['OPEN', 'DOING'].includes(record.status) && left <= 1) add('/projects/requests', `Permintaan klien, janji selesai ${when(today, record.end_date!)}`);
+  }
+  for (const brief of briefs) if (brief.status === 'READY') items.push({ id: brief.id, kind: 'brief', title: `R-${brief.number}, ${brief.title}`, detail: 'Rancangannya siap. Buat penawarannya.', href: `/sales/briefs/${brief.id}`, late: false, order: 4 });
   return items.sort((a, b) => a.order - b.order).map(({ order: _order, ...item }) => item);
 }
 

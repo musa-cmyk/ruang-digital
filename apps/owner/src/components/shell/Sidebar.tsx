@@ -1,5 +1,6 @@
 'use client';
 
+import { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { PanelLeftClose, PanelLeftOpen, SlidersHorizontal } from 'lucide-react';
@@ -37,6 +38,9 @@ export function Sidebar({ onNavigate, drawer = false }: SidebarProps = {}) {
   const pathname = usePathname();
   const { archived, compact: wantsCompact, setCompact } = useMenuPreferences();
   const compact = wantsCompact && !drawer;
+  const current = useRef<HTMLAnchorElement>(null);
+  // The menu is longer than most screens; the page you are on should be in sight.
+  useEffect(() => { current.current?.scrollIntoView({ block: 'nearest' }); }, [pathname]);
   const row = (active: boolean) => `relative flex h-9 w-full items-center gap-3 rounded-md text-sm transition-colors duration-fast ${FOCUS} ${compact ? 'justify-center' : 'px-3'} ${active ? 'bg-accent font-semibold text-accent-foreground' : 'font-medium text-foreground/80 hover:bg-surface-elevated hover:text-foreground'}`;
   const label = compact ? 'sr-only' : 'truncate';
   const groups = NAVIGATION_DOMAINS.map((group) => ({ ...group, items: group.items.filter((item) => !archived.includes(item.href)) })).filter((group) => group.items.length > 0);
@@ -58,13 +62,10 @@ export function Sidebar({ onNavigate, drawer = false }: SidebarProps = {}) {
                 const active = isRouteActive(pathname, item.href);
                 return (
                   <li key={item.href}>
-                    <Link href={item.href} prefetch={item.upcoming ? false : undefined} onClick={onNavigate} aria-current={active ? 'page' : undefined}
-                      title={compact ? `${item.title}${item.upcoming ? ' (belum berfungsi)' : ''}` : undefined} className={row(active)}>
+                    <Link ref={active ? current : undefined} href={item.href} onClick={onNavigate} aria-current={active ? 'page' : undefined}
+                      title={compact ? item.title : undefined} className={row(active)}>
                       <item.icon className="size-4 shrink-0" aria-hidden="true" />
                       <span className={label}>{item.title}</span>
-                      {item.upcoming && (compact
-                        ? <><span className="absolute right-1.5 top-1.5 size-1.5 rounded-full bg-warning" aria-hidden="true" /><span className="sr-only">, belum berfungsi</span></>
-                        : <span className={`ml-auto shrink-0 text-xs font-medium ${active ? '' : 'text-warning'}`}>Belum aktif</span>)}
                     </Link>
                   </li>
                 );

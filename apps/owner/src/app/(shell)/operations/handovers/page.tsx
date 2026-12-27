@@ -1,5 +1,5 @@
-import { PreviewModule } from '@/components/preview/PreviewModule';
+import { RecordsPage } from '@/components/records/RecordsPage';
 
-export default function OperationsHandoversPage() {
-  return <PreviewModule id="handovers" />;
+export default function HandoversPage() {
+  return <RecordsPage kind="HANDOVER" />;
 }

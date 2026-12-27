@@ -4,8 +4,8 @@ import { listClients } from '@/lib/crm/clients-service';
 import { listLeads } from '@/lib/crm/leads-service';
 import { QuotationListClient } from '@/components/sales/QuotationListClient';
 
-export default async function QuotationsPage({ searchParams }: { searchParams: Promise<{ klien?: string }> }) {
-  const { klien } = await searchParams;
+export default async function QuotationsPage({ searchParams }: { searchParams: Promise<{ klien?: string; calon?: string }> }) {
+  const { klien, calon } = await searchParams;
   const [quotes, clients, leads] = await Promise.all([
     listQuotationSummaries(),
     listClients({ includeArchived: true }),
@@ -30,6 +30,7 @@ export default async function QuotationsPage({ searchParams }: { searchParams: P
           clientsLoaded={clients.success}
           leadsLoaded={leads.success}
           initialClientId={clients.success ? clients.data.find((client) => client.id === klien && client.status === 'ACTIVE')?.id : undefined}
+          initialLeadId={leads.success ? leads.data.find((lead) => lead.id === calon && !lead.archived_at)?.id : undefined}
         />
       )}
     </PageLayout>
