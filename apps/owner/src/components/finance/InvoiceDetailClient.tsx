@@ -20,7 +20,7 @@ import { MoneyInput } from '@/components/form/MoneyInput';
 const field = 'mt-1 block w-full min-w-0 rounded-md border border-border bg-background px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring/50';
 type Dialog = { kind: 'issue' } | { kind: 'void' } | { kind: 'delete' } | { kind: 'practice' } | { kind: 'reverse'; paymentId: string; amount: number } | null;
 
-export function InvoiceDetailClient({ invoice, items, payments, business, bank, wallets }: InvoiceDetail & { business: BusinessProfileRead | null; bank: BankAccountRead | null; wallets: EWalletRead[] }) {
+export function InvoiceDetailClient({ invoice, items, payments, credits, business, bank, wallets }: InvoiceDetail & { business: BusinessProfileRead | null; bank: BankAccountRead | null; wallets: EWalletRead[] }) {
   const router = useRouter();
   const [pending, start] = useTransition();
   const [dialog, setDialog] = useState<Dialog>(null);
@@ -99,6 +99,7 @@ export function InvoiceDetailClient({ invoice, items, payments, business, bank, 
           <dl className="grid grid-cols-[auto_auto] gap-x-6 gap-y-1 text-sm tabular-nums">
             <dt className="text-muted-foreground">Total</dt><dd className="text-right font-semibold text-foreground">{rupiah(invoice.total)}</dd>
             <dt className="text-muted-foreground">Sudah dibayar</dt><dd className="text-right text-foreground">{rupiah(invoice.paid)}</dd>
+            {Number(invoice.credited) > 0 && <><dt className="text-muted-foreground">Dikurangi nota kredit</dt><dd className="text-right text-foreground">{rupiah(invoice.credited)}</dd></>}
             <dt className="self-end text-muted-foreground">Sisa</dt><dd className="text-right text-xl font-bold text-foreground">{rupiah(invoice.status === 'VOID' ? 0 : balance)}</dd>
           </dl>
         </div>
@@ -135,10 +136,17 @@ export function InvoiceDetailClient({ invoice, items, payments, business, bank, 
                   <label className="text-sm text-muted-foreground">Cara bayar<select name="method" className={field}><option value="BANK_TRANSFER">Transfer bank</option><option value="E_WALLET">E-wallet atau QRIS</option><option value="CASH">Tunai</option><option value="OTHER">Lainnya</option></select></label>
                   <label className="text-sm text-muted-foreground">Keterangan (boleh kosong)<input name="reference" maxLength={200} className={field} /></label>
                 </div>
-                <Button type="submit" disabled={pending}>{pending ? 'Memproses...' : 'Catat pembayaran'}</Button>
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-2"><Button type="submit" disabled={pending}>{pending ? 'Memproses...' : 'Catat pembayaran'}</Button><Link href={`/finance/credit-notes?invoice=${invoice.id}`} className="text-sm font-medium text-accent-text hover:underline">Kurangi tagihan dengan nota kredit</Link></div>
               </form>
             )}
           </div>
+        )}
+
+        {credits.length > 0 && (
+          <section className="rounded-lg border border-border bg-surface p-5 sm:p-6">
+            <h2 className="mb-2 font-semibold text-foreground">Nota kredit</h2>
+            <ul>{credits.map((credit) => <li key={credit.id} className="flex flex-wrap items-center justify-between gap-3 border-b border-border/70 py-3 text-sm last:border-0"><div><p className="font-semibold text-foreground">{credit.credit_number}</p><p className="text-muted-foreground">{shortDate(credit.created_at)}, {credit.reason}</p></div><span className="font-semibold tabular-nums text-foreground">−{rupiah(credit.amount)}</span></li>)}</ul>
+          </section>
         )}
 
         {payments.length > 0 && (

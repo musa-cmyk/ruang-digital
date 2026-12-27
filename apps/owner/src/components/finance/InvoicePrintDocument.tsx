@@ -8,6 +8,7 @@ interface Props { invoice: InvoiceOverview; items: InvoiceItemRead[]; business: 
 export function InvoicePrintDocument({ invoice, items, business, bank, wallets }: Props) {
   const issued = invoice.status === 'ISSUED';
   const paid = Number(invoice.paid);
+  const credited = Number(invoice.credited);
   const qris = wallets.find((wallet) => wallet.provider === 'QRIS');
   const notice = invoice.is_practice ? 'Uji coba. Bukan tagihan dan tidak perlu dibayar.' : invoice.status === 'DRAFT' ? 'Draft. Belum menjadi tagihan resmi.' : invoice.status === 'VOID' ? 'Invoice ini sudah dibatalkan dan tidak perlu dibayar.' : undefined;
   return (
@@ -27,7 +28,7 @@ export function InvoicePrintDocument({ invoice, items, business, bank, wallets }
           </tr>
         ))}</tbody>
       </table>
-      <PrintTotals lines={paid > 0 ? [['Total', rupiah(invoice.total)], ['Sudah dibayar', `−${rupiah(paid)}`]] : []} total={[invoice.payment_status === 'PAID' ? 'Lunas, sisa' : paid > 0 ? 'Sisa tagihan' : 'Total', invoice.balance]} />
+      <PrintTotals lines={paid + credited > 0 ? [['Total', rupiah(invoice.total)], ...(credited > 0 ? [['Nota kredit', `−${rupiah(credited)}`] as [string, string]] : []), ...(paid > 0 ? [['Sudah dibayar', `−${rupiah(paid)}`] as [string, string]] : [])] : []} total={[invoice.payment_status === 'PAID' ? 'Lunas, sisa' : paid + credited > 0 ? 'Sisa tagihan' : 'Total', invoice.balance]} />
       {issued && Number(invoice.balance) > 0 && (
         <section className="mt-[9mm] break-inside-avoid border-t border-[#0B1220] pt-2">
           <h2 className="text-[10pt] font-bold">Cara bayar</h2>

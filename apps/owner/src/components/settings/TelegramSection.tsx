@@ -4,8 +4,8 @@ const PARTS = [
   { name: 'Permintaan baru', note: 'Saat ada yang mengirim form kebutuhan di situs.', ready: true },
   { name: 'Penawaran disetujui', note: 'Saat klien menekan Setujui di tautan penawaran.', ready: true },
   { name: 'Ulasan dan testimoni', note: 'Saat ada kiriman yang menunggu kamu periksa.', ready: true },
-  { name: 'Ringkasan pagi', note: 'Pesan yang belum dibalas, invoice yang jatuh tempo, dan penawaran yang masih draft.', ready: false },
-  { name: 'Tanya data lewat chat', note: 'Misalnya "siapa yang belum bayar?".', ready: false },
+  { name: 'Ringkasan pagi', note: 'Setiap hari sekitar pukul 06.00: pesan yang belum dibaca, tagihan, tugas, perawatan, dan rancangan yang menunggu.', ready: true },
+  { name: 'Tanya data lewat chat', note: 'Tulis ke bot, misalnya "siapa yang belum bayar?" atau /ringkasan.', ready: true },
 ];
 
 /** Information, not a switch: the site on Cloudflare sends through the bot's own Worker, which this app cannot see. */

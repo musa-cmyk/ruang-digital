@@ -1,5 +1,5 @@
-import { PreviewModule } from '@/components/preview/PreviewModule';
+import { RecordsPage } from '@/components/records/RecordsPage';
 
-export default function OperationsDeploymentsPage() {
-  return <PreviewModule id="deployments" />;
+export default function DeploymentsPage() {
+  return <RecordsPage kind="DEPLOYMENT" />;
 }

@@ -18,5 +18,6 @@ export async function recordPaymentAction(input: service.RecordPaymentInput) { r
 export async function reversePaymentAction(id: string, reason: string) { return refreshed(service.reversePayment(id, reason)); }
 export async function deleteInvoiceAction(id: string) { return refreshed(service.deleteInvoice(id)); }
 export async function markInvoicePracticeAction(id: string, practice: boolean) { return refreshed(service.markInvoicePractice(id, practice)); }
+export async function issueCreditNoteAction(invoiceId: string, amount: number, reason: string) { return refreshed(service.issueCreditNote(invoiceId, amount, reason)); }
 export async function saveCashEntryAction(id: string | null, direction: CashDirection, input: service.CashEntryInput) { return refreshed(service.saveCashEntry(id, direction, input)); }
 export async function deleteCashEntryAction(id: string) { return refreshed(service.deleteCashEntry(id)); }

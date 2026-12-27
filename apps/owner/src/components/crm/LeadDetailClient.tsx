@@ -30,6 +30,7 @@ import {
 import { LeadStatusBadge } from './StatusBadge';
 import { ConflictAlert } from './ConflictAlert';
 import { ConfirmModal } from './ConfirmModal';
+import { StartBrief } from '@/components/briefs/StartBrief';
 import { RemoveRecord } from './RemoveRecord';
 
 function getLocalDateString(date = new Date()): string {
@@ -324,6 +325,7 @@ export function LeadDetailClient({ lead, clients }: LeadDetailClientProps) {
 
           {/* Action CTAs */}
           <div className="flex flex-wrap items-center gap-2 shrink-0">
+            {!lead.archived_at && <StartBrief kind="lead" id={lead.id} />}
             <Button
               type="button"
               variant="outline"

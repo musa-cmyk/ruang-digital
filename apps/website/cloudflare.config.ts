@@ -1,4 +1,4 @@
-import { bindings, defineConfig, defineWorker } from "cf/config";
+import { bindings, defineConfig, defineWorker, triggers } from "cf/config";
 import { createWorkersCacheConfig } from "@vinext/cloudflare/cache/config";
 
 const cache = await createWorkersCacheConfig();
@@ -7,7 +7,9 @@ export default defineConfig({
   worker: defineWorker({
     ...cache,
     name: "ruangdigital",
-    entrypoint: "vinext/server/fetch-handler",
+    entrypoint: "./cloudflare/worker.js",
+    // The owner's morning summary, 06.02 in Jakarta.
+    triggers: [triggers.scheduled({ schedule: "2 23 * * *" })],
     compatibilityDate: "2026-12-27",
     // Visitors come through the Pages address only.
     workersDev: false,

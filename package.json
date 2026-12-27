@@ -24,6 +24,7 @@
     "test:store-cash-db": "node --test supabase/test/store-cash.test.mjs",
     "test:e-wallets-db": "node --test supabase/test/e-wallets.test.mjs",
     "test:remove-records-db": "node --test supabase/test/remove-records.test.mjs",
+    "test:all-menus-db": "node --test supabase/test/all-menus.test.mjs",
     "test:practice-db": "node --test supabase/test/practice.test.mjs",
     "test:website": "node --experimental-strip-types --test apps/website/test/midtrans.test.mjs apps/website/test/front.test.mjs",
     "test:dashboard": "node --experimental-strip-types --test apps/owner/src/lib/dashboard/__tests__/attention.test.mjs apps/owner/src/lib/visits/__tests__/summary.test.mjs apps/owner/src/lib/finance/__tests__/money.test.mjs",

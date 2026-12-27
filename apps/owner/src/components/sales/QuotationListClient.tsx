@@ -16,12 +16,13 @@ interface Props {
   clientsLoaded: boolean;
   leadsLoaded: boolean;
   initialClientId?: string;
+  initialLeadId?: string;
 }
 
-export function QuotationListClient({ rows, clients, leads, clientsLoaded, leadsLoaded, initialClientId }: Props) {
+export function QuotationListClient({ rows, clients, leads, clientsLoaded, leadsLoaded, initialClientId, initialLeadId }: Props) {
   const router = useRouter();
-  const [source, setSource] = React.useState<'CLIENT' | 'LEAD'>('CLIENT');
-  const [referenceId, setReferenceId] = React.useState(initialClientId ?? '');
+  const [source, setSource] = React.useState<'CLIENT' | 'LEAD'>(initialLeadId ? 'LEAD' : 'CLIENT');
+  const [referenceId, setReferenceId] = React.useState(initialLeadId ?? initialClientId ?? '');
   const [isPending, startTransition] = React.useTransition();
   const [error, setError] = React.useState('');
   const [practice, setPractice] = React.useState(false);

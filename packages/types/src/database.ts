@@ -942,6 +942,24 @@ export type Database = {
         Update: Partial<Pick<import('./index').CashEntryRead, 'entry_date' | 'description' | 'category' | 'amount' | 'project_id' | 'note'>>;
         Relationships: [];
       };
+      work_records: {
+        Row: import('./index').WorkRecordRead;
+        Insert: import('./index').WorkRecordValues & Pick<import('./index').WorkRecordRead, 'workspace_id' | 'kind'>;
+        Update: Partial<import('./index').WorkRecordValues>;
+        Relationships: [];
+      };
+      briefs: {
+        Row: import('./index').BriefRead;
+        Insert: Pick<import('./index').BriefRead, 'workspace_id' | 'title' | 'service'> & Partial<Pick<import('./index').BriefRead, 'status' | 'inbound_request_id' | 'lead_id' | 'client_id' | 'answers' | 'outline'>>;
+        Update: Partial<Pick<import('./index').BriefRead, 'title' | 'service' | 'status' | 'lead_id' | 'client_id' | 'answers' | 'outline'>>;
+        Relationships: [];
+      };
+      credit_notes: {
+        Row: import('./index').CreditNoteRead;
+        Insert: Record<string, never>;
+        Update: Record<string, never>;
+        Relationships: [];
+      };
       e_wallets: {
         Row: import('./index').EWalletRead & { id: string; workspace_id: string; created_at: string; updated_at: string };
         Insert: Record<string, never>;
@@ -1238,6 +1256,7 @@ export type Database = {
         Args: { p_client_id: string; p_quotation_version_id: string | null; p_name: string; p_description: string | null; p_start_date: string | null; p_deadline: string | null; p_milestones: string[] };
         Returns: string;
       };
+      issue_credit_note: { Args: { p_invoice_id: string; p_amount: number; p_reason: string }; Returns: string };
       delete_invoice: { Args: { p_invoice_id: string }; Returns: undefined };
       delete_quotation: { Args: { p_quotation_id: string }; Returns: undefined };
       mark_practice: { Args: { p_kind: 'invoice' | 'quotation'; p_id: string; p_practice: boolean }; Returns: undefined };

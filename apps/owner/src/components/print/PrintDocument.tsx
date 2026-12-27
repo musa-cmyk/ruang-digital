@@ -5,7 +5,7 @@ import { rupiah } from '@/lib/finance/format';
 
 interface Props {
   title: string;
-  recipient: string;
+  recipient?: string;
   meta: Array<[label: string, value: string]>;
   business: BusinessProfileRead | null;
   notice?: string;
@@ -35,8 +35,8 @@ export function PrintDocument({ title, recipient, meta, business, notice, childr
         <div className="mt-[9mm] flex items-end justify-between gap-8">
           <div>
             <h1 className="text-[22pt] font-extrabold leading-none tracking-tight">{title}</h1>
-            <p className="mt-[5mm] text-[8.5pt] text-[#4A5568]">Untuk</p>
-            <p className="text-[12pt] font-bold">{recipient}</p>
+            {recipient && <><p className="mt-[5mm] text-[8.5pt] text-[#4A5568]">Untuk</p>
+            <p className="text-[12pt] font-bold">{recipient}</p></>}
           </div>
           <dl className="grid grid-cols-[auto_auto] gap-x-5 gap-y-1 text-[9.5pt]">
             {meta.map(([label, value]) => <div key={label} className="contents"><dt className="text-[#4A5568]">{label}</dt><dd className="text-right font-semibold">{value}</dd></div>)}
