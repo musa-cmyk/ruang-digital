@@ -3,7 +3,6 @@ import { Closing } from '@/components/layout/Closing';
 import { AppTour } from '@/components/work/AppTour';
 import { WorkCard } from '@/components/work/WorkCard';
 import { getWorks } from '@/lib/portfolio';
-import { getTestimonials } from '@/lib/testimonials';
 
 export const revalidate = 300;
 export const metadata: Metadata = {
@@ -13,7 +12,7 @@ export const metadata: Metadata = {
 };
 
 export default async function PortfolioPage() {
-  const [works, voices] = await Promise.all([getWorks(), getTestimonials()]);
+  const works = await getWorks();
   return (
     <>
       <section className="wrap page-head">
@@ -22,7 +21,7 @@ export default async function PortfolioPage() {
       </section>
       {works.length > 0 && (
         <section className="wrap works-section" aria-label="Daftar karya">
-          <ul className="works">{works.map((work) => <li key={work.id}><WorkCard work={work} voice={voices.find((voice) => voice.work_id === work.id)} /></li>)}</ul>
+          <ul className="works">{works.map((work) => <li key={work.id}><WorkCard work={work} /></li>)}</ul>
         </section>
       )}
       <section className="tour-band" aria-labelledby="ruang-digital">

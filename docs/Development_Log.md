@@ -3407,3 +3407,9 @@ Checks: database tests store-cash 8, finance 13, quotation-link 4, portfolio 7, 
 - When a visible Indonesian text changes or is added, add its line to `en.json`, otherwise it stays Indonesian for English readers.
 - Never translated: printed quotations and invoices, WhatsApp messages, reviews, names, and anything typed by people (`translate="no"` protects a part of a page).
 - Search engines still read the Indonesian pages only; there is no `/en` address.
+
+## 27 December 2026 — Footer, brand links, reviews only on the story page
+
+- Footer: narrower row (960 px) and the page links in two columns, so both groups are four rows high. On phones both groups use two columns.
+- Works list: reviews are no longer shown on the cards. They stay on each work's own page.
+- The words "Ruang Digital" in the credit line of the other apps now open https://ruangdigital-id.vercel.app/. TB Putra SR already linked to the old address, which forwards to the new one.

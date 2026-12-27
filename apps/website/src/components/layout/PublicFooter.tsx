@@ -9,7 +9,7 @@ export function PublicFooter() {
         <div className="footer-logo"><Logo /></div>
         <div>
           <h2>Halaman</h2>
-          <ul>
+          <ul className="footer-pages">
             <li><Link href="/portfolio">Karya</Link></li>
             <li><Link href="/services">Layanan</Link></li>
             <li><Link href="/etalase">Etalase</Link></li>
@@ -21,7 +21,7 @@ export function PublicFooter() {
         </div>
         <div>
           <h2>Temui kami</h2>
-          <ul>
+          <ul className="footer-meet">
             <li><a href={whatsappLink()}>WhatsApp</a></li>
             <li><a href={SITE.instagram}>Instagram</a></li>
             <li><a href={SITE.tiktok}>TikTok</a></li>
