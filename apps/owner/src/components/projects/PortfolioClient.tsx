@@ -124,7 +124,7 @@ function WorkForm({ item, project, pending, onSave, onCancel }: { item?: Portfol
     event.preventDefault();
     const data = new FormData(event.currentTarget);
     const text = (name: string) => String(data.get(name) ?? '').trim();
-    onSave({ projectId: project?.id ?? null, title: text('title'), category: text('category') as PortfolioCategory, summary: text('summary'), liveUrl: text('url') || null, imagePath: item?.image_path ?? null, phoneImagePath: data.get('nophone') === 'on' ? null : item?.phone_image_path ?? null, storyProblem: text('problem') || null, storyBuilt: text('built') || null, storyResult: text('result') || null, clientAllowed: data.get('allowed') === 'on' }, picture, phone);
+    onSave({ projectId: project?.id ?? null, title: text('title'), category: text('category') as PortfolioCategory, summary: text('summary'), liveUrl: text('url') || null, imagePath: item?.image_path ?? null, phoneImagePath: data.get('nophone') === 'on' ? null : item?.phone_image_path ?? null, storyProblem: text('problem') || null, storyBuilt: text('built') || null, storyResult: text('result') || null, clientAllowed: data.get('allowed') === 'on', isFree: data.get('free') === 'on' }, picture, phone);
   }
   return (
     <form onSubmit={submit} className="grid gap-4 rounded-lg border border-border bg-surface p-4 sm:grid-cols-2 sm:p-5">
@@ -148,6 +148,7 @@ function WorkForm({ item, project, pending, onSave, onCancel }: { item?: Portfol
         <label className="text-sm text-muted-foreground">Yang bisa dilakukan sekarang<textarea name="result" rows={2} maxLength={800} defaultValue={item?.story_result ?? ''} className={field} /></label>
       </fieldset>
       <label className="flex items-start gap-3 text-sm text-foreground sm:col-span-2"><input name="allowed" type="checkbox" defaultChecked={item?.client_allowed} className="mt-0.5 size-5 shrink-0 accent-primary" />Pemilik karya ini sudah mengizinkan namanya dan gambarnya ditampilkan untuk umum.</label>
+      <label className="flex items-start gap-3 text-sm text-foreground sm:col-span-2"><input name="free" type="checkbox" defaultChecked={item?.is_free} className="mt-0.5 size-5 shrink-0 accent-primary" />Gratis dipakai siapa saja. Karyanya ikut tampil di rak gratis etalase, asal alamatnya terisi.</label>
       <div className="flex gap-2 sm:col-span-2"><Button type="submit" disabled={pending}>{pending ? 'Menyimpan...' : 'Simpan'}</Button><Button type="button" variant="outline" disabled={pending} onClick={onCancel}>Batal</Button></div>
     </form>
   );

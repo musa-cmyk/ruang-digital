@@ -34,42 +34,6 @@ export const PREVIEWS = {
       ['Tambah halaman galeri', 'Website Toko Contoh', 'Tambahan', 'Rp 400.000', 'Menunggu setuju'],
     ],
   },
-  finance: {
-    title: 'Overview',
-    purpose: 'Gambaran keuangan dalam satu halaman.',
-    figures: [['Uang masuk bulan ini', 'Rp 4.500.000'], ['Pengeluaran', 'Rp 850.000'], ['Sisa bersih', 'Rp 3.650.000']],
-    chart: [{ name: 'Uang masuk', values: [1500000, 2000000, 3500000, 2500000, 3000000, 4500000] }, { name: 'Pengeluaran', values: [400000, 500000, 900000, 600000, 600000, 850000] }],
-    columns: ['Keterangan', 'Bulan ini', 'Bulan lalu'],
-    rows: [
-      ['Uang masuk', 'Rp 4.500.000', 'Rp 3.000.000'],
-      ['Pengeluaran', 'Rp 850.000', 'Rp 600.000'],
-      ['Belum dibayar klien', 'Rp 1.900.000', 'Rp 2.250.000'],
-    ],
-  },
-  revenue: {
-    title: 'Revenue',
-    purpose: 'Pendapatan per bulan dan per klien.',
-    figures: [['Tahun ini', 'Rp 21.500.000'], ['Rata-rata per bulan', 'Rp 3.580.000'], ['Klien membayar', '6']],
-    chart: [{ name: 'Pendapatan', values: [1500000, 2000000, 3500000, 2500000, 3000000, 4500000] }],
-    columns: ['Klien', 'Jumlah invoice', 'Pendapatan'],
-    rows: [
-      ['Sekolah Contoh', '4', 'Rp 9.000.000'],
-      ['Toko Contoh', '3', 'Rp 7.500.000'],
-      ['Warung Contoh', '2', 'Rp 5.000.000'],
-    ],
-  },
-  expenses: {
-    title: 'Expenses',
-    purpose: 'Catatan pengeluaran usaha dan proyek.',
-    action: 'Catat pengeluaran',
-    figures: [['Bulan ini', 'Rp 850.000'], ['Rutin per bulan', 'Rp 350.000'], ['Belum ada nota', '1']],
-    columns: ['Tanggal', 'Keterangan', 'Kategori', 'Proyek', 'Jumlah'],
-    rows: [
-      ['20 Des', 'Perpanjang domain', 'Domain', 'Website Toko Contoh', 'Rp 250.000'],
-      ['15 Des', 'Hosting bulanan', 'Hosting', 'Umum', 'Rp 350.000'],
-      ['8 Des', 'Beli ikon dan foto', 'Aset', 'Website Toko Contoh', 'Rp 250.000'],
-    ],
-  },
   'credit-notes': {
     title: 'Credit Notes',
     purpose: 'Koreksi untuk invoice yang terlanjur terbit.',
@@ -78,29 +42,6 @@ export const PREVIEWS = {
     columns: ['Nomor', 'Invoice', 'Klien', 'Alasan', 'Jumlah'],
     rows: [
       ['CN-0001', 'INV-0004', 'Toko Contoh', 'Diskon menyusul', 'Rp 200.000'],
-    ],
-  },
-  'cash-flow': {
-    title: 'Cash Flow',
-    purpose: 'Uang masuk dibanding uang keluar tiap bulan.',
-    figures: [['Masuk', 'Rp 4.500.000'], ['Keluar', 'Rp 850.000'], ['Selisih', 'Rp 3.650.000']],
-    chart: [{ name: 'Masuk', values: [1500000, 2000000, 3500000, 2500000, 3000000, 4500000] }, { name: 'Keluar', values: [400000, 500000, 900000, 600000, 600000, 850000] }],
-    columns: ['Tanggal', 'Keterangan', 'Masuk', 'Keluar'],
-    rows: [
-      ['22 Des', 'Pembayaran INV-0006', 'Rp 2.000.000', '-'],
-      ['20 Des', 'Perpanjang domain', '-', 'Rp 250.000'],
-      ['18 Des', 'Pembayaran INV-0005', 'Rp 2.500.000', '-'],
-    ],
-  },
-  profitability: {
-    title: 'Profitability',
-    purpose: 'Keuntungan tiap proyek setelah dikurangi biaya.',
-    figures: [['Rata-rata untung', '78%'], ['Paling untung', 'Kasir Contoh'], ['Perlu dicek', '1 proyek']],
-    columns: ['Proyek', 'Pendapatan', 'Biaya', 'Untung'],
-    rows: [
-      ['Kasir Contoh', 'Rp 5.000.000', 'Rp 600.000', 'Rp 4.400.000 (88%)'],
-      ['Website Toko Contoh', 'Rp 3.500.000', 'Rp 750.000', 'Rp 2.750.000 (79%)'],
-      ['Landing Page Contoh', 'Rp 1.000.000', 'Rp 700.000', 'Rp 300.000 (30%)'],
     ],
   },
   products: {

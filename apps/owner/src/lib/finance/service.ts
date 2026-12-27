@@ -3,9 +3,10 @@
  * @description Owner access to invoices and payments. All writes are checked database functions.
  */
 
-import type { CrmError, CrmResult, InvoiceItemInput, InvoiceItemRead, InvoiceOverview, PaymentAllocationRead, PaymentRead } from '@ruang-digital/types';
+import type { CashDirection, CashEntryRead, CrmError, CrmResult, InvoiceItemInput, InvoiceItemRead, InvoiceOverview, PaymentAllocationRead, PaymentRead } from '@ruang-digital/types';
 import { createClient } from '../supabase/server';
 import { getAuthorizedWorkspace } from '../crm/auth';
+import { moneyMoves, projectMoney, type MoneyMove, type PaymentFact, type ProjectMoney } from './money';
 
 const MESSAGES: Array<[RegExp, string]> = [
   [/exceeds the quotation/i, 'Totalnya melebihi nilai penawaran. Kurangi persentase atau batalkan invoice lain untuk penawaran ini.'],
@@ -18,6 +19,8 @@ const MESSAGES: Array<[RegExp, string]> = [
   [/invoice total must be/i, 'Total invoice harus lebih dari nol dan tanpa sen.'],
   [/exceeds the invoice balance/i, 'Jumlahnya melebihi sisa tagihan.'],
   [/payment must be a whole/i, 'Jumlah pembayaran harus lebih dari nol dan tanpa sen.'],
+  [/real money/i, 'Invoice ini pernah menerima uang sungguhan, jadi tidak bisa dihapus. Batalkan saja supaya riwayatnya tetap ada.'],
+  [/entry date/i, 'Tanggalnya tidak boleh di masa depan.'],
   [/cannot be in the future/i, 'Tanggal pembayaran tidak boleh di masa depan.'],
   [/valid payment cannot be voided/i, 'Invoice yang sudah menerima pembayaran tidak bisa dibatalkan. Batalkan pembayarannya dulu.'],
   [/immutable|only draft/i, 'Invoice yang sudah terbit tidak bisa diubah. Batalkan lalu buat yang baru.'],
@@ -116,6 +119,7 @@ export const createInvoiceFromQuotation = (versionId: string, percent: number | 
   run<string>((db) => db.rpc('create_invoice_from_quotation', { p_version_id: versionId, p_percent: percent, p_due_date: dueDate }));
 export const issueInvoice = (id: string) => run<string>((db) => db.rpc('issue_invoice', { p_invoice_id: id }));
 export const voidInvoice = (id: string, reason: string) => run<undefined>((db) => db.rpc('void_invoice', { p_invoice_id: id, p_reason: reason }));
+export const deleteInvoice = (id: string) => run<undefined>((db) => db.rpc('delete_invoice', { p_invoice_id: id }));
 export const reversePayment = (id: string, reason: string) => run<undefined>((db) => db.rpc('reverse_payment', { p_payment_id: id, p_reason: reason }));
 
 export interface RecordPaymentInput { requestId: string; invoiceId: string; amount: number; method: string; paidOn: string; reference: string | null }
@@ -123,3 +127,67 @@ export interface RecordPaymentInput { requestId: string; invoiceId: string; amou
 export const recordPayment = (input: RecordPaymentInput) => run<string>((db) => db.rpc('record_invoice_payment', {
   p_request_id: input.requestId, p_invoice_id: input.invoiceId, p_amount: input.amount, p_method: input.method, p_paid_on: input.paidOn, p_reference: input.reference,
 }));
+
+export interface CashEntryInput { date: string; description: string; category: string; amount: number; projectId: string | null; note: string | null }
+
+export async function saveCashEntry(id: string | null, direction: CashDirection, input: CashEntryInput): Promise<CrmResult<null>> {
+  const { supabase, owner } = await ownerClient();
+  if (!owner.success) return owner;
+  const values = { entry_date: input.date, description: input.description.trim(), category: input.category, amount: input.amount, project_id: input.projectId, note: input.note?.trim() || null };
+  const { error } = id
+    ? await supabase.from('cash_entries').update(values).eq('id', id)
+    : await supabase.from('cash_entries').insert({ ...values, workspace_id: owner.data.workspaceId, direction });
+  return error ? { success: false, error: financeError(error) } : { success: true, data: null };
+}
+
+export async function deleteCashEntry(id: string): Promise<CrmResult<null>> {
+  const { supabase, owner } = await ownerClient();
+  if (!owner.success) return owner;
+  const { error } = await supabase.from('cash_entries').delete().eq('id', id);
+  return error ? { success: false, error: financeError(error) } : { success: true, data: null };
+}
+
+export interface MoneyBook { moves: MoneyMove[]; entries: CashEntryRead[]; unpaid: number; unpaidCount: number; projects: ProjectMoney[] }
+
+/** Everything the money pages need, read once. Nothing here is typed by hand. */
+export async function loadMoney(): Promise<CrmResult<MoneyBook>> {
+  const { supabase, owner } = await ownerClient();
+  if (!owner.success) return owner;
+  const [payments, allocations, invoices, clients, entries, projects, versions] = await Promise.all([
+    supabase.from('payments').select('*').eq('workspace_id', owner.data.workspaceId),
+    supabase.from('payment_allocations').select('*'),
+    supabase.from('invoice_overview').select('*').eq('workspace_id', owner.data.workspaceId),
+    supabase.from('clients').select('id, name').eq('workspace_id', owner.data.workspaceId),
+    supabase.from('cash_entries').select('*').eq('workspace_id', owner.data.workspaceId).order('entry_date', { ascending: false }).order('created_at', { ascending: false }),
+    supabase.from('project_overview').select('*').order('created_at', { ascending: false }),
+    supabase.from('quotation_versions').select('id, quotation_id, total'),
+  ]);
+  const failed = payments.error ?? allocations.error ?? invoices.error ?? clients.error ?? entries.error ?? projects.error ?? versions.error;
+  if (failed) return { success: false, error: financeError(failed) };
+  const links = (allocations.data ?? []) as PaymentAllocationRead[];
+  const bills = (invoices.data ?? []) as InvoiceOverview[];
+  const rows = (payments.data ?? []) as PaymentRead[];
+  const book = (entries.data ?? []) as CashEntryRead[];
+  const facts = rows.map((payment): PaymentFact => {
+    const invoice = bills.find((bill) => bill.id === links.find((link) => link.payment_id === payment.id)?.invoice_id);
+    return { id: payment.id, paidAt: payment.paid_at, amount: payment.amount, status: payment.status, isTest: payment.is_test, clientName: clients.data?.find((client) => client.id === payment.client_id)?.name ?? '-', invoiceId: invoice?.id ?? null, invoiceNumber: invoice?.invoice_number ?? null };
+  });
+  const quotationOf = new Map((versions.data ?? []).map((version) => [version.id, version]));
+  const real = new Set(rows.filter((payment) => payment.status === 'VALID' && !payment.is_test).map((payment) => payment.id));
+  const received = links.filter((link) => real.has(link.payment_id)).flatMap((link) => {
+    const version = bills.find((bill) => bill.id === link.invoice_id)?.quotation_version_id;
+    const quotationId = version ? quotationOf.get(version)?.quotation_id : undefined;
+    return quotationId ? [{ quotationId, amount: Number(link.amount) }] : [];
+  });
+  const open = bills.filter((bill) => ['ISSUED', 'PARTIALLY_PAID', 'OVERDUE'].includes(bill.payment_status));
+  return {
+    success: true,
+    data: {
+      moves: moneyMoves(facts, book), entries: book, unpaid: open.reduce((sum, bill) => sum + Number(bill.balance), 0), unpaidCount: open.length,
+      projects: projectMoney((projects.data ?? []).filter((project) => project.status !== 'CANCELLED').map((project) => {
+        const version = project.quotation_version_id ? quotationOf.get(project.quotation_version_id) : undefined;
+        return { id: project.id, name: project.name, clientName: project.client_name, quotationId: version?.quotation_id ?? null, agreed: version ? Number(version.total) : null };
+      }), received, book),
+    },
+  };
+}

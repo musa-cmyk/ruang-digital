@@ -5,15 +5,19 @@ import {
   BackupSection,
   TelegramSection,
   MfaEnrollmentSettings,
+  MfaSwitch,
   BusinessProfileSection,
   BankAccountsSection,
   OperationalDefaultsSection,
 } from '@/components/settings';
 import { getBusinessSettingsSnapshot } from '@/lib/settings';
+import { getOwnerLoginContext } from '@/lib/supabase/owner-context';
+import { createClient } from '@/lib/supabase/server';
 import { CANONICAL_REVISION_LIMIT } from '@ruang-digital/config';
 
 export default async function SettingsPage() {
-  const snapshotResult = await getBusinessSettingsSnapshot();
+  const [snapshotResult, context] = await Promise.all([getBusinessSettingsSnapshot(), createClient().then(getOwnerLoginContext)]);
+  const mfaRequired = context?.mfa_required !== false;
 
   return (
     <PageLayout>
@@ -72,8 +76,9 @@ export default async function SettingsPage() {
         {/* 4. Keamanan */}
         <FormSection
           title="Keamanan"
-          description="Autentikasi Dua Faktor (TOTP) untuk perlindungan akun Owner."
+          description="Kode 6 digit dari aplikasi authenticator saat masuk (MFA)."
         >
+          <MfaSwitch required={mfaRequired} />
           <MfaEnrollmentSettings />
         </FormSection>
 

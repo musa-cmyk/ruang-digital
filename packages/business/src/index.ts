@@ -63,3 +63,4 @@ export * from './quotation-validation';
 
 export * from './website-inquiry';
 export * from './testimonial';
+export * from './store';

@@ -936,6 +936,18 @@ export type Database = {
         Update: never;
         Relationships: [];
       };
+      cash_entries: {
+        Row: import('./index').CashEntryRead;
+        Insert: Pick<import('./index').CashEntryRead, 'workspace_id' | 'direction' | 'entry_date' | 'description' | 'category' | 'amount' | 'project_id' | 'note'>;
+        Update: Partial<Pick<import('./index').CashEntryRead, 'entry_date' | 'description' | 'category' | 'amount' | 'project_id' | 'note'>>;
+        Relationships: [];
+      };
+      store_products: {
+        Row: import('./index').StoreProductRead;
+        Insert: Omit<import('./index').StoreProductRead, 'id' | 'is_published' | 'published_at' | 'created_at' | 'updated_at'>;
+        Update: Partial<Omit<import('./index').StoreProductRead, 'id' | 'workspace_id' | 'published_at' | 'created_at' | 'updated_at'>>;
+        Relationships: [];
+      };
       testimonials: {
         Row: import('./index').TestimonialRead;
         Insert: Pick<import('./index').TestimonialRead, 'workspace_id' | 'recipient_name'> & Partial<Pick<import('./index').TestimonialRead, 'author_name' | 'author_role' | 'quote' | 'avatar' | 'allowed' | 'portfolio_item_id' | 'project_id'>>;
@@ -944,8 +956,8 @@ export type Database = {
       };
       portfolio_items: {
         Row: import('./index').PortfolioItemRead;
-        Insert: Pick<import('./index').PortfolioItemRead, 'workspace_id' | 'project_id' | 'title' | 'category' | 'summary' | 'live_url' | 'image_path' | 'phone_image_path' | 'story_problem' | 'story_built' | 'story_result' | 'client_allowed'>;
-        Update: Partial<Pick<import('./index').PortfolioItemRead, 'title' | 'category' | 'summary' | 'live_url' | 'image_path' | 'phone_image_path' | 'story_problem' | 'story_built' | 'story_result' | 'client_allowed' | 'is_published' | 'is_featured'>>;
+        Insert: Pick<import('./index').PortfolioItemRead, 'workspace_id' | 'project_id' | 'title' | 'category' | 'summary' | 'live_url' | 'image_path' | 'phone_image_path' | 'story_problem' | 'story_built' | 'story_result' | 'client_allowed' | 'is_free'>;
+        Update: Partial<Pick<import('./index').PortfolioItemRead, 'title' | 'category' | 'summary' | 'live_url' | 'image_path' | 'phone_image_path' | 'story_problem' | 'story_built' | 'story_result' | 'client_allowed' | 'is_published' | 'is_featured' | 'is_free'>>;
         Relationships: [];
       };
       projects: {
@@ -1220,6 +1232,9 @@ export type Database = {
         Args: { p_client_id: string; p_quotation_version_id: string | null; p_name: string; p_description: string | null; p_start_date: string | null; p_deadline: string | null; p_milestones: string[] };
         Returns: string;
       };
+      delete_invoice: { Args: { p_invoice_id: string }; Returns: undefined };
+      delete_quotation: { Args: { p_quotation_id: string }; Returns: undefined };
+      set_owner_mfa_required: { Args: { p_required: boolean }; Returns: boolean };
       set_project_status: { Args: { p_project_id: string; p_status: string; p_note: string | null }; Returns: undefined };
       save_invoice_draft: {
         Args: { p_invoice_id: string | null; p_client_id: string | null; p_due_date: string | null; p_notes: string | null; p_items: Json };

@@ -29,7 +29,7 @@ const { getAuthorizedWorkspace } = load('../src/lib/crm/auth.ts', {
   './errors': errors,
 });
 const { NextRequest } = createRequire(import.meta.url)('next/server');
-const owner = { role: 'OWNER', status: 'ACTIVE', workspace_id: 'workspace-fixture' };
+const owner = { role: 'OWNER', status: 'ACTIVE', workspace_id: 'workspace-fixture', mfa_required: true };
 
 function client({ user = { id: 'owner-fixture' }, profile = owner, levels = { currentLevel: 'aal2', nextLevel: 'aal2' }, aalError = null, profileError = null, userError = null, throwAal = false } = {}) {
   const calls = { tables: [], signedOut: false, aal: 0, rpc: [] };
@@ -205,4 +205,18 @@ test('MFA policy never treats an unavailable or stale assurance result as AAL2',
   assert.equal(await policy.hasRequiredOwnerMfa(client()), true);
   assert.equal(await policy.hasRequiredOwnerMfa(client({ levels: { currentLevel: 'aal2', nextLevel: 'aal1' } })), false);
   assert.equal(await policy.hasRequiredOwnerMfa(client({ levels: null })), false);
+});
+
+test('with the sign-in code switched off an AAL1 OWNER gets in, anything unclear still asks for it', async () => {
+  const levels = { currentLevel: 'aal1', nextLevel: 'aal2' };
+  const off = { ...owner, mfa_required: false };
+  assert.equal((await route('/dashboard', { levels, profile: off })).response.status, 200);
+  assert.equal(destination((await route('/login', { levels, profile: off })).response), '/dashboard');
+  assert.equal((await route('/mfa', { levels, profile: off })).response.status, 200);
+  assert.equal((await getAuthorizedWorkspace(client({ levels, profile: off }))).success, true);
+  for (const mfa_required of [undefined, null, 'false', 0]) {
+    assert.equal(destination((await route('/dashboard', { levels, profile: { ...owner, mfa_required } })).response), '/mfa');
+    assert.equal((await getAuthorizedWorkspace(client({ levels, profile: { ...owner, mfa_required } }))).success, false);
+  }
+  assert.equal(destination((await route('/dashboard', { levels, profile: { ...off, status: 'INACTIVE' } })).response), '/login');
 });

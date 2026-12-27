@@ -855,6 +855,55 @@ export type PortfolioItemRead = {
   client_allowed: boolean;
   is_published: boolean;
   is_featured: boolean;
+  /** Free for anyone, so it also stands on the storefront's free shelf. */
+  is_free: boolean;
+  published_at: string | null;
+  created_at: string;
+  updated_at: string;
+};
+
+/** Money that does not pass through an invoice. */
+export type CashDirection = 'IN' | 'OUT';
+export type CashEntryRead = {
+  id: string;
+  workspace_id: string;
+  direction: CashDirection;
+  entry_date: string;
+  description: string;
+  category: string;
+  amount: number;
+  project_id: string | null;
+  note: string | null;
+  created_at: string;
+  updated_at: string;
+  created_by: string | null;
+};
+
+/** Digital product on the storefront, sold through the owner's Lynk.id page. */
+export type StoreAudience = 'sekolah' | 'usaha' | 'umum';
+export type StoreCoverArt = 'tabel' | 'web' | 'hp' | 'hitung' | 'buku';
+export type StoreCoverColor = 'hijau' | 'jingga' | 'lime' | 'navy' | 'biru';
+export type StoreProductRead = {
+  id: string;
+  workspace_id: string;
+  slug: string;
+  name: string;
+  tagline: string;
+  audience: StoreAudience;
+  cover_art: StoreCoverArt;
+  cover_color: StoreCoverColor;
+  image_path: string | null;
+  price: number;
+  promo_price: number | null;
+  promo_from: string | null;
+  promo_until: string | null;
+  buy_url: string | null;
+  sample_url: string | null;
+  receives: string;
+  needs: string | null;
+  limits: string | null;
+  sort_order: number;
+  is_published: boolean;
   published_at: string | null;
   created_at: string;
   updated_at: string;

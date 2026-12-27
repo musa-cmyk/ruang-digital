@@ -23,6 +23,7 @@ export default async function ServicesPage() {
               <p>{service.summary}</p>
               <p className="fits">Cocok untuk: {service.fits}</p>
               <Link href={`/request?layanan=${service.id}`} className="button water button-dark">Minta penawaran</Link>
+              {service.id === 'template' && <Link href="/etalase" className="button water button-line">Lihat etalase</Link>}
             </div>
             <div>
               <h3>Yang bisa dimasukkan</h3>

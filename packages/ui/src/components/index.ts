@@ -13,3 +13,4 @@ export * from './sheet';
 export * from './table';
 export * from './textarea';
 export * from './logo';
+export * from './product-cover';

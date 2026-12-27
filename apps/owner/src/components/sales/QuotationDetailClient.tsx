@@ -14,6 +14,7 @@ import {
   addQuotationItemAction,
   updateQuotationItemAction,
   deleteQuotationItemAction,
+  deleteQuotationAction,
   issueQuotationVersionAction,
   createNewQuotationVersionAction,
 } from '@/lib/sales/actions';
@@ -184,6 +185,21 @@ export function QuotationDetailClient({ quotation, selected, versions, items, re
     run(() => issueQuotationVersionAction(selected.id), 'Penawaran resmi diterbitkan. Isi versi ini sekarang terkunci.');
   }
 
+  async function removeQuotation() {
+    if (!(await ask({ title: `Hapus ${quotation.quotation_number || 'draft penawaran'} selamanya?`, description: `Pakai ini untuk data uji coba atau salah buat. Penawaran untuk ${referenceName} hilang bersama semua versinya, tautannya mati, dan tidak bisa dikembalikan. Nomornya tidak dipakai lagi.`, confirmLabel: 'Hapus selamanya', variant: 'danger' }))) return;
+    setError(''); setNotice('');
+    startTransition(async () => {
+      try {
+        const result = await deleteQuotationAction(quotation.id);
+        if (!result.success) { setError(result.error.message); return; }
+        router.push('/sales/quotations');
+        router.refresh();
+      } catch {
+        setError('Koneksi gagal. Segarkan halaman dan periksa hasil terakhir sebelum mencoba lagi.');
+      }
+    });
+  }
+
   // Paper shows the saved version, so unsaved inputs must be saved first.
   function printDocument() {
     if (hasUnsavedChanges) {
@@ -222,6 +238,7 @@ export function QuotationDetailClient({ quotation, selected, versions, items, re
           <ArrowLeft className="size-4" aria-hidden="true" /> Kembali ke penawaran
         </Link>
         <div className="flex flex-wrap gap-2">
+          {versions.every((version) => version.status !== 'ACCEPTED') && <Button variant="outline" className="text-danger" disabled={pending} onClick={removeQuotation}><Trash2 aria-hidden="true" />Hapus</Button>}
           <Button variant="outline" disabled={pending} onClick={createVersion}><CopyPlus aria-hidden="true" />Versi baru</Button>
           <Button variant="outline" onClick={printDocument}><Printer aria-hidden="true" />
             {isDraft ? 'Cetak pratinjau draft' : 'Cetak / Simpan PDF'}

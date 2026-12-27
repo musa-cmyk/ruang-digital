@@ -404,3 +404,15 @@ export async function deleteQuotationItem(
 
   return { success: true, data: { deleted: true } };
 }
+
+/** For practice data and mistakes only. The database refuses once a client agreed, or an invoice or project uses it. */
+export async function deleteQuotation(quotationId: string): Promise<CrmResult<{ deleted: true }>> {
+  const supabase = await createServerClient();
+  const authRes = await getAuthorizedWorkspace(supabase);
+  if (!authRes.success) return authRes;
+  const { error } = await supabase.rpc('delete_quotation', { p_quotation_id: quotationId });
+  if (!error) return { success: true, data: { deleted: true } };
+  if (/agreed quotation/i.test(error.message)) return { success: false, error: createSalesError('CONFLICT', 'Penawaran ini sudah disetujui klien, jadi tidak bisa dihapus.') };
+  if (/quotation in use/i.test(error.message)) return { success: false, error: createSalesError('CONFLICT', 'Penawaran ini sudah dipakai invoice atau proyek. Hapus invoicenya dulu kalau itu juga data uji coba.') };
+  return { success: false, error: mapDatabaseOrAuthError(error) };
+}

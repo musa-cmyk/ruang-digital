@@ -3387,3 +3387,15 @@ If implementation reveals a genuine need to change approved behavior, use the ch
 
 - **OWNER request:** the "Coba dulu" section looked empty and unfinished.
 - **Rebuilt** in `components/home/showroom/`: a cashier with drawn goods, filters, cash and change, and a day total; attendance with faces, a ring and a ready summary; a site builder with business type, colour and corners shown on laptop and phone; three page layouts in three moods. All data is invented and nothing is saved. Every drawing is our own.
+
+## 27 December 2026 — Money pages, storefront, removing practice documents, MFA switch
+
+OWNER decisions today: sell through Lynk.id (no Midtrans), show product prices, promos managed from the control app, first product Buku Nilai Kelas, activate the menus that are useful now, a way to delete one practice invoice and two practice quotations, and an on/off switch for MFA.
+
+- `20261227020220_document_removal_cash.sql`: `delete_invoice` and `delete_quotation` (refused once real money, a client's agreement, an invoice or a project is involved; the full record goes to `audit_logs`; numbers are not reused). `cash_entries` holds expenses and income outside invoices. It replaces the PRD's `expenses` table: a cost with a project is PROJECT scope, one without is BUSINESS scope.
+- Ringkasan uang, Pendapatan, Pengeluaran, Arus kas and Laba proyek are live. Everything is calculated in `lib/finance/money.ts`; practice and reversed payments never count.
+- `20261227020224_store_products.sql`: storefront products with a promo that starts and ends by date, `portfolio_items.is_free` for the free shelf. Website `/etalase` and `/etalase/[slug]`; control app menu Etalase. A product without a Lynk.id link is shown as "Segera dijual".
+- `20261227020229_owner_mfa_switch.sql`: the sign-in code is on by default. Switching it off needs a code entered in the last 10 minutes. Business identity, bank accounts and workspace settings keep their own AAL2 policies.
+- The paid workbook is NOT in this repository, because the repository is public. Only the free sample (`apps/website/public/contoh`) and one picture are.
+
+Checks: database tests store-cash 8, finance 13, quotation-link 4, portfolio 7, projects 9, testimonials 7, owner-mfa 11; app tests ft2-security 17, dashboard and money 14, business 160; typecheck. Screens walked through locally with practice data. The workbook's 800 final grades were recalculated independently without a difference. Not tested: a real phone, Microsoft Excel itself (LibreOffice was used), and a real purchase on Lynk.id.

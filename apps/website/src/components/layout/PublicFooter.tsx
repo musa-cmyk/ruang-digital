@@ -12,6 +12,7 @@ export function PublicFooter() {
           <ul>
             <li><Link href="/portfolio">Karya</Link></li>
             <li><Link href="/services">Layanan</Link></li>
+            <li><Link href="/etalase">Etalase</Link></li>
             <li><Link href="/request">Kirim kebutuhan</Link></li>
             <li><Link href="/contact">Kontak</Link></li>
             <li><Link href="/ulasan">Beri ulasan</Link></li>

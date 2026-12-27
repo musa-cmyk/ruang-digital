@@ -57,7 +57,7 @@ let quote, version, version2;
 test('AAL1 enrollment bootstrap returns only caller-bound role/status/workspace', async () => {
   await session('aal1', async () => {
     const { rows } = await pg.query('select public.get_owner_auth_context() as context');
-    assert.deepEqual(rows[0].context, { role: 'OWNER', status: 'ACTIVE', workspace_id: workspace });
+    assert.deepEqual(rows[0].context, { role: 'OWNER', status: 'ACTIVE', workspace_id: workspace, mfa_required: true });
     assert.equal((await pg.query('select * from public.user_profiles')).rows.length, 0);
     const result = await pg.query("update public.user_profiles set name='unauthorized' where auth_user_id=$1 returning *", [owner]);
     assert.equal(result.rows.length, 0);
@@ -88,7 +88,7 @@ test('AAL2 active OWNER can create draft and items using existing FT1 SQL', asyn
 
 test('direct Data API table privileges deny AAL1 reads and writes for every business table', async () => {
   const tables = (await pg.query("select tablename from pg_policies where policyname='owner_aal2_required' order by tablename")).rows.map(row => row.tablename);
-  assert.equal(tables.length, 27);
+  assert.equal(tables.length, 31);
   for (const aal of ['aal1', null]) {
     await session(aal, async () => {
       for (const table of tables) assert.equal((await pg.query(`select * from public.${table}`)).rows.length, 0, `${table} must deny ${aal ?? 'missing aal'}`);
@@ -161,3 +161,35 @@ test('the applied foundation prevents creation of a workspace-less OWNER', async
 });
 
 test.after(async () => { await pg.close(); });
+
+test('the owner can switch the sign-in code off only with a fresh code, and on again', async () => {
+  await pg.query("update public.user_profiles set status='ACTIVE' where auth_user_id=$1", [owner]);
+  await pg.query("insert into auth.mfa_factors(user_id,status) values ($1,'verified')", [owner]);
+  const at = async (claims, run) => {
+    await pg.exec('set role authenticated');
+    await pg.query("select set_config('request.jwt.claims', $1, false)", [JSON.stringify({ sub: owner, ...claims })]);
+    try { return await run(); } finally { await pg.exec('reset role'); }
+  };
+  const set = value => pg.query('select public.set_owner_mfa_required($1) v', [value]);
+  const seen = async () => (await pg.query('select * from public.clients')).rows.length;
+  const now = Math.floor(Date.now() / 1000), code = seconds => ({ aal: 'aal2', amr: [{ method: 'password', timestamp: now }, { method: 'totp', timestamp: now - seconds }] });
+  await at({ aal: 'aal1', amr: [{ method: 'totp', timestamp: now }] }, () => reject('select public.set_owner_mfa_required(false)'));
+  await at(code(3600), () => reject('select public.set_owner_mfa_required(false)', [], 'P0001'));
+  await at({ aal: 'aal2' }, () => reject('select public.set_owner_mfa_required(false)', [], 'P0001'));
+  await at({ aal: 'aal1' }, async () => assert.equal(await seen(), 0));
+  await at(code(5), () => set(false));
+  await at({ aal: 'aal1' }, async () => {
+    assert.ok(await seen() > 0);
+    assert.equal((await pg.query('select public.get_owner_auth_context() c')).rows[0].c.mfa_required, false);
+    for (const table of ['workspaces', 'user_profiles', 'number_sequences', 'audit_logs']) assert.ok((await pg.query(`select 1 from public.${table}`)).rows.length > 0, table);
+    // Where money is sent stays behind the code.
+    await reject("insert into public.bank_accounts(workspace_id,bank_name,account_number,account_holder_name) values ($1,'Bank','1','X')", [workspace]);
+    await reject('select * from private.owner_security');
+  });
+  await session('aal1', async () => assert.equal(await seen(), 0), other);
+  await session('aal1', () => reject('select public.set_owner_mfa_required(true)'), other);
+  await session(null, () => reject('select public.set_owner_mfa_required(true)'), owner, 'anon');
+  await at({ aal: 'aal1' }, () => set(true));
+  await at({ aal: 'aal1' }, async () => assert.equal(await seen(), 0));
+  assert.deepEqual((await pg.query("select action from public.audit_logs where entity_type='owner_security' order by created_at")).rows.map(r => r.action), ['MFA_OFF', 'MFA_ON']);
+});

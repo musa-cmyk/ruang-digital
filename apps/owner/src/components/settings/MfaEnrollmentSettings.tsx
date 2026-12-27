@@ -242,7 +242,7 @@ export function MfaEnrollmentSettings({ restricted = false }: { restricted?: boo
       <div className="flex flex-col gap-3 rounded-lg border border-border bg-card p-5 sm:flex-row sm:items-center sm:justify-between">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
-            <h3 className="text-sm font-medium text-foreground">Autentikasi Dua Faktor (TOTP)</h3>
+            <h3 className="text-sm font-medium text-foreground">Aplikasi authenticator</h3>
             <Badge
               variant={
                 factorsState.displayStatus === 'Aktif'
@@ -253,12 +253,12 @@ export function MfaEnrollmentSettings({ restricted = false }: { restricted?: boo
               }
               data-testid="mfa-status-badge"
             >
-              {isLoading ? 'Memeriksa...' : factorsState.displayStatus}
+              {isLoading ? 'Memeriksa...' : factorsState.hasVerifiedTotp ? 'Terpasang' : factorsState.displayStatus}
             </Badge>
           </div>
           <p className="text-xs text-muted-foreground">
             {factorsState.hasVerifiedTotp
-              ? 'Akun Owner dilindungi dengan TOTP authenticator (AAL2). Setiap login baru mewajibkan verifikasi kode 6 digit.'
+              ? 'Aplikasi authenticator sudah terpasang dan siap memberi kode.'
               : 'Tambahkan lapisan keamanan ekstra dengan memverifikasi kode 6 digit dari aplikasi authenticator saat masuk.'}
           </p>
         </div>
@@ -313,7 +313,7 @@ export function MfaEnrollmentSettings({ restricted = false }: { restricted?: boo
             <span className="font-mono">{aalState?.currentLevel?.toUpperCase() ?? 'Belum terkonfirmasi'}</span>
           </div>
           <p className="text-xs pt-1 text-muted-foreground">
-            Autentikasi dua faktor aktif. Sesuai kebijakan keamanan, penghapusan faktor memerlukan otorisasi bertingkat.
+            Biarkan aplikasi ini terpasang di HP-mu, juga saat MFA dimatikan. Kodenya dipakai lagi saat MFA menyala dan saat mengubah rekening bank.
           </p>
         </div>
       )}

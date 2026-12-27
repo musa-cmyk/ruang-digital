@@ -24,6 +24,7 @@ import {
   Rocket,
   Settings,
   ShoppingCart,
+  Store,
   TrendingUp,
   TriangleAlert,
   Undo2,
@@ -54,6 +55,7 @@ export const NAVIGATION_DOMAINS: NavGroup[] = [
     groupTitle: 'Penjualan',
     items: [
       { title: 'Layanan', href: '/sales/services', icon: Layers },
+      { title: 'Etalase', href: '/sales/store', icon: Store },
       { title: 'Penawaran', href: '/sales/quotations', icon: FileText },
       { title: 'Pesanan', href: '/sales/orders', icon: ShoppingCart, upcoming: true },
     ],
@@ -71,14 +73,14 @@ export const NAVIGATION_DOMAINS: NavGroup[] = [
   {
     groupTitle: 'Keuangan',
     items: [
-      { title: 'Ringkasan uang', href: '/finance', icon: Landmark, upcoming: true },
-      { title: 'Pendapatan', href: '/finance/revenue', icon: TrendingUp, upcoming: true },
+      { title: 'Ringkasan uang', href: '/finance', icon: Landmark },
+      { title: 'Pendapatan', href: '/finance/revenue', icon: TrendingUp },
       { title: 'Invoice', href: '/finance/invoices', icon: ReceiptText },
       { title: 'Pembayaran', href: '/finance/payments', icon: CreditCard },
-      { title: 'Pengeluaran', href: '/finance/expenses', icon: Wallet, upcoming: true },
+      { title: 'Pengeluaran', href: '/finance/expenses', icon: Wallet },
       { title: 'Nota kredit', href: '/finance/credit-notes', icon: Undo2, upcoming: true },
-      { title: 'Arus kas', href: '/finance/cash-flow', icon: ArrowLeftRight, upcoming: true },
-      { title: 'Laba proyek', href: '/finance/profitability', icon: ChartPie, upcoming: true },
+      { title: 'Arus kas', href: '/finance/cash-flow', icon: ArrowLeftRight },
+      { title: 'Laba proyek', href: '/finance/profitability', icon: ChartPie },
     ],
   },
   {

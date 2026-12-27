@@ -41,7 +41,7 @@ function LoginForm() {
 
         if (isMounted && profile?.role === 'OWNER' && profile?.status === 'ACTIVE') {
           const { data: aalData, error: aalError } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
-          if (isMounted) window.location.href = getOwnerMfaDestination(aalData, aalError);
+          if (isMounted) window.location.href = profile.mfa_required ? getOwnerMfaDestination(aalData, aalError) : '/dashboard';
         }
       });
     } catch {
@@ -98,7 +98,7 @@ function LoginForm() {
       // Step 3: Check MFA assurance level
       const { data: aalData, error: aalError } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
       setPassword('');
-      window.location.href = getOwnerMfaDestination(aalData, aalError);
+      window.location.href = profile.mfa_required ? getOwnerMfaDestination(aalData, aalError) : '/dashboard';
     } catch {
       setIsLoading(false);
       setErrorMessage('Email atau password tidak valid.');

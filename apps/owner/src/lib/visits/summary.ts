@@ -10,7 +10,7 @@ export function summarizeVisits(rows: VisitRow[], today: string, count = 30): Vi
   const values = days.map((day) => recent.find((row) => row.day === day && row.path === '*')?.visitors ?? 0);
   const total = new Map<string, number>();
   for (const row of recent) total.set(row.path, (total.get(row.path) ?? 0) + row.visitors);
-  const slugs = new Set([...total.keys()].flatMap((path) => /^(?:\/portfolio|klik)\/(.+)$/.exec(path)?.[1] ?? []));
+  const slugs = new Set([...total.keys()].flatMap((path) => /^(?:\/portfolio\/|klik\/(?!beli-))(.+)$/.exec(path)?.[1] ?? []));
   // Counting started on the first day with a row; days before that are unknown, not empty.
   const first = recent.reduce((day, row) => (row.day < day ? row.day : day), today);
   const known = Math.min(7, count, days.length - days.indexOf(first));
@@ -20,6 +20,6 @@ export function summarizeVisits(rows: VisitRow[], today: string, count = 30): Vi
     labels: days.map((day) => LABEL.format(new Date(day))),
     values,
     works: [...slugs].map((slug) => ({ slug, page: total.get(`/portfolio/${slug}`) ?? 0, opened: total.get(`klik/${slug}`) ?? 0 })).sort((a, b) => b.page + b.opened - a.page - a.opened),
-    pages: [...total].filter(([path]) => path.startsWith('/') && !path.startsWith('/portfolio/')).map(([path, visitors]) => ({ path, visitors })).sort((a, b) => b.visitors - a.visitors),
+    pages: [...total].filter(([path]) => (path.startsWith('/') && !path.startsWith('/portfolio/')) || path.startsWith('klik/beli-')).map(([path, visitors]) => ({ path, visitors })).sort((a, b) => b.visitors - a.visitors),
   };
 }

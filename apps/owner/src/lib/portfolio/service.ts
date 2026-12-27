@@ -32,13 +32,13 @@ export async function listPortfolio(): Promise<CrmResult<PortfolioItem[]>> {
   return { success: true, data: (data ?? []).map((item) => ({ ...item, image_url: address(item.image_path), phone_image_url: address(item.phone_image_path) })) };
 }
 
-export interface PortfolioInput { projectId: string | null; title: string; category: PortfolioCategory; summary: string; liveUrl: string | null; imagePath: string | null; phoneImagePath: string | null; storyProblem: string | null; storyBuilt: string | null; storyResult: string | null; clientAllowed: boolean }
+export interface PortfolioInput { projectId: string | null; title: string; category: PortfolioCategory; summary: string; liveUrl: string | null; imagePath: string | null; phoneImagePath: string | null; storyProblem: string | null; storyBuilt: string | null; storyResult: string | null; clientAllowed: boolean; isFree: boolean }
 
 export async function savePortfolio(id: string | null, input: PortfolioInput): Promise<CrmResult<null>> {
   const supabase = await createClient();
   const owner = await getAuthorizedWorkspace(supabase);
   if (!owner.success) return owner;
-  const values = { title: input.title.trim(), category: input.category, summary: input.summary.trim(), live_url: input.liveUrl?.trim() || null, image_path: input.imagePath, phone_image_path: input.phoneImagePath, story_problem: input.storyProblem?.trim() || null, story_built: input.storyBuilt?.trim() || null, story_result: input.storyResult?.trim() || null, client_allowed: input.clientAllowed };
+  const values = { title: input.title.trim(), category: input.category, summary: input.summary.trim(), live_url: input.liveUrl?.trim() || null, image_path: input.imagePath, phone_image_path: input.phoneImagePath, story_problem: input.storyProblem?.trim() || null, story_built: input.storyBuilt?.trim() || null, story_result: input.storyResult?.trim() || null, client_allowed: input.clientAllowed, is_free: input.isFree && !!input.liveUrl?.trim() };
   const { error } = id
     ? await supabase.from('portfolio_items').update(values).eq('id', id)
     : await supabase.from('portfolio_items').insert({ ...values, workspace_id: owner.data.workspaceId, project_id: input.projectId });

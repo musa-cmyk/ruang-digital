@@ -1,4 +1,4 @@
-/** Business access requires a confirmed MFA session in every runtime. */
+/** Business access requires a confirmed MFA session, unless the owner switched the sign-in code off in Pengaturan. The database decides the same way. */
 export interface OwnerAssuranceLevels {
   currentLevel: string | null;
   nextLevel: string | null;
@@ -24,12 +24,15 @@ interface MfaClient {
       }>;
     };
   };
+  rpc(name: 'get_owner_auth_context'): PromiseLike<{ data: unknown; error: unknown }>;
 }
 
 export async function hasRequiredOwnerMfa(client: MfaClient): Promise<boolean> {
   try {
     const { data, error } = await client.auth.mfa.getAuthenticatorAssuranceLevel();
-    return getOwnerMfaDestination(data, error) === '/dashboard';
+    if (getOwnerMfaDestination(data, error) === '/dashboard') return true;
+    const context = await client.rpc('get_owner_auth_context');
+    return !context.error && (context.data as { mfa_required?: unknown } | null)?.mfa_required === false;
   } catch {
     return false;
   }

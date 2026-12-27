@@ -19,7 +19,7 @@ import { REMEMBER_COOKIE, authCookieOptions, isRemembered } from './remember';
  * 2. Unauthenticated requests to /login -> allowed.
  * 3. Authenticated requests from non-OWNER -> session terminated, redirect to /login?error=unauthorized.
  * 4. AAL1 OWNER sessions can access only their dedicated challenge/enrollment route.
- * 5. Private routes require an active OWNER and confirmed AAL2.
+ * 5. Private routes require an active OWNER and confirmed AAL2, unless the owner switched the sign-in code off.
  * 6. Preserves session continuity and avoids redirect loops.
  */
 export async function updateSession(request: NextRequest): Promise<NextResponse> {
@@ -91,10 +91,10 @@ export async function updateSession(request: NextRequest): Promise<NextResponse>
   }
 
   // Case 2: Authenticated user — verify authoritative OWNER profile in database
-  const isOwner = Boolean(await getOwnerLoginContext(supabase));
+  const owner = await getOwnerLoginContext(supabase);
 
   // Case 2A: Authenticated user is NOT authorized OWNER
-  if (!isOwner) {
+  if (!owner) {
     await supabase.auth.signOut();
     const redirectUrl = request.nextUrl.clone();
     redirectUrl.pathname = '/login';
@@ -109,7 +109,9 @@ export async function updateSession(request: NextRequest): Promise<NextResponse>
   // Case 2B: Authorized active OWNER — evaluate Authenticator Assurance Level (AAL)
   const { data: aalData, error: aalError } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
   const destination = getOwnerMfaDestination(aalData, aalError);
-  if (destination !== '/dashboard') {
+  // Without the sign-in code the challenge page stays reachable: changing a bank account still needs a code.
+  if (!owner.mfa_required && isMfaPage && destination === '/mfa') return supabaseResponse;
+  if (owner.mfa_required && destination !== '/dashboard') {
     // Exact allowlist: /settings and nested business/API routes remain protected.
     return pathname === destination ? supabaseResponse : redirectTo(destination);
   }

@@ -2,9 +2,10 @@ import { createHmac } from 'node:crypto';
 import { NextResponse, type NextRequest } from 'next/server';
 import { callDatabase } from '@/lib/database';
 import { getWorks } from '@/lib/portfolio';
+import { getProducts } from '@/lib/store';
 
 export const runtime = 'nodejs';
-const PAGES = ['/', '/portfolio', '/services', '/request', '/contact', '/ulasan', '/privasi'];
+const PAGES = ['/', '/portfolio', '/services', '/etalase', '/request', '/contact', '/ulasan', '/privasi'];
 const BOT = /bot|crawl|spider|slurp|preview|facebookexternalhit|whatsapp|headless|lighthouse|monitor|curl|python|wget/i;
 const done = () => new NextResponse(null, { status: 204, headers: { 'Cache-Control': 'no-store' } });
 
@@ -18,7 +19,9 @@ export async function POST(request: NextRequest) {
   try {
     const path = (await request.text()).slice(0, 120);
     const slug = /^(?:\/portfolio|klik)\/([a-z0-9-]+)$/.exec(path)?.[1];
-    if (!PAGES.includes(path) && !(slug && (await getWorks()).some((work) => work.slug === slug))) return done();
+    const product = /^(?:\/etalase\/|klik\/beli-)([a-z0-9-]+)$/.exec(path)?.[1];
+    const known = PAGES.includes(path) || (product && (await getProducts()).some((item) => item.slug === product)) || (slug && (await getWorks()).some((work) => work.slug === slug));
+    if (!known) return done();
     const ip = request.headers.get('x-real-ip') ?? request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ?? 'unknown';
     const day = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jakarta' }).format(new Date());
     await callDatabase('record_site_visit', { p_path: path, p_visitor: createHmac('sha256', key).update(`${day}|${ip}|${agent}`).digest('hex') });

@@ -5,7 +5,7 @@ import { listPortfolio } from '@/lib/portfolio/service';
 import { listVisits } from '@/lib/visits/service';
 import { summarizeVisits } from '@/lib/visits/summary';
 
-const PAGES: Record<string, string> = { '/': 'Beranda', '/portfolio': 'Karya', '/services': 'Layanan', '/request': 'Kirim kebutuhan', '/contact': 'Kontak', '/ulasan': 'Beri ulasan', '/privasi': 'Privasi' };
+const PAGES: Record<string, string> = { '/': 'Beranda', '/portfolio': 'Karya', '/services': 'Layanan', '/etalase': 'Etalase', '/request': 'Kirim kebutuhan', '/contact': 'Kontak', '/ulasan': 'Beri ulasan', '/privasi': 'Privasi' };
 const slugOf = (title: string) => title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const cell = 'py-2.5 text-right tabular-nums text-foreground';
 
@@ -32,7 +32,7 @@ export default async function VisitsPage() {
           <h2 className="font-semibold text-foreground">Halaman yang dibuka</h2>
           {summary.pages.length === 0 ? <p className="mt-2 text-sm text-muted-foreground">Hitungan dimulai sejak fitur ini tayang.</p> : (
             <table className="mt-2 w-full text-sm"><thead><tr className="border-b border-border text-muted-foreground"><th className="py-2 text-left font-medium">Halaman</th><th className="py-2 text-right font-medium">Pengunjung</th></tr></thead>
-              <tbody>{summary.pages.map((page) => <tr key={page.path} className="border-b border-border/60"><td className="py-2.5 pr-3 text-foreground">{PAGES[page.path] ?? page.path}</td><td className={cell}>{page.visitors}</td></tr>)}</tbody></table>
+              <tbody>{summary.pages.map((page) => <tr key={page.path} className="border-b border-border/60"><td className="py-2.5 pr-3 text-foreground">{PAGES[page.path] ?? (page.path.startsWith('klik/beli-') ? `Tombol beli ${page.path.slice(10).replaceAll('-', ' ')}` : page.path.startsWith('/etalase/') ? `Produk ${page.path.slice(9).replaceAll('-', ' ')}` : page.path)}</td><td className={cell}>{page.visitors}</td></tr>)}</tbody></table>
           )}
         </section>
       </div>
