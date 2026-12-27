@@ -111,12 +111,15 @@ const ALL_ITEMS = NAVIGATION_DOMAINS.flatMap((group) => group.items);
 export const FIXED_MENUS = ['/dashboard', '/settings'];
 /** Archived until the owner decides otherwise: unbuilt menus, and Notifications, which the bell already opens. */
 export const DEFAULT_ARCHIVED = ALL_ITEMS.filter((item) => item.upcoming || item.href === '/notifications').map((item) => item.href);
-export const MENU_COOKIE = 'rd_menu_archived';
+export const MENU_COOKIE = 'rd_menu_archived_2';
+/** Choices saved before the money menus worked. Those menus were archived only because they were empty, so they come back once. */
+export const OLD_MENU_COOKIE = 'rd_menu_archived';
+const ACTIVATED = ['/finance', '/finance/revenue', '/finance/expenses', '/finance/cash-flow', '/finance/profitability'];
 export const COMPACT_COOKIE = 'rd_menu_compact';
 
 /** Reads the saved choice; anything unknown is ignored and fixed menus can never be archived. */
-export function parseArchived(value: string | undefined): string[] {
-  if (value === undefined) return DEFAULT_ARCHIVED;
+export function parseArchived(value: string | undefined, old?: string): string[] {
+  if (value === undefined) return old === undefined ? DEFAULT_ARCHIVED : parseArchived(old).filter((href) => !ACTIVATED.includes(href));
   const saved = decodeURIComponent(value).split(',');
   return ALL_ITEMS.map((item) => item.href).filter((href) => saved.includes(href) && !FIXED_MENUS.includes(href));
 }

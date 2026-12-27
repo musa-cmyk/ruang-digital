@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { cookies } from 'next/headers';
 import { MenuPreferencesProvider } from './MenuPreferences';
 import { SidebarRegion } from './Sidebar';
-import { COMPACT_COOKIE, MENU_COOKIE, parseArchived } from './navigation';
+import { COMPACT_COOKIE, MENU_COOKIE, OLD_MENU_COOKIE, parseArchived } from './navigation';
 import { TopBar } from './TopBar';
 import { MobileNavigation } from './MobileNavigation';
 
@@ -13,7 +13,7 @@ export interface AppShellProps {
 export async function AppShell({ children }: AppShellProps) {
   const saved = await cookies();
   return (
-    <MenuPreferencesProvider archived={parseArchived(saved.get(MENU_COOKIE)?.value)} compact={saved.get(COMPACT_COOKIE)?.value === '1'}>
+    <MenuPreferencesProvider archived={parseArchived(saved.get(MENU_COOKIE)?.value, saved.get(OLD_MENU_COOKIE)?.value)} compact={saved.get(COMPACT_COOKIE)?.value === '1'}>
     <div
       className="flex h-dvh min-h-screen w-full overflow-hidden bg-background text-foreground"
       data-shell-root="true"
