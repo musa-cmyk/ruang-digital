@@ -9,6 +9,8 @@ export default defineConfig({
     name: "ruangdigital",
     entrypoint: "vinext/server/fetch-handler",
     compatibilityDate: "2026-12-27",
+    // Visitors come through the Pages address only.
+    workersDev: false,
     previewUrls: false,
     observability: { enabled: true },
     assets: {

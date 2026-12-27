@@ -7,6 +7,7 @@ const PRIVATE = /^\/(api|bayar|penawaran|testimoni|_next)(\/|$)/;
 // Both carry their own submission number, so the database keeps one record however often they arrive.
 const REPEATABLE = /^\/(api\/inbound|ulasan)$/;
 const HOURS_6 = 21_600;
+const MAIN = 'ruangdigital-id.pages.dev';
 
 async function ask(request, env, tries) {
   if (tries === 1) return env.SITE.fetch(request).catch(() => null);
@@ -35,8 +36,13 @@ async function tell(path, env, shown) {
 }
 
 export default {
-  async fetch(request, env, context) {
-    const { pathname } = new URL(request.url);
+  async fetch(incoming, env, context) {
+    const { pathname, hostname } = new URL(incoming.url);
+    // The site limits forms per visitor by this header, so it always carries the address Cloudflare saw.
+    const request = new Request(incoming);
+    request.headers.set('x-real-ip', incoming.headers.get('cf-connecting-ip') ?? 'unknown');
+    // Test addresses of this project stay out of search engines.
+    const hidden = hostname === MAIN ? {} : { 'X-Robots-Tag': 'noindex' };
     const page = request.method === 'GET' && !PRIVATE.test(pathname) && !request.headers.has('rsc') && (request.headers.get('accept') ?? '').includes('text/html');
     const quietly = (work) => context.waitUntil(work.catch((error) => console.error('salinan', error instanceof Error ? error.message : 'unknown')));
     const small = Number(request.headers.get('content-length') ?? Infinity) < 100_000;
@@ -45,13 +51,12 @@ export default {
     if (!answer || answer.status >= 500) {
       const copy = page ? await env.COPIES.get(`halaman:${pathname}`).catch(() => null) : null;
       if (page) quietly(tell(pathname, env, Boolean(copy)));
-      if (copy) return new Response(copy, { headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Salinan': '1', 'X-Robots-Tag': 'noindex', 'X-Frame-Options': 'DENY', 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'strict-origin-when-cross-origin' } });
+      if (copy) return new Response(copy, { headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Salinan': '1', ...hidden, 'X-Frame-Options': 'DENY', 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'strict-origin-when-cross-origin' } });
       return answer ?? new Response('Situs sedang sibuk. Coba muat ulang sebentar lagi.', { status: 503, headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Retry-After': '10' } });
     }
     if (page && answer.status === 200 && (answer.headers.get('content-type') ?? '').startsWith('text/html')) quietly(keep(pathname, answer.clone(), env));
-    // Remove this header when the address becomes the main one.
     const out = new Response(answer.body, answer);
-    out.headers.set('X-Robots-Tag', 'noindex');
+    for (const [name, value] of Object.entries(hidden)) out.headers.set(name, value);
     return out;
   },
 };

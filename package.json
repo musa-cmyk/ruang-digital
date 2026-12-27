@@ -27,7 +27,7 @@
     "test:website": "node --experimental-strip-types --test apps/website/test/midtrans.test.mjs apps/website/test/front.test.mjs",
     "test:dashboard": "node --experimental-strip-types --test apps/owner/src/lib/dashboard/__tests__/attention.test.mjs apps/owner/src/lib/visits/__tests__/summary.test.mjs apps/owner/src/lib/finance/__tests__/money.test.mjs",
     "typecheck": "tsc --project packages/types/tsconfig.json --noEmit && tsc --project packages/config/tsconfig.json --noEmit && tsc --project packages/business/tsconfig.json --noEmit && tsc --project packages/ui/tsconfig.json --noEmit && tsc --project apps/owner/tsconfig.json --noEmit && tsc --project apps/website/tsconfig.json --noEmit",
-    "cf:build": "NEXT_PUBLIC_SITE_URL=https://ruangdigital-id.vercel.app npm run build:vinext --workspace=@ruang-digital/website",
+    "cf:build": "NEXT_PUBLIC_SITE_URL=https://ruangdigital-id.pages.dev npm run build:vinext --workspace=@ruang-digital/website",
     "cf:deploy": "cd apps/website && cf deploy --prebuilt"
   },
   "devDependencies": {

@@ -39,3 +39,14 @@ test('a form is sent again with the same content, other posts only once', async 
   assert.deepEqual(seen, ['{"a":1}', '{"a":1}']); calls = 0;
   await open(() => { throw new Error('cpu'); }, '/penawaran/abc', init); assert.equal(calls, 1);
 });
+test('only the main address may appear in search engines', async () => {
+  const env = { SITE: { fetch: async () => new Response('x') } };
+  const robots = async (host) => (await front.fetch(new Request(`https://${host}/robots.txt`), env, { waitUntil() {} })).headers.get('x-robots-tag');
+  assert.equal(await robots('ruangdigital-id.pages.dev'), null);
+  assert.equal(await robots('uji.ruangdigital-id.pages.dev'), 'noindex');
+});
+test('the visitor address comes from Cloudflare, not from the visitor', async () => {
+  let seen; const site = (r) => { seen = r.headers.get('x-real-ip'); return new Response('{}'); };
+  await open(site, '/penawaran/abc', { method: 'POST', body: 'a', headers: { 'x-real-ip': '1.1.1.1', 'cf-connecting-ip': '9.9.9.9' } }); assert.equal(seen, '9.9.9.9');
+  await open(site, '/', { headers: { 'x-real-ip': '1.1.1.1' } }); assert.equal(seen, 'unknown');
+});
