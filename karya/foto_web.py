@@ -18,6 +18,8 @@ with sync_playwright() as p:
                 page.wait_for_timeout(6000)  # opening animations
                 height = min(page.evaluate("document.documentElement.scrollHeight"), tallest)
                 for y in range(0, height, 600): page.evaluate(f"scrollTo(0,{y})"); page.wait_for_timeout(150)  # pictures that load late
+                # A bar fixed to the bottom would land in the middle of a full-page picture.
+                page.evaluate("""() => document.querySelectorAll('body *').forEach(e => { const b = e.getBoundingClientRect(); if (getComputedStyle(e).position === 'fixed' && b.top > innerHeight / 2) e.style.setProperty('display', 'none', 'important') })""")
                 page.evaluate("scrollTo(0,0)"); page.wait_for_timeout(800)
                 page.screenshot(path=str(OUT / f"{site['slug']}{suffix}.png"), full_page=True, clip={"x": 0, "y": 0, "width": screen["viewport"]["width"], "height": height})
             except Exception as error:
