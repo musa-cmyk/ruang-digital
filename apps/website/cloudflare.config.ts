@@ -9,6 +9,7 @@ export default defineConfig({
     name: "ruangdigital",
     entrypoint: "vinext/server/fetch-handler",
     compatibilityDate: "2026-12-27",
+    previewUrls: false,
     assets: {
       htmlHandling: "none",
       notFoundHandling: "none",
