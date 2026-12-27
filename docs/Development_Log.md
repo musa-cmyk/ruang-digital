@@ -3382,3 +3382,8 @@ If implementation reveals a genuine need to change approved behavior, use the ch
 - **Visitors:** `/visits` in the control app. One visitor counts once per page per day. No cookie; a daily code made from the address and browser is kept only until the first visit of the next day. Bots, and pages behind secret links, are not counted. `/privasi` says so.
 - **Database (`20261227005401_work_stories_visits.sql`, additive, applied to Ruang Digital Dev with OWNER approval; function source and grants verified).**
 - **Photo robot:** phone pictures (`<slug>-hp.webp`), `[situs saja]` in a commit message skips Android, `karya/bagikan.py` makes the 1200×630 share pictures. Lakubun is composed from its own sample screens because the app needs a Google login.
+
+## Better try-it examples (27 Desember 2026)
+
+- **OWNER request:** the "Coba dulu" section looked empty and unfinished.
+- **Rebuilt** in `components/home/showroom/`: a cashier with drawn goods, filters, cash and change, and a day total; attendance with faces, a ring and a ready summary; a site builder with business type, colour and corners shown on laptop and phone; three page layouts in three moods. All data is invented and nothing is saved. Every drawing is our own.

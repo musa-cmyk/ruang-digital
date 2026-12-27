@@ -7,7 +7,7 @@ import { Steps } from '@/components/home/Steps';
 import { ReviewIcon } from '@/components/home/ReviewIcon';
 import { VoiceRows } from '@/components/home/VoiceRows';
 import { ServicePanels } from '@/components/home/ServicePanels';
-import { Showroom } from '@/components/home/Showroom';
+import { Showroom } from '@/components/home/showroom/Showroom';
 import { Closing } from '@/components/layout/Closing';
 import { AppTour } from '@/components/work/AppTour';
 import { getWorks } from '@/lib/portfolio';
