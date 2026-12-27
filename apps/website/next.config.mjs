@@ -18,8 +18,9 @@ const nextConfig = {
   ],
   // Packages return once approved content exists (MASTER_PRD §18).
   redirects: async () => [
-    // Links sent before 26 December 2026 use the old address. /api stays put: payment notices arrive there.
-    { source: '/:path((?!api/).*)', has: [{ type: 'host', value: 'ruang-digital-eta.vercel.app' }], destination: 'https://ruangdigital-id.vercel.app/:path', permanent: false },
+    // The site moved to Cloudflare on 27 December 2026. Old links keep working; /api and /_next stay for pages still open here.
+    // Temporary on purpose: remove these lines and deploy to bring the site back to Vercel.
+    ...['ruangdigital-id.vercel.app', 'ruang-digital-eta.vercel.app'].map((value) => ({ source: '/:path((?!api/|_next/).*)', has: [{ type: 'host', value }], destination: 'https://ruangdigital-id.pages.dev/:path', permanent: false })),
     { source: '/packages', destination: '/services', permanent: false },
   ],
 };
