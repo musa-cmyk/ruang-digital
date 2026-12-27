@@ -821,7 +821,8 @@ export type TestimonialRead = {
   workspace_id: string;
   recipient_name: string;
   public_token: string;
-  source: 'OWNER' | 'CLIENT';
+  source: 'OWNER' | 'CLIENT' | 'VISITOR';
+  about: string | null;
   author_name: string | null;
   author_role: string | null;
   quote: string | null;

@@ -90,3 +90,22 @@ test('without MFA, or as a visitor, nothing is readable', async () => {
   await fails(as('anon', () => pg.query('select * from public.testimonials')), /42501|permission/);
   for (const role of ['anon', 'authenticated']) await fails(as(role, () => pg.query('select public.get_public_testimonials()')), /42501|permission/);
 });
+
+test('a visitor review waits for the owner, keeps its words and is limited', async () => {
+  const review = (id, ip, quote = 'Aplikasinya mudah dipakai anak-anak.') => s('select public.submit_visitor_testimonial($1,$2,$3,$4,$5,$6,$7)', [id, 'Bu Tamu', '', quote, 'wanita', 'Bedugin', ip]);
+  const first = crypto.randomUUID();
+  assert.equal(await review(first, 'a'), 'ACCEPTED');
+  assert.equal(await review(first, 'a'), 'ACCEPTED');
+  const rows = (await as('authenticated', () => pg.query("select id,is_published,about from public.testimonials where source='VISITOR'"))).rows;
+  assert.equal(rows.length, 1); assert.equal(rows[0].is_published, false); assert.equal(rows[0].about, 'Bedugin');
+  assert.ok(!(await shown()).some(item => item.id === rows[0].id));
+  await fails(run("update public.testimonials set quote='Terbaik sedunia, nomor satu!' where id=$1", [rows[0].id]), /client_words_locked/);
+  await publish(rows[0].id);
+  const item = (await shown()).find(entry => entry.id === rows[0].id);
+  assert.deepEqual(Object.keys(item).sort(), ['author_name', 'author_role', 'avatar', 'id', 'quote']);
+  await review(crypto.randomUUID(), 'a'); await review(crypto.randomUUID(), 'a');
+  assert.equal(await review(crypto.randomUUID(), 'a'), 'RATE_LIMITED');
+  assert.equal(await review(crypto.randomUUID(), 'b'), 'ACCEPTED');
+  await fails(review(crypto.randomUUID(), 'c', 'Pendek'), /check/);
+  for (const role of ['anon', 'authenticated']) await fails(as(role, () => pg.query("select public.submit_visitor_testimonial(gen_random_uuid(),'A','','x','pria','','z')")), /42501|permission/);
+});

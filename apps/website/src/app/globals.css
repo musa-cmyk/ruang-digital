@@ -282,8 +282,6 @@ details p{padding:0 0 24px;color:var(--slate);max-width:38em}
 .tour-stage .is-current{opacity:1}
 .tour-stage img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
 .tour-foot{grid-column:2;display:flex;align-items:center;gap:16px;color:var(--slate);font-size:.95rem}
-.play-button{min-height:44px;padding:0 18px;border:1px solid var(--navy);border-radius:999px;background:var(--white);color:var(--navy);font-size:.95rem;font-weight:700}
-.play-button:hover{text-decoration:underline}
 .tour-more{margin-top:clamp(36px,4vw,56px)}
 .works{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,5vw,72px) clamp(24px,4vw,56px);margin-top:clamp(36px,5vw,64px)}
 .work{display:grid;gap:8px}
@@ -291,7 +289,6 @@ details p{padding:0 0 24px;color:var(--slate);max-width:38em}
 .work-frame img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
 .work-frame img.is-tall{height:auto;animation:work-scroll linear infinite alternate}
 @keyframes work-scroll{0%,8%{transform:none}92%,100%{transform:translateY(calc(-100% + 100cqh))}}
-.work-frame .play-button{position:absolute;right:10px;bottom:10px}
 .work-kind{color:var(--slate)}
 .work a{justify-self:start;font-weight:700}
 .invoice{display:grid;grid-template-columns:1.25fr .85fr;gap:48px clamp(32px,6vw,96px);align-items:start;padding-block:clamp(48px,7vw,96px)}
@@ -328,6 +325,24 @@ details p{padding:0 0 24px;color:var(--slate);max-width:38em}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 /* Voices: a speech bubble with the person who says it underneath. */
 .voices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:48px 32px;margin-top:clamp(36px,5vw,64px)}
+/* More than five voices: endless rows, neighbours moving opposite ways. */
+.voice-section{overflow:hidden}
+.voice-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px}
+.voice-head .button{gap:10px}
+.voice-rows{display:grid;gap:36px;margin-top:clamp(36px,5vw,64px)}
+.voice-row{display:flex;align-items:flex-end;width:max-content;animation:voices var(--time) linear infinite}
+.voice-row:nth-child(3){animation-delay:-19s}
+.voice-row.is-back{animation-direction:reverse}
+.voice-row li{display:flex;flex:none;width:min(420px,80vw);margin-right:28px}
+.voices{align-items:end}.voices li{display:flex}
+@media (min-width:821px){.voices:has(> :nth-child(2):last-child,> :nth-child(4):last-child){grid-template-columns:1fr 1fr}}
+.voices .voice,.voice-row .voice{flex:1;min-width:0}
+.voice-row .voice blockquote{padding:26px 28px}
+.voice-row .voice blockquote p{font-size:1.1rem}
+.voice-row .voice-face{width:60px;height:60px}
+.voice-row:is(:hover,:active){animation-play-state:paused}
+@keyframes voices{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.voice-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:36px 28px;width:auto;animation:none!important;padding-inline:var(--gap)}.voice-row li{width:auto;margin:0}.voice-row li[aria-hidden]{display:none}}
 .voice{display:flex;flex-direction:column;margin:0;max-width:720px}
 .voice blockquote{position:relative;flex:1;margin:0;padding:clamp(24px,3vw,36px);border-radius:28px;background:var(--panel)}
 .voice blockquote::after{content:'';position:absolute;left:38px;top:calc(100% - 1px);width:30px;height:22px;background:inherit;clip-path:polygon(0 0,100% 0,18% 100%)}
@@ -337,7 +352,7 @@ details p{padding:0 0 24px;color:var(--slate);max-width:38em}
 .voice figcaption span span{color:var(--slate)}
 .voice-face{flex:none;width:76px;height:76px}
 .character-eyes{transform-box:fill-box;transform-origin:center;animation:blink 5.2s infinite}
-.voice:nth-child(2n) .character-eyes{animation-delay:-1.9s}.voice:nth-child(3n) .character-eyes{animation-delay:-3.4s}
+li:nth-child(2n) .character-eyes{animation-delay:-1.9s}li:nth-child(3n) .character-eyes{animation-delay:-3.4s}
 @keyframes blink{0%,95%,100%{transform:none}97.5%{transform:scaleY(.1)}}
 .voice-write{display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(40px,6vw,96px);margin-top:48px}
 .voice-write aside>p{margin-bottom:14px;color:var(--slate)}

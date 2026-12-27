@@ -15,5 +15,6 @@ export async function getTestimonials(): Promise<Testimonial[]> {
   }
 }
 
+export const submitReview = (id: string, input: TestimonialInput, about: string, ipHash: string) => callDatabase<'ACCEPTED' | 'RATE_LIMITED'>('submit_visitor_testimonial', { p_submission_id: id, p_name: input.name, p_role: input.role, p_quote: input.quote, p_avatar: input.avatar, p_about: about, p_ip_hash: ipHash });
 export const getTestimonialRequest = (token: string) => callDatabase<{ recipient_name: string; state: 'OPEN' | 'SENT' } | null>('get_testimonial_request', { p_token: token });
 export const submitTestimonial = (token: string, input: TestimonialInput) => callDatabase<'OK' | 'SENT' | 'UNKNOWN'>('submit_testimonial', { p_token: token, p_name: input.name, p_role: input.role, p_quote: input.quote, p_avatar: input.avatar });

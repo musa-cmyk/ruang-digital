@@ -1,3 +1,5 @@
+import Link from 'next/link';
+import { ReviewIcon } from '@/components/home/ReviewIcon';
 import { SITE } from '@/lib/site';
 
 const ICONS = [
@@ -14,6 +16,7 @@ export function SocialIcons() {
           <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{icon.path}</svg>
         </a>
       ))}
+      <Link className="water" href="/ulasan" aria-label="Beri ulasan" title="Beri ulasan"><ReviewIcon /></Link>
     </div>
   );
 }

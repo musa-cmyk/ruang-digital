@@ -3364,3 +3364,12 @@ If implementation reveals a genuine need to change approved behavior, use the ch
 - **Database (`20261226110520_testimonials.sql`, additive, applied to Ruang Digital Dev with OWNER approval; function source and grants verified):** a client's own words, name and permission cannot be changed by the OWNER, only hidden or deleted; one answer per link; publishing is audited. The three public functions are for `service_role` only.
 - **Characters:** six original drawings in `packages/ui`, shared by both apps.
 - **Address:** `ruang-digital.vercel.app` was refused by Vercel because another account holds it; `ruangdigital.vercel.app` belongs to another developer. With OWNER approval the site now lives at `ruangdigital-id.vercel.app`; the old `ruang-digital-eta` address forwards there, except `/api`. When an own domain comes, change `SITE.url` (or `NEXT_PUBLIC_SITE_URL`), `WEBSITE_URL` in the Owner app and the forward in `next.config.mjs`.
+
+## Moving reviews, visitor reviews, Capy Journal (27 Desember 2026)
+
+- **OWNER request:** no pause buttons, motion stops under the pointer; reviews move by themselves once there are more than five, in endless rows going opposite ways; visitors can leave a review that waits for him; show Capy Journal.
+- **Motion:** works and the app tour stop under a pointer, a finger or keyboard focus, and go on afterwards. Reduced motion still means no motion.
+- **Reviews:** up to 5 stand still, 6 to 11 fill two rows, 12 or more three rows (newest 36). Each row is the same half twice, moved by exactly one half, so there is no seam; copies are hidden from screen readers.
+- **Visitors:** `/ulasan`, reached from the reviews section, the header icon and the footer. Name, words, character and permission, plus what they used (seen by the OWNER only).
+- **Database (`20261227000609_visitor_testimonials.sql`, additive, applied to Ruang Digital Dev; function source and grants verified):** source `VISITOR`, `about`, a hashed address, and `submit_visitor_testimonial` for `service_role` only. Three reviews per address and 40 in total per day; the OWNER can publish, hide or delete them but not change the words.
+- **Capy Journal:** picture made from the sample screens in its own public repository.

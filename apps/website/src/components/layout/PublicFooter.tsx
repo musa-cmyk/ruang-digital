@@ -14,6 +14,7 @@ export function PublicFooter() {
             <li><Link href="/services">Layanan</Link></li>
             <li><Link href="/request">Kirim kebutuhan</Link></li>
             <li><Link href="/contact">Kontak</Link></li>
+            <li><Link href="/ulasan">Beri ulasan</Link></li>
             <li><Link href="/privasi">Privasi</Link></li>
           </ul>
         </div>

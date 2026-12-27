@@ -4,7 +4,8 @@ import Link from 'next/link';
 import { SITE, whatsappLink } from '@/lib/site';
 import { Room } from '@/components/home/Room';
 import { Steps } from '@/components/home/Steps';
-import { Voice } from '@/components/home/Voice';
+import { ReviewIcon } from '@/components/home/ReviewIcon';
+import { VoiceRows } from '@/components/home/VoiceRows';
 import { ServicePanels } from '@/components/home/ServicePanels';
 import { Showroom } from '@/components/home/Showroom';
 import { Closing } from '@/components/layout/Closing';
@@ -71,12 +72,13 @@ export default async function HomePage() {
           <Steps steps={STEPS} />
         </div>
       </section>
-      {voices.length > 0 && (
-        <section className="wrap section" id="kata-pelanggan" aria-labelledby="judul-kata">
-          <h2 id="judul-kata">Kata pelanggan kami</h2>
-          <div className="voices">{voices.map((voice) => <Voice key={voice.id} quote={voice.quote} name={voice.author_name} role={voice.author_role} avatar={voice.avatar} />)}</div>
-        </section>
-      )}
+      <section className="section voice-section" id="kata-pelanggan" aria-labelledby="judul-kata">
+        <div className="wrap voice-head">
+          <h2 id="judul-kata">{voices.length > 0 ? 'Kata mereka yang sudah memakai' : 'Pernah memakai karya kami?'}</h2>
+          <Link href="/ulasan" className="button water button-line"><ReviewIcon />Beri ulasan</Link>
+        </div>
+        {voices.length > 0 && <VoiceRows voices={voices} />}
+      </section>
       <section className="wrap section owner" aria-labelledby="pengerja">
         <h2 id="pengerja">Siapa yang mengerjakan</h2>
         <div>

@@ -37,7 +37,7 @@ export function attentionItems({ today, invoices, requests, leads, quotations, p
   }
   for (const request of requests) if (request.status === 'NEW') items.push({ id: request.id, kind: 'inbox', title: `Permintaan baru dari ${request.sender_name}`, detail: request.company_name || 'Belum dibaca', href: `/inbox/${request.id}`, late: false, order: 0 });
   // Two weeks is enough of a reminder; not publishing one is a valid answer too.
-  for (const item of testimonials) if (item.source === 'CLIENT' && item.submitted_at && !item.published_at && days(item.submitted_at.slice(0, 10), today) <= 14) items.push({ id: item.id, kind: 'testimonial', title: `Testimoni baru dari ${item.author_name}`, detail: 'Baca dulu, lalu tampilkan di situs kalau cocok.', href: '/projects/testimonials', late: false, order: 2 });
+  for (const item of testimonials) if (item.source !== 'OWNER' && item.submitted_at && !item.published_at && days(item.submitted_at.slice(0, 10), today) <= 14) items.push({ id: item.id, kind: 'testimonial', title: `${item.source === 'VISITOR' ? 'Ulasan pengunjung' : 'Testimoni baru'} dari ${item.author_name}`, detail: 'Baca dulu, lalu tampilkan di situs kalau cocok.', href: '/projects/testimonials', late: false, order: 2 });
   for (const lead of leads) {
     if (lead.archived_at || CLOSED_LEAD.includes(lead.status) || !lead.follow_up_date) continue;
     const left = days(today, lead.follow_up_date);

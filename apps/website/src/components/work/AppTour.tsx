@@ -14,7 +14,7 @@ const STEPS = [
 
 /** Ruang Digital's own control app, walking through one job from request to payment. */
 export function AppTour() {
-  const { ref, wanted, setWanted, playing } = useAutoplay<HTMLDivElement>();
+  const { ref, playing } = useAutoplay<HTMLDivElement>();
   const [current, setCurrent] = useState(0);
   useEffect(() => {
     if (!playing) return;
@@ -25,7 +25,7 @@ export function AppTour() {
     <div ref={ref} className="tour">
       <ol className="tour-steps">
         {STEPS.map((step, index) => (
-          <li key={step.id}><button type="button" aria-current={index === current ? 'step' : undefined} onClick={() => { setCurrent(index); setWanted(false); }}>
+          <li key={step.id}><button type="button" aria-current={index === current ? 'step' : undefined} onClick={() => setCurrent(index)}>
             <strong>{step.title}</strong><span>{step.text}</span>
             {index === current && <i key={String(playing)} className={playing ? 'tour-time is-running' : 'tour-time'} style={{ animationDuration: `${SECONDS}s` }} aria-hidden="true" />}
           </button></li>
@@ -40,7 +40,6 @@ export function AppTour() {
         ))}
       </div>
       <div className="tour-foot">
-        <button type="button" className="play-button" onClick={() => setWanted(!wanted)}>{wanted ? 'Jeda' : 'Putar otomatis'}</button>
         <p>Aplikasi sungguhan, diisi data contoh.</p>
       </div>
     </div>

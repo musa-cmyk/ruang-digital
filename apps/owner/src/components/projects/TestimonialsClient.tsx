@@ -56,7 +56,8 @@ export function TestimonialsClient({ items, clients, siteUrl }: { items: Testimo
   };
 
   const waiting = items.filter((item) => !item.quote);
-  const written = items.filter((item) => item.quote);
+  const fresh = (item: TestimonialRead) => Number(item.source !== 'OWNER' && !item.published_at);
+  const written = items.filter((item) => item.quote).sort((a, b) => fresh(b) - fresh(a));
   return (
     <div className="space-y-6">
       {dialog}
@@ -94,7 +95,7 @@ export function TestimonialsClient({ items, clients, siteUrl }: { items: Testimo
         </section>
       )}
 
-      {items.length === 0 && !open && <p className="rounded-lg border border-dashed border-border bg-surface p-8 text-sm text-muted-foreground">Belum ada testimoni. Bagian ini baru muncul di situs setelah ada satu yang kamu tampilkan.</p>}
+      {items.length === 0 && !open && <p className="rounded-lg border border-dashed border-border bg-surface p-8 text-sm text-muted-foreground">Belum ada testimoni. Pengunjung juga bisa menulis lewat tombol Beri ulasan di situs, dan kirimannya masuk ke sini dulu.</p>}
       <ul className="grid gap-4 md:grid-cols-2">
         {written.map((item) => {
           const editing = typeof open === 'object' && open?.id === item.id;
@@ -105,13 +106,14 @@ export function TestimonialsClient({ items, clients, siteUrl }: { items: Testimo
                   <div className="flex items-center gap-3">
                     <Character id={item.avatar} className="size-12 shrink-0" />
                     <div className="min-w-0 flex-1 text-sm"><h2 className="font-semibold text-foreground">{item.author_name}</h2><p className="text-muted-foreground">{item.author_role}</p></div>
-                    <span className={`shrink-0 text-sm font-medium ${item.is_published ? 'text-success' : 'text-muted-foreground'}`}>{item.is_published ? 'Tampil di situs' : 'Belum tampil'}</span>
+                    <span className={`shrink-0 text-sm font-medium ${item.is_published ? 'text-success' : 'text-muted-foreground'}`}>{item.is_published ? 'Tampil di situs' : item.source !== 'OWNER' && !item.published_at ? 'Perlu kamu periksa' : 'Belum tampil'}</span>
                   </div>
                   <blockquote className="flex-1 text-sm text-foreground">“{item.quote}”</blockquote>
-                  <p className="text-sm text-muted-foreground">{item.source === 'CLIENT' && item.submitted_at ? `Ditulis klien sendiri, ${shortDate(item.submitted_at)}` : item.allowed ? 'Kamu yang menuliskan, dengan izinnya' : 'Belum ada izin dari orangnya'}</p>
+                  {item.source === 'VISITOR' && <p className="text-sm text-foreground">Yang dipakai: {item.about}{!item.published_at && <span className="block text-warning">Dari pengunjung umum. Pastikan orangnya memang pernah memakai karyamu.</span>}</p>}
+                  <p className="text-sm text-muted-foreground">{item.source === 'VISITOR' && item.submitted_at ? `Dikirim lewat situs, ${shortDate(item.submitted_at)}` : item.source === 'CLIENT' && item.submitted_at ? `Ditulis klien sendiri, ${shortDate(item.submitted_at)}` : item.allowed ? 'Kamu yang menuliskan, dengan izinnya' : 'Belum ada izin dari orangnya'}</p>
                   <div className="flex flex-wrap gap-2">
                     <Button size="sm" variant={item.is_published ? 'outline' : 'default'} disabled={pending || (!item.is_published && !item.allowed)} onClick={() => publish(item)}>{item.is_published ? <><EyeOff aria-hidden="true" />Sembunyikan</> : <><Eye aria-hidden="true" />Tampilkan di situs</>}</Button>
-                    <Button size="sm" variant="outline" disabled={pending} onClick={() => setOpen({ id: item.id })}><Pencil aria-hidden="true" />{item.source === 'CLIENT' ? 'Ganti karakter' : 'Ubah'}</Button>
+                    <Button size="sm" variant="outline" disabled={pending} onClick={() => setOpen({ id: item.id })}><Pencil aria-hidden="true" />{item.source === 'OWNER' ? 'Ubah' : 'Ganti karakter'}</Button>
                     <Button size="sm" variant="ghost" className="text-danger" disabled={pending} onClick={() => remove(item)}><Trash2 aria-hidden="true" />Hapus</Button>
                   </div>
                 </>
@@ -125,7 +127,7 @@ export function TestimonialsClient({ items, clients, siteUrl }: { items: Testimo
 }
 
 function WriteForm({ item, pending, onSave, onCancel }: { item?: TestimonialRead; pending: boolean; onSave: (input: TestimonialInput, allowed: boolean) => void; onCancel: () => void }) {
-  const locked = item?.source === 'CLIENT';
+  const locked = item !== undefined && item.source !== 'OWNER';
   const [quote, setQuote] = useState(item?.quote ?? '');
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
