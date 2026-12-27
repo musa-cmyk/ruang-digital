@@ -59,7 +59,7 @@ test('a client writes once through the link, and it stays private until publishe
   assert.deepEqual(await shown(), []);
   await publish(id);
   const [item] = await shown();
-  assert.deepEqual(item, { id, quote: 'Pekerjaannya rapi dan cepat.', author_name: 'Bu Contoh', author_role: 'Pemilik toko', avatar: 'hijab' });
+  assert.deepEqual(item, { id, quote: 'Pekerjaannya rapi dan cepat.', author_name: 'Bu Contoh', author_role: 'Pemilik toko', avatar: 'hijab', work_id: null });
   await publish(id, false);
   assert.deepEqual(await shown(), []);
   assert.deepEqual((await pg.query('select action from public.audit_logs where entity_id=$1 order by created_at', [id])).rows.map(row => row.action), ['CLIENT_SUBMIT', 'PUBLISH', 'UNPUBLISH']);
@@ -102,10 +102,37 @@ test('a visitor review waits for the owner, keeps its words and is limited', asy
   await fails(run("update public.testimonials set quote='Terbaik sedunia, nomor satu!' where id=$1", [rows[0].id]), /client_words_locked/);
   await publish(rows[0].id);
   const item = (await shown()).find(entry => entry.id === rows[0].id);
-  assert.deepEqual(Object.keys(item).sort(), ['author_name', 'author_role', 'avatar', 'id', 'quote']);
+  assert.deepEqual(Object.keys(item).sort(), ['author_name', 'author_role', 'avatar', 'id', 'quote', 'work_id']);
   await review(crypto.randomUUID(), 'a'); await review(crypto.randomUUID(), 'a');
   assert.equal(await review(crypto.randomUUID(), 'a'), 'RATE_LIMITED');
   assert.equal(await review(crypto.randomUUID(), 'b'), 'ACCEPTED');
   await fails(review(crypto.randomUUID(), 'c', 'Pendek'), /check/);
   for (const role of ['anon', 'authenticated']) await fails(as(role, () => pg.query("select public.submit_visitor_testimonial(gen_random_uuid(),'A','','x','pria','','z')")), /42501|permission/);
+});
+
+test('a testimonial can belong to a work, and only a published work is named', async () => {
+  const work = await o("insert into public.portfolio_items(workspace_id,title,category,summary,image_path,phone_image_path,story_problem,client_allowed) values ($1,'Jaitke','kasir','Etalase','karya/jaitke.webp','karya/jaitke-hp.webp','Katalog tercecer.',true) returning id", [ws]);
+  const id = await ask('Bu Karya'); await send(await tokenOf(id)); await publish(id);
+  await run('update public.testimonials set portfolio_item_id=$2 where id=$1', [id, work]);
+  const mine = async () => (await shown()).find(item => item.id === id).work_id;
+  assert.equal(await mine(), null);
+  await run('update public.portfolio_items set is_published=true where id=$1', [work]);
+  assert.equal(await mine(), work);
+  await fails(run('update public.testimonials set portfolio_item_id=gen_random_uuid() where id=$1', [id]), /42501|23503|policy/);
+  await run('delete from public.portfolio_items where id=$1', [work]);
+  assert.equal(await mine(), null);
+});
+
+test('visitors count once per page per day, without a trace of who', async () => {
+  const visit = (path, who) => s('select public.record_site_visit($1,$2)', [path, who]);
+  await visit('/', 'a'); await visit('/', 'a'); await visit('/', 'b'); await visit('/portfolio/jaitke', 'a'); await visit('klik/jaitke', 'a');
+  const rows = (await as('authenticated', () => pg.query('select path,visitors from public.site_visits order by path'))).rows;
+  assert.deepEqual(Object.fromEntries(rows.map(row => [row.path, row.visitors])), { '*': 2, '/': 2, '/portfolio/jaitke': 1, 'klik/jaitke': 1 });
+  await pg.query("update private.site_visit_seen set day = day - 1");
+  await visit('/', 'c');
+  assert.equal(await one('select count(*)::int from private.site_visit_seen'), 2);
+  await fails(visit('/<script>', 'a'), /22023|Invalid/); await fails(visit('*', 'a'), /22023|Invalid/);
+  assert.equal((await as('authenticated', () => pg.query('select * from public.site_visits'), 'aal1')).rows.length, 0);
+  await fails(run("update public.site_visits set visitors=9999"), /42501|permission/);
+  await fails(as('anon', () => pg.query("select public.record_site_visit('/','x')")), /42501|permission/);
 });

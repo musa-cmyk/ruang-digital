@@ -33,13 +33,14 @@ export function PortfolioClient({ items, finished, startWith, siteUrl }: { items
     });
   }
 
-  function save(input: PortfolioInput, picture: File | null) {
+  function save(input: PortfolioInput, picture: File | null, phone: File | null) {
     const current = editing && 'item' in editing ? editing.item : null;
     run(async () => {
       const imagePath = picture ? await uploadPicture(picture) : input.imagePath;
-      const result = await savePortfolioAction(current?.id ?? null, { ...input, imagePath });
-      const unused = !picture ? null : result.success ? current?.image_path : imagePath;
-      if (unused) await removePicture(unused);
+      const phoneImagePath = phone ? await uploadPicture(phone) : input.phoneImagePath;
+      const result = await savePortfolioAction(current?.id ?? null, { ...input, imagePath, phoneImagePath });
+      const unused = result.success ? [current?.image_path !== imagePath && current?.image_path, current?.phone_image_path !== phoneImagePath && current?.phone_image_path] : [picture && imagePath, phone && phoneImagePath];
+      for (const path of unused) if (path) await removePicture(path);
       return result;
     }, current?.is_published ? 'Tersimpan. Situs ikut berubah dalam beberapa menit.' : 'Tersimpan, tapi belum tampil di situs. Klik Tampilkan di situs kalau sudah siap.', () => setEditing(null));
   }
@@ -56,7 +57,7 @@ export function PortfolioClient({ items, finished, startWith, siteUrl }: { items
 
   async function remove(item: PortfolioItem) {
     if (!(await ask({ title: 'Hapus karya ini?', description: `${item.title}. Gambar dan ceritanya ikut terhapus. Proyeknya tidak.`, confirmLabel: 'Hapus', variant: 'danger' }))) return;
-    run(() => deletePortfolioAction(item.id), 'Karya dihapus.', () => { if (item.image_path) void removePicture(item.image_path); });
+    run(() => deletePortfolioAction(item.id), 'Karya dihapus.', () => { for (const path of [item.image_path, item.phone_image_path]) if (path) void removePicture(path); });
   }
 
   const form = (item?: PortfolioItem, project?: Finished | null) => <WorkForm key={item?.id ?? project?.id ?? 'new'} item={item} project={project ?? null} pending={pending} onSave={save} onCancel={() => setEditing(null)} />;
@@ -95,6 +96,7 @@ export function PortfolioClient({ items, finished, startWith, siteUrl }: { items
                   <div className="flex flex-wrap gap-2 pt-1">
                     <Button size="sm" variant={item.is_published ? 'outline' : 'default'} disabled={pending || (!item.is_published && (!item.image_path || !item.client_allowed))} onClick={() => publish(item)}>{item.is_published ? <><EyeOff aria-hidden="true" />Sembunyikan</> : <><Eye aria-hidden="true" />Tampilkan di situs</>}</Button>
                     {item.is_published && <Button size="sm" variant="outline" aria-pressed={item.is_featured} disabled={pending} onClick={() => feature(item)}><Star className={item.is_featured ? 'fill-current' : ''} aria-hidden="true" />{item.is_featured ? 'Batal unggulan' : 'Unggulkan'}</Button>}
+                    {item.is_published && <Button asChild size="sm" variant="outline"><a href={`${siteUrl}/portfolio/${item.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`} target="_blank" rel="noopener noreferrer"><ExternalLink aria-hidden="true" />Halamannya</a></Button>}
                     <Button size="sm" variant="outline" disabled={pending} onClick={() => setEditing({ item })}><Pencil aria-hidden="true" />Ubah</Button>
                     <Button size="sm" variant="ghost" className="text-danger" disabled={pending} onClick={() => remove(item)}><Trash2 aria-hidden="true" />Hapus</Button>
                   </div>
@@ -108,8 +110,9 @@ export function PortfolioClient({ items, finished, startWith, siteUrl }: { items
   );
 }
 
-function WorkForm({ item, project, pending, onSave, onCancel }: { item?: PortfolioItem; project: Finished | null; pending: boolean; onSave: (input: PortfolioInput, picture: File | null) => void; onCancel: () => void }) {
+function WorkForm({ item, project, pending, onSave, onCancel }: { item?: PortfolioItem; project: Finished | null; pending: boolean; onSave: (input: PortfolioInput, picture: File | null, phone: File | null) => void; onCancel: () => void }) {
   const [picture, setPicture] = useState<File | null>(null);
+  const [phone, setPhone] = useState<File | null>(null);
   const [preview, setPreview] = useState(item?.image_url ?? null);
   useEffect(() => {
     if (!picture) return;
@@ -121,7 +124,7 @@ function WorkForm({ item, project, pending, onSave, onCancel }: { item?: Portfol
     event.preventDefault();
     const data = new FormData(event.currentTarget);
     const text = (name: string) => String(data.get(name) ?? '').trim();
-    onSave({ projectId: project?.id ?? null, title: text('title'), category: text('category') as PortfolioCategory, summary: text('summary'), liveUrl: text('url') || null, imagePath: item?.image_path ?? null, clientAllowed: data.get('allowed') === 'on' }, picture);
+    onSave({ projectId: project?.id ?? null, title: text('title'), category: text('category') as PortfolioCategory, summary: text('summary'), liveUrl: text('url') || null, imagePath: item?.image_path ?? null, phoneImagePath: data.get('nophone') === 'on' ? null : item?.phone_image_path ?? null, storyProblem: text('problem') || null, storyBuilt: text('built') || null, storyResult: text('result') || null, clientAllowed: data.get('allowed') === 'on' }, picture, phone);
   }
   return (
     <form onSubmit={submit} className="grid gap-4 rounded-lg border border-border bg-surface p-4 sm:grid-cols-2 sm:p-5">
@@ -135,6 +138,15 @@ function WorkForm({ item, project, pending, onSave, onCancel }: { item?: Portfol
         {/* eslint-disable-next-line @next/next/no-img-element -- local preview */}
         {preview && <img src={preview} alt="Pratinjau gambar" className="mt-3 aspect-[16/10] w-full max-w-sm rounded-md border border-border object-cover object-top" />}
       </div>
+      <div className="text-sm text-muted-foreground sm:col-span-2">
+        <label>Tangkapan layar HP (boleh kosong)<input type="file" accept="image/png,image/jpeg,image/webp" onChange={(event) => setPhone(event.target.files?.[0] ?? null)} className={`${field} file:mr-3 file:rounded file:border-0 file:bg-muted file:px-3 file:py-1 file:text-foreground`} /></label>
+        {item?.phone_image_url && !phone && <label className="mt-2 flex items-center gap-2 text-foreground"><input name="nophone" type="checkbox" className="size-4 accent-primary" />Hapus gambar HP yang sekarang</label>}
+      </div>
+      <fieldset className="grid gap-4 sm:col-span-2"><legend className="text-sm font-medium text-foreground">Cerita di halaman karya (boleh kosong)</legend>
+        <label className="text-sm text-muted-foreground">Masalahnya<textarea name="problem" rows={2} maxLength={800} defaultValue={item?.story_problem ?? ''} className={field} /></label>
+        <label className="text-sm text-muted-foreground">Yang dibuat<textarea name="built" rows={2} maxLength={800} defaultValue={item?.story_built ?? ''} className={field} /></label>
+        <label className="text-sm text-muted-foreground">Yang bisa dilakukan sekarang<textarea name="result" rows={2} maxLength={800} defaultValue={item?.story_result ?? ''} className={field} /></label>
+      </fieldset>
       <label className="flex items-start gap-3 text-sm text-foreground sm:col-span-2"><input name="allowed" type="checkbox" defaultChecked={item?.client_allowed} className="mt-0.5 size-5 shrink-0 accent-primary" />Pemilik karya ini sudah mengizinkan namanya dan gambarnya ditampilkan untuk umum.</label>
       <div className="flex gap-2 sm:col-span-2"><Button type="submit" disabled={pending}>{pending ? 'Menyimpan...' : 'Simpan'}</Button><Button type="button" variant="outline" disabled={pending} onClick={onCancel}>Batal</Button></div>
     </form>

@@ -1,5 +1,5 @@
 /** Rules for testimonials, shared by the website form and the control app. The database repeats the limits. */
-export const TESTIMONIAL_LIMITS = { name: 60, role: 80, quoteMin: 10, quoteMax: 320 } as const;
+export const TESTIMONIAL_LIMITS = { name: 60, role: 80, quoteMin: 10, quoteMax: 200 } as const;
 
 export const CHARACTERS = { pria: 'Laki-laki', wanita: 'Perempuan', hijab: 'Berhijab', peci: 'Berpeci', kacamata: 'Berkacamata', topi: 'Bertopi' } as const;
 export type CharacterId = keyof typeof CHARACTERS;

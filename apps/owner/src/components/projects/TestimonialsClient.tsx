@@ -12,13 +12,14 @@ import { shortDate, testimonialLink, whatsappNumber } from '@/lib/finance/format
 import { deleteTestimonialAction, publishTestimonialAction, requestTestimonialAction, saveTestimonialAction } from '@/lib/testimonials/actions';
 
 const field = 'mt-1 block w-full min-w-0 rounded-md border border-border bg-background px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring/50';
+interface WorkOption { id: string; title: string; project_id: string | null }
 type Open = 'ask' | 'write' | { id: string } | null;
 
-export function TestimonialsClient({ items, clients, siteUrl }: { items: TestimonialRead[]; clients: Array<{ name: string; phone: string | null }>; siteUrl: string }) {
+export function TestimonialsClient({ items, clients, works, project, siteUrl }: { items: TestimonialRead[]; clients: Array<{ name: string; phone: string | null }>; works: WorkOption[]; project: { id: string; name: string; client: string } | null; siteUrl: string }) {
   const router = useRouter();
   const { ask, dialog } = useConfirm();
   const [pending, start] = useTransition();
-  const [open, setOpen] = useState<Open>(null);
+  const [open, setOpen] = useState<Open>(project ? 'ask' : null);
   const [message, setMessage] = useState<{ error: boolean; text: string } | null>(null);
 
   function run(work: () => Promise<CrmResult<null>>, success: string, after?: () => void) {
@@ -34,10 +35,10 @@ export function TestimonialsClient({ items, clients, siteUrl }: { items: Testimo
 
   function request(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const name = String(new FormData(event.currentTarget).get('recipient') ?? '');
-    run(() => requestTestimonialAction(name), 'Tautannya siap. Kirim lewat WhatsApp dari daftar di bawah.', () => setOpen(null));
+    const data = new FormData(event.currentTarget);
+    run(() => requestTestimonialAction(String(data.get('recipient') ?? ''), project?.id ?? null, String(data.get('work') ?? '') || null), 'Tautannya siap. Kirim lewat WhatsApp dari daftar di bawah.', () => setOpen(null));
   }
-  const save = (id: string | null) => (input: TestimonialInput, allowed: boolean) => run(() => saveTestimonialAction(id, input, allowed), 'Tersimpan.', () => setOpen(null));
+  const save = (id: string | null) => (input: TestimonialInput, allowed: boolean, workId: string | null) => run(() => saveTestimonialAction(id, input, allowed, workId), 'Tersimpan.', () => setOpen(null));
 
   async function publish(item: TestimonialRead) {
     if (!item.is_published && !(await ask({ title: `Tampilkan testimoni ${item.author_name} di situs?`, description: 'Semua orang bisa membaca nama, usaha, dan kalimatnya. Kamu bisa menyembunyikannya lagi kapan saja.', confirmLabel: 'Tampilkan' }))) return;
@@ -69,13 +70,15 @@ export function TestimonialsClient({ items, clients, siteUrl }: { items: Testimo
       {message && <p role={message.error ? 'alert' : 'status'} className={`rounded-md border p-3 text-sm ${message.error ? 'border-danger/40 text-danger' : 'border-success/40 text-success'}`}>{message.text}</p>}
       {open === 'ask' && (
         <form onSubmit={request} className="grid gap-4 rounded-lg border border-border bg-surface p-4 sm:p-5">
-          <label className="text-sm text-muted-foreground">Minta ke siapa<input autoFocus name="recipient" required maxLength={100} list="daftar-klien" className={field} /></label>
+          <label className="text-sm text-muted-foreground">Minta ke siapa<input autoFocus name="recipient" required maxLength={100} list="daftar-klien" defaultValue={project?.client} className={field} /></label>
+          {project && <p className="text-sm text-foreground">Untuk proyek {project.name}.</p>}
+          <WorkSelect works={works} selected={works.find((work) => project && work.project_id === project.id)?.id} />
           <datalist id="daftar-klien">{clients.map((client) => <option key={client.name} value={client.name} />)}</datalist>
           <p className="text-sm text-muted-foreground">Klien mendapat tautan untuk menulis kalimatnya dan memilih karakternya sendiri. Tidak ada yang tampil di situs sebelum kamu setujui.</p>
           <div className="flex gap-2"><Button type="submit" disabled={pending}>Buat tautan</Button><Button type="button" variant="outline" onClick={() => setOpen(null)}>Batal</Button></div>
         </form>
       )}
-      {open === 'write' && <WriteForm pending={pending} onSave={save(null)} onCancel={() => setOpen(null)} />}
+      {open === 'write' && <WriteForm works={works} pending={pending} onSave={save(null)} onCancel={() => setOpen(null)} />}
 
       {waiting.length > 0 && (
         <section>
@@ -101,7 +104,7 @@ export function TestimonialsClient({ items, clients, siteUrl }: { items: Testimo
           const editing = typeof open === 'object' && open?.id === item.id;
           return (
             <li key={item.id} className={editing ? 'md:col-span-2' : 'flex flex-col gap-4 rounded-lg border border-border bg-surface p-4 sm:p-5'}>
-              {editing ? <WriteForm item={item} pending={pending} onSave={save(item.id)} onCancel={() => setOpen(null)} /> : (
+              {editing ? <WriteForm item={item} works={works} pending={pending} onSave={save(item.id)} onCancel={() => setOpen(null)} /> : (
                 <>
                   <div className="flex items-center gap-3">
                     <Character id={item.avatar} className="size-12 shrink-0" />
@@ -110,10 +113,11 @@ export function TestimonialsClient({ items, clients, siteUrl }: { items: Testimo
                   </div>
                   <blockquote className="flex-1 text-sm text-foreground">“{item.quote}”</blockquote>
                   {item.source === 'VISITOR' && <p className="text-sm text-foreground">Yang dipakai: {item.about}{!item.published_at && <span className="block text-warning">Dari pengunjung umum. Pastikan orangnya memang pernah memakai karyamu.</span>}</p>}
+                  <p className="text-sm text-muted-foreground">{works.find((work) => work.id === item.portfolio_item_id)?.title ? `Tampil juga di karya ${works.find((work) => work.id === item.portfolio_item_id)!.title}` : 'Belum dikaitkan ke karya'}</p>
                   <p className="text-sm text-muted-foreground">{item.source === 'VISITOR' && item.submitted_at ? `Dikirim lewat situs, ${shortDate(item.submitted_at)}` : item.source === 'CLIENT' && item.submitted_at ? `Ditulis klien sendiri, ${shortDate(item.submitted_at)}` : item.allowed ? 'Kamu yang menuliskan, dengan izinnya' : 'Belum ada izin dari orangnya'}</p>
                   <div className="flex flex-wrap gap-2">
                     <Button size="sm" variant={item.is_published ? 'outline' : 'default'} disabled={pending || (!item.is_published && !item.allowed)} onClick={() => publish(item)}>{item.is_published ? <><EyeOff aria-hidden="true" />Sembunyikan</> : <><Eye aria-hidden="true" />Tampilkan di situs</>}</Button>
-                    <Button size="sm" variant="outline" disabled={pending} onClick={() => setOpen({ id: item.id })}><Pencil aria-hidden="true" />{item.source === 'OWNER' ? 'Ubah' : 'Ganti karakter'}</Button>
+                    <Button size="sm" variant="outline" disabled={pending} onClick={() => setOpen({ id: item.id })}><Pencil aria-hidden="true" />{item.source === 'OWNER' ? 'Ubah' : 'Karya dan karakter'}</Button>
                     <Button size="sm" variant="ghost" className="text-danger" disabled={pending} onClick={() => remove(item)}><Trash2 aria-hidden="true" />Hapus</Button>
                   </div>
                 </>
@@ -126,7 +130,11 @@ export function TestimonialsClient({ items, clients, siteUrl }: { items: Testimo
   );
 }
 
-function WriteForm({ item, pending, onSave, onCancel }: { item?: TestimonialRead; pending: boolean; onSave: (input: TestimonialInput, allowed: boolean) => void; onCancel: () => void }) {
+function WorkSelect({ works, selected }: { works: WorkOption[]; selected?: string | null }) {
+  return <label className="block text-sm text-muted-foreground">Karya yang dipakai (boleh kosong)<select name="work" defaultValue={selected ?? ''} className={field}><option value="">Belum dikaitkan</option>{works.map((work) => <option key={work.id} value={work.id}>{work.title}</option>)}</select></label>;
+}
+
+function WriteForm({ item, works, pending, onSave, onCancel }: { item?: TestimonialRead; pending: boolean; works: WorkOption[]; onSave: (input: TestimonialInput, allowed: boolean, workId: string | null) => void; onCancel: () => void }) {
   const locked = item !== undefined && item.source !== 'OWNER';
   const [quote, setQuote] = useState(item?.quote ?? '');
   function submit(event: FormEvent<HTMLFormElement>) {
@@ -134,8 +142,9 @@ function WriteForm({ item, pending, onSave, onCancel }: { item?: TestimonialRead
     const data = new FormData(event.currentTarget);
     const text = (name: string) => String(data.get(name) ?? '');
     const avatar = text('avatar') as CharacterId;
-    if (locked && item) onSave({ name: item.author_name ?? '', role: item.author_role ?? '', quote: item.quote ?? '', avatar }, item.allowed);
-    else onSave({ name: text('name'), role: text('role'), quote, avatar }, data.get('allowed') === 'on');
+    const workId = text('work') || null;
+    if (locked && item) onSave({ name: item.author_name ?? '', role: item.author_role ?? '', quote: item.quote ?? '', avatar }, item.allowed, workId);
+    else onSave({ name: text('name'), role: text('role'), quote, avatar }, data.get('allowed') === 'on', workId);
   }
   return (
     <form onSubmit={submit} className="grid gap-4 rounded-lg border border-border bg-surface p-4 sm:grid-cols-2 sm:p-5">
@@ -149,6 +158,7 @@ function WriteForm({ item, pending, onSave, onCancel }: { item?: TestimonialRead
           </div>
         </>
       )}
+      <div className="sm:col-span-2"><WorkSelect works={works} selected={item?.portfolio_item_id} /></div>
       <fieldset className="sm:col-span-2"><legend className="text-sm text-muted-foreground">Karakter</legend>
         <div className="mt-2 flex flex-wrap gap-2">{Object.entries(CHARACTERS).map(([id, label]) => (
           <label key={id} className="cursor-pointer rounded-full p-1 has-checked:ring-2 has-checked:ring-primary has-focus-visible:outline-2 has-focus-visible:outline-ring"><input type="radio" name="avatar" value={id} defaultChecked={(item?.avatar ?? 'pria') === id} className="sr-only" /><Character id={id} className="size-14" /><span className="sr-only">{label}</span></label>

@@ -2,9 +2,9 @@ import { unstable_cache } from 'next/cache';
 import type { TestimonialInput } from '@ruang-digital/business';
 import { callDatabase } from './database';
 
-export interface Testimonial { id: string; quote: string; author_name: string; author_role: string | null; avatar: string }
+export interface Testimonial { id: string; quote: string; author_name: string; author_role: string | null; avatar: string; work_id?: string | null }
 
-const load = unstable_cache(() => callDatabase<Testimonial[]>('get_public_testimonials', {}), ['testimonials-1'], { revalidate: 300 });
+const load = unstable_cache(() => callDatabase<Testimonial[]>('get_public_testimonials', {}), ['testimonials-2'], { revalidate: 300 });
 
 /** Published by the owner only. A failed refresh throws, so visitors keep the last good page. */
 export async function getTestimonials(): Promise<Testimonial[]> {

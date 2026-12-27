@@ -11,7 +11,8 @@ const PARTS = [
   { title: 'Data yang kami terima', text: 'Hanya yang kamu tulis sendiri di form kebutuhan: nama, nomor WhatsApp, usaha atau lembaga, perkiraan anggaran, dan ceritamu. Kalau kamu menyetujui penawaran, nama dan waktu persetujuannya juga tercatat. Ulasan berisi nama, usaha, dan kalimatmu, dan baru tampil di situs setelah kamu izinkan dan kami baca.' },
   { title: 'Dipakai untuk apa', text: 'Untuk membalas pesanmu, membuat penawaran, mengerjakan proyek, dan menagihnya. Datamu tidak kami jual dan tidak kami pakai untuk iklan.' },
   { title: 'Di mana disimpannya', text: `Di aplikasi kontrol Ruang Digital yang hanya bisa dibuka pengelolanya, ${SITE.owner}. Situs dan datanya berjalan di layanan Vercel dan Supabase.${TELEGRAM}` },
-  { title: 'Pencegah spam', text: 'Alamat internet pengirim form dan ulasan diubah menjadi kode acak untuk membatasi kiriman berulang. Situs ini tidak memasang iklan atau pelacak pengunjung.' },
+  { title: 'Hitungan pengunjung', text: 'Kami menghitung berapa orang yang membuka tiap halaman per hari, supaya tahu karya mana yang diminati. Tanpa cookie, dan tanpa mencatat siapa kamu. Kode acak untuk membedakan pengunjung dihapus pada kunjungan pertama di hari berikutnya.' },
+  { title: 'Pencegah spam', text: 'Alamat internet pengirim form dan ulasan diubah menjadi kode acak untuk membatasi kiriman berulang. Situs ini tidak memasang iklan atau pelacak dari pihak lain.' },
 ];
 
 export default function PrivacyPage() {

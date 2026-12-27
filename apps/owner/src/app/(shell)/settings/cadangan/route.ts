@@ -7,7 +7,9 @@ export const dynamic = 'force-dynamic';
 
 const TABLES = ['workspaces', 'user_profiles', 'business_profiles', 'bank_accounts', 'app_settings', 'clients', 'client_contacts', 'client_communications', 'inbound_requests', 'leads',
   'number_sequences', 'services', 'service_packages', 'service_package_features', 'quotations', 'quotation_versions', 'quotation_items', 'invoices', 'invoice_items', 'gateway_transactions',
-  'payments', 'payment_allocations', 'projects', 'milestones', 'tasks', 'portfolio_items', 'testimonials', 'audit_logs'] as const;
+  'payments', 'payment_allocations', 'projects', 'milestones', 'tasks', 'portfolio_items', 'testimonials', 'site_visits', 'audit_logs'] as const;
+/** Tables without an id column. */
+const ORDER: Partial<Record<(typeof TABLES)[number], string>> = { gateway_transactions: 'order_id', site_visits: 'day,path' };
 const PAGE = 1000;
 
 /** Everything the owner may read, in one file. Read through the owner's own session, so the database rules still decide. */
@@ -22,7 +24,7 @@ export async function GET() {
   for (const table of TABLES) {
     data[table] = [];
     for (let from = 0; ; from += PAGE) {
-      const { data: rows, error } = await database.from(table).select('*').order(table === 'gateway_transactions' ? 'order_id' : 'id').range(from, from + PAGE - 1);
+      const { data: rows, error } = await database.from(table).select('*').order(ORDER[table] ?? 'id').range(from, from + PAGE - 1);
       // A backup with a hole in it is worse than none.
       if (error) { console.error('backup_failed', table, error.code); return new Response(`Cadangan belum bisa dibuat (bagian ${table}). Coba lagi sebentar.`, { status: 502 }); }
       data[table].push(...rows);

@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { PublicHeader } from './PublicHeader';
 import { PublicFooter } from './PublicFooter';
 import { TouchMotion } from '@/components/motion/TouchMotion';
+import { VisitCounter } from './VisitCounter';
 
 export interface PublicShellProps {
   children: ReactNode;
@@ -15,6 +16,7 @@ export function PublicShell({ children }: PublicShellProps) {
       <main id="isi">{children}</main>
       <PublicFooter />
       <TouchMotion />
+      <VisitCounter />
     </>
   );
 }

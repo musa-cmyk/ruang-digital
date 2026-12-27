@@ -3373,3 +3373,12 @@ If implementation reveals a genuine need to change approved behavior, use the ch
 - **Visitors:** `/ulasan`, reached from the reviews section, the header icon and the footer. Name, words, character and permission, plus what they used (seen by the OWNER only).
 - **Database (`20261227000609_visitor_testimonials.sql`, additive, applied to Ruang Digital Dev; function source and grants verified):** source `VISITOR`, `about`, a hashed address, and `submit_visitor_testimonial` for `service_role` only. Three reviews per address and 40 in total per day; the OWNER can publish, hide or delete them but not change the words.
 - **Capy Journal:** picture made from the sample screens in its own public repository.
+
+## Work pages, linked reviews, visitor count (27 Desember 2026)
+
+- **OWNER choice:** speech bubbles of one size (option C). Short words are set larger; new reviews hold at most 200 characters.
+- **Works:** every work has its own page `/portfolio/<slug>` with a story (problem, what was made, what it can do now), the reviews of that work, and a share picture. Stories come from each app's own description; no results or figures were invented. Sites show a laptop and a phone screen.
+- **Reviews:** a review can be tied to a work and then shows with it. A completed project asks for a review on the dashboard for 30 days, until one is requested.
+- **Visitors:** `/visits` in the control app. One visitor counts once per page per day. No cookie; a daily code made from the address and browser is kept only until the first visit of the next day. Bots, and pages behind secret links, are not counted. `/privasi` says so.
+- **Database (`20261227005401_work_stories_visits.sql`, additive, applied to Ruang Digital Dev with OWNER approval; function source and grants verified).**
+- **Photo robot:** phone pictures (`<slug>-hp.webp`), `[situs saja]` in a commit message skips Android, `karya/bagikan.py` makes the 1200×630 share pictures. Lakubun is composed from its own sample screens because the app needs a Google login.

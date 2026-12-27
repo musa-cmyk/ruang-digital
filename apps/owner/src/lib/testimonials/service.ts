@@ -26,23 +26,25 @@ export async function listTestimonials(): Promise<CrmResult<TestimonialRead[]>> 
 }
 
 /** An empty testimonial with a secret link for the client to fill in. */
-export async function requestTestimonial(name: string): Promise<CrmResult<null>> {
+export async function requestTestimonial(name: string, projectId: string | null, workId: string | null): Promise<CrmResult<null>> {
   const supabase = await createClient();
   const owner = await getAuthorizedWorkspace(supabase);
   if (!owner.success) return owner;
   const recipient = name.replace(/\s+/g, ' ').trim();
   if (!recipient || recipient.length > 100) return { success: false, error: { code: 'VALIDATION_ERROR', message: 'Tulis nama orang yang kamu mintai testimoni.' } };
-  const { error } = await supabase.from('testimonials').insert({ workspace_id: owner.data.workspaceId, recipient_name: recipient });
+  const { error } = await supabase.from('testimonials').insert({ workspace_id: owner.data.workspaceId, recipient_name: recipient, project_id: projectId, portfolio_item_id: workId });
+  if (error && /project_id_key/.test(error.message)) return { success: false, error: { code: 'CONFLICT', message: 'Testimoni untuk proyek ini sudah pernah diminta. Tautannya ada di daftar.' } };
   return error ? { success: false, error: testimonialError(error) } : { success: true, data: null };
 }
 
-export async function saveTestimonial(id: string | null, input: TestimonialInput, allowed: boolean): Promise<CrmResult<null>> {
+export async function saveTestimonial(id: string | null, input: TestimonialInput, allowed: boolean, workId: string | null): Promise<CrmResult<null>> {
   const supabase = await createClient();
   const owner = await getAuthorizedWorkspace(supabase);
   if (!owner.success) return owner;
   const { value, problem } = readTestimonial(input);
-  if (problem) return { success: false, error: { code: 'VALIDATION_ERROR', message: problem } };
-  const row = { author_name: value.name, author_role: value.role || null, quote: value.quote, avatar: value.avatar, allowed };
+  // A client's own words are never judged again: only the character and the work can change, and the database checks that.
+  if (problem && !id) return { success: false, error: { code: 'VALIDATION_ERROR', message: problem } };
+  const row = { author_name: value.name, author_role: value.role || null, quote: value.quote, avatar: value.avatar, allowed, portfolio_item_id: workId };
   const { error } = id
     ? await supabase.from('testimonials').update(row).eq('id', id)
     : await supabase.from('testimonials').insert({ ...row, workspace_id: owner.data.workspaceId, recipient_name: value.name });

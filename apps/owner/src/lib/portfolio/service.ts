@@ -20,7 +20,7 @@ function portfolioError(error: { message?: string; code?: string }): CrmError {
   return { code: 'DATABASE_ERROR', message: 'Data belum bisa diproses. Coba lagi sebentar.' };
 }
 
-export type PortfolioItem = PortfolioItemRead & { image_url: string | null };
+export type PortfolioItem = PortfolioItemRead & { image_url: string | null; phone_image_url: string | null };
 
 export async function listPortfolio(): Promise<CrmResult<PortfolioItem[]>> {
   const supabase = await createClient();
@@ -28,16 +28,17 @@ export async function listPortfolio(): Promise<CrmResult<PortfolioItem[]>> {
   if (!owner.success) return owner;
   const { data, error } = await supabase.from('portfolio_items').select('*').eq('workspace_id', owner.data.workspaceId).order('is_featured', { ascending: false }).order('created_at', { ascending: false });
   if (error) return { success: false, error: portfolioError(error) };
-  return { success: true, data: (data ?? []).map((item) => ({ ...item, image_url: !item.image_path ? null : item.image_path.startsWith('karya/') ? `${WEBSITE_URL}/${item.image_path}` : supabase.storage.from(PORTFOLIO_BUCKET).getPublicUrl(item.image_path).data.publicUrl })) };
+  const address = (path: string | null) => (!path ? null : path.startsWith('karya/') ? `${WEBSITE_URL}/${path}` : supabase.storage.from(PORTFOLIO_BUCKET).getPublicUrl(path).data.publicUrl);
+  return { success: true, data: (data ?? []).map((item) => ({ ...item, image_url: address(item.image_path), phone_image_url: address(item.phone_image_path) })) };
 }
 
-export interface PortfolioInput { projectId: string | null; title: string; category: PortfolioCategory; summary: string; liveUrl: string | null; imagePath: string | null; clientAllowed: boolean }
+export interface PortfolioInput { projectId: string | null; title: string; category: PortfolioCategory; summary: string; liveUrl: string | null; imagePath: string | null; phoneImagePath: string | null; storyProblem: string | null; storyBuilt: string | null; storyResult: string | null; clientAllowed: boolean }
 
 export async function savePortfolio(id: string | null, input: PortfolioInput): Promise<CrmResult<null>> {
   const supabase = await createClient();
   const owner = await getAuthorizedWorkspace(supabase);
   if (!owner.success) return owner;
-  const values = { title: input.title.trim(), category: input.category, summary: input.summary.trim(), live_url: input.liveUrl?.trim() || null, image_path: input.imagePath, client_allowed: input.clientAllowed };
+  const values = { title: input.title.trim(), category: input.category, summary: input.summary.trim(), live_url: input.liveUrl?.trim() || null, image_path: input.imagePath, phone_image_path: input.phoneImagePath, story_problem: input.storyProblem?.trim() || null, story_built: input.storyBuilt?.trim() || null, story_result: input.storyResult?.trim() || null, client_allowed: input.clientAllowed };
   const { error } = id
     ? await supabase.from('portfolio_items').update(values).eq('id', id)
     : await supabase.from('portfolio_items').insert({ ...values, workspace_id: owner.data.workspaceId, project_id: input.projectId });

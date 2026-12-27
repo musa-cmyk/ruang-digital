@@ -3,6 +3,7 @@ import {
   Bell,
   ChartColumn,
   ChartPie,
+  Footprints,
   CreditCard,
   FileSignature,
   FileText,
@@ -39,6 +40,7 @@ export const NAVIGATION_DOMAINS: NavGroup[] = [
     items: [
       { title: 'Dashboard', href: '/dashboard', icon: LayoutDashboard },
       { title: 'Pesan masuk', href: '/inbox', icon: Inbox },
+      { title: 'Pengunjung', href: '/visits', icon: Footprints },
     ],
   },
   {

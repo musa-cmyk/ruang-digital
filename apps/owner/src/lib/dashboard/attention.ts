@@ -10,7 +10,7 @@ export interface DashboardInput {
   leads: LeadRead[];
   projects: ProjectOverview[];
   tasks: Array<{ id: string; project_id: string; title: string; due_date: string | null; project_name: string }>;
-  testimonials?: Array<Pick<TestimonialRead, 'id' | 'source' | 'author_name' | 'submitted_at' | 'published_at'>>;
+  testimonials?: Array<Pick<TestimonialRead, 'id' | 'source' | 'author_name' | 'submitted_at' | 'published_at' | 'project_id'>>;
   quotations: Array<{ quotation: QuotationRead; latestVersion: QuotationVersionRead | null }>;
 }
 
@@ -61,6 +61,8 @@ export function attentionItems({ today, invoices, requests, leads, quotations, p
     if (project.status === 'BLOCKED') items.push({ id: project.id, kind: 'project', title: `${project.name} macet`, detail: project.status_note ?? '', href, late: true, order: Math.min(left ?? 0, 0) });
     else if (left !== null && left <= 3) items.push({ id: project.id, kind: 'project', title: project.name, detail: `Tenggat proyek ${when(today, project.deadline!)}, baru ${project.progress}%`, href, late: left < 0, order: left });
   }
+  // A month is enough: after that the memory of the work fades and so does the reminder.
+  for (const project of projects) if (project.status === 'COMPLETED' && days(project.status_changed_at.slice(0, 10), today) <= 30 && !testimonials.some((item) => item.project_id === project.id)) items.push({ id: `${project.id}-kata`, kind: 'testimonial', title: `Minta testimoni dari ${project.client_name}`, detail: `${project.name} sudah selesai. Tautannya tinggal dikirim.`, href: `/projects/testimonials?proyek=${project.id}`, late: false, order: 5 });
   for (const task of tasks) if (task.due_date && days(today, task.due_date) <= 0) items.push({ id: task.id, kind: 'task', title: task.title, detail: `${task.project_name}, tenggat ${when(today, task.due_date)}`, href: `/projects/${task.project_id}`, late: days(today, task.due_date) < 0, order: days(today, task.due_date) });
   return items.sort((a, b) => a.order - b.order).map(({ order: _order, ...item }) => item);
 }

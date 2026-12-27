@@ -3,7 +3,7 @@
 import { useState, useTransition, type FormEvent } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { ArrowLeft, Images, Pencil, Plus, Trash2 } from 'lucide-react';
+import { ArrowLeft, Images, Pencil, Quote, Plus, Trash2 } from 'lucide-react';
 import { Button } from '@ruang-digital/ui/components/button';
 import type { CrmResult, MilestoneRead, ProjectStatus, TaskPriority } from '@ruang-digital/types';
 import type { ProjectDetail } from '@/lib/projects/service';
@@ -73,6 +73,7 @@ export function ProjectDetailClient({ project, stages, tasks, today, quotation }
             </div>
             <div className="flex flex-wrap gap-2">
               {['DEPLOYED', 'HANDOVER', 'COMPLETED'].includes(project.status) && <Button asChild variant="outline"><Link href={`/projects/portfolio?proyek=${project.id}`}><Images aria-hidden="true" />Jadikan karya</Link></Button>}
+              {['HANDOVER', 'COMPLETED'].includes(project.status) && <Button asChild variant="outline"><Link href={`/projects/testimonials?proyek=${project.id}`}><Quote aria-hidden="true" />Minta testimoni</Link></Button>}
               {!locked && <Button variant="outline" disabled={pending} onClick={() => setEditing(true)}><Pencil aria-hidden="true" />Ubah</Button>}
             </div>
           </div>

@@ -38,7 +38,7 @@ export function Room({ works }: { works: Work[] }) {
   }, []);
   if (!back) return null;
   const picture = (work: Work, first = false) => (
-    <a key={work.id} href={`/portfolio#${work.slug}`} className="room-work">
+    <a key={work.id} href={`/portfolio/${work.slug}`} className="room-work">
       <img src={work.image} alt={`Tampilan ${work.title}`} decoding="async" fetchPriority={first ? 'high' : undefined} />
       <span>{work.title}</span>
     </a>

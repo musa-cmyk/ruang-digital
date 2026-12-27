@@ -823,6 +823,8 @@ export type TestimonialRead = {
   public_token: string;
   source: 'OWNER' | 'CLIENT' | 'VISITOR';
   about: string | null;
+  portfolio_item_id: string | null;
+  project_id: string | null;
   author_name: string | null;
   author_role: string | null;
   quote: string | null;
@@ -846,6 +848,10 @@ export type PortfolioItemRead = {
   summary: string;
   live_url: string | null;
   image_path: string | null;
+  phone_image_path: string | null;
+  story_problem: string | null;
+  story_built: string | null;
+  story_result: string | null;
   client_allowed: boolean;
   is_published: boolean;
   is_featured: boolean;

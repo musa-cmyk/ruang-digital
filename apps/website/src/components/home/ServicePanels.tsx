@@ -16,7 +16,7 @@ export function ServicePanels({ works }: { works: Work[] }) {
               <Link href={`/services#${service.id}`}>Lihat isinya</Link>
             </div>
             {example ? (
-              <Link href={`/portfolio#${example.slug}`} className="panel-picture"><img src={example.image} alt="" loading="lazy" decoding="async" /><span>Contoh: {example.title}</span></Link>
+              <Link href={`/portfolio/${example.slug}`} className="panel-picture"><img src={example.image} alt="" loading="lazy" decoding="async" /><span>Contoh: {example.title}</span></Link>
             ) : <div className="panel-sheets" aria-hidden="true"><i /><i /><i /></div>}
           </li>
         );

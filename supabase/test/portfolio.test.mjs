@@ -54,7 +54,7 @@ test('a work stays private until published, and shows no internal identifiers', 
   assert.deepEqual(await shown(), []);
   await publish(id);
   const [item] = await shown();
-  assert.deepEqual(Object.keys(item).sort(), ['category', 'id', 'image_path', 'live_url', 'summary', 'title']);
+  assert.deepEqual(Object.keys(item).sort(), ['category', 'id', 'image_path', 'live_url', 'phone_image_path', 'story_built', 'story_problem', 'story_result', 'summary', 'title']);
   await publish(id, false);
   assert.deepEqual(await shown(), []);
   assert.deepEqual((await pg.query("select action from public.audit_logs where entity_id=$1 order by created_at", [id])).rows.map(row => row.action), ['PUBLISH', 'UNPUBLISH']);

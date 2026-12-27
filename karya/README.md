@@ -16,8 +16,8 @@ Musa juga bisa melakukan semuanya, kecuali memotret, dari menu **Karya** di apli
 1. `karya.json`: daftar situs dan aplikasi Android, beserta tombol yang ditekan sebelum difoto.
 2. `.github/workflows/foto-karya.yml`: robot foto. Jalan saat isi folder ini berubah di `feat/website-publik` atau `main`. Situs dibuka dengan Chromium, APK rilis terbaru dipasang di HP virtual.
 3. Cabang `karya-foto`: hasilnya. `jadi/` siap pakai, `mentah/` foto asli, `android.txt` dan `web.txt` catatan kegagalan. Cabang ini ditimpa setiap kali robot jalan.
-4. `apps/website/public/karya/<slug>.webp`: gambar yang dipakai situs. Disalin ke sini hanya setelah dilihat.
-5. Tabel `portfolio_items`: judul, jenis, cerita, tautan, dan status tampil. `image_path` berisi `karya/<slug>.webp`.
+4. `apps/website/public/karya/<slug>.webp` (laptop) dan `<slug>-hp.webp` (HP): gambar yang dipakai situs. Setelah menggantinya, jalankan `python3 karya/bagikan.py` untuk gambar pratinjau saat tautannya dibagikan. Disalin ke sini hanya setelah dilihat.
+5. Tabel `portfolio_items`: judul, jenis, ringkasan, cerita (`story_problem`, `story_built`, `story_result`), tautan, dan status tampil. `image_path` berisi `karya/<slug>.webp`, `phone_image_path` berisi `karya/<slug>-hp.webp`.
 
 Langkah Android: `buka`, `foto`, `ketuk:Teks`, `tulis:Teks`, `tunggu:Teks`, `jeda:detik`, `gulir`, `gulir-atas`, `kembali`, `siapkan-gambar` (menaruh pemandangan.jpg di HP), `kirim-teks:Teks`. Paling banyak tiga foto dipakai.
 
@@ -27,6 +27,8 @@ Langkah Android: `buka`, `foto`, `ketuk:Teks`, `tulis:Teks`, `tunggu:Teks`, `jed
 - Karya milik klien atau sekolah hanya ditampilkan setelah pemiliknya mengizinkan (`client_allowed`).
 - Karya khusus pelanggan (TB Putra SR, IQRAapp) ditampilkan tanpa tautan: `live_url` kosong, dan ceritanya menyebut bahwa aplikasinya tidak dibagikan.
 - TB Putra SR difoto dari uji layarnya sendiri dengan data karangan, bukan dari akun toko.
+- Pesan commit berisi `[situs saja]` membuat robot melewati aplikasi Android.
+- Lakubun: gambarnya disusun dari contoh layar di `docs/gambar` repo lakubun (data contoh), karena aplikasinya meminta login Google.
 - Capy Journal: gambarnya disusun dari contoh layar di `docs/gambar` repo capy-journal (data karangan), karena halaman depannya meminta login.
 - IQRAapp digambar robotnya sendiri di cabang `foto/karya` repo IQRAapp (data karangan); hasilnya di cabang `hasil-foto`.
 - Repo privat tidak difoto dan tidak disebut di situs tanpa persetujuan Musa.

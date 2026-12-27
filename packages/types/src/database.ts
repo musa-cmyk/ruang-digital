@@ -930,16 +930,22 @@ export type Database = {
           },
         ];
       };
+      site_visits: {
+        Row: { workspace_id: string; day: string; path: string; visitors: number };
+        Insert: never;
+        Update: never;
+        Relationships: [];
+      };
       testimonials: {
         Row: import('./index').TestimonialRead;
-        Insert: Pick<import('./index').TestimonialRead, 'workspace_id' | 'recipient_name'> & Partial<Pick<import('./index').TestimonialRead, 'author_name' | 'author_role' | 'quote' | 'avatar' | 'allowed'>>;
-        Update: Partial<Pick<import('./index').TestimonialRead, 'author_name' | 'author_role' | 'quote' | 'avatar' | 'allowed' | 'is_published'>>;
+        Insert: Pick<import('./index').TestimonialRead, 'workspace_id' | 'recipient_name'> & Partial<Pick<import('./index').TestimonialRead, 'author_name' | 'author_role' | 'quote' | 'avatar' | 'allowed' | 'portfolio_item_id' | 'project_id'>>;
+        Update: Partial<Pick<import('./index').TestimonialRead, 'author_name' | 'author_role' | 'quote' | 'avatar' | 'allowed' | 'is_published' | 'portfolio_item_id'>>;
         Relationships: [];
       };
       portfolio_items: {
         Row: import('./index').PortfolioItemRead;
-        Insert: Pick<import('./index').PortfolioItemRead, 'workspace_id' | 'project_id' | 'title' | 'category' | 'summary' | 'live_url' | 'image_path' | 'client_allowed'>;
-        Update: Partial<Pick<import('./index').PortfolioItemRead, 'title' | 'category' | 'summary' | 'live_url' | 'image_path' | 'client_allowed' | 'is_published' | 'is_featured'>>;
+        Insert: Pick<import('./index').PortfolioItemRead, 'workspace_id' | 'project_id' | 'title' | 'category' | 'summary' | 'live_url' | 'image_path' | 'phone_image_path' | 'story_problem' | 'story_built' | 'story_result' | 'client_allowed'>;
+        Update: Partial<Pick<import('./index').PortfolioItemRead, 'title' | 'category' | 'summary' | 'live_url' | 'image_path' | 'phone_image_path' | 'story_problem' | 'story_built' | 'story_result' | 'client_allowed' | 'is_published' | 'is_featured'>>;
         Relationships: [];
       };
       projects: {

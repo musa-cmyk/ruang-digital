@@ -30,7 +30,7 @@ test('quotations need attention as draft or just before expiry', () => {
 });
 
 test('projects show when late, nearly due or blocked; tasks when due', () => {
-  const project = (id, status, deadline, status_note = null) => ({ id, name: id, status, deadline, status_note, progress: 40 });
+  const project = (id, status, deadline, status_note = null) => ({ status_changed_at: '2026-01-01T00:00:00Z', id, name: id, status, deadline, status_note, progress: 40 });
   const task = (id, due_date) => ({ id, project_id: 'p', title: id, due_date, project_name: 'Situs' });
   const items = run({
     projects: [project('soon', 'IN_PROGRESS', '2026-12-25'), project('late', 'REVIEW', '2026-12-20'), project('stuck', 'BLOCKED', null, 'Akses'), project('far', 'IN_PROGRESS', '2027-02-01'), project('done', 'COMPLETED', '2026-12-01'), project('paused', 'ON_HOLD', '2026-12-01')],
@@ -63,4 +63,10 @@ test('a testimonial asks for a look for two weeks, until it is published', () =>
   const item = (id, submitted_at, published_at = null, source = 'CLIENT') => ({ id, source, author_name: id, submitted_at, published_at });
   const items = run({ testimonials: [item('new', '2026-12-22T03:00:00Z'), item('old', '2026-12-01T03:00:00Z'), item('shown', '2026-12-22T03:00:00Z', '2026-12-22T04:00:00Z'), item('own', null, null, 'OWNER')] });
   assert.deepEqual(items.map((entry) => entry.id), ['new']);
+});
+
+test('a finished project asks for a testimonial for a month, once', () => {
+  const project = (id, status_changed_at, status = 'COMPLETED') => ({ id, status, status_changed_at, client_name: 'Toko', name: id, deadline: null, progress: 100 });
+  const items = run({ projects: [project('new', '2026-12-20T02:00:00Z'), project('asked', '2026-12-20T02:00:00Z'), project('old', '2026-11-01T02:00:00Z'), project('open', '2026-12-20T02:00:00Z', 'IN_PROGRESS')], testimonials: [{ id: 't', source: 'CLIENT', author_name: null, submitted_at: null, published_at: null, project_id: 'asked' }] });
+  assert.deepEqual(items.map((entry) => entry.id), ['new-kata']);
 });
