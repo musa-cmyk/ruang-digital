@@ -19,7 +19,13 @@ import type {
 import { revalidatePath } from 'next/cache';
 import type { CrmResult, SaveEWalletInput } from '@ruang-digital/types';
 import * as service from './service';
-import { saveEWallet } from './wallets';
+import { saveEWallet, setEWalletShown } from './wallets';
+
+export async function setEWalletShownAction(provider: SaveEWalletInput['provider'], shown: boolean): Promise<CrmResult<null>> {
+  const result = await setEWalletShown(provider, shown);
+  if (result.success) revalidatePath('/settings');
+  return result;
+}
 
 export async function saveEWalletAction(input: SaveEWalletInput): Promise<CrmResult<null>> {
   const result = await saveEWallet(input);

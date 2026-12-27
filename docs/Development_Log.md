@@ -3436,3 +3436,8 @@ Checks: database tests store-cash 8, finance 13, quotation-link 4, portfolio 7, 
 - Links made by the control app now start with https://ruangdigital-id.pages.dev.
 - Fixed: after a save or a menu click the control app sometimes kept showing the old screen (24 of 70 refreshes in a local production build). The React inside Next 15.5 loses a signal (react/react#37805, fixed in React 19.3). `RedrawPulse` in the root layout makes a tiny update for 12 seconds after each click, after which 0 of 94 failed. Remove it when Next bundles React 19.3 or newer.
 - Next.js 15.5.26 → 15.5.31 in both apps.
+
+## 27 December 2026 — Eye switch for QRIS and e-wallets
+
+- Settings: an eye on QRIS and on each e-wallet shows or hides it on invoices. `set_e_wallet_shown` needs no code, because it cannot change a number; saving a number or another QRIS still does.
+- The Telegram section says what is active now. The messages are sent by the site on Cloudflare through the bot's Worker.
