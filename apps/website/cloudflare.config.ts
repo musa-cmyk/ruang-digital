@@ -1,0 +1,26 @@
+import { bindings, defineConfig, defineWorker } from "cf/config";
+import { createWorkersCacheConfig } from "@vinext/cloudflare/cache/config";
+
+const cache = await createWorkersCacheConfig();
+
+export default defineConfig({
+  worker: defineWorker({
+    ...cache,
+    name: "ruangdigital",
+    entrypoint: "vinext/server/fetch-handler",
+    compatibilityDate: "2026-12-27",
+    assets: {
+      htmlHandling: "none",
+      notFoundHandling: "none",
+      // Pictures and samples go straight out, so they never use the daily request allowance.
+      runWorkerFirst: ["/*", "!/_next/static/*", "!/*/_next/static/*", "!/karya/*", "!/produk/*", "!/contoh/*"],
+    },
+    env: {
+      ...cache.env,
+      ASSETS: bindings.assets(),
+      VINEXT_KV_CACHE: bindings.kv(),
+      SUPABASE_URL: bindings.text("https://kvhpmohathulgpqrltrt.supabase.co"),
+      SUPABASE_SECRET_KEY: bindings.secret(),
+    },
+  }),
+});
