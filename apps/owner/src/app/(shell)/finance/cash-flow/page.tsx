@@ -23,7 +23,7 @@ export default async function FinanceCashFlowPage({ searchParams }: { searchPara
             <h2 className="min-w-40 text-center font-semibold text-foreground">{monthName(month, true)}</h2>
             {month < current ? <Button asChild variant="outline" size="sm"><Link href={`/finance/cash-flow?bulan=${shiftMonth(month, 1)}`} aria-label={`Ke ${monthName(shiftMonth(month, 1), true)}`}><ChevronRight aria-hidden="true" /></Link></Button> : <Button variant="outline" size="sm" disabled aria-label="Ini bulan terbaru"><ChevronRight aria-hidden="true" /></Button>}
           </nav>
-          <Figures items={[{ label: 'Masuk', value: income }, { label: 'Keluar', value: spent }, { label: 'Selisih', value: income - spent }]} />
+          <Figures items={[{ label: 'Uang masuk', value: income }, { label: 'Uang keluar', value: spent }, { label: 'Selisih', value: income - spent }]} />
           <section className="rounded-lg border border-border bg-surface p-4 sm:p-5"><h2 className="font-semibold text-foreground">Rinciannya</h2><MoveList moves={moves} empty={`Tidak ada uang masuk atau keluar di ${monthName(month, true)}.`} /></section>
         </>
       )}

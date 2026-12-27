@@ -17,7 +17,7 @@ export function PrintDocument({ title, recipient, meta, business, notice, childr
   const contacts = business ? [business.address, business.whatsapp_number || business.phone, business.email, business.website_url].filter(Boolean) : [];
   return (
     // The repeating table header and footer give every page its top and bottom margin.
-    <table data-print-document="true" className="w-full border-collapse text-[10pt] leading-normal text-[#0B1220]">
+    <table data-print-document="true" translate="no" className="w-full border-collapse text-[10pt] leading-normal text-[#0B1220]">
       <thead><tr><td className="h-[14mm]" /></tr></thead>
       <tfoot><tr><td className="h-[14mm]" /></tr></tfoot>
       <tbody><tr><td className="px-[16mm] align-top">

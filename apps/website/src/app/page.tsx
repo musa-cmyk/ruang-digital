@@ -1,4 +1,3 @@
-import { Fragment, type CSSProperties } from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { SITE, whatsappLink } from '@/lib/site';
@@ -8,6 +7,7 @@ import { ReviewIcon } from '@/components/home/ReviewIcon';
 import { VoiceRows } from '@/components/home/VoiceRows';
 import { ServicePanels } from '@/components/home/ServicePanels';
 import { Showroom } from '@/components/home/showroom/Showroom';
+import { Headline } from '@/components/language/Headline';
 import { Closing } from '@/components/layout/Closing';
 import { AppTour } from '@/components/work/AppTour';
 import { getWorks } from '@/lib/portfolio';
@@ -42,7 +42,7 @@ export default async function HomePage() {
     <>
       <section className="hero">
         <div className="wrap hero-text">
-          <h1>{HEADLINE.split(' ').map((word, index) => <Fragment key={word}><span className="rise"><span style={{ '--n': index } as CSSProperties}>{word}</span></span>{' '}</Fragment>)}</h1>
+          <Headline id={HEADLINE} en="Websites and apps that follow the way you work" />
           <p className="lead">Untuk toko, sekolah, dan usaha yang ingin pekerjaannya lebih rapi. Ceritakan kebutuhanmu, kami yang membuatkan.</p>
           <div className="actions">
             <Link href="/request" className="button water button-dark">Kirim kebutuhan</Link>

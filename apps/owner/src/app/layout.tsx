@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react';
 import { generateRootVariablesCss } from '@/styles/theme-bridge';
+import { Language } from '@/components/language/Language';
+import { languageScript } from '@ruang-digital/ui/components/language';
 import { ThemeProvider, themeBootstrapScript } from '@/components/theme';
 import '@fontsource-variable/plus-jakarta-sans';
 import '@/styles/globals.css';
@@ -27,6 +29,7 @@ export default function RootLayout({
           id="rd-theme-bootstrap"
           dangerouslySetInnerHTML={{ __html: themeBootstrapScript }}
         />
+        <script dangerouslySetInnerHTML={{ __html: languageScript }} />
         <style
           id="rd-theme-tokens"
           dangerouslySetInnerHTML={{ __html: rootThemeCss }}
@@ -34,6 +37,7 @@ export default function RootLayout({
       </head>
       <body>
         <ThemeProvider>{children}</ThemeProvider>
+        <Language />
       </body>
     </html>
   );

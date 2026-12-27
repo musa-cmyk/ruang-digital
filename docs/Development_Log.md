@@ -3399,3 +3399,11 @@ OWNER decisions today: sell through Lynk.id (no Midtrans), show product prices, 
 - The paid workbook is NOT in this repository, because the repository is public. Only the free sample (`apps/website/public/contoh`) and one picture are.
 
 Checks: database tests store-cash 8, finance 13, quotation-link 4, portfolio 7, projects 9, testimonials 7, owner-mfa 11; app tests ft2-security 17, dashboard and money 14, business 160; typecheck. Screens walked through locally with practice data. The workbook's 800 final grades were recalculated independently without a difference. Not tested: a real phone, Microsoft Excel itself (LibreOffice was used), and a real purchase on Lynk.id.
+
+## 27 December 2026 — English on the website and in the control app
+
+- One icon button (`LanguageButton`, `packages/ui/src/components/language.tsx`) switches both apps. The choice is kept per browser (`rd-lang`).
+- Indonesian stays the source language. English is laid over the page in the browser from `src/lib/en.json` in each app: exact sentence first, then sentences with `{}`, then month and day names. A text without an entry stays Indonesian. The file is loaded only when English is chosen.
+- When a visible Indonesian text changes or is added, add its line to `en.json`, otherwise it stays Indonesian for English readers.
+- Never translated: printed quotations and invoices, WhatsApp messages, reviews, names, and anything typed by people (`translate="no"` protects a part of a page).
+- Search engines still read the Indonesian pages only; there is no `/en` address.

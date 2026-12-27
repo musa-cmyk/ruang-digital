@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { Bell, LogOut } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 import { NAVIGATION_DOMAINS } from './navigation';
+import { LanguageButton } from '@ruang-digital/ui/components/language';
 import { Badge } from '@ruang-digital/ui/components/badge';
 import { createClient, isSupabaseConfigured } from '@/lib/supabase/client';
 
@@ -74,6 +75,7 @@ export function TopBar() {
         data-shell-slot="actions"
         className="flex shrink-0 items-center gap-2 sm:gap-2.5"
       >
+        <LanguageButton className="inline-flex size-9 items-center justify-center rounded-md text-muted-foreground transition-colors duration-fast hover:bg-surface-elevated hover:text-foreground aria-pressed:bg-accent aria-pressed:text-accent-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary" />
         {/* Notifications Link */}
         <div data-shell-slot="notifications">
           <Link
@@ -102,7 +104,7 @@ export function TopBar() {
             className="inline-flex h-9 items-center justify-center gap-2 rounded-md border border-border px-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-surface-elevated hover:text-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary disabled:opacity-50"
           >
             <LogOut className="size-4" aria-hidden="true" />
-            {isSigningOut ? 'Keluar...' : 'Keluar'}
+            <span className="hidden sm:inline">{isSigningOut ? 'Keluar...' : 'Keluar'}</span>
           </button>
         </div>
       </div>

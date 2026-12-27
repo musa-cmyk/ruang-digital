@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 import '@fontsource-variable/plus-jakarta-sans';
 import { PublicShell } from '@/components/layout/PublicShell';
+import { Language } from '@/components/language/Language';
+import { languageScript } from '@ruang-digital/ui/components/language';
 import { SITE } from '@/lib/site';
 import './globals.css';
 
@@ -18,8 +20,9 @@ export const viewport: Viewport = { themeColor: '#0B1220' };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="id">
-      <body><PublicShell>{children}</PublicShell></body>
+    <html lang="id" suppressHydrationWarning>
+      <head><script dangerouslySetInnerHTML={{ __html: languageScript }} /></head>
+      <body><PublicShell>{children}</PublicShell><Language /></body>
     </html>
   );
 }

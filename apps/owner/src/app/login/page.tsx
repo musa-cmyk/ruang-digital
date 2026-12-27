@@ -4,6 +4,7 @@ import { useState, useEffect, type FormEvent, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { createClient, isSupabaseConfigured } from '@/lib/supabase/client';
 import { getOwnerMfaDestination } from '@/lib/supabase/mfa-policy';
+import { LanguageButton } from '@ruang-digital/ui/components/language';
 import { rememberCookie } from '@/lib/supabase/remember';
 import { getOwnerLoginContext } from '@/lib/supabase/owner-context';
 import { Input } from '@ruang-digital/ui/components/input';
@@ -106,7 +107,8 @@ function LoginForm() {
   };
 
   return (
-    <div className="flex min-h-screen w-full flex-col items-center justify-center bg-background px-4 py-12">
+    <div className="relative flex min-h-screen w-full flex-col items-center justify-center bg-background px-4 py-12">
+      <LanguageButton className="absolute right-4 top-4 inline-flex size-10 items-center justify-center rounded-md text-muted-foreground hover:text-foreground aria-pressed:bg-accent aria-pressed:text-accent-foreground" />
       <main className="w-full max-w-sm">
         <div className="rounded-lg border border-border bg-surface p-6 shadow-sm sm:p-8">
           {/* Header & Identification */}

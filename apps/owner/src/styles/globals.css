@@ -115,3 +115,6 @@ body {
   [data-page-layout]:has([data-print-document]) { display: block !important; max-width: none !important; }
   [data-print-document] { display: table; page: dokumen; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
 }
+
+/* English is chosen: wait for the translated text instead of flashing Indonesian. */
+html[data-lang-wait] body { visibility: hidden; }
