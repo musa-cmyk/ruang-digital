@@ -71,14 +71,16 @@ export const E_WALLET_PROVIDERS = ['DANA', 'OVO', 'GOPAY'] as const;
 export type EWalletProvider = (typeof E_WALLET_PROVIDERS)[number];
 export const E_WALLET_NAME: Record<EWalletProvider, string> = { DANA: 'DANA', OVO: 'OVO', GOPAY: 'GoPay' };
 
+/** For QRIS, `number` is the text inside the code and `holder_name` the merchant name it carries. */
 export type EWalletRead = {
-  provider: EWalletProvider;
+  provider: EWalletProvider | 'QRIS';
   number: string;
   holder_name: string;
   is_active: boolean;
 };
 
 export type SaveEWalletInput = EWalletRead;
+export const isEWallet = (wallet: EWalletRead): wallet is EWalletRead & { provider: EWalletProvider } => wallet.provider !== 'QRIS';
 
 export interface AppSettingRead {
   id: string;

@@ -15,6 +15,7 @@ export interface PublicInvoice {
   business: { name: string; address: string; phone: string; email: string } | null;
   bank: { bank_name: string; account_number: string; account_holder_name: string } | null;
   wallets: Array<{ provider: EWalletProvider; number: string; holder_name: string }>;
+  qris?: { payload: string; name: string } | null;
   pending_orders: string[];
 }
 

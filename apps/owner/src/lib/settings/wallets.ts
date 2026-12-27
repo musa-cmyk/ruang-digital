@@ -1,8 +1,9 @@
 /**
  * @file apps/owner/src/lib/settings/wallets.ts
- * @description DANA, OVO and GoPay numbers clients can pay an invoice to. The database asks for a code on every change.
+ * @description The QRIS code and the DANA, OVO and GoPay numbers clients can pay an invoice to. The database asks for a code on every change.
  */
 
+import { readQris } from '@ruang-digital/business';
 import type { CrmResult, EWalletRead, SaveEWalletInput } from '@ruang-digital/types';
 import { getAuthorizedWorkspace } from '../crm/auth';
 import { createClient } from '../supabase/server';
@@ -21,9 +22,12 @@ export async function listEWallets(): Promise<CrmResult<EWalletRead[]>> {
 }
 
 export async function saveEWallet(input: SaveEWalletInput): Promise<CrmResult<null>> {
-  const number = walletNumber(input.number);
-  if (!/^08\d{8,11}$/.test(number)) return invalid('Nomor belum benar. Contohnya 0812 3456 7890.');
-  const holder = input.holder_name.trim();
+  const qris = input.provider === 'QRIS';
+  const merchant = qris ? readQris(input.number) : null;
+  if (qris && !merchant) return invalid('Ini bukan QRIS toko yang bisa dipakai berulang. Pakai gambar QRIS dari aplikasi merchant-mu.');
+  const number = qris ? input.number.trim() : walletNumber(input.number);
+  if (!qris && !/^08\d{8,11}$/.test(number)) return invalid('Nomor belum benar. Contohnya 0812 3456 7890.');
+  const holder = merchant?.name ?? input.holder_name.trim();
   if (holder.length < 2 || holder.length > 80) return invalid('Isi nama yang muncul di e-wallet, 2 sampai 80 huruf.');
   const supabase = await createClient();
   const owner = await getAuthorizedWorkspace(supabase);

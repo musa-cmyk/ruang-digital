@@ -1,4 +1,5 @@
-import { E_WALLET_NAME, type BankAccountRead, type BusinessProfileRead, type EWalletRead, type InvoiceItemRead, type InvoiceOverview } from '@ruang-digital/types';
+import { E_WALLET_NAME, isEWallet, type BankAccountRead, type BusinessProfileRead, type EWalletRead, type InvoiceItemRead, type InvoiceOverview } from '@ruang-digital/types';
+import { QrisCode } from '@ruang-digital/ui/components/qris-code';
 import { PrintDocument, PrintTotals } from '@/components/print/PrintDocument';
 import { longDate, paymentLink, rupiah } from '@/lib/finance/format';
 
@@ -7,6 +8,7 @@ interface Props { invoice: InvoiceOverview; items: InvoiceItemRead[]; business: 
 export function InvoicePrintDocument({ invoice, items, business, bank, wallets }: Props) {
   const issued = invoice.status === 'ISSUED';
   const paid = Number(invoice.paid);
+  const qris = wallets.find((wallet) => wallet.provider === 'QRIS');
   const notice = invoice.is_practice ? 'Uji coba. Bukan tagihan dan tidak perlu dibayar.' : invoice.status === 'DRAFT' ? 'Draft. Belum menjadi tagihan resmi.' : invoice.status === 'VOID' ? 'Invoice ini sudah dibatalkan dan tidak perlu dibayar.' : undefined;
   return (
     <PrintDocument title="Invoice" recipient={invoice.client_name} business={business} notice={notice} meta={[
@@ -29,10 +31,16 @@ export function InvoicePrintDocument({ invoice, items, business, bank, wallets }
       {issued && Number(invoice.balance) > 0 && (
         <section className="mt-[9mm] break-inside-avoid border-t border-[#0B1220] pt-2">
           <h2 className="text-[10pt] font-bold">Cara bayar</h2>
-          <p className="mt-1">Buka tautan ini: <a href={paymentLink(invoice.public_token)} className="break-all font-semibold underline">{paymentLink(invoice.public_token)}</a></p>
-          {bank && <p className="mt-1">Atau transfer ke {bank.bank_name} {bank.account_number} a.n. {bank.account_holder_name}.</p>}
-          {wallets.map((wallet) => <p key={wallet.provider} className="mt-1">Atau lewat {E_WALLET_NAME[wallet.provider]} {wallet.number} a.n. {wallet.holder_name}.</p>)}
-          {(bank || wallets.length > 0) && <p className="mt-1">Setelah transfer, kirim buktinya kepada kami.</p>}
+          <div className="flex items-start justify-between gap-[8mm]">
+            <div className="min-w-0">
+              <p className="mt-1">Buka tautan ini: <a href={paymentLink(invoice.public_token)} className="break-all font-semibold underline">{paymentLink(invoice.public_token)}</a></p>
+              {bank && <p className="mt-1">Atau transfer ke {bank.bank_name} {bank.account_number} a.n. {bank.account_holder_name}.</p>}
+              {wallets.filter(isEWallet).map((wallet) => <p key={wallet.provider} className="mt-1">Atau lewat {E_WALLET_NAME[wallet.provider]} {wallet.number} a.n. {wallet.holder_name}.</p>)}
+              {qris && <p className="mt-1">Atau pindai QRIS di samping dengan aplikasi bank atau e-wallet, lalu isi {rupiah(invoice.balance)}.</p>}
+              {(bank || wallets.length > 0) && <p className="mt-1">Setelah membayar, kirim buktinya kepada kami.</p>}
+            </div>
+            {qris && <figure className="w-[38mm] shrink-0 text-center"><QrisCode payload={qris.number} label="QRIS" className="w-full" /><figcaption className="text-[8pt] leading-tight">QRIS a.n. {qris.holder_name}</figcaption></figure>}
+          </div>
         </section>
       )}
       {invoice.notes && <section className="mt-[6mm] break-inside-avoid border-t border-[#0B1220] pt-2"><h2 className="text-[10pt] font-bold">Catatan</h2><p className="mt-1 whitespace-pre-wrap">{invoice.notes}</p></section>}

@@ -3427,3 +3427,12 @@ Checks: database tests store-cash 8, finance 13, quotation-link 4, portfolio 7, 
 - `e_wallets`: one number per provider. Written only through `save_e_wallet`, which needs a session with a code even when signing in does not, the same as bank accounts. Changes are in `audit_logs`; the table is in the backup file.
 - Settings has an E-wallet section. The private invoice page and the invoice PDF list the active ones, the page with copy buttons. Nothing is shown on the public site.
 - Payments have a new method, `E_WALLET`.
+
+## 27 December 2026 — QRIS on invoices, and saves that did not show
+
+- The OWNER made a DANA Bisnis QRIS. Settings has a QRIS section: he picks the poster, the browser reads the code (`jsqr`) and only its text is stored, as provider `QRIS` in `e_wallets`. The picture is not uploaded. `readQris` (`packages/business/src/qris.ts`) checks the checksum and refuses one-time codes.
+- The code is drawn again from that text (`packages/ui/src/components/qris-code.tsx`), so it is sharp and shows the full merchant name, which the poster cuts off. It is never changed: the client types the amount. The invoice page can save it as a picture for paying on the same phone; the invoice PDF has it too.
+- Migration `qris`; `get_public_invoice` returns it under `qris`.
+- Links made by the control app now start with https://ruangdigital-id.pages.dev.
+- Fixed: after a save or a menu click the control app sometimes kept showing the old screen (24 of 70 refreshes in a local production build). The React inside Next 15.5 loses a signal (react/react#37805, fixed in React 19.3). `RedrawPulse` in the root layout makes a tiny update for 12 seconds after each click, after which 0 of 94 failed. Remove it when Next bundles React 19.3 or newer.
+- Next.js 15.5.26 → 15.5.31 in both apps.

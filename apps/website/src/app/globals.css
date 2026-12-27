@@ -406,6 +406,9 @@ details p{padding:0 0 24px;color:var(--slate);max-width:38em}
 .copy-number{justify-self:start;min-height:40px;padding:0 18px;border:1px solid #5B6B86;border-radius:999px;background:transparent;color:inherit;font-weight:700;cursor:pointer}
 .copy-number:hover{border-color:var(--lime)}
 .invoice-wallets{display:grid;gap:18px;margin:0;padding:0;list-style:none}
+.qris-pay{display:grid;gap:16px}
+.qris-pay svg{display:block;width:100%;max-width:260px;height:auto;border-radius:14px}
+.qris-pay div{display:grid;gap:10px}
 .invoice-account{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center}
 .invoice-ask{font-weight:700}
 .invoice-pay{border-radius:22px}
