@@ -104,3 +104,19 @@ test('the QRIS code has its own place on the invoice', async () => {
   await save('QRIS', code, 'Toko Contoh, Service', false);
   assert.equal((await page()).qris, null);
 });
+
+test('showing and hiding needs no code and never touches the number', async () => {
+  const id = await issued(100000), show = (provider, value, aal = 'aal2') => as('authenticated', () => one('select public.set_e_wallet_shown($1,$2)', [provider, value]), aal);
+  const listed = async () => (await shown(id)).map(wallet => wallet.provider);
+  await save('DANA', '081200000001', 'Musa');
+  await show('DANA', false);
+  assert.ok(!(await listed()).includes('DANA'));
+  await fails(show('DANA', true, 'aal1'), RLS);
+  await pg.query('update private.owner_security set mfa_required=false');
+  await show('DANA', true, 'aal1');
+  await pg.query('update private.owner_security set mfa_required=true');
+  assert.deepEqual((await shown(id)).find(wallet => wallet.provider === 'DANA'), { provider: 'DANA', number: '081200000001', holder_name: 'Musa' });
+  await show('DANA', true);
+  await fails(show('LINKAJA', true), /not found/);
+  for (const role of ['anon', 'service_role']) await fails(as(role, () => one('select public.set_e_wallet_shown($1,$2)', ['DANA', false])), RLS);
+});

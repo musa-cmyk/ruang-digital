@@ -9,6 +9,7 @@ import { Button } from '@ruang-digital/ui/components/button';
 import { QrisCode } from '@ruang-digital/ui/components/qris-code';
 import { saveEWalletAction } from '@/lib/settings/actions';
 import { createClient } from '@/lib/supabase/client';
+import { ShowOnInvoice } from './ShowOnInvoice';
 
 /** Posters are large and dense, so a few sizes are tried. The picture itself never leaves the browser; only the text in the code is kept. */
 async function readPicture(file: File): Promise<string | null> {
@@ -48,14 +49,14 @@ export function QrisSection({ qris }: { qris: EWalletRead | null }) {
     } catch { setMessage({ error: true, text: 'Gambarnya tidak bisa dibuka. Coba gambar JPG atau PNG.' }); } finally { setReading(false); if (picker.current) picker.current.value = ''; }
   }
 
-  function save(payload: string, name: string, active: boolean) {
+  function save(payload: string, name: string) {
     setMessage(null);
     start(async () => {
       try {
-        const result = await saveEWalletAction({ provider: 'QRIS', number: payload, holder_name: name, is_active: active });
+        const result = await saveEWalletAction({ provider: 'QRIS', number: payload, holder_name: name, is_active: true });
         if (!result.success) { setMessage({ error: true, text: result.error.message }); return; }
         setPicked(null);
-        setMessage({ error: false, text: active ? 'QRIS tampil di invoice.' : 'QRIS disembunyikan dari invoice.' });
+        setMessage({ error: false, text: 'QRIS tampil di invoice.' });
       } catch { setMessage({ error: true, text: 'Koneksi terputus. Coba lagi.' }); }
     });
   }
@@ -63,10 +64,10 @@ export function QrisSection({ qris }: { qris: EWalletRead | null }) {
   const shown = picked ?? (qris && { payload: qris.number, name: qris.holder_name, city: '' });
   return (
     <div className="space-y-4">
-      {!withCode && <p className="text-sm text-foreground">Mengubah tujuan pembayaran perlu kode. <Link href="/mfa" prefetch={false} className="font-semibold text-accent-text underline">Masukkan kode dulu</Link></p>}
+      {!withCode && <p className="text-sm text-foreground">Mengganti QRIS perlu kode. <Link href="/mfa" prefetch={false} className="font-semibold text-accent-text underline">Masukkan kode dulu</Link></p>}
       <input ref={picker} type="file" accept="image/*" hidden aria-label="Gambar QRIS" onChange={(event) => void pick(event.target.files?.[0])} />
       <div className="flex flex-col gap-4 rounded-lg border border-border bg-card p-4 sm:flex-row sm:items-center">
-        {shown && <QrisCode payload={shown.payload} label="Kode QRIS" className="w-40 shrink-0 rounded-md border border-border" />}
+        {shown && <QrisCode payload={shown.payload} label="Kode QRIS" className={`w-40 shrink-0 rounded-md border border-border ${!picked && !qris?.is_active ? 'opacity-40' : ''}`} />}
         <div className="min-w-0 space-y-3">
           {shown ? (
             <div className="space-y-1">
@@ -74,11 +75,11 @@ export function QrisSection({ qris }: { qris: EWalletRead | null }) {
               <p className="text-sm text-muted-foreground">{picked ? 'Pastikan ini nama usahamu. Nama ini yang dilihat klien saat memindai.' : 'Nama ini yang dilihat klien saat memindai.'}</p>
             </div>
           ) : <p className="text-sm text-muted-foreground">Belum ada QRIS. Pilih gambarnya, nanti kodenya dibaca dan dibuat ulang supaya tajam di layar dan di PDF.</p>}
-          <div className="flex flex-wrap gap-2">
-            {picked && <Button type="button" size="sm" disabled={busy} onClick={() => save(picked.payload, picked.name, true)}>{busy ? 'Menyimpan...' : 'Simpan dan tampilkan'}</Button>}
+          <div className="flex flex-wrap items-center gap-2">
+            {picked && <Button type="button" size="sm" disabled={busy} onClick={() => save(picked.payload, picked.name)}>{busy ? 'Menyimpan...' : 'Simpan dan tampilkan'}</Button>}
             {picked && <Button type="button" size="sm" variant="outline" disabled={busy} onClick={() => { setPicked(null); setMessage(null); }}>Batal</Button>}
             {!picked && <Button type="button" size="sm" variant={qris ? 'outline' : 'default'} disabled={busy} onClick={() => picker.current?.click()}>{busy ? 'Memproses...' : qris ? 'Ganti gambar' : 'Pilih gambar QRIS'}</Button>}
-            {!picked && qris && <Button type="button" size="sm" variant="outline" disabled={busy} onClick={() => save(qris.number, qris.holder_name, !qris.is_active)}>{qris.is_active ? 'Sembunyikan' : 'Tampilkan'}</Button>}
+            {!picked && qris && <ShowOnInvoice wallet={qris} name="QRIS" disabled={busy} onResult={(error, text) => setMessage({ error, text })} />}
           </div>
         </div>
       </div>

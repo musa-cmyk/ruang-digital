@@ -28,6 +28,13 @@ import type {
 import * as clientsService from './clients-service';
 import * as leadsService from './leads-service';
 import * as inboxService from './inbox-service';
+import { removeArchivedRecord, type RemovableKind } from './remove-service';
+
+export async function removeArchivedRecordAction(kind: RemovableKind, id: string): Promise<CrmResult<null>> {
+  const result = await removeArchivedRecord(kind, id);
+  if (result.success) revalidatePath('/', 'layout');
+  return result;
+}
 
 // =============================================================================
 // Client Actions

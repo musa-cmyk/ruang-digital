@@ -18,6 +18,7 @@ import type {
 import { InboundStatusBadge } from './StatusBadge';
 import { ConflictAlert } from './ConflictAlert';
 import { ConfirmModal } from './ConfirmModal';
+import { RemoveRecord } from './RemoveRecord';
 import { ConvertInboundDialog } from './ConvertInboundDialog';
 import {
   markInboundReviewedAction,
@@ -257,6 +258,7 @@ export function InboxDetailClient({
                 Arsipkan
               </Button>
             )}
+            {inbound.status === 'ARCHIVED' && <RemoveRecord kind="inbound_requests" id={inbound.id} name={`pesan dari ${inbound.sender_name}`} />}
           </div>
         </div>
       </div>

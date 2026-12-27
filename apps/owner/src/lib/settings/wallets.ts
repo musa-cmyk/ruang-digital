@@ -38,3 +38,12 @@ export async function saveEWallet(input: SaveEWalletInput): Promise<CrmResult<nu
   if (error.code === '42501') return { success: false, error: { code: 'UNAUTHORIZED', message: 'Sesi tidak punya akses. Silakan login kembali.' } };
   return { success: false, error: { code: 'DATABASE_ERROR', message: 'Belum tersimpan. Coba lagi sebentar.' } };
 }
+
+/** Needs no code, because the number itself stays as it was saved. */
+export async function setEWalletShown(provider: EWalletRead['provider'], shown: boolean): Promise<CrmResult<null>> {
+  const supabase = await createClient();
+  const owner = await getAuthorizedWorkspace(supabase);
+  if (!owner.success) return owner;
+  const { error } = await supabase.rpc('set_e_wallet_shown', { p_provider: provider, p_shown: shown });
+  return error ? { success: false, error: { code: 'DATABASE_ERROR', message: 'Belum tersimpan. Coba lagi sebentar.' } } : { success: true, data: null };
+}

@@ -3436,3 +3436,18 @@ Checks: database tests store-cash 8, finance 13, quotation-link 4, portfolio 7, 
 - Links made by the control app now start with https://ruangdigital-id.pages.dev.
 - Fixed: after a save or a menu click the control app sometimes kept showing the old screen (24 of 70 refreshes in a local production build). The React inside Next 15.5 loses a signal (react/react#37805, fixed in React 19.3). `RedrawPulse` in the root layout makes a tiny update for 12 seconds after each click, after which 0 of 94 failed. Remove it when Next bundles React 19.3 or newer.
 - Next.js 15.5.26 → 15.5.31 in both apps.
+
+## 27 December 2026 — Eye switch for QRIS and e-wallets
+
+- Settings: an eye on QRIS and on each e-wallet shows or hides it on invoices. `set_e_wallet_shown` needs no code, because it cannot change a number; saving a number or another QRIS still does.
+- The Telegram section says what is active now. The messages are sent by the site on Cloudflare through the bot's Worker.
+
+## 27 December 2026 — Removing archived records
+
+- Clients, leads and messages could only be archived, so practice entries never went away. An archived one now has "Hapus permanen"; the database refuses when a quotation, invoice, payment or project is behind it. Only the name stays in `audit_logs`.
+- Migration `remove_archived_records`; tests `npm run test:remove-records-db`.
+
+## 27 December 2026 — The owner's own visits are left out
+
+- The visitors page has "Tandai perangkat ini". It opens the site with `#ini-saya`; the site then keeps a mark in that browser's storage and stops counting it. The hash is removed from the address at once. The site cannot see the control app's session, because the two have different addresses, so each browser is marked once.
+- Visitors still get no cookie and nothing stored.
