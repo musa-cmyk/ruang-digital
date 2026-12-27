@@ -21,6 +21,9 @@ export default defineConfig({
       VINEXT_KV_CACHE: bindings.kv(),
       SUPABASE_URL: bindings.text("https://kvhpmohathulgpqrltrt.supabase.co"),
       SUPABASE_SECRET_KEY: bindings.secret(),
+      // Named on the privacy page.
+      SITE_HOST: bindings.text("Cloudflare"),
+      OWNER_BOT: bindings.worker({ worker: "ai-factory-telegram-controller", exportName: "SiteNotifier" }),
     },
   }),
 });

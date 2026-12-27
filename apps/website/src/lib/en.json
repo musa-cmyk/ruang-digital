@@ -124,6 +124,7 @@
 "Data yang diterima Ruang Digital dari situs ini dan untuk apa dipakai.": "What data Ruang Digital receives from this site and what it is used for.",
 "Data yang kami terima": "Data we receive",
 "Datang ke rumah, garansi satu bulan.": "We come to your home, one-month warranty.",
+"Di aplikasi kontrol Ruang Digital yang hanya bisa dibuka pengelolanya, {}. Situs dan datanya berjalan di layanan Cloudflare dan Supabase. Saat ada pesan baru, pengelola mendapat pemberitahuan lewat Telegram berisi nama, usaha, dan jenis kebutuhanmu, tanpa nomor dan ceritamu.": "In the Ruang Digital control app, which only its owner, {}, can open. The site and its data run on Cloudflare and Supabase. When a new message arrives, the owner gets a Telegram notice with your name, business and type of need, without your number or your story.",
 "Di aplikasi kontrol Ruang Digital yang hanya bisa dibuka pengelolanya, {}. Situs dan datanya berjalan di layanan Vercel dan Supabase.{}": "In the Ruang Digital control app, which only its owner, {}, can open. The site and its data run on Vercel and Supabase.{}",
 "Di mana disimpannya": "Where it is kept",
 "Dianyam dengan tangan, dari pandan pilihan.": "Woven by hand from selected pandan.",
