@@ -30,6 +30,7 @@ import {
 import { LeadStatusBadge } from './StatusBadge';
 import { ConflictAlert } from './ConflictAlert';
 import { ConfirmModal } from './ConfirmModal';
+import { RemoveRecord } from './RemoveRecord';
 
 function getLocalDateString(date = new Date()): string {
   const year = date.getFullYear();
@@ -353,6 +354,7 @@ export function LeadDetailClient({ lead, clients }: LeadDetailClientProps) {
                 Aktifkan Kembali
               </Button>
             )}
+            {lead.archived_at && <RemoveRecord kind="leads" id={lead.id} name={lead.title} />}
           </div>
         </div>
 

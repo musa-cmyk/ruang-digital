@@ -37,6 +37,7 @@ import {
 } from '@/lib/crm/actions';
 import { ClientStatusBadge } from './StatusBadge';
 import { ConfirmModal } from './ConfirmModal';
+import { RemoveRecord } from './RemoveRecord';
 import { EmptyState } from './EmptyState';
 
 function toLocalDateTimeInputValue(value: Date | string = new Date()): string {
@@ -491,6 +492,7 @@ export function Client360Client({
                 Aktifkan Kembali
               </Button>
             )}
+            {client.status === 'ARCHIVED' && <RemoveRecord kind="clients" id={client.id} name={client.name} />}
           </div>
         </div>
       </div>

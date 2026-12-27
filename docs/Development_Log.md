@@ -3441,3 +3441,8 @@ Checks: database tests store-cash 8, finance 13, quotation-link 4, portfolio 7, 
 
 - Settings: an eye on QRIS and on each e-wallet shows or hides it on invoices. `set_e_wallet_shown` needs no code, because it cannot change a number; saving a number or another QRIS still does.
 - The Telegram section says what is active now. The messages are sent by the site on Cloudflare through the bot's Worker.
+
+## 27 December 2026 — Removing archived records
+
+- Clients, leads and messages could only be archived, so practice entries never went away. An archived one now has "Hapus permanen"; the database refuses when a quotation, invoice, payment or project is behind it. Only the name stays in `audit_logs`.
+- Migration `remove_archived_records`; tests `npm run test:remove-records-db`.
