@@ -19,6 +19,8 @@ const MESSAGES: Array<[RegExp, string]> = [
   [/invoice total must be/i, 'Total invoice harus lebih dari nol dan tanpa sen.'],
   [/exceeds the invoice balance/i, 'Jumlahnya melebihi sisa tagihan.'],
   [/payment must be a whole/i, 'Jumlah pembayaran harus lebih dari nol dan tanpa sen.'],
+  [/cannot be a practice/i, 'Invoice ini pernah menerima uang sungguhan, jadi tidak bisa ditandai uji coba.'],
+  [/still a practice quotation/i, 'Penawarannya masih ditandai uji coba. Ubah tandanya di halaman penawaran.'],
   [/real money/i, 'Invoice ini pernah menerima uang sungguhan, jadi tidak bisa dihapus. Batalkan saja supaya riwayatnya tetap ada.'],
   [/entry date/i, 'Tanggalnya tidak boleh di masa depan.'],
   [/cannot be in the future/i, 'Tanggal pembayaran tidak boleh di masa depan.'],
@@ -120,6 +122,7 @@ export const createInvoiceFromQuotation = (versionId: string, percent: number | 
 export const issueInvoice = (id: string) => run<string>((db) => db.rpc('issue_invoice', { p_invoice_id: id }));
 export const voidInvoice = (id: string, reason: string) => run<undefined>((db) => db.rpc('void_invoice', { p_invoice_id: id, p_reason: reason }));
 export const deleteInvoice = (id: string) => run<undefined>((db) => db.rpc('delete_invoice', { p_invoice_id: id }));
+export const markInvoicePractice = (id: string, practice: boolean) => run<undefined>((db) => db.rpc('mark_practice', { p_kind: 'invoice', p_id: id, p_practice: practice }));
 export const reversePayment = (id: string, reason: string) => run<undefined>((db) => db.rpc('reverse_payment', { p_payment_id: id, p_reason: reason }));
 
 export interface RecordPaymentInput { requestId: string; invoiceId: string; amount: number; method: string; paidOn: string; reference: string | null }
@@ -179,7 +182,7 @@ export async function loadMoney(): Promise<CrmResult<MoneyBook>> {
     const quotationId = version ? quotationOf.get(version)?.quotation_id : undefined;
     return quotationId ? [{ quotationId, amount: Number(link.amount) }] : [];
   });
-  const open = bills.filter((bill) => ['ISSUED', 'PARTIALLY_PAID', 'OVERDUE'].includes(bill.payment_status));
+  const open = bills.filter((bill) => !bill.is_practice && ['ISSUED', 'PARTIALLY_PAID', 'OVERDUE'].includes(bill.payment_status));
   return {
     success: true,
     data: {

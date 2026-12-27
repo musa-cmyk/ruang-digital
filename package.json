@@ -22,6 +22,7 @@
     "test:quotation-link-db": "node --test supabase/test/quotation-link.test.mjs",
     "test:portfolio-db": "node --test supabase/test/portfolio.test.mjs",
     "test:store-cash-db": "node --test supabase/test/store-cash.test.mjs",
+    "test:practice-db": "node --test supabase/test/practice.test.mjs",
     "test:website": "node --experimental-strip-types --test apps/website/test/midtrans.test.mjs",
     "test:dashboard": "node --experimental-strip-types --test apps/owner/src/lib/dashboard/__tests__/attention.test.mjs apps/owner/src/lib/visits/__tests__/summary.test.mjs apps/owner/src/lib/finance/__tests__/money.test.mjs",
     "typecheck": "tsc --project packages/types/tsconfig.json --noEmit && tsc --project packages/config/tsconfig.json --noEmit && tsc --project packages/business/tsconfig.json --noEmit && tsc --project packages/ui/tsconfig.json --noEmit && tsc --project apps/owner/tsconfig.json --noEmit && tsc --project apps/website/tsconfig.json --noEmit"

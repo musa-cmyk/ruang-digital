@@ -32,6 +32,7 @@ export default async function InvoicePage({ params, searchParams }: { params: Pr
   return (
     <section className="wrap invoice">
       <div className="invoice-main">
+        {invoice.invoice_number.startsWith('UJI-') && <p role="note" className="invoice-alert">Ini invoice uji coba. Bukan tagihan dan tidak perlu dibayar.</p>}
         <h1>Invoice {invoice.invoice_number}</h1>
         <p className="lead">Untuk {invoice.client_name}. Jatuh tempo {date(invoice.due_date)}.</p>
         <ul className="invoice-items">

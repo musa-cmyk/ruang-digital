@@ -44,7 +44,7 @@ export default async function DashboardPage() {
           </div>
         )}
       </section>
-      {money && <LineChart title="Uang masuk dan tagihan, 6 bulan terakhir" labels={money.labels} series={[{ name: 'Uang masuk', values: money.received }, { name: 'Ditagihkan', values: money.billed }]} note="Bulan terakhir masih berjalan. Pembayaran uji coba dan invoice yang dibatalkan tidak dihitung." />}
+      {money && <LineChart title="Uang masuk dan tagihan, 6 bulan terakhir" labels={money.labels} series={[{ name: 'Uang masuk', values: money.received }, { name: 'Ditagihkan', values: money.billed }]} note="Bulan terakhir masih berjalan. Data uji coba dan invoice yang dibatalkan tidak dihitung." />}
     </PageLayout>
   );
 }

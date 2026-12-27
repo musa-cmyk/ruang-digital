@@ -28,6 +28,7 @@ export default async function QuotationPage({ params, searchParams }: { params: 
   return (
     <section className="wrap invoice">
       <div className="invoice-main">
+        {quotation.quotation_number.startsWith('UJI-') && <p role="note" className="invoice-alert">Ini penawaran uji coba.</p>}
         <h1>Penawaran {quotation.quotation_number}</h1>
         <p className="lead">Untuk {quotation.client_name}.{quotation.valid_until && ` Berlaku sampai ${date(quotation.valid_until)}.`}</p>
         <ul className="invoice-items">

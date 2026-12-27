@@ -3413,3 +3413,10 @@ Checks: database tests store-cash 8, finance 13, quotation-link 4, portfolio 7, 
 - Footer: narrower row (960 px) and the page links in two columns, so both groups are four rows high. On phones both groups use two columns.
 - Works list: reviews are no longer shown on the cards. They stay on each work's own page.
 - The words "Ruang Digital" in the credit line of the other apps now open https://ruangdigital-id.vercel.app/. TB Putra SR already linked to the old address, which forwards to the new one.
+
+## 27 December 2026 — Practice documents are told apart from real ones
+
+- Invoices and quotations have `is_practice`. A practice document is numbered from its own series (`UJI-INV-`, `UJI-QT-`), shows a badge, prints a notice, and is left out of the dashboard, reminders and money pages. Payments the owner types on it become tests.
+- The mark can be set when making the document or later ("Tandai uji coba"), and taken off again. Invoices follow their quotation. An invoice that saw real card money, or a quotation with a project, cannot be marked.
+- Marking or removing a document gives its number back when no later document uses the series. A cancelled (VOID) real invoice keeps its number. This replaces the older rule that a number is never used twice, for removed and practice documents only.
+- Migration `practice_documents`; tests `npm run test:practice-db`.

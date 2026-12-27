@@ -1234,6 +1234,7 @@ export type Database = {
       };
       delete_invoice: { Args: { p_invoice_id: string }; Returns: undefined };
       delete_quotation: { Args: { p_quotation_id: string }; Returns: undefined };
+      mark_practice: { Args: { p_kind: 'invoice' | 'quotation'; p_id: string; p_practice: boolean }; Returns: undefined };
       set_owner_mfa_required: { Args: { p_required: boolean }; Returns: boolean };
       set_project_status: { Args: { p_project_id: string; p_status: string; p_note: string | null }; Returns: undefined };
       save_invoice_draft: {

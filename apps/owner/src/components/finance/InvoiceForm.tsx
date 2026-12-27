@@ -5,7 +5,8 @@ import { useRouter } from 'next/navigation';
 import { Plus, Trash2 } from 'lucide-react';
 import { Button } from '@ruang-digital/ui/components/button';
 import type { ClientRead, InvoiceItemRead, InvoiceOverview } from '@ruang-digital/types';
-import { saveInvoiceDraftAction } from '@/lib/finance/actions';
+import { PracticeCheckbox } from './PracticeMark';
+import { markInvoicePracticeAction, saveInvoiceDraftAction } from '@/lib/finance/actions';
 import { jakartaDate, rupiah } from '@/lib/finance/format';
 import { MoneyInput } from '@/components/form/MoneyInput';
 
@@ -20,6 +21,7 @@ export function InvoiceForm({ clients = [], invoice, items = [], onDirty }: Prop
   const [pending, start] = useTransition();
   const [clientId, setClientId] = useState(invoice?.client_id ?? '');
   const [dueDate, setDueDate] = useState(invoice?.due_date ?? jakartaDate(7));
+  const [practice, setPractice] = useState(false);
   const [notes, setNotes] = useState(invoice?.notes ?? '');
   const [rows, setRows] = useState<Row[]>(items.length ? items.map((item, key) => ({ key, description: item.description, quantity: String(Number(item.quantity)), unit: item.unit, price: String(Number(item.unit_price)) })) : [blank(0)]);
   const [message, setMessage] = useState<{ error: boolean; text: string } | null>(null);
@@ -37,7 +39,9 @@ export function InvoiceForm({ clients = [], invoice, items = [], onDirty }: Prop
         });
         if (!result.success) { setMessage({ error: true, text: result.error.message }); return; }
         onDirty?.(false);
-        if (invoice) { setMessage({ error: false, text: 'Draft tersimpan.' }); router.refresh(); } else router.push(`/finance/invoices/${result.data}`);
+        if (invoice) { setMessage({ error: false, text: 'Draft tersimpan.' }); router.refresh(); return; }
+        if (practice) await markInvoicePracticeAction(result.data, true);
+        router.push(`/finance/invoices/${result.data}`);
       } catch { setMessage({ error: true, text: 'Koneksi terputus. Muat ulang halaman, lalu periksa apakah draft sudah tersimpan.' }); }
     });
   }
@@ -73,6 +77,7 @@ export function InvoiceForm({ clients = [], invoice, items = [], onDirty }: Prop
       <label className="block text-sm text-muted-foreground">Catatan untuk klien (boleh kosong)
         <textarea rows={2} maxLength={2000} value={notes} onChange={(e) => { onDirty?.(true); setNotes(e.target.value); }} className={field} />
       </label>
+      {!invoice && <PracticeCheckbox checked={practice} onChange={setPractice} />}
       {message && <p role={message.error ? 'alert' : 'status'} className={`text-sm ${message.error ? 'text-danger' : 'text-success'}`}>{message.text}</p>}
       <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
         <p className="text-sm text-muted-foreground">Total <strong className="ml-2 text-lg text-foreground">{rupiah(total)}</strong></p>

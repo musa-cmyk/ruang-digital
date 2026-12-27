@@ -5,7 +5,8 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { Button } from '@ruang-digital/ui/components/button';
 import type { ClientRead, LeadRead, QuotationRead, QuotationVersionRead } from '@ruang-digital/types';
-import { createQuotationAction } from '@/lib/sales/actions';
+import { PracticeBadge, PracticeCheckbox } from '@/components/finance/PracticeMark';
+import { createQuotationAction, markQuotationPracticeAction } from '@/lib/sales/actions';
 import { quotationStatus } from '@/lib/sales/labels';
 
 interface Props {
@@ -23,6 +24,7 @@ export function QuotationListClient({ rows, clients, leads, clientsLoaded, leads
   const [referenceId, setReferenceId] = React.useState(initialClientId ?? '');
   const [isPending, startTransition] = React.useTransition();
   const [error, setError] = React.useState('');
+  const [practice, setPractice] = React.useState(false);
   const [search, setSearch] = React.useState('');
 
   // Historical names remain searchable after CRM archival. Only eligible
@@ -38,7 +40,8 @@ export function QuotationListClient({ rows, clients, leads, clientsLoaded, leads
       leads.find((l) => l.id === quotation.lead_id)?.title || '';
     const key = `${quotation.quotation_number || 'DRAFT'} ${reference}`.toLowerCase();
     return key.includes(search.toLowerCase());
-  });
+  }).sort((a, b) => Number(a.quotation.is_practice) - Number(b.quotation.is_practice));
+  const real = rows.filter((row) => !row.quotation.is_practice);
 
   function createDraft(event: React.FormEvent) {
     event.preventDefault();
@@ -56,6 +59,7 @@ export function QuotationListClient({ rows, clients, leads, clientsLoaded, leads
           setError(result.error.message);
           return;
         }
+        if (practice) await markQuotationPracticeAction(result.data.quotation.id, true);
         router.push(`/sales/quotations/${result.data.quotation.id}`);
         router.refresh();
       } catch {
@@ -69,15 +73,15 @@ export function QuotationListClient({ rows, clients, leads, clientsLoaded, leads
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
         <div className="rounded-lg border border-border bg-surface p-4">
           <div className="text-xs text-muted-foreground">Total penawaran</div>
-          <div className="mt-1 text-2xl font-semibold text-foreground">{rows.length}</div>
+          <div className="mt-1 text-2xl font-semibold text-foreground">{real.length}</div>
         </div>
         <div className="rounded-lg border border-border bg-surface p-4">
           <div className="text-xs text-muted-foreground">Masih draft</div>
-          <div className="mt-1 text-2xl font-semibold text-foreground">{rows.filter((r) => r.latestVersion?.status === 'DRAFT').length}</div>
+          <div className="mt-1 text-2xl font-semibold text-foreground">{real.filter((r) => r.latestVersion?.status === 'DRAFT').length}</div>
         </div>
         <div className="col-span-2 rounded-lg border border-border bg-surface p-4 sm:col-span-1">
           <div className="text-xs text-muted-foreground">Sudah terbit</div>
-          <div className="mt-1 text-2xl font-semibold text-foreground">{rows.filter((r) => r.quotation.quotation_number).length}</div>
+          <div className="mt-1 text-2xl font-semibold text-foreground">{real.filter((r) => r.quotation.quotation_number).length}</div>
         </div>
       </div>
 
@@ -107,6 +111,7 @@ export function QuotationListClient({ rows, clients, leads, clientsLoaded, leads
             </Button>
           </div>
         )}
+        <PracticeCheckbox checked={practice} onChange={setPractice} />
         {error && <p role="alert" className="text-sm text-danger">{error}</p>}
         {canCreate && options.length === 0 && (
           <p className="text-sm text-muted-foreground">Belum ada {source === 'CLIENT' ? 'klien' : 'lead'}. Tambahkan dulu di menu {source === 'CLIENT' ? 'Clients' : 'Leads'}.</p>
@@ -125,7 +130,7 @@ export function QuotationListClient({ rows, clients, leads, clientsLoaded, leads
               <Link key={quotation.id} href={`/sales/quotations/${quotation.id}`}
                 className="flex flex-col gap-2 rounded-md border border-border px-4 py-3 transition-colors hover:bg-background sm:flex-row sm:items-center sm:justify-between">
                 <div>
-                  <div className="font-semibold text-foreground">{quotation.quotation_number || 'Penawaran baru'}</div>
+                  <div className="font-semibold text-foreground">{quotation.quotation_number || 'Penawaran baru'} {quotation.is_practice && <PracticeBadge />}</div>
                   <div className="text-xs text-muted-foreground">{clients.find((c) => c.id === quotation.client_id)?.name ||
                     leads.find((l) => l.id === quotation.lead_id)?.title || 'Penerima tidak ditemukan'}, {new Date(quotation.created_at).toLocaleDateString('id-ID')}</div>
                 </div>

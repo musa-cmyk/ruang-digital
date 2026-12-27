@@ -27,7 +27,7 @@ export function QuotationPrintDocument({ quotation, selected, items, referenceNa
   if (selected.tax > 0) lines.push(['Pajak', rupiah(selected.tax)]);
   return (
     <PrintDocument title="Penawaran" recipient={referenceName} business={business} meta={meta}
-      notice={selected.status === 'DRAFT' ? 'Draft. Belum diterbitkan resmi dan masih bisa berubah.' : undefined}>
+      notice={quotation.is_practice ? 'Uji coba. Bukan penawaran resmi.' : selected.status === 'DRAFT' ? 'Draft. Belum diterbitkan resmi dan masih bisa berubah.' : undefined}>
         <table className="mt-[8mm] w-full border-collapse text-[9.5pt] tabular-nums">
           <thead><tr className="border-b-2 border-[#0B1220] text-left">
             <th className="py-2 pr-3">Pekerjaan</th><th className="py-2 pr-3 text-right">Jumlah</th><th className="py-2 pr-3 text-right">Harga satuan</th><th className="py-2 pr-3 text-right">Diskon</th><th className="py-2 text-right">Total</th>

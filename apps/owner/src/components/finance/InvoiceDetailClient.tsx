@@ -3,21 +3,22 @@
 import { useRef, useState, useTransition, type FormEvent } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { ArrowLeft, Ban, Copy, MessageCircle, Printer, Send, Trash2, Undo2 } from 'lucide-react';
+import { ArrowLeft, Ban, Copy, FlaskConical, MessageCircle, Printer, Send, Trash2, Undo2 } from 'lucide-react';
 import { Button } from '@ruang-digital/ui/components/button';
 import type { BankAccountRead, BusinessProfileRead, CrmResult } from '@ruang-digital/types';
 import type { InvoiceDetail } from '@/lib/finance/service';
-import { deleteInvoiceAction, issueInvoiceAction, recordPaymentAction, reversePaymentAction, voidInvoiceAction } from '@/lib/finance/actions';
+import { deleteInvoiceAction, issueInvoiceAction, markInvoicePracticeAction, recordPaymentAction, reversePaymentAction, voidInvoiceAction } from '@/lib/finance/actions';
 import { PAYMENT_METHOD, jakartaDate, longDate, paymentLink, rupiah, shortDate } from '@/lib/finance/format';
 import { ConfirmModal } from '@/components/crm/ConfirmModal';
 import { InvoiceForm } from './InvoiceForm';
 import { InvoicePrintDocument } from './InvoicePrintDocument';
+import { PracticeBadge } from './PracticeMark';
 import { InvoiceStatusBadge } from './InvoiceStatusBadge';
 import { ReasonDialog } from './ReasonDialog';
 import { MoneyInput } from '@/components/form/MoneyInput';
 
 const field = 'mt-1 block w-full min-w-0 rounded-md border border-border bg-background px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring/50';
-type Dialog = { kind: 'issue' } | { kind: 'void' } | { kind: 'delete' } | { kind: 'reverse'; paymentId: string; amount: number } | null;
+type Dialog = { kind: 'issue' } | { kind: 'void' } | { kind: 'delete' } | { kind: 'practice' } | { kind: 'reverse'; paymentId: string; amount: number } | null;
 
 export function InvoiceDetailClient({ invoice, items, payments, business, bank }: InvoiceDetail & { business: BusinessProfileRead | null; bank: BankAccountRead | null }) {
   const router = useRouter();
@@ -80,7 +81,8 @@ export function InvoiceDetailClient({ invoice, items, payments, business, bank }
         <div className="flex flex-wrap items-center justify-between gap-3">
           <Link href="/finance/invoices" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground"><ArrowLeft className="size-4" aria-hidden="true" />Kembali ke invoice</Link>
           <div className="flex flex-wrap gap-2">
-            {invoice.status !== 'VOID' && Number(invoice.paid) === 0 && <Button variant="outline" disabled={pending} onClick={() => setDialog({ kind: 'void' })}><Ban aria-hidden="true" />Batalkan</Button>}
+            <Button variant="outline" disabled={pending} onClick={() => (dirty ? setMessage({ error: true, text: 'Simpan draft dulu.' }) : setDialog({ kind: 'practice' }))}><FlaskConical aria-hidden="true" />{invoice.is_practice ? 'Jadikan sungguhan' : 'Tandai uji coba'}</Button>
+            {invoice.status !== 'VOID' && Number(invoice.paid) === 0 && !invoice.is_practice && <Button variant="outline" disabled={pending} onClick={() => setDialog({ kind: 'void' })}><Ban aria-hidden="true" />Batalkan</Button>}
             {payments.every((payment) => payment.is_test) && <Button variant="outline" className="text-danger" disabled={pending} onClick={() => setDialog({ kind: 'delete' })}><Trash2 aria-hidden="true" />Hapus</Button>}
             <Button variant="outline" onClick={print}><Printer aria-hidden="true" />Cetak / Simpan PDF</Button>
             {invoice.status === 'DRAFT' && <Button disabled={pending} onClick={() => (dirty ? setMessage({ error: true, text: 'Simpan draft dulu sebelum menerbitkan.' }) : setDialog({ kind: 'issue' }))}><Send aria-hidden="true" />Terbitkan</Button>}
@@ -88,7 +90,8 @@ export function InvoiceDetailClient({ invoice, items, payments, business, bank }
         </div>
         <div className="flex flex-wrap items-start justify-between gap-4 rounded-lg border border-border bg-surface p-5 sm:p-6">
           <div className="space-y-2">
-            <div className="flex flex-wrap items-center gap-3"><h1 className="text-2xl font-semibold text-foreground">{invoice.invoice_number ?? 'Draft invoice'}</h1><InvoiceStatusBadge status={invoice.payment_status} /></div>
+            <div className="flex flex-wrap items-center gap-3"><h1 className="text-2xl font-semibold text-foreground">{invoice.invoice_number ?? 'Draft invoice'}</h1><InvoiceStatusBadge status={invoice.payment_status} />{invoice.is_practice && <PracticeBadge />}</div>
+            {invoice.is_practice && <p className="text-sm text-muted-foreground">Tidak masuk hitungan uang dan tidak memakai nomor resmi.</p>}
             <p className="text-sm text-foreground">Untuk <Link href={`/crm/clients/${invoice.client_id}`} className="font-semibold hover:underline">{invoice.client_name}</Link></p>
             {invoice.due_date && <p className="text-sm text-muted-foreground">Jatuh tempo {longDate(invoice.due_date)}</p>}
             {invoice.void_reason && <p className="text-sm text-muted-foreground">Alasan dibatalkan: {invoice.void_reason}</p>}
@@ -153,8 +156,9 @@ export function InvoiceDetailClient({ invoice, items, payments, business, bank }
           </section>
         )}
       </div>
-      <ConfirmModal isOpen={dialog?.kind === 'issue'} title="Terbitkan invoice ini?" description="Invoice mendapat nomor resmi dan isinya tidak bisa diubah lagi. Setelah itu tautan bayarnya aktif." confirmLabel="Terbitkan" isLoading={pending} onCancel={() => setDialog(null)} onConfirm={() => run(() => issueInvoiceAction(invoice.id), 'Invoice terbit. Tautan bayarnya siap dikirim.')} />
-      <ConfirmModal isOpen={dialog?.kind === 'delete'} title={`Hapus ${invoice.invoice_number ?? 'draft invoice'} selamanya?`} description={`Pakai ini untuk data uji coba atau salah buat. Invoice ${rupiah(invoice.total)} untuk ${invoice.client_name} hilang dan tidak bisa dikembalikan${invoice.status === 'ISSUED' ? ', dan tautan bayarnya mati' : ''}. Nomornya tidak dipakai lagi. Kalau invoicenya sungguhan, pilih Batalkan.`} confirmLabel="Hapus selamanya" variant="danger" isLoading={pending} onCancel={() => setDialog(null)} onConfirm={removeInvoice} />
+      <ConfirmModal isOpen={dialog?.kind === 'issue'} title="Terbitkan invoice ini?" description={invoice.is_practice ? 'Invoice mendapat nomor uji coba. Nomor resmi tidak terpakai.' : 'Invoice mendapat nomor resmi dan isinya tidak bisa diubah lagi. Setelah itu tautan bayarnya aktif.'} confirmLabel="Terbitkan" isLoading={pending} onCancel={() => setDialog(null)} onConfirm={() => run(() => issueInvoiceAction(invoice.id), 'Invoice terbit. Tautan bayarnya siap dikirim.')} />
+      <ConfirmModal isOpen={dialog?.kind === 'practice'} title={invoice.is_practice ? 'Jadikan invoice sungguhan?' : 'Tandai sebagai uji coba?'} description={invoice.is_practice ? 'Invoice masuk hitungan uang dan memakai nomor resmi. Pembayaran yang kamu catat sendiri ikut dihitung.' : 'Invoice dan pembayaran yang kamu catat sendiri keluar dari hitungan uang. Nomor resminya dilepas.'} confirmLabel={invoice.is_practice ? 'Jadikan sungguhan' : 'Tandai uji coba'} isLoading={pending} onCancel={() => setDialog(null)} onConfirm={() => run(() => markInvoicePracticeAction(invoice.id, !invoice.is_practice), invoice.is_practice ? 'Sekarang invoice sungguhan.' : 'Ditandai uji coba.')} />
+      <ConfirmModal isOpen={dialog?.kind === 'delete'} title={`Hapus ${invoice.invoice_number ?? 'draft invoice'} selamanya?`} description={`Invoice ${rupiah(invoice.total)} untuk ${invoice.client_name} hilang dan tidak bisa dikembalikan${invoice.status === 'ISSUED' ? ', dan tautan bayarnya mati' : ''}.${invoice.is_practice ? '' : ' Kalau invoicenya sudah dikirim ke klien, pilih Batalkan supaya riwayatnya tetap ada.'}`} confirmLabel="Hapus selamanya" variant="danger" isLoading={pending} onCancel={() => setDialog(null)} onConfirm={removeInvoice} />
       {dialog?.kind === 'void' && <ReasonDialog title="Batalkan invoice ini?" description="Invoice tetap ada di riwayat dengan status dibatalkan. Tindakan ini tidak bisa diurungkan." confirmLabel="Batalkan invoice" pending={pending} onCancel={() => setDialog(null)} onConfirm={(reason) => run(() => voidInvoiceAction(invoice.id, reason), 'Invoice dibatalkan.')} />}
       {dialog?.kind === 'reverse' && <ReasonDialog title={`Batalkan catatan ${rupiah(dialog.amount)}?`} description="Pakai ini hanya kalau pencatatannya salah. Sisa tagihan akan bertambah lagi. Uang di bank atau Midtrans tidak ikut dikembalikan." confirmLabel="Batalkan catatan" pending={pending} onCancel={() => setDialog(null)} onConfirm={(reason) => run(() => reversePaymentAction(dialog.paymentId, reason), 'Catatan pembayaran dibatalkan.')} />}
     </>

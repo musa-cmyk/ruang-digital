@@ -70,3 +70,11 @@ test('a finished project asks for a testimonial for a month, once', () => {
   const items = run({ projects: [project('new', '2026-12-20T02:00:00Z'), project('asked', '2026-12-20T02:00:00Z'), project('old', '2026-11-01T02:00:00Z'), project('open', '2026-12-20T02:00:00Z', 'IN_PROGRESS')], testimonials: [{ id: 't', source: 'CLIENT', author_name: null, submitted_at: null, published_at: null, project_id: 'asked' }] });
   assert.deepEqual(items.map((entry) => entry.id), ['new-kata']);
 });
+
+test('practice documents never remind and never count', () => {
+  const invoice = { id: 'i', client_name: 'Uji', status: 'ISSUED', payment_status: 'OVERDUE', invoice_number: 'UJI-INV-0001', due_date: '2026-12-01', issued_at: '2026-12-02T03:00:00Z', total: '100', balance: '100', is_practice: true };
+  const quotation = { quotation: { id: 'q', quotation_number: null, is_practice: true }, latestVersion: { id: 'v', status: 'DRAFT', total: 1 } };
+  assert.deepEqual(attentionItems({ today: '2026-12-27', invoices: [invoice], requests: [], leads: [], quotations: [quotation], projects: [], tasks: [] }), []);
+  assert.equal(monthlyMoney([], [invoice], '2026-12-27').billed.at(-1), 0);
+  assert.equal(monthlyMoney([], [{ ...invoice, is_practice: false }], '2026-12-27').billed.at(-1), 100);
+});

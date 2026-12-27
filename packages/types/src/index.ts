@@ -605,6 +605,8 @@ export interface QuotationRead {
   client_id: string | null;
   lead_id: string | null;
   quotation_number: string | null;
+  /** Practice document: own number series, left out of every total. */
+  is_practice: boolean;
   created_at: string;
   updated_at: string;
   created_by: string | null;
@@ -714,6 +716,8 @@ export type InvoiceRead = {
   client_id: string;
   quotation_version_id: string | null;
   invoice_number: string | null;
+  /** Practice document: own number series, left out of every total. */
+  is_practice: boolean;
   status: InvoiceStatus;
   due_date: string | null;
   notes: string | null;

@@ -3,7 +3,8 @@
 import * as React from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { ArrowLeft, CopyPlus, Pencil, Printer, Send, MessageCircle, Link2, Trash2, FolderKanban } from 'lucide-react';
+import { ArrowLeft, CopyPlus, Pencil, Printer, Send, MessageCircle, Link2, Trash2, FolderKanban, FlaskConical } from 'lucide-react';
+import { PracticeBadge } from '@/components/finance/PracticeMark';
 import { Button } from '@ruang-digital/ui/components/button';
 import type { BusinessProfileRead, QuotationRead, QuotationVersionRead, QuotationItemRead } from '@ruang-digital/types';
 import { BillQuotation } from '@/components/finance/BillQuotation';
@@ -14,7 +15,7 @@ import {
   addQuotationItemAction,
   updateQuotationItemAction,
   deleteQuotationItemAction,
-  deleteQuotationAction,
+  deleteQuotationAction, markQuotationPracticeAction,
   issueQuotationVersionAction,
   createNewQuotationVersionAction,
 } from '@/lib/sales/actions';
@@ -181,12 +182,19 @@ export function QuotationDetailClient({ quotation, selected, versions, items, re
       setNotice('');
       return;
     }
-    if (!(await ask({ title: 'Terbitkan penawaran ini?', description: 'Penawaran mendapat nomor resmi. Setelah terbit, isi versi ini tidak bisa diubah lagi. Kalau perlu perubahan, buat versi baru.', confirmLabel: 'Terbitkan' }))) return;
+    if (!(await ask({ title: 'Terbitkan penawaran ini?', description: `${quotation.is_practice ? 'Penawaran mendapat nomor uji coba.' : 'Penawaran mendapat nomor resmi.'} Setelah terbit, isi versi ini tidak bisa diubah lagi. Kalau perlu perubahan, buat versi baru.`, confirmLabel: 'Terbitkan' }))) return;
     run(() => issueQuotationVersionAction(selected.id), 'Penawaran resmi diterbitkan. Isi versi ini sekarang terkunci.');
   }
 
+  async function togglePractice() {
+    if (hasUnsavedChanges) { setError('Simpan perubahan draft dulu.'); setNotice(''); return; }
+    const real = quotation.is_practice;
+    if (!(await ask({ title: real ? 'Jadikan penawaran sungguhan?' : 'Tandai sebagai uji coba?', description: real ? 'Penawaran memakai nomor resmi. Invoice yang dibuat darinya ikut menjadi sungguhan.' : 'Nomor resminya dilepas. Invoice yang dibuat dari penawaran ini ikut ditandai uji coba dan keluar dari hitungan uang.', confirmLabel: real ? 'Jadikan sungguhan' : 'Tandai uji coba' }))) return;
+    run(() => markQuotationPracticeAction(quotation.id, !real), real ? 'Sekarang penawaran sungguhan.' : 'Ditandai uji coba.');
+  }
+
   async function removeQuotation() {
-    if (!(await ask({ title: `Hapus ${quotation.quotation_number || 'draft penawaran'} selamanya?`, description: `Pakai ini untuk data uji coba atau salah buat. Penawaran untuk ${referenceName} hilang bersama semua versinya, tautannya mati, dan tidak bisa dikembalikan. Nomornya tidak dipakai lagi.`, confirmLabel: 'Hapus selamanya', variant: 'danger' }))) return;
+    if (!(await ask({ title: `Hapus ${quotation.quotation_number || 'draft penawaran'} selamanya?`, description: `Penawaran untuk ${referenceName} hilang bersama semua versinya, tautannya mati, dan tidak bisa dikembalikan.`, confirmLabel: 'Hapus selamanya', variant: 'danger' }))) return;
     setError(''); setNotice('');
     startTransition(async () => {
       try {
@@ -238,7 +246,8 @@ export function QuotationDetailClient({ quotation, selected, versions, items, re
           <ArrowLeft className="size-4" aria-hidden="true" /> Kembali ke penawaran
         </Link>
         <div className="flex flex-wrap gap-2">
-          {versions.every((version) => version.status !== 'ACCEPTED') && <Button variant="outline" className="text-danger" disabled={pending} onClick={removeQuotation}><Trash2 aria-hidden="true" />Hapus</Button>}
+          <Button variant="outline" disabled={pending} onClick={togglePractice}><FlaskConical aria-hidden="true" />{quotation.is_practice ? 'Jadikan sungguhan' : 'Tandai uji coba'}</Button>
+          {(quotation.is_practice || versions.every((version) => version.status !== 'ACCEPTED')) && <Button variant="outline" className="text-danger" disabled={pending} onClick={removeQuotation}><Trash2 aria-hidden="true" />Hapus</Button>}
           <Button variant="outline" disabled={pending} onClick={createVersion}><CopyPlus aria-hidden="true" />Versi baru</Button>
           <Button variant="outline" onClick={printDocument}><Printer aria-hidden="true" />
             {isDraft ? 'Cetak pratinjau draft' : 'Cetak / Simpan PDF'}
@@ -253,7 +262,7 @@ export function QuotationDetailClient({ quotation, selected, versions, items, re
         <div className="flex flex-wrap justify-between gap-3 border-b border-border pb-4">
           <div>
             <h1 className="text-xl font-semibold text-foreground sm:text-2xl">
-              {quotation.quotation_number || 'Penawaran baru'}
+              {quotation.quotation_number || 'Penawaran baru'} {quotation.is_practice && <PracticeBadge />}
             </h1>
             <p className="mt-1 text-sm text-muted-foreground">Versi {selected.version_number}, {quotationStatus(selected.status).toLowerCase()}, dibuat {shortDate(selected.created_at)}</p>
             <p className="mt-2 text-sm text-foreground">Ditujukan kepada: <strong>{referenceName}</strong></p>

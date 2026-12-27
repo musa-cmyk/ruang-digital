@@ -37,6 +37,7 @@ import {
   updateQuotationItem,
   deleteQuotationItem,
   deleteQuotation,
+  markQuotationPractice,
 } from './quotations-service';
 
 // =============================================================================
@@ -265,6 +266,12 @@ export async function issueQuotationVersionAction(
     revalidatePath('/sales/quotations');
     revalidatePath(`/sales/quotations/${result.data.quotation.id}`);
   }
+  return result;
+}
+
+export async function markQuotationPracticeAction(quotationId: string, practice: boolean): Promise<CrmResult<{ marked: true }>> {
+  const result = await markQuotationPractice(quotationId, practice);
+  if (result.success) { revalidatePath('/sales/quotations', 'layout'); revalidatePath('/finance', 'layout'); }
   return result;
 }
 

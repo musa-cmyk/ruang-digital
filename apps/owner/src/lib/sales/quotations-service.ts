@@ -405,6 +405,18 @@ export async function deleteQuotationItem(
   return { success: true, data: { deleted: true } };
 }
 
+/** A practice quotation takes the invoices made from it along. */
+export async function markQuotationPractice(quotationId: string, practice: boolean): Promise<CrmResult<{ marked: true }>> {
+  const supabase = await createServerClient();
+  const authRes = await getAuthorizedWorkspace(supabase);
+  if (!authRes.success) return authRes;
+  const { error } = await supabase.rpc('mark_practice', { p_kind: 'quotation', p_id: quotationId, p_practice: practice });
+  if (!error) return { success: true, data: { marked: true } };
+  if (/in use by a project/i.test(error.message)) return { success: false, error: createSalesError('CONFLICT', 'Penawaran ini sudah punya proyek, jadi dianggap pekerjaan sungguhan.') };
+  if (/real money/i.test(error.message)) return { success: false, error: createSalesError('CONFLICT', 'Invoice dari penawaran ini pernah menerima uang sungguhan, jadi tidak bisa ditandai uji coba.') };
+  return { success: false, error: mapDatabaseOrAuthError(error) };
+}
+
 /** For practice data and mistakes only. The database refuses once a client agreed, or an invoice or project uses it. */
 export async function deleteQuotation(quotationId: string): Promise<CrmResult<{ deleted: true }>> {
   const supabase = await createServerClient();

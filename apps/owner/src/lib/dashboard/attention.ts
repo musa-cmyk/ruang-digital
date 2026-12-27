@@ -22,12 +22,13 @@ const when = (today: string, date: string) => {
   return left === 0 ? 'hari ini' : left === 1 ? 'besok' : left > 0 ? `${left} hari lagi` : `lewat ${-left} hari`;
 };
 
-export const isOpenInvoice = (invoice: InvoiceOverview) => OPEN_INVOICE.includes(invoice.payment_status);
+export const isOpenInvoice = (invoice: InvoiceOverview) => !invoice.is_practice && OPEN_INVOICE.includes(invoice.payment_status);
 
 /** What the owner should act on now: late first, then today, then the rest. Dates are Jakarta YYYY-MM-DD. */
 export function attentionItems({ today, invoices, requests, leads, quotations, projects, tasks, testimonials = [] }: DashboardInput): AttentionItem[] {
   const items: Array<AttentionItem & { order: number }> = [];
   for (const invoice of invoices) {
+    if (invoice.is_practice) continue;
     const href = `/finance/invoices/${invoice.id}`;
     if (invoice.status === 'DRAFT') items.push({ id: invoice.id, kind: 'invoice', title: `Invoice ${invoice.client_name} masih draft`, detail: 'Terbitkan supaya bisa dibayar.', href, late: false, amount: Number(invoice.total), order: 6 });
     else if (isOpenInvoice(invoice) && invoice.due_date && days(today, invoice.due_date) <= 3) {
@@ -44,7 +45,7 @@ export function attentionItems({ today, invoices, requests, leads, quotations, p
     if (left <= 1) items.push({ id: lead.id, kind: 'lead', title: `Hubungi ${lead.contact_name}`, detail: `${lead.title}, ${when(today, lead.follow_up_date)}`, href: `/crm/leads/${lead.id}`, late: left < 0, order: left });
   }
   for (const { quotation, latestVersion } of quotations) {
-    if (!latestVersion) continue;
+    if (!latestVersion || quotation.is_practice) continue;
     const name = quotation.quotation_number ?? 'Penawaran baru';
     const href = `/sales/quotations/${quotation.id}`;
     if (latestVersion.accepted_at && !invoices.some((invoice) => invoice.quotation_version_id === latestVersion.id && invoice.payment_status !== 'VOID')) items.push({ id: quotation.id, kind: 'quotation', title: `${name} disetujui klien`, detail: 'Buat invoice untuk memulai.', href, late: false, amount: Number(latestVersion.total), order: 0 });
@@ -71,7 +72,7 @@ const jakartaMonth = (value: string) => new Intl.DateTimeFormat('en-CA', { timeZ
 
 export interface MonthlyMoney { labels: string[]; received: number[]; billed: number[] }
 
-/** Received and billed money per month, oldest first, ending with the month of `today`. Test and reversed payments and void invoices never count. */
+/** Received and billed money per month, oldest first, ending with the month of `today`. Practice documents, test and reversed payments and void invoices never count. */
 export function monthlyMoney(payments: PaymentRead[], invoices: InvoiceOverview[], today: string, count = 6): MonthlyMoney {
   const year = Number(today.slice(0, 4));
   const month = Number(today.slice(5, 7));
@@ -81,6 +82,6 @@ export function monthlyMoney(payments: PaymentRead[], invoices: InvoiceOverview[
   return {
     labels: months.map((date) => new Intl.DateTimeFormat('id-ID', { month: 'short', year: '2-digit', timeZone: 'UTC' }).format(date)),
     received: total(payments.filter((payment) => payment.status === 'VALID' && !payment.is_test).map((payment) => ({ at: payment.paid_at, amount: payment.amount }))),
-    billed: total(invoices.flatMap((invoice) => (invoice.status === 'ISSUED' && invoice.issued_at ? [{ at: invoice.issued_at, amount: invoice.total }] : []))),
+    billed: total(invoices.flatMap((invoice) => (invoice.status === 'ISSUED' && invoice.issued_at && !invoice.is_practice ? [{ at: invoice.issued_at, amount: invoice.total }] : []))),
   };
 }

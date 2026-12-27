@@ -7,7 +7,7 @@ interface Props { invoice: InvoiceOverview; items: InvoiceItemRead[]; business: 
 export function InvoicePrintDocument({ invoice, items, business, bank }: Props) {
   const issued = invoice.status === 'ISSUED';
   const paid = Number(invoice.paid);
-  const notice = invoice.status === 'DRAFT' ? 'Draft. Belum menjadi tagihan resmi.' : invoice.status === 'VOID' ? 'Invoice ini sudah dibatalkan dan tidak perlu dibayar.' : undefined;
+  const notice = invoice.is_practice ? 'Uji coba. Bukan tagihan dan tidak perlu dibayar.' : invoice.status === 'DRAFT' ? 'Draft. Belum menjadi tagihan resmi.' : invoice.status === 'VOID' ? 'Invoice ini sudah dibatalkan dan tidak perlu dibayar.' : undefined;
   return (
     <PrintDocument title="Invoice" recipient={invoice.client_name} business={business} notice={notice} meta={[
       ['Nomor', invoice.invoice_number || 'Belum ada'],
