@@ -1,6 +1,6 @@
 import { LineChart } from '@/components/charts/LineChart';
 import { PageHeader, PageLayout } from '@/components/page';
-import { jakartaDate } from '@/lib/finance/format';
+import { jakartaDate, WEBSITE_URL } from '@/lib/finance/format';
 import { listPortfolio } from '@/lib/portfolio/service';
 import { listVisits } from '@/lib/visits/service';
 import { summarizeVisits } from '@/lib/visits/summary';
@@ -19,7 +19,14 @@ export default async function VisitsPage() {
     <PageLayout>
       <PageHeader title="Pengunjung" description="Berapa orang yang membuka situs Ruang Digital, 30 hari terakhir." />
       <ul className="grid grid-cols-2 gap-3 xl:gap-4">{figures.map(([label, value]) => <li key={label} className="rounded-lg border border-border bg-surface p-4"><span className="block text-sm text-muted-foreground">{label}</span><span className="mt-1 block text-2xl font-semibold tabular-nums text-foreground">{value}</span></li>)}</ul>
-      <LineChart title="Pengunjung per hari" labels={summary.labels} series={[{ name: 'Pengunjung', values: summary.values }]} unit="orang" period="Hari" note="Satu orang dihitung sekali per hari. Kunjunganmu sendiri ikut terhitung, robot tidak." />
+      <LineChart title="Pengunjung per hari" labels={summary.labels} series={[{ name: 'Pengunjung', values: summary.values }]} unit="orang" period="Hari" note="Satu orang dihitung sekali per hari. Robot dan perangkat yang kamu tandai tidak ikut dihitung." />
+      <section className="flex flex-col gap-4 rounded-lg border border-border bg-surface p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
+        <div className="min-w-0">
+          <h2 className="font-semibold text-foreground">Jangan hitung kunjunganku</h2>
+          <p className="mt-1 max-w-2xl text-sm text-muted-foreground">Tekan sekali di tiap browser yang kamu pakai, di laptop dan di HP. Situs akan terbuka dan memberi tahu bahwa perangkat itu sudah ditandai. Ulangi kalau riwayat browsernya dihapus.</p>
+        </div>
+        <a href={`${WEBSITE_URL}/#ini-saya`} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-10 shrink-0 items-center justify-center rounded-md bg-primary px-4 text-sm font-semibold text-primary-foreground hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">Tandai perangkat ini</a>
+      </section>
       <div className="grid gap-4 lg:grid-cols-2">
         <section className="rounded-lg border border-border bg-surface p-4 sm:p-5">
           <h2 className="font-semibold text-foreground">Karya yang paling diminati</h2>

@@ -3446,3 +3446,8 @@ Checks: database tests store-cash 8, finance 13, quotation-link 4, portfolio 7, 
 
 - Clients, leads and messages could only be archived, so practice entries never went away. An archived one now has "Hapus permanen"; the database refuses when a quotation, invoice, payment or project is behind it. Only the name stays in `audit_logs`.
 - Migration `remove_archived_records`; tests `npm run test:remove-records-db`.
+
+## 27 December 2026 — The owner's own visits are left out
+
+- The visitors page has "Tandai perangkat ini". It opens the site with `#ini-saya`; the site then keeps a mark in that browser's storage and stops counting it. The hash is removed from the address at once. The site cannot see the control app's session, because the two have different addresses, so each browser is marked once.
+- Visitors still get no cookie and nothing stored.
