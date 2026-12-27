@@ -16,7 +16,16 @@ import type {
   BusinessProfileRead,
   WorkspaceBusinessSettings,
 } from '@ruang-digital/types';
+import { revalidatePath } from 'next/cache';
+import type { CrmResult, SaveEWalletInput } from '@ruang-digital/types';
 import * as service from './service';
+import { saveEWallet } from './wallets';
+
+export async function saveEWalletAction(input: SaveEWalletInput): Promise<CrmResult<null>> {
+  const result = await saveEWallet(input);
+  if (result.success) revalidatePath('/settings');
+  return result;
+}
 
 export async function getBusinessSettingsSnapshotAction(): Promise<
   BusinessSettingsResult<BusinessSettingsSnapshot>

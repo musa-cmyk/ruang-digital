@@ -67,6 +67,19 @@ export interface BankAccountRead {
   updated_at: string;
 }
 
+export const E_WALLET_PROVIDERS = ['DANA', 'OVO', 'GOPAY'] as const;
+export type EWalletProvider = (typeof E_WALLET_PROVIDERS)[number];
+export const E_WALLET_NAME: Record<EWalletProvider, string> = { DANA: 'DANA', OVO: 'OVO', GOPAY: 'GoPay' };
+
+export type EWalletRead = {
+  provider: EWalletProvider;
+  number: string;
+  holder_name: string;
+  is_active: boolean;
+};
+
+export type SaveEWalletInput = EWalletRead;
+
 export interface AppSettingRead {
   id: string;
   key: string;
@@ -708,7 +721,7 @@ export interface UpdateQuotationItemInput {
 
 export type InvoiceStatus = 'DRAFT' | 'ISSUED' | 'VOID';
 export type InvoicePaymentStatus = 'DRAFT' | 'ISSUED' | 'PARTIALLY_PAID' | 'PAID' | 'OVERDUE' | 'VOID';
-export type PaymentMethod = 'BANK_TRANSFER' | 'CASH' | 'OTHER' | 'GATEWAY';
+export type PaymentMethod = 'BANK_TRANSFER' | 'E_WALLET' | 'CASH' | 'OTHER' | 'GATEWAY';
 
 export type InvoiceRead = {
   id: string;

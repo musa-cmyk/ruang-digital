@@ -3420,3 +3420,10 @@ Checks: database tests store-cash 8, finance 13, quotation-link 4, portfolio 7, 
 - The mark can be set when making the document or later ("Tandai uji coba"), and taken off again. Invoices follow their quotation. An invoice that saw real card money, or a quotation with a project, cannot be marked.
 - Marking or removing a document gives its number back when no later document uses the series. A cancelled (VOID) real invoice keeps its number. This replaces the older rule that a number is never used twice, for removed and practice documents only.
 - Migration `practice_documents`; tests `npm run test:practice-db`.
+
+## 27 December 2026 — DANA, OVO and GoPay on invoices
+
+- Asked by the OWNER: clients can also pay by e-wallet. Done without a gateway, in line with his decision not to use Midtrans: the client sends the money, the OWNER checks it and records it.
+- `e_wallets`: one number per provider. Written only through `save_e_wallet`, which needs a session with a code even when signing in does not, the same as bank accounts. Changes are in `audit_logs`; the table is in the backup file.
+- Settings has an E-wallet section. The private invoice page and the invoice PDF list the active ones, the page with copy buttons. Nothing is shown on the public site.
+- Payments have a new method, `E_WALLET`.

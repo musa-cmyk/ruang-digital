@@ -8,15 +8,17 @@ import {
   MfaSwitch,
   BusinessProfileSection,
   BankAccountsSection,
+  EWalletsSection,
   OperationalDefaultsSection,
 } from '@/components/settings';
 import { getBusinessSettingsSnapshot } from '@/lib/settings';
+import { listEWallets } from '@/lib/settings/wallets';
 import { getOwnerLoginContext } from '@/lib/supabase/owner-context';
 import { createClient } from '@/lib/supabase/server';
 import { CANONICAL_REVISION_LIMIT } from '@ruang-digital/config';
 
 export default async function SettingsPage() {
-  const [snapshotResult, context] = await Promise.all([getBusinessSettingsSnapshot(), createClient().then(getOwnerLoginContext)]);
+  const [snapshotResult, wallets, context] = await Promise.all([getBusinessSettingsSnapshot(), listEWallets(), createClient().then(getOwnerLoginContext)]);
   const mfaRequired = context?.mfa_required !== false;
 
   return (
@@ -50,6 +52,10 @@ export default async function SettingsPage() {
               description="Daftar rekening bank operasional untuk penerimaan pembayaran invoice."
             >
               <BankAccountsSection accounts={snapshotResult.data.bankAccounts} />
+            </FormSection>
+
+            <FormSection title="E-wallet" description="Klien bisa membayar invoice ke DANA, OVO, atau GoPay milikmu.">
+              {wallets.success ? <EWalletsSection wallets={wallets.data} /> : <p role="alert" className="text-sm text-danger">{wallets.error.message}</p>}
             </FormSection>
 
             {/* 3. Operational Defaults */}

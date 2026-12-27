@@ -1,7 +1,9 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { AutoRefresh } from '@/components/pay/AutoRefresh';
+import { CopyNumber } from '@/components/pay/CopyNumber';
 import { PayButton } from '@/components/pay/PayButton';
+import { E_WALLET_NAME } from '@ruang-digital/types';
 import { getInvoice, isInvoiceToken, syncPayment } from '@/lib/invoice';
 import { gatewayConfig } from '@/lib/midtrans';
 import { whatsappLink } from '@/lib/site';
@@ -26,6 +28,7 @@ export default async function InvoicePage({ params, searchParams }: { params: Pr
     if (results.some((result) => result.status === 'fulfilled' && result.value === 'PAID')) invoice = (await getInvoice(token)) ?? invoice;
   }
   const balance = invoice.total - invoice.paid;
+  const wallets = invoice.wallets ?? [];
   const payable = invoice.status === 'ISSUED' && balance > 0;
   const checking = payable && !!selesai && invoice.pending_orders.length > 0;
   const ask = whatsappLink(`Halo Ruang Digital, saya mau tanya soal invoice ${invoice.invoice_number}.`);
@@ -61,11 +64,27 @@ export default async function InvoicePage({ params, searchParams }: { params: Pr
               {invoice.bank && (
                 <div className="invoice-bank">
                   <h2>{config ? 'Atau transfer bank' : 'Transfer bank'}</h2>
-                  <p>{invoice.bank.bank_name}<strong>{invoice.bank.account_number}</strong>a.n. {invoice.bank.account_holder_name}</p>
-                  <p>Kirim bukti transfernya lewat WhatsApp supaya kami catat.</p>
+                  <div className="invoice-account">
+                    <p translate="no">{invoice.bank.bank_name}<strong>{invoice.bank.account_number}</strong>a.n. {invoice.bank.account_holder_name}</p>
+                    <CopyNumber value={invoice.bank.account_number} label="Salin nomor rekening" />
+                  </div>
                 </div>
               )}
-              {!config && !invoice.bank && <p>Hubungi kami untuk cara pembayarannya.</p>}
+              {wallets.length > 0 && (
+                <div className="invoice-bank">
+                  <h2>{config || invoice.bank ? 'Atau e-wallet' : 'E-wallet'}</h2>
+                  <ul className="invoice-wallets">
+                    {wallets.map((wallet) => (
+                      <li key={wallet.provider} className="invoice-account">
+                        <p translate="no">{E_WALLET_NAME[wallet.provider]}<strong>{wallet.number}</strong>a.n. {wallet.holder_name}</p>
+                        <CopyNumber value={wallet.number} label={`Salin nomor ${E_WALLET_NAME[wallet.provider]}`} />
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+              {(invoice.bank || wallets.length > 0) && <p>Kirim bukti transfernya lewat WhatsApp supaya kami catat.</p>}
+              {!config && !invoice.bank && !wallets.length && <p>Hubungi kami untuk cara pembayarannya.</p>}
             </>
           )}
         <a href={ask} className="invoice-ask">Tanya lewat WhatsApp</a>

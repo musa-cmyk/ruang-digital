@@ -1,3 +1,4 @@
+import type { EWalletProvider } from '@ruang-digital/types';
 import { callDatabase } from './database';
 import { fetchPaymentStatus, gatewayOutcome, gatewayTime, type GatewayConfig, type GatewayOutcome } from './midtrans';
 
@@ -13,6 +14,7 @@ export interface PublicInvoice {
   items: Array<{ description: string; quantity: number; unit: string; unit_price: number; total: number }>;
   business: { name: string; address: string; phone: string; email: string } | null;
   bank: { bank_name: string; account_number: string; account_holder_name: string } | null;
+  wallets: Array<{ provider: EWalletProvider; number: string; holder_name: string }>;
   pending_orders: string[];
 }
 

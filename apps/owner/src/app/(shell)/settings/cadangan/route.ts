@@ -5,7 +5,7 @@ import { createClient } from '@/lib/supabase/server';
 
 export const dynamic = 'force-dynamic';
 
-const TABLES = ['workspaces', 'user_profiles', 'business_profiles', 'bank_accounts', 'app_settings', 'clients', 'client_contacts', 'client_communications', 'inbound_requests', 'leads',
+const TABLES = ['workspaces', 'user_profiles', 'business_profiles', 'bank_accounts', 'e_wallets', 'app_settings', 'clients', 'client_contacts', 'client_communications', 'inbound_requests', 'leads',
   'number_sequences', 'services', 'service_packages', 'service_package_features', 'quotations', 'quotation_versions', 'quotation_items', 'invoices', 'invoice_items', 'gateway_transactions',
   'payments', 'payment_allocations', 'projects', 'milestones', 'tasks', 'portfolio_items', 'testimonials', 'cash_entries', 'store_products', 'site_visits', 'audit_logs'] as const;
 /** Tables without an id column. */

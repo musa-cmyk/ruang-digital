@@ -403,6 +403,10 @@ details p{padding:0 0 24px;color:var(--slate);max-width:38em}
 .invoice-bank{display:grid;gap:8px;padding-top:20px;border-top:1px solid #2A3548}
 .invoice-bank h2{font-size:1.15rem;letter-spacing:-.02em}
 .invoice-bank strong{display:block;font-size:1.5rem;letter-spacing:.01em;font-variant-numeric:tabular-nums}
+.copy-number{justify-self:start;min-height:40px;padding:0 18px;border:1px solid #5B6B86;border-radius:999px;background:transparent;color:inherit;font-weight:700;cursor:pointer}
+.copy-number:hover{border-color:var(--lime)}
+.invoice-wallets{display:grid;gap:18px;margin:0;padding:0;list-style:none}
+.invoice-account{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center}
 .invoice-ask{font-weight:700}
 .invoice-pay{border-radius:22px}
 .quote-term{margin-top:30px}

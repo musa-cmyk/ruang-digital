@@ -942,6 +942,12 @@ export type Database = {
         Update: Partial<Pick<import('./index').CashEntryRead, 'entry_date' | 'description' | 'category' | 'amount' | 'project_id' | 'note'>>;
         Relationships: [];
       };
+      e_wallets: {
+        Row: import('./index').EWalletRead & { id: string; workspace_id: string; created_at: string; updated_at: string };
+        Insert: Record<string, never>;
+        Update: Record<string, never>;
+        Relationships: [];
+      };
       store_products: {
         Row: import('./index').StoreProductRead;
         Insert: Omit<import('./index').StoreProductRead, 'id' | 'is_published' | 'published_at' | 'created_at' | 'updated_at'>;
@@ -1235,6 +1241,7 @@ export type Database = {
       delete_invoice: { Args: { p_invoice_id: string }; Returns: undefined };
       delete_quotation: { Args: { p_quotation_id: string }; Returns: undefined };
       mark_practice: { Args: { p_kind: 'invoice' | 'quotation'; p_id: string; p_practice: boolean }; Returns: undefined };
+      save_e_wallet: { Args: { p_provider: import('./index').EWalletProvider; p_number: string; p_holder: string; p_active: boolean }; Returns: undefined };
       set_owner_mfa_required: { Args: { p_required: boolean }; Returns: boolean };
       set_project_status: { Args: { p_project_id: string; p_status: string; p_note: string | null }; Returns: undefined };
       save_invoice_draft: {
