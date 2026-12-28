@@ -23,12 +23,39 @@
 .maker-gets{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:14px;font-weight:600}
 .maker-gets li{display:flex;gap:9px;align-items:center}
 .maker-gets li::before{content:'';width:12px;height:7px;margin-top:-4px;border:solid var(--navy);border-width:0 0 2.5px 2.5px;transform:rotate(-45deg)}
-.maker-models>div{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.maker-styles{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-bottom:18px;padding:4px;border-radius:16px;background:var(--panel)}
+.maker-styles button{display:flex;gap:10px;align-items:center;justify-content:center;min-height:48px;padding:6px 10px;border:0;border-radius:12px;background:none;font-weight:700}
+.maker-models .maker-styles span{margin:0;line-height:1.2}
+.maker-styles svg{display:block;width:30px;height:23px;flex:none}
+.maker-styles [aria-pressed=true]{background:var(--navy);color:var(--white)}
+.maker-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .maker-models img{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:16px;outline:0 solid var(--navy);outline-offset:3px}
 .maker-models :checked+img{outline:3px solid var(--navy)}
 .maker-models span{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 8px;margin-top:10px}
 .maker-models small{color:var(--slate);font-size:.92rem}
+.maker-part legend small{color:var(--slate);font-size:1rem;font-weight:600;letter-spacing:0}
+.maker-photos{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.maker-photos>div{display:grid;align-content:start;justify-items:center;gap:8px}
+.maker-photos label{position:relative;display:grid;place-items:center;align-content:center;gap:8px;width:100%;aspect-ratio:3/4;overflow:hidden;border:2px dashed #8490A3;border-radius:16px;font-weight:650;font-size:.93rem;line-height:1.3;text-align:center;cursor:pointer}
+.maker-photos label:hover{border-color:var(--navy);background:var(--panel)}
+.maker-photos label:has(:focus-visible){outline:3px solid var(--navy);outline-offset:3px}
+.maker-photos input{position:absolute;opacity:0;inset:0}
+.maker-photos svg{width:36px}
+.maker-photos .has-photo{border-style:solid;border-color:var(--navy)}
+.maker-photos .has-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.maker-photos .has-photo span{position:absolute;inset:auto 0 0;padding:7px;background:#0B1220d9;color:var(--white)}
+.maker-photos button{border:0;background:none;color:var(--error);font-weight:650;text-decoration:underline;text-underline-offset:.2em}
+.maker-hint{color:var(--slate)}
+.maker-looks{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.maker-looks label{position:relative;cursor:pointer}
+.maker-looks input{position:absolute;opacity:0}
+.maker-looks label>span{display:grid;gap:8px;padding:10px 10px 12px;border:2px solid #C3CAD5;border-radius:18px;font-weight:650;text-align:center;line-height:1.3}
+.maker-looks i{display:grid;grid-template-columns:1fr 1fr;overflow:hidden;border-radius:10px;background:#d5eee9;--bunga:#f8b7a6;--aksen:#e8705c}
+.maker-looks svg{display:block;width:100%}
+.maker-looks :checked+span{border-color:var(--navy);background:var(--lime)}
+.maker-looks :focus-visible+span{outline:3px solid var(--navy);outline-offset:3px}
 .maker-words{display:flex;flex-wrap:wrap;gap:8px}
+.field>.maker-words{margin-bottom:10px}
 .maker-words button,.share-copy,.maker-remove{display:inline-flex;align-items:center;min-height:40px;padding:4px 16px;border:1.5px solid #8490A3;border-radius:99px;background:none;font:650 .95rem/1.2 inherit;font-family:inherit;color:inherit;text-decoration:none;cursor:pointer}
 .maker-words [aria-pressed=true]{border-color:var(--navy);background:var(--navy);color:var(--white)}
 .share-copy:hover,.maker-remove:hover,.maker-words button:hover:not([aria-pressed=true]){border-color:var(--navy);background:var(--panel)}
@@ -39,7 +66,7 @@
 .maker-send .field-error{margin:0;color:var(--error)}
 .maker-warn{padding:14px 18px;border-radius:14px;background:#FFF3D6;color:#4b3500!important}
 .maker-look{position:sticky;top:86px}
-.maker-phone{container-type:size;height:min(660px,calc(100svh - 118px));overflow:hidden;border:8px solid var(--navy);border-radius:40px;background:var(--navy)}
+.maker-phone{container-type:size;transform:translateZ(0);height:min(660px,calc(100svh - 118px));overflow:hidden;border:8px solid var(--navy);border-radius:40px;background:var(--navy)}
 .maker-phone .inv{border-radius:32px}
 .maker-close,.maker-peek{display:none}
 .maker-saved{display:grid;gap:8px;margin-top:20px}
@@ -66,7 +93,7 @@
 .maker-look{position:fixed;inset:0;top:0;z-index:30;display:none}
 .maker-look.is-looking{display:grid;grid-template-rows:auto 1fr;background:var(--navy)}
 .maker-close{display:block;min-height:54px;border:0;background:var(--navy);color:var(--white);font-weight:700}
-.maker-phone{container-type:size;height:auto;min-height:0;border:0;border-radius:0}.maker-phone .inv{border-radius:0;max-width:520px;margin-inline:auto}
-.maker-peek{position:sticky;bottom:14px;z-index:5;display:inline-flex;justify-self:center;box-shadow:0 8px 26px #0b122040}
+.maker-phone{container-type:size;transform:translateZ(0);height:auto;min-height:0;border:0;border-radius:0}.maker-phone .inv{border-radius:0;max-width:520px;margin-inline:auto}
+.maker-peek{position:sticky;bottom:14px;z-index:5;display:inline-flex;justify-self:end;box-shadow:0 8px 26px #0b122040}
 }
-@media (max-width:560px){.maker-models>div{grid-template-columns:repeat(2,1fr)}.maker .field-pair{grid-template-columns:1fr}.maker .maker-times{grid-template-columns:1fr 1fr!important}.maker-times .field:nth-child(3){grid-column:1/-1}.maker-times .field{align-self:end}.maker-plans>div{gap:10px}.maker-plans label>span{grid-template-columns:1fr;padding:14px 16px}}
+@media (max-width:560px){.maker-cards{gap:10px}.maker-styles button{gap:7px}.maker-cards span{display:grid}.maker-photos{grid-template-columns:1fr 1fr!important}.maker .field-pair{grid-template-columns:1fr}.maker .maker-times{grid-template-columns:1fr 1fr!important}.maker-times .field:nth-child(3){grid-column:1/-1}.maker-times .field{align-self:end}.maker-plans>div{gap:10px}.maker-plans label>span{grid-template-columns:1fr;padding:14px 16px}}

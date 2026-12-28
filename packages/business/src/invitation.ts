@@ -6,45 +6,69 @@
 export type InvitationPlan = 'FREE' | 'BASIC' | 'PREMIUM' | 'LUXURY';
 /** `open` levels can be made now; the others are announced only. */
 export const INVITATION_PLANS: Array<{ id: InvitationPlan | 'CUSTOM'; name: string; price: number; from?: boolean; life: string; days: number; open: boolean; gets: string[] }> = [
-  { id: 'FREE', name: 'Gratis', price: 0, life: '30 hari', days: 30, open: true, gets: ['Satu model tiap acara', 'Isi sendiri', 'Ada tanda Ruang Digital'] },
-  { id: 'BASIC', name: 'Basic', price: 20_000, life: '3 bulan', days: 90, open: true, gets: ['Pilih model', 'Nama tamu di undangan', 'Hitung mundur', 'Tanpa tanda'] },
-  { id: 'PREMIUM', name: 'Premium', price: 50_000, life: '6 bulan', days: 180, open: false, gets: ['Galeri foto dan musik', 'Konfirmasi hadir', 'Ucapan tamu', 'Amplop digital'] },
-  { id: 'LUXURY', name: 'Luxury', price: 99_000, life: '1 tahun', days: 365, open: false, gets: ['Pembuka bergerak', 'Cerita kalian', 'Kami yang mengisi'] },
-  { id: 'CUSTOM', name: 'Custom', price: 250_000, from: true, life: '1 tahun', days: 365, open: false, gets: ['Desain baru khusus acaramu'] },
+  { id: 'FREE', name: 'Gratis', price: 0, life: '30 hari', days: 30, open: true, gets: ['Tiga model: foto, kartun, polos', 'Animasi ringan', 'Peta dan simpan ke kalender', 'Konfirmasi lewat WhatsApp', 'Ada tanda Ruang Digital'] },
+  { id: 'BASIC', name: 'Basic', price: 20_000, life: '3 bulan', days: 90, open: true, gets: ['Semua model', 'Pembuka dan animasi khas tiap model', 'Sampai 4 foto', 'Nama tamu di undangan', 'Hitung mundur', 'Tanpa tanda'] },
+  { id: 'PREMIUM', name: 'Premium', price: 50_000, life: '6 bulan', days: 180, open: false, gets: ['Animasi berlapis dan musik', 'Galeri foto', 'Daftar hadir dan ucapan tamu', 'Amplop digital'] },
+  { id: 'LUXURY', name: 'Luxury', price: 99_000, life: '1 tahun', days: 365, open: false, gets: ['Pembuka seperti film pendek', 'Cerita kalian yang bergerak', 'Kami yang mengisi'] },
+  { id: 'CUSTOM', name: 'Custom', price: 250_000, from: true, life: '1 tahun', days: 365, open: false, gets: ['Desain dan animasi baru khusus acaramu'] },
 ];
 export const planOf = (id: string | null | undefined) => INVITATION_PLANS.find((plan) => plan.id === id);
 
 
+/** Every level has designs with photos, with cartoons, and with neither. */
+export type InvitationStyle = 'foto' | 'kartun' | 'polos';
+export const INVITATION_STYLES: Record<InvitationStyle, string> = { foto: 'Foto', kartun: 'Kartun', polos: 'Polos' };
 export const INVITATION_MODELS = [
-  { id: 'lengkung', name: 'Lengkung', kind: 'NIKAH', free: true },
-  { id: 'kawung', name: 'Kawung', kind: 'NIKAH', free: false },
-  { id: 'ladang', name: 'Ladang', kind: 'NIKAH', free: false },
-  { id: 'mawar', name: 'Mawar', kind: 'NIKAH', free: false },
-] as const;
+  { id: 'lengkung', name: 'Lengkung', style: 'foto', free: true },
+  { id: 'taman', name: 'Taman', style: 'kartun', free: true },
+  { id: 'aksara', name: 'Aksara', style: 'polos', free: true },
+  { id: 'mawar', name: 'Mawar', style: 'foto', free: false },
+  { id: 'ladang', name: 'Ladang', style: 'foto', free: false },
+  { id: 'joglo', name: 'Joglo', style: 'kartun', free: false },
+  { id: 'lampion', name: 'Lampion', style: 'kartun', free: false },
+  { id: 'kawung', name: 'Kawung', style: 'polos', free: false },
+] as const satisfies ReadonlyArray<{ id: string; name: string; style: InvitationStyle; free: boolean }>;
+export const modelOf = (id: InvitationModel) => INVITATION_MODELS.find((model) => model.id === id)!;
 export type InvitationModel = (typeof INVITATION_MODELS)[number]['id'];
 export const isInvitationModel = (id: unknown): id is InvitationModel => INVITATION_MODELS.some((model) => model.id === id);
-/** A design that is not paid for falls back to the free one. */
-export const shownModel = (model: string, plan: string | null): InvitationModel => (isInvitationModel(model) && (plan !== 'FREE' || INVITATION_MODELS.find((item) => item.id === model)!.free) ? model : 'lengkung');
+/** A design that is not paid for falls back to the free one of the same style. */
+export const freeModel = (model: InvitationModel): InvitationModel => (modelOf(model).free ? model : INVITATION_MODELS.find((item) => item.free && item.style === modelOf(model).style)!.id);
+export const shownModel = (model: string, plan: string | null): InvitationModel => (!isInvitationModel(model) ? 'lengkung' : plan === 'FREE' ? freeModel(model) : model);
+
+/** Photos of an invitation, and which of them a level may show. */
+export const PHOTO_PLACES = { pair: 'Foto berdua', venue: 'Foto lokasi', one: 'Foto mempelai wanita', two: 'Foto mempelai pria' } as const;
+export type PhotoPlace = keyof typeof PHOTO_PLACES;
+export const placesFor = (plan: string | null): PhotoPlace[] => (plan === null || plan === 'FREE' ? ['pair', 'venue'] : ['pair', 'one', 'two', 'venue']);
+export const PHOTO_BYTES = 230_000;
+/** What the cartoon couple wears. */
+export const LOOKS = { hijab: 'Berhijab', jawa: 'Adat Jawa', modern: 'Modern' } as const;
+export type Look = keyof typeof LOOKS;
+/** The dress a cartoon design starts with. */
+export const modelLook = (model: InvitationModel): Look => (model === 'joglo' ? 'jawa' : model === 'lampion' ? 'modern' : 'hijab');
 
 export const ZONES = { WIB: '+07:00', WITA: '+08:00', WIT: '+09:00' } as const;
 export type InvitationZone = keyof typeof ZONES;
 export interface InvitationEvent { name: string; date: string; start: string; end: string; place: string; address: string; map: string }
-export interface InvitationData { nick1: string; nick2: string; full1: string; full2: string; parents1: string; parents2: string; opening: string; closing: string; zone: InvitationZone; events: InvitationEvent[] }
+export interface InvitationData { nick1: string; nick2: string; full1: string; full2: string; parents1: string; parents2: string; opening: string; closing: string; look: Look; quote: string; quoteBy: string; note: string; also: string; rsvp: string; zone: InvitationZone; events: InvitationEvent[] }
 
 export const OPENINGS = {
   islami: 'Assalamu’alaikum warahmatullahi wabarakatuh. Dengan memohon rahmat dan rida Allah, kami mengundang Bapak, Ibu, dan Saudara untuk hadir di pernikahan kami.',
   umum: 'Dengan penuh syukur, kami mengundang Bapak, Ibu, dan Saudara untuk hadir di hari pernikahan kami.',
 } as const;
+export const QUOTES = {
+  rum: { name: 'Makna Ar-Rum 21', text: 'Di antara tanda kebesaran-Nya, Dia menciptakan pasangan untuk kalian supaya hati kalian tenteram, lalu Dia menumbuhkan kasih dan sayang di antara kalian.', by: 'Makna QS Ar-Rum ayat 21' },
+  umum: { name: 'Kalimat umum', text: 'Dua keluarga menjadi satu, dan satu doa kami: semoga rumah yang kami bangun selalu hangat.', by: '' },
+} as const;
 export const CLOSING = 'Kehadiran dan doa Bapak, Ibu, dan Saudara adalah kebahagiaan bagi kami.';
 
 export const emptyEvent = (name = 'Akad nikah'): InvitationEvent => ({ name, date: '', start: '', end: '', place: '', address: '', map: '' });
-export const emptyInvitation = (): InvitationData => ({ nick1: '', nick2: '', full1: '', full2: '', parents1: '', parents2: '', opening: OPENINGS.islami, closing: CLOSING, zone: 'WIB', events: [emptyEvent()] });
+export const emptyInvitation = (): InvitationData => ({ nick1: '', nick2: '', full1: '', full2: '', parents1: '', parents2: '', opening: OPENINGS.islami, closing: CLOSING, look: 'hijab', quote: '', quoteBy: '', note: '', also: '', rsvp: '', zone: 'WIB', events: [emptyEvent()] });
 export const SAMPLE_INVITATION: InvitationData = {
-  nick1: 'Ayu', nick2: 'Bima', full1: 'Ayu Larasati', full2: 'Bima Prakoso', parents1: 'Putri Bapak Contoh dan Ibu Contoh', parents2: 'Putra Bapak Misal dan Ibu Misal', opening: OPENINGS.umum, closing: CLOSING, zone: 'WIB',
+  nick1: 'Ayu', nick2: 'Bima', full1: 'Ayu Larasati', full2: 'Bima Prakoso', parents1: 'Putri Bapak Contoh dan Ibu Contoh', parents2: 'Putra Bapak Misal dan Ibu Misal', opening: OPENINGS.umum, closing: CLOSING, look: 'hijab', quote: QUOTES.umum.text, quoteBy: '', note: 'Kami senang kalau tamu berbusana warna hijau atau krem.', also: 'Keluarga besar Bapak Contoh\nKeluarga besar Bapak Misal', rsvp: '', zone: 'WIB',
   events: [{ name: 'Akad nikah', date: '2027-06-12', start: '08:00', end: '10:00', place: 'Masjid Contoh', address: 'Jl. Contoh No. 1, Kota Contoh', map: '' }, { name: 'Resepsi', date: '2027-06-12', start: '11:00', end: '', place: 'Gedung Contoh', address: 'Jl. Contoh No. 2, Kota Contoh', map: '' }],
 };
 
-export const INVITATION_LIMITS = { nick: 24, full: 60, parents: 90, opening: 400, closing: 300, event: 30, place: 70, address: 160, map: 500, events: 3 } as const;
+export const INVITATION_LIMITS = { nick: 24, full: 60, parents: 90, opening: 400, closing: 300, event: 30, place: 70, address: 160, map: 500, quote: 400, quoteBy: 60, note: 300, also: 500, events: 3 } as const;
 const MAP_HOSTS = ['maps.app.goo.gl', 'goo.gl', 'maps.google.com', 'www.google.com', 'google.com', 'www.google.co.id', 'google.co.id'];
 /** Only Google Maps, so an invitation can never send a guest somewhere else. */
 export function safeMap(value: string): string | null {
@@ -57,6 +81,13 @@ export function safeMap(value: string): string | null {
 }
 export const mapLink = (event: InvitationEvent) => event.map || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([event.place, event.address].filter(Boolean).join(', '))}`;
 
+/** An Indonesian mobile number as WhatsApp wants it. Empty stays empty, anything else gives null. */
+export function rsvpNumber(value: string): string | null {
+  const digits = value.replace(/[\s().+-]/g, '');
+  if (!digits) return '';
+  const number = digits.replace(/^(?:62|0)(?=8)/, '');
+  return /^8\d{7,11}$/.test(number) ? `62${number}` : null;
+}
 const LINK = /https?:|www\.|\b[a-z0-9-]+\.(?:com|net|org|id|xyz|site|top|link|click|me|io|co|ly|shop|online|app|dev)\b/i;
 export type InvitationProblem = { field: string; message: string };
 
@@ -67,7 +98,8 @@ export function readInvitation(input: unknown): { valid: true; value: Invitation
   const L = INVITATION_LIMITS;
   const value: InvitationData = {
     nick1: text(source.nick1, L.nick), nick2: text(source.nick2, L.nick), full1: text(source.full1, L.full), full2: text(source.full2, L.full),
-    parents1: text(source.parents1, L.parents), parents2: text(source.parents2, L.parents), opening: text(source.opening, L.opening, true), closing: text(source.closing, L.closing, true), zone: source.zone === 'WITA' || source.zone === 'WIT' ? source.zone : 'WIB', events: [],
+    parents1: text(source.parents1, L.parents), parents2: text(source.parents2, L.parents), opening: text(source.opening, L.opening, true), closing: text(source.closing, L.closing, true),
+    look: typeof source.look === 'string' && source.look in LOOKS ? (source.look as Look) : 'hijab', quote: text(source.quote, L.quote, true), quoteBy: text(source.quoteBy, L.quoteBy), note: text(source.note, L.note, true), also: text(source.also, L.also, true).replace(/\n{2,}/g, '\n'), rsvp: '', zone: source.zone === 'WITA' || source.zone === 'WIT' ? source.zone : 'WIB', events: [],
   };
   const fail = (field: string, message: string) => ({ valid: false as const, field, message });
   if (!value.nick1) return fail('nick1', 'Isi nama panggilan mempelai wanita.');
@@ -86,7 +118,10 @@ export function readInvitation(input: unknown): { valid: true; value: Invitation
     if (map === null) return fail(at('map'), 'Tautannya harus dari Google Maps. Boleh dikosongkan.');
     value.events.push({ ...event, map });
   }
-  const written: Array<[string, string]> = [...(['nick1', 'nick2', 'full1', 'full2', 'parents1', 'parents2', 'opening', 'closing'] as const).map((key): [string, string] => [key, value[key]]), ...value.events.flatMap((event, index) => (['name', 'place', 'address'] as const).map((key): [string, string] => [`events.${index}.${key}`, event[key]]))];
+  const rsvp = rsvpNumber(typeof source.rsvp === 'string' ? source.rsvp.slice(0, 30) : '');
+  if (rsvp === null) return fail('rsvp', 'Nomornya belum benar. Contoh: 0812 3456 7890.');
+  value.rsvp = rsvp;
+  const written: Array<[string, string]> = [...(['nick1', 'nick2', 'full1', 'full2', 'parents1', 'parents2', 'opening', 'closing', 'quote', 'quoteBy', 'note', 'also'] as const).map((key): [string, string] => [key, value[key]]), ...value.events.flatMap((event, index) => (['name', 'place', 'address'] as const).map((key): [string, string] => [`events.${index}.${key}`, event[key]]))];
   const linked = written.find(([, words]) => LINK.test(words));
   if (linked) return fail(linked[0], 'Alamat website tidak bisa dimasukkan ke bagian ini.');
   return { valid: true, value };
@@ -98,6 +133,14 @@ export const hours = (event: Pick<InvitationEvent, 'start' | 'end'>, zone: Invit
 /** The first event, whichever order they were written in. */
 export const firstEvent = (data: Pick<InvitationData, 'events'>) => [...data.events].filter((event) => event.date).sort((a, b) => `${a.date}${a.start}`.localeCompare(`${b.date}${b.start}`))[0];
 export const startsAt = (event: InvitationEvent, zone: InvitationZone) => Date.parse(`${event.date}T${event.start || '00:00'}:00${ZONES[zone]}`);
+/** Opens Google Calendar with the event filled in. Without an end time it takes two hours. */
+export function calendarLink(event: InvitationEvent, zone: InvitationZone, couple: string): string {
+  const stamp = (time: number) => new Date(time).toISOString().replace(/[-:]|\.\d{3}/g, '');
+  const from = startsAt(event, zone), end = event.end ? Date.parse(`${event.date}T${event.end}:00${ZONES[zone]}`) : 0;
+  const query = new URLSearchParams({ action: 'TEMPLATE', text: `${event.name} ${couple}`, dates: `${stamp(from)}/${stamp(end > from ? end : from + 7_200_000)}`, location: [event.place, event.address].filter(Boolean).join(', ') });
+  return `https://calendar.google.com/calendar/render?${query}`;
+}
+export const rsvpLink = (data: Pick<InvitationData, 'rsvp' | 'nick1' | 'nick2'>, coming: boolean, guest: string) => `https://wa.me/${data.rsvp}?text=${encodeURIComponent(`Halo, saya ${guest || '...'}. ${coming ? 'Saya akan hadir' : 'Mohon maaf, saya berhalangan hadir'} di pernikahan ${data.nick1} & ${data.nick2}.`)}`;
 /** The guest's name travels after the # sign, so it never reaches a server. */
 export const guestLink = (address: string, guest: string) => `${address}#${encodeURIComponent(guest.trim().replace(/\s+/g, ' ').slice(0, 60))}`;
 export const guestFrom = (hash: string) => { try { return decodeURIComponent(hash.replace(/^#/, '')).replace(/\s+/g, ' ').trim().slice(0, 60); } catch { return ''; } };

@@ -1,5 +1,5 @@
 import { after, type NextRequest } from 'next/server';
-import { INVITATION_MODELS, invitationSlug, isInvitationModel, planOf, readInvitation, rupiah } from '@ruang-digital/business';
+import { invitationSlug, isInvitationModel, modelOf, planOf, readInvitation, rupiah } from '@ruang-digital/business';
 import { saveInvitation, type SaveOutcome } from '@/lib/invitation';
 import { CONTROL_URL, notifyOwner } from '@/lib/notify';
 import { isLinkToken } from '@/lib/quotation';
@@ -16,7 +16,7 @@ export async function POST(request: NextRequest) {
   if (!input || !(token === null ? UUID.test(String(input.submission)) : isLinkToken(token))) return reply(400, { message: 'Isi formulir tidak terbaca. Muat ulang halaman.' });
   const plan = planOf(typeof input.plan === 'string' ? input.plan : null);
   if (!plan?.open || (plan.id !== 'FREE' && plan.id !== 'BASIC') || !isInvitationModel(input.model)) return reply(422, { message: 'Pilih paket dan modelnya dulu.' });
-  if (plan.id === 'FREE' && !INVITATION_MODELS.find((model) => model.id === input.model)!.free) return reply(422, { message: 'Model ini mulai dari paket Basic.' });
+  if (plan.id === 'FREE' && !modelOf(input.model).free) return reply(422, { message: 'Model ini mulai dari paket Basic.' });
   const read = readInvitation(input.data);
   if (!read.valid) return reply(422, { message: read.message, field: read.field });
   let outcome: SaveOutcome;

@@ -1,21 +1,38 @@
 'use client';
 
-import { useEffect, useRef, useState, type CSSProperties } from 'react';
-import { firstEvent, guestFrom, hours, longDate, mapLink, startsAt, type InvitationData, type InvitationModel } from '@ruang-digital/business';
+import { memo, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
+import { calendarLink, firstEvent, guestFrom, hours, longDate, mapLink, modelOf, rsvpLink, startsAt, type InvitationData, type InvitationModel, type PhotoPlace } from '@ruang-digital/business';
 import { whatsappLink } from '@/lib/site';
+import { portrait } from './figures';
+import { coverArt, scene, venueArt } from './scenes';
 import './invitation.css';
 
-const month = (date: string) => new Intl.DateTimeFormat('id-ID', { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${date}T00:00:00Z`));
-const weekday = (date: string) => new Intl.DateTimeFormat('id-ID', { weekday: 'long', timeZone: 'UTC' }).format(new Date(`${date}T00:00:00Z`));
-const shortDate = (date: string) => new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${date}T00:00:00Z`));
+const format = (date: string, options: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat('id-ID', { ...options, timeZone: 'UTC' }).format(new Date(`${date}T00:00:00Z`));
+const shortDate = (date: string) => format(date, { day: 'numeric', month: 'long', year: 'numeric' });
+/** What drifts through the air. The numbers follow from the index, so the server and the browser draw the same. */
+const FALLING: Record<InvitationModel, number> = { lengkung: 7, taman: 7, aksara: 0, mawar: 16, ladang: 14, joglo: 14, lampion: 12, kawung: 18 };
+export type Photos = Partial<Record<PhotoPlace, string>>;
+
+const Drawing = memo(function Drawing({ html, className }: { html: string; className: string }) { return <div className={className} dangerouslySetInnerHTML={{ __html: html }} />; });
+
+/** Letters come in one by one; a screen reader still hears the whole name. */
+function Name({ children, from }: { children: string; from: number }) {
+  return <span className="inv-name"><em className="sr-only">{children}</em>{children.split(' ').map((word, at, words) => { const start = from + words.slice(0, at).join(' ').length; return <span key={at} aria-hidden="true">{[...word].map((letter, index) => <b key={index} style={{ '--i': start + index } as CSSProperties}>{letter}</b>)}</span>; })}</span>;
+}
 
 /** The invitation itself: the same component on the real page and in the small phone beside the form. */
-export function InvitationView({ data, model, marked, preview = false, open: openFirst = false }: { data: InvitationData; model: InvitationModel; marked: boolean; preview?: boolean; open?: boolean }) {
-  const [open, setOpen] = useState(openFirst);
-  const [covered, setCovered] = useState(!openFirst);
+export function InvitationView({ data, model, marked, photos = {}, preview = false }: { data: InvitationData; model: InvitationModel; marked: boolean; photos?: Photos; preview?: boolean }) {
+  const [open, setOpen] = useState(false);
+  const [covered, setCovered] = useState(true);
   const [guest, setGuest] = useState('');
-  const content = useRef<HTMLDivElement>(null);
+  const root = useRef<HTMLDivElement>(null);
+  const inside = useRef<HTMLDivElement>(null);
   const first = firstEvent(data);
+  const { style } = modelOf(model);
+  const couple = `${data.nick1} & ${data.nick2}`;
+  const stage = useMemo(() => scene(model, data.look), [model, data.look]);
+  const cover = useMemo(() => coverArt(model), [model]);
+
   // The name of the guest sits after the # sign, so it stays in the browser.
   useEffect(() => {
     if (preview || marked) return;
@@ -24,20 +41,45 @@ export function InvitationView({ data, model, marked, preview = false, open: ope
     window.addEventListener('hashchange', read);
     return () => window.removeEventListener('hashchange', read);
   }, [preview, marked]);
+  useEffect(() => { if (preview) { setOpen(false); setCovered(true); root.current?.scrollTo(0, 0); } }, [preview, model]);
   // On the real page the page itself scrolls, so it is held still while the cover is closed.
   useEffect(() => {
     if (preview || open) return;
     document.documentElement.classList.add('inv-hold');
     return () => document.documentElement.classList.remove('inv-hold');
   }, [preview, open]);
-  const lift = () => { setOpen(true); content.current?.focus({ preventScroll: true }); setTimeout(() => setCovered(false), 1000); };
-  const names = (Tag: 'h1' | 'p') => <Tag className="inv-names"><span>{data.nick1}</span><i>&amp;</i><span>{data.nick2}</span></Tag>;
+  // Parts appear when they come into view. A drawing that is out of view stands still.
+  useEffect(() => {
+    if (!open || !inside.current) return;
+    const seen = new IntersectionObserver((entries) => entries.forEach((entry) => { if (entry.isIntersecting) { entry.target.classList.add('is-in'); seen.unobserve(entry.target); } }), { threshold: 0.18, rootMargin: '0px 0px -6% 0px' });
+    const alive = new IntersectionObserver((entries) => entries.forEach((entry) => entry.target.classList.toggle('is-away', !entry.isIntersecting)));
+    inside.current.querySelectorAll('[data-in]').forEach((part) => seen.observe(part));
+    inside.current.querySelectorAll('.inv-hero').forEach((part) => alive.observe(part));
+    return () => { seen.disconnect(); alive.disconnect(); };
+  }, [open, model, data.events.length]);
+
+  const lift = () => {
+    if (!preview) window.scrollTo({ top: 0, behavior: 'instant' });
+    root.current?.scrollTo(0, 0);
+    setOpen(true);
+    inside.current?.focus({ preventScroll: true });
+    setTimeout(() => setCovered(false), 2200);
+  };
+  const names = (Tag: 'h1' | 'p') => <Tag className="inv-names"><Name from={0}>{data.nick1}</Name><i>&amp;</i><Name from={data.nick1.length + 1}>{data.nick2}</Name></Tag>;
   const guestName = guest || (preview && !marked ? 'Nama tamu' : '');
+  const lines = (text: string) => text.split('\n').map((line) => line.trim()).filter(Boolean);
+  const person = (place: 'one' | 'two', name: string, parents: string) => (
+    <div data-in={place === 'one' ? 'kiri' : 'kanan'}>
+      {style === 'kartun' ? <Drawing className="inv-face" html={portrait(place, data.look)} /> : !marked && photos[place] ? <img className="inv-photo" src={photos[place]} alt={name} loading="lazy" decoding="async" /> : !marked && style === 'polos' ? <span className="inv-letter" aria-hidden="true">{name.slice(0, 1)}</span> : null}
+      <h2>{name}</h2>{parents && <p>{parents}</p>}
+    </div>
+  );
+
   return (
-    <div className={`inv is-${model}${open ? ' is-open' : ''}${preview ? ' is-preview' : ''}`} translate="no" style={{ '--long': Math.max(data.nick1.length, data.nick2.length, 4), '--both': data.nick1.length + data.nick2.length + 3 } as CSSProperties}>
+    <div ref={root} className={`inv is-${model} is-${style} ${marked ? 'is-ringan' : 'is-kaya'}${open ? ' is-open' : ''}${preview ? ' is-preview' : ''}`} translate="no" style={{ '--long': Math.max(data.nick1.length, data.nick2.length, 4), '--both': data.nick1.length + data.nick2.length + 3 } as CSSProperties}>
       {covered && (
-        <div className="inv-cover" inert={open} aria-hidden={open}>
-          <div className="inv-art" />
+        <div className="inv-cover" inert={open}>
+          <Drawing className="inv-art" html={cover} />
           <div className="inv-words">
             <p>Undangan pernikahan</p>
             {names('p')}
@@ -47,32 +89,43 @@ export function InvitationView({ data, model, marked, preview = false, open: ope
           </div>
         </div>
       )}
-      <div className="inv-inside" ref={content} tabIndex={-1} inert={!open}>
+      {open && FALLING[model] > 0 && <div className="inv-fall" aria-hidden="true">{Array.from({ length: marked ? Math.min(7, FALLING[model]) : FALLING[model] }, (_, i) => <i key={i} style={{ '--x': (i * 37 + 11) % 100, '--s': 0.6 + ((i * 7) % 10) / 12, '--t': `${9 + ((i * 5) % 9)}s`, '--d': `${-((i * 31) % 18)}s`, '--g': ((i * 13) % 7) - 3 } as CSSProperties} />)}</div>}
+
+      <div className="inv-inside" ref={inside} tabIndex={-1} inert={!open}>
         <header className="inv-hero">
-          <div className="inv-art" />
-          <div className="inv-words"><p>Pernikahan</p>{names('h1')}{first && <p>{longDate(first.date)}</p>}</div>
+          {style === 'foto' ? <div className={`inv-scene${photos.pair ? ' has-photo' : ''}`}><div className="inv-frame">{photos.pair && <img src={photos.pair} alt={couple} decoding="async" />}</div></div>
+            : style === 'kartun' ? <Drawing className="inv-scene" html={stage} />
+              : <div className="inv-scene" aria-hidden="true"><b>{data.nick1.slice(0, 1)}</b><b>{data.nick2.slice(0, 1)}</b></div>}
+          <div className="inv-words"><p>Kami akan menikah</p>{names('h1')}{first && <p>{longDate(first.date)}</p>}</div>
         </header>
+
         <div className="inv-rest">
-          {data.opening && <section className="inv-greet"><p>{data.opening}</p></section>}
+          {data.opening && <section className="inv-greet"><p data-in>{data.opening}</p></section>}
           <section className="inv-couple">
-            <div><h2>{data.full1 || data.nick1}</h2>{data.parents1 && <p>{data.parents1}</p>}</div>
-            <i aria-hidden="true">&amp;</i>
-            <div><h2>{data.full2 || data.nick2}</h2>{data.parents2 && <p>{data.parents2}</p>}</div>
+            {person('one', data.full1 || data.nick1, data.parents1)}
+            <i aria-hidden="true" data-in>&amp;</i>
+            {person('two', data.full2 || data.nick2, data.parents2)}
           </section>
+          {data.quote && <section className="inv-quote"><blockquote data-in><p>{data.quote}</p>{data.quoteBy && <footer>{data.quoteBy}</footer>}</blockquote></section>}
           {!marked && first && <Countdown at={startsAt(first, data.zone)} name={first.name} />}
           <section className="inv-events">
+            {style === 'foto' && photos.venue && <img className="inv-venue" data-in src={photos.venue} alt={`Foto ${data.events[0]?.place ?? 'lokasi'}`} loading="lazy" decoding="async" />}
             {data.events.map((event, index) => (
-              <article key={index}>
+              <article key={index} data-in>
+                {style === 'kartun' && <Drawing className="inv-place-art" html={venueArt(event.place)} />}
                 <h2>{event.name}</h2>
-                {event.date && <p className="inv-date"><span>{weekday(event.date)}</span><strong>{Number(event.date.slice(8))}</strong><span>{month(event.date)}</span></p>}
+                {event.date && <p className="inv-date"><span>{format(event.date, { weekday: 'long' })}</span><strong>{Number(event.date.slice(8))}</strong><span>{format(event.date, { month: 'long', year: 'numeric' })}</span></p>}
                 <p>{hours(event, data.zone)}</p>
                 <p className="inv-place"><strong>{event.place}</strong>{event.address && <span>{event.address}</span>}</p>
-                {event.place && <a href={mapLink(event)} target="_blank" rel="noopener noreferrer nofollow">Buka peta</a>}
+                {event.place && event.date && <p className="inv-links"><a href={mapLink(event)} target="_blank" rel="noopener noreferrer nofollow">Buka peta</a><a href={calendarLink(event, data.zone, couple)} target="_blank" rel="noopener noreferrer nofollow">Simpan ke kalender</a></p>}
               </article>
             ))}
           </section>
-          <section className="inv-end">{data.closing && <p>{data.closing}</p>}{names('p')}</section>
-          {marked && <footer className="inv-mark"><a href="/undangan/buat" target={preview ? '_blank' : undefined}>Dibuat gratis di <strong>Ruang Digital</strong></a>{!preview && <a href={whatsappLink(`Halo Ruang Digital, saya mau melaporkan undangan ${data.nick1} & ${data.nick2}.`)} rel="nofollow">Laporkan undangan ini</a>}</footer>}
+          {data.note && <section className="inv-note"><div data-in><h2>Untuk para tamu</h2><p>{data.note}</p></div></section>}
+          {data.rsvp && <section className="inv-rsvp"><div data-in><h2>Bisa hadir?</h2><p>Kabari kami lewat WhatsApp.</p><p className="inv-links"><a href={rsvpLink(data, true, guest)} target="_blank" rel="noopener noreferrer nofollow">Saya hadir</a><a href={rsvpLink(data, false, guest)} target="_blank" rel="noopener noreferrer nofollow">Saya berhalangan</a></p></div></section>}
+          {lines(data.also).length > 0 && <section className="inv-also"><div data-in><h2>Turut mengundang</h2><ul>{lines(data.also).map((line, index) => <li key={index}>{line}</li>)}</ul></div></section>}
+          <section className="inv-end">{data.closing && <p data-in>{data.closing}</p>}<div data-in>{names('p')}</div></section>
+          {marked && <footer className="inv-mark"><a href="/undangan/buat" target={preview ? '_blank' : undefined}>Dibuat gratis di <strong>Ruang Digital</strong></a>{!preview && <a href={whatsappLink(`Halo Ruang Digital, saya mau melaporkan undangan ${couple}.`)} rel="nofollow">Laporkan undangan ini</a>}</footer>}
         </div>
       </div>
     </div>
@@ -85,5 +138,5 @@ function Countdown({ at, name }: { at: number; name: string }) {
   if (now === null || now >= at) return null;
   const left = Math.floor((at - now) / 1000);
   const parts = [[Math.floor(left / 86400), 'hari'], [Math.floor(left / 3600) % 24, 'jam'], [Math.floor(left / 60) % 60, 'menit'], [left % 60, 'detik']] as const;
-  return <section className="inv-count" aria-label={`Menuju ${name}`}>{parts.map(([value, unit]) => <p key={unit}><strong>{value}</strong><span>{unit}</span></p>)}</section>;
+  return <section className="inv-count" aria-label={`Menuju ${name}`}>{parts.map(([value, unit]) => <p key={unit}><strong key={value}>{value}</strong><span>{unit}</span></p>)}</section>;
 }

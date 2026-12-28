@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { Page } from '@/components/motion/Page';
 import Link from 'next/link';
-import { findModel, INVITATION_MODELS, INVITATION_PLANS, planOf, rupiah, TEMPLATE_CODES, TEMPLATE_PRICES } from '@ruang-digital/business';
+import { findModel, INVITATION_MODELS, INVITATION_PLANS, INVITATION_STYLES, planOf, rupiah, TEMPLATE_CODES, TEMPLATE_PRICES } from '@ruang-digital/business';
 import { Closing } from '@/components/layout/Closing';
 import { Hint } from '@/components/layout/Hint';
 import { ModelCard } from '@/components/model/ModelCard';
@@ -43,14 +43,14 @@ export default async function StorePage() {
           <ul className="model-list">{TEMPLATE_CODES.map((code) => <li key={code}><ModelCard model={findModel(code)!} heading="h3" /></li>)}</ul>
         </section>
       ) },
-    { id: 'undangan', name: 'Undangan digital', picture: <span className="rack-pic is-invite"><img src="/contoh/undangan/mawar.webp" alt="" decoding="async" /><img src="/contoh/undangan/kawung.webp" alt="" decoding="async" /><img src="/contoh/undangan/ladang.webp" alt="" decoding="async" /></span>,
+    { id: 'undangan', name: 'Undangan digital', picture: <span className="rack-pic is-invite"><img src="/contoh/undangan/mawar.webp" alt="" decoding="async" /><img src="/contoh/undangan/taman.webp" alt="" decoding="async" /><img src="/contoh/undangan/lampion.webp" alt="" decoding="async" /></span>,
       content: (
         <section className="wrap" aria-labelledby="rak-undangan">
           <div className="shelf-head">
-            <div className="hinted"><h2 id="rak-undangan">Undangan pernikahan</h2><Hint>Kamu isi sendiri nama, acara, dan tempatnya, lalu hasilnya langsung terlihat. Tautannya bisa dibagikan lewat WhatsApp.</Hint></div>
+            <div className="hinted"><h2 id="rak-undangan">Undangan pernikahan</h2><Hint>Buka salah satu untuk melihat geraknya. Kalau cocok, kamu isi sendiri namanya, lalu tautannya dibagikan lewat WhatsApp.</Hint></div>
             <p className="rack-sums"><Link href="/undangan/buat" className="button water button-dark">Buat undangan</Link></p>
           </div>
-          <ul className="invites">{INVITATION_MODELS.map((model) => <li key={model.id}><Link href={`/undangan/buat?model=${model.id}`} prefetch={false}><img src={`/contoh/undangan/${model.id}.webp`} alt="" width={540} height={960} loading="lazy" decoding="async" /><strong>{model.name}</strong><span>{model.free ? 'Gratis' : rupiah(planOf('BASIC')!.price)}</span></Link></li>)}</ul>
+          <ul className="invites">{INVITATION_MODELS.map((model) => <li key={model.id}><Link href={`/undangan/contoh/${model.id}`} prefetch={false}><img src={`/contoh/undangan/${model.id}.webp`} alt="" width={540} height={960} loading="lazy" decoding="async" /><strong>{model.name}</strong><span>{model.free ? 'Gratis' : rupiah(planOf('BASIC')!.price)}</span><small>{INVITATION_STYLES[model.style]}</small></Link></li>)}</ul>
           <h3 className="tiers-title">Paket undangan</h3>
           <ul className="tiers">{INVITATION_PLANS.map((plan) => (
             <li key={plan.id} className={plan.open ? 'is-open' : undefined}>

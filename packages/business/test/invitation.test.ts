@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { emptyInvitation, firstEvent, guestFrom, guestLink, hours, invitationSlug, mapLink, readInvitation, safeMap, SAMPLE_INVITATION, shownModel, startsAt } from '../src/invitation.ts';
+import { calendarLink, emptyInvitation, firstEvent, guestFrom, guestLink, hours, INVITATION_MODELS, invitationSlug, mapLink, readInvitation, rsvpNumber, safeMap, SAMPLE_INVITATION, shownModel, startsAt } from '../src/invitation.ts';
 
 const sample = () => structuredClone(SAMPLE_INVITATION);
 test('a complete invitation passes, an empty one names the first field', () => {
@@ -44,7 +44,27 @@ test('slug, guest link, hours and the first event', () => {
   assert.equal(new Date(startsAt(firstEvent(data)!, 'WIB')).toISOString(), '2027-06-12T01:00:00.000Z');
 });
 test('a design that is not paid for falls back to the free one', () => {
-  assert.equal(shownModel('kawung', 'FREE'), 'lengkung');
+  assert.equal(shownModel('kawung', 'FREE'), 'aksara');
+  assert.equal(shownModel('joglo', 'FREE'), 'taman');
+  assert.equal(shownModel('mawar', 'FREE'), 'lengkung');
   assert.equal(shownModel('kawung', 'BASIC'), 'kawung');
   assert.equal(shownModel('tidak-ada', 'BASIC'), 'lengkung');
+});
+test('every level has a photo, a cartoon and a plain design', () => {
+  for (const free of [true, false]) assert.deepEqual([...new Set(INVITATION_MODELS.filter((model) => model.free === free).map((model) => model.style))].sort(), ['foto', 'kartun', 'polos']);
+});
+test('the WhatsApp number is cleaned or refused', () => {
+  for (const good of ['0812 3456 7890', '+62 812-3456-7890', '6281234567890', '81234567890']) assert.equal(rsvpNumber(good), '6281234567890', good);
+  assert.equal(rsvpNumber(' '), '');
+  for (const bad of ['12345', '021 555 1234', '0812', 'abc']) assert.equal(rsvpNumber(bad), null, bad);
+});
+test('the calendar gets the right hours, also past midnight', () => {
+  const event = sample().events[0]!;
+  assert.match(calendarLink(event, 'WITA', 'A & B'), /dates=20270612T000000Z%2F20270612T020000Z/);
+  assert.match(calendarLink({ ...event, start: '20:00', end: '01:00' }, 'WIB', 'A & B'), /dates=20270612T130000Z%2F20270612T150000Z/);
+});
+test('older invitations without the new parts are still read', () => {
+  const { look: _a, quote: _b, quoteBy: _c, note: _d, also: _e, rsvp: _f, ...old } = sample();
+  const read = readInvitation(old);
+  assert.ok(read.valid && read.value.look === 'hijab' && read.value.rsvp === '');
 });
