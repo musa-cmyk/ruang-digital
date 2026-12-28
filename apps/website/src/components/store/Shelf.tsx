@@ -18,7 +18,7 @@ export function Shelf({ products }: { products: Product[] }) {
   return (
     <>
       <div className="shelf-head">
-        <h2 id="siap-pakai">Siap pakai</h2>
+        <h2 id="siap-pakai">Buku dan jurnal</h2>
         {kinds.length > 1 && <div className="shelf-filter" role="group" aria-label="Untuk siapa">{[null, ...kinds].map((name) => <button key={name ?? 'semua'} type="button" aria-pressed={kind === name} onClick={() => setKind(name)}>{name ? NAMES[name] : 'Semua'}</button>)}</div>}
       </div>
       <ul className="shelf" style={{ '--columns': columns(shown.length) } as CSSProperties}>
