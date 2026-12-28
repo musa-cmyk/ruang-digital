@@ -11,8 +11,9 @@ import { ServicePanels } from '@/components/home/ServicePanels';
 import { Showroom } from '@/components/home/showroom/Showroom';
 import { Headline } from '@/components/language/Headline';
 import { Closing } from '@/components/layout/Closing';
-import { findModel } from '@ruang-digital/business';
-import { ModelCard } from '@/components/model/ModelCard';
+import { findModel, type Model } from '@ruang-digital/business';
+import { Hint } from '@/components/layout/Hint';
+import { ModelRows } from '@/components/model/ModelRows';
 import { AppTour } from '@/components/work/AppTour';
 import { getTestimonials } from '@/lib/testimonials';
 
@@ -39,6 +40,10 @@ const QUESTIONS = [
   { q: 'Apakah ada biaya tahunan?', a: 'Ada kalau kamu memakai domain sendiri atau server berbayar. Biaya itu kamu yang menanggung, dan kami tulis di penawaran sejak awal.' },
 ];
 
+const pick = (codes: string) => codes.split(' ').map((code) => findModel(code)!);
+/** Every model has a place, with photos and drawings mixed. */
+const ROWS: [Model[], Model[]] = [pick('W-5 K-1 W-7 W-12 W-11 T-2 W-14 W-1 S-1 W-3'), pick('W-8 W-9 W-6 W-10 K-2 W-4 W-13 T-1 E-1 W-2')];
+
 export default async function HomePage() {
   const voices = await getTestimonials();
   return (
@@ -57,24 +62,21 @@ export default async function HomePage() {
       <Journey />
       <section className="wrap section" aria-labelledby="layanan">
         <div className="section-head">
-          <h2 id="layanan">Yang bisa kami buatkan</h2>
-          <p className="lead">Setiap layanan punya contoh yang sudah jadi dan bisa kamu lihat.</p>
+          <div className="hinted"><h2 id="layanan">Yang bisa kami buatkan</h2><Hint>Setiap layanan punya contoh yang sudah jadi dan bisa kamu lihat.</Hint></div>
         </div>
         <ServicePanels />
       </section>
       <div className="wrap-wide"><Showroom /></div>
-      <section className="wrap section" aria-labelledby="template">
-        <div className="section-head">
-          <h2 id="template">Template yang sudah berjalan</h2>
-          <p className="lead">Pilih satu, coba, lalu minta diubah sesuai usahamu.</p>
+      <section className="section" aria-labelledby="template">
+        <div className="wrap rows-head">
+          <div className="hinted"><h2 id="template">Template yang sudah berjalan</h2><Hint>Pilih satu, coba, lalu minta diubah sesuai usahamu.</Hint></div>
+          <Link href="/model" className="button water button-line">Lihat semua model</Link>
         </div>
-        <ul className="model-list">{['W-5', 'W-7', 'W-12', 'W-14', 'W-8', 'K-1'].map((code) => findModel(code)!).map((model) => <li key={model.code}><ModelCard model={model} heading="h3" /></li>)}</ul>
-        <Link href="/model" className="button water button-line">Lihat semua model</Link>
+        <ModelRows rows={ROWS} />
       </section>
       <section className="wrap section" aria-labelledby="karya">
         <div className="section-head">
-          <h2 id="karya">Kami pakai buatan sendiri</h2>
-          <p className="lead">Ini Ruang Digital, aplikasi yang mengurus pekerjaan kami. Lihat satu pesanan berjalan dari pesan masuk sampai dibayar.</p>
+          <div className="hinted"><h2 id="karya">Kami pakai buatan sendiri</h2><Hint>Ini Ruang Digital, aplikasi yang mengurus pekerjaan kami. Lihat satu pesanan berjalan dari pesan masuk sampai dibayar.</Hint></div>
         </div>
         <AppTour />
       </section>
