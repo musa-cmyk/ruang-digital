@@ -50,5 +50,7 @@ export const MODELS: Model[] = [
   { code: 'K-2', name: 'Kasir dan pembukuan', for: 'Toko yang butuh laporan keuangan', service: 'kasir', page: 'kasir-pembukuan',
     includes: ['Kasir dan transaksi', 'Barang dan stok', 'Jurnal dan buku besar', 'Laba rugi dan neraca'], changes: ['Daftar barang dan harga', 'Nama toko dan nota', 'Pajak dan daftar akun'] },
 ];
+/** Models whose files are sold on their own. The others are examples for a commissioned job. */
+export const TEMPLATE_CODES = ['W-5', 'W-7', 'W-12', 'W-14', 'W-8', 'W-10', 'W-9', 'W-11', 'W-6', 'W-13', 'T-2', 'W-4', 'E-1', 'K-2'];
 export const findModel = (code: string | null | undefined) => MODELS.find((model) => model.code.toLowerCase() === code?.toLowerCase());
 export const modelsFor = (service: string) => MODELS.filter((model) => service === 'lainnya' || model.service === service || model.also?.some((item) => item === service));
