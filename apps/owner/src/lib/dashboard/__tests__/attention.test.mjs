@@ -78,3 +78,8 @@ test('practice documents never remind and never count', () => {
   assert.equal(monthlyMoney([], [invoice], '2026-12-27').billed.at(-1), 0);
   assert.equal(monthlyMoney([], [{ ...invoice, is_practice: false }], '2026-12-27').billed.at(-1), 100);
 });
+
+test('new feedback on a free work waits on the dashboard', () => {
+  const [item] = run({ feedback: [{ id: 'f', title: 'Jaitke', created_at: '2026-12-22T03:00:00Z' }] });
+  assert.equal(item.title, 'Masukan untuk Jaitke'); assert.equal(item.href, '/projects/portfolio#masukan');
+});

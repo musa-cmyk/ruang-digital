@@ -2,12 +2,13 @@
 
 import { useEffect, useState, useTransition, type FormEvent } from 'react';
 import { useRouter } from 'next/navigation';
-import { ExternalLink, Eye, EyeOff, ImageIcon, Pencil, Plus, Star, Trash2 } from 'lucide-react';
+import { Check, ExternalLink, Eye, EyeOff, ImageIcon, Pencil, Plus, RotateCcw, Star, ThumbsDown, ThumbsUp, Trash2 } from 'lucide-react';
 import { Button } from '@ruang-digital/ui/components/button';
 import type { CrmResult, PortfolioCategory } from '@ruang-digital/types';
 import { useConfirm } from '@/components/crm/useConfirm';
-import { deletePortfolioAction, featurePortfolioAction, publishPortfolioAction, savePortfolioAction } from '@/lib/portfolio/actions';
+import { deleteFeedbackAction, setFeedbackStatusAction, deletePortfolioAction, featurePortfolioAction, publishPortfolioAction, savePortfolioAction } from '@/lib/portfolio/actions';
 import { removePicture, uploadPicture } from '@/lib/portfolio/image';
+import type { WorkFeedback, WorkScore } from '@/lib/portfolio/opinions';
 import type { PortfolioInput, PortfolioItem } from '@/lib/portfolio/service';
 
 const field = 'mt-1 block w-full min-w-0 rounded-md border border-border bg-background px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring/50';
@@ -15,7 +16,7 @@ const CATEGORY: Record<PortfolioCategory, string> = { website: 'Website', kasir:
 interface Finished { id: string; name: string }
 type Editing = { item: PortfolioItem } | { project: Finished | null } | null;
 
-export function PortfolioClient({ items, finished, startWith, siteUrl }: { items: PortfolioItem[]; finished: Finished[]; startWith: string | null; siteUrl: string }) {
+export function PortfolioClient({ items, finished, startWith, siteUrl, opinions }: { opinions: { scores: Record<string, WorkScore>; feedback: WorkFeedback[] } | null; items: PortfolioItem[]; finished: Finished[]; startWith: string | null; siteUrl: string }) {
   const router = useRouter();
   const { ask, dialog } = useConfirm();
   const [pending, start] = useTransition();
@@ -60,6 +61,26 @@ export function PortfolioClient({ items, finished, startWith, siteUrl }: { items
     run(() => deletePortfolioAction(item.id), 'Karya dihapus.', () => { for (const path of [item.image_path, item.phone_image_path]) if (path) void removePicture(path); });
   }
 
+  async function removeFeedback(item: WorkFeedback) {
+    if (!(await ask({ title: 'Hapus masukan ini?', description: 'Masukannya hilang selamanya.', confirmLabel: 'Hapus', variant: 'danger' }))) return;
+    run(() => deleteFeedbackAction(item.id), 'Masukan dihapus.');
+  }
+  const wishes = opinions?.feedback ?? [];
+  const wishList = (rows: WorkFeedback[]) => <ul className="divide-y divide-border/70">{rows.map((row) => (
+    <li key={row.id} className="flex flex-wrap items-start justify-between gap-3 py-3">
+      <div className="min-w-0 flex-1 basis-64 text-sm">
+        <p className="font-medium text-foreground">{items.find((item) => item.id === row.portfolio_item_id)?.title}</p>
+        <p className="mt-1 whitespace-pre-wrap break-words text-foreground" translate="no">{row.message}</p>
+        <p className="mt-1 text-muted-foreground"><span translate="no">{row.name ? `${row.name}, ` : ''}</span><span>{new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Jakarta' }).format(new Date(row.created_at))}</span></p>
+      </div>
+      <div className="flex gap-2">
+        <Button size="sm" variant="outline" disabled={pending} onClick={() => run(() => setFeedbackStatusAction(row.id, row.status === 'NEW' ? 'DONE' : 'NEW'), row.status === 'NEW' ? 'Masukan ditandai selesai.' : 'Masukan dibuka lagi.')}>{row.status === 'NEW' ? <><Check aria-hidden="true" />Selesai</> : <><RotateCcw aria-hidden="true" />Buka lagi</>}</Button>
+        <Button size="sm" variant="ghost" className="text-danger" disabled={pending} onClick={() => removeFeedback(row)} aria-label="Hapus masukan"><Trash2 aria-hidden="true" /></Button>
+      </div>
+    </li>))}</ul>;
+  const fresh = wishes.filter((row) => row.status === 'NEW');
+  const finishedWishes = wishes.filter((row) => row.status === 'DONE');
+
   const form = (item?: PortfolioItem, project?: Finished | null) => <WorkForm key={item?.id ?? project?.id ?? 'new'} item={item} project={project ?? null} pending={pending} onSave={save} onCancel={() => setEditing(null)} />;
 
   return (
@@ -72,6 +93,15 @@ export function PortfolioClient({ items, finished, startWith, siteUrl }: { items
       <p className="text-sm text-muted-foreground">Beranda memajang lima karya. Yang diunggulkan tampil lebih dulu{featured > 5 ? `, tapi ${featured} terlalu banyak: hanya lima yang muat` : ''}.</p>
       {message && <p role={message.error ? 'alert' : 'status'} className={`rounded-md border p-3 text-sm ${message.error ? 'border-danger/40 text-danger' : 'border-success/40 text-success'}`}>{message.text}</p>}
       {editing && 'project' in editing && form(undefined, editing.project)}
+      {!opinions && <p role="alert" className="rounded-md border border-danger/40 p-3 text-sm text-danger">Nilai dan masukan pengunjung belum bisa dimuat. Muat ulang halaman sebentar lagi.</p>}
+      {wishes.length > 0 && !editing && (
+        <section id="masukan" className="rounded-lg border border-border bg-surface p-4 sm:p-5">
+          <h2 className="font-semibold text-foreground">Masukan pengunjung</h2>
+          <p className="mt-1 text-sm text-muted-foreground">Permintaan tambahan atau perbaikan untuk karya gratis. Tidak tampil di situs.</p>
+          {fresh.length > 0 ? wishList(fresh) : <p className="mt-3 text-sm text-muted-foreground">Semua masukan sudah selesai.</p>}
+          {finishedWishes.length > 0 && <details className="mt-2"><summary className="cursor-pointer text-sm font-medium text-foreground">Yang sudah selesai</summary>{wishList(finishedWishes)}</details>}
+        </section>
+      )}
       {finished.length > 0 && !editing && (
         <section className="rounded-lg border border-border bg-surface p-4 sm:p-5">
           <h2 className="font-semibold text-foreground">Proyek yang siap dijadikan karya</h2>
@@ -92,6 +122,7 @@ export function PortfolioClient({ items, finished, startWith, siteUrl }: { items
                   <div className="flex items-start justify-between gap-3"><h2 className="font-semibold text-foreground">{item.title}</h2><span className={`shrink-0 text-sm font-medium ${item.is_published ? 'text-success' : 'text-muted-foreground'}`}>{item.is_published ? item.is_featured ? 'Tampil, diunggulkan' : 'Tampil di situs' : 'Belum tampil'}</span></div>
                   <p className="text-sm text-muted-foreground">{CATEGORY[item.category]}</p>
                   <p className="text-sm text-foreground">{item.summary}</p>
+                  {opinions && item.is_published && <Score score={opinions.scores[item.id]} />}
                   {!item.is_published && (!item.image_path || !item.client_allowed) && <p className="text-sm text-warning">Masih perlu {[!item.image_path && 'gambar', !item.client_allowed && 'izin pemilik'].filter(Boolean).join(' dan ')} sebelum bisa ditampilkan.</p>}
                   <div className="flex flex-wrap gap-2 pt-1">
                     <Button size="sm" variant={item.is_published ? 'outline' : 'default'} disabled={pending || (!item.is_published && (!item.image_path || !item.client_allowed))} onClick={() => publish(item)}>{item.is_published ? <><EyeOff aria-hidden="true" />Sembunyikan</> : <><Eye aria-hidden="true" />Tampilkan di situs</>}</Button>
@@ -107,6 +138,17 @@ export function PortfolioClient({ items, finished, startWith, siteUrl }: { items
         ))}
       </ul>
     </div>
+  );
+}
+
+function Score({ score }: { score: WorkScore | undefined }) {
+  if (!score) return <p className="text-sm text-muted-foreground">Belum ada nilai dari pengunjung.</p>;
+  return (
+    <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-foreground">
+      <span className="inline-flex items-center gap-1.5"><Star className="size-4 fill-current text-warning" aria-hidden="true" /><span>{score.rating ? `${score.rating.toLocaleString('id-ID')} dari ${score.count} penilai` : 'Belum ada bintang'}</span></span>
+      <span className="inline-flex items-center gap-1.5"><ThumbsUp className="size-4" aria-hidden="true" /><span>{`${score.likes} suka`}</span></span>
+      <span className="inline-flex items-center gap-1.5"><ThumbsDown className="size-4" aria-hidden="true" /><span>{`${score.dislikes} tidak suka`}</span></span>
+    </p>
   );
 }
 

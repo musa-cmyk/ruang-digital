@@ -25,6 +25,7 @@
     "test:e-wallets-db": "node --test supabase/test/e-wallets.test.mjs",
     "test:remove-records-db": "node --test supabase/test/remove-records.test.mjs",
     "test:all-menus-db": "node --test supabase/test/all-menus.test.mjs",
+    "test:work-ratings-db": "node --test supabase/test/work-ratings.test.mjs",
     "test:practice-db": "node --test supabase/test/practice.test.mjs",
     "test:website": "node --experimental-strip-types --test apps/website/test/midtrans.test.mjs",
     "test:dashboard": "node --experimental-strip-types --test apps/owner/src/lib/dashboard/__tests__/attention.test.mjs apps/owner/src/lib/visits/__tests__/summary.test.mjs apps/owner/src/lib/finance/__tests__/money.test.mjs apps/owner/src/lib/records/__tests__/kinds.test.mjs apps/owner/src/lib/briefs/__tests__/questions.test.mjs apps/owner/src/lib/sales/__tests__/orders.test.mjs apps/owner/src/lib/reports/__tests__/month.test.mjs",

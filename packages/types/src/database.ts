@@ -978,6 +978,18 @@ export type Database = {
         Update: Partial<Pick<import('./index').TestimonialRead, 'author_name' | 'author_role' | 'quote' | 'avatar' | 'allowed' | 'is_published' | 'portfolio_item_id'>>;
         Relationships: [];
       };
+      work_ratings: {
+        Row: import('./index').WorkRatingRead;
+        Insert: never;
+        Update: never;
+        Relationships: [];
+      };
+      work_feedback: {
+        Row: import('./index').WorkFeedbackRead;
+        Insert: never;
+        Update: Pick<import('./index').WorkFeedbackRead, 'status'>;
+        Relationships: [];
+      };
       portfolio_items: {
         Row: import('./index').PortfolioItemRead;
         Insert: Pick<import('./index').PortfolioItemRead, 'workspace_id' | 'project_id' | 'title' | 'category' | 'summary' | 'live_url' | 'image_path' | 'phone_image_path' | 'story_problem' | 'story_built' | 'story_result' | 'client_allowed' | 'is_free'>;
