@@ -139,12 +139,14 @@ test('a product is public only after publishing, and a promo runs by date', asyn
   assert.equal((await shop())[0].promo_price, null); assert.equal((await shop())[0].promo_until, null);
   await o('update public.store_products set promo_from=$2, promo_until=$3 where id=$1 returning id', [id, day(1), day(5)]);
   assert.equal((await shop())[0].promo_price, null);
+  await o('update public.store_products set promo_from=null, promo_until=null where id=$1 returning id', [id]);
+  assert.equal(Number((await shop())[0].promo_price), 29000); assert.equal((await shop())[0].promo_until, null);
   assert.equal(await o('update public.store_products set slug=$2 where id=$1 returning slug', [id, 'lain']), 'satu');
 });
 
 test('invalid products are refused', async () => {
   await fails(product('a b'), /slug/); await fails(product('dua', { price: 0 }), /price/);
-  await fails(product('dua', { promo_price: 39000, promo_until: day(3) }), /promo/); await fails(product('dua', { promo_price: 20000 }), /promo/);
+  await fails(product('dua', { promo_price: 39000, promo_until: day(3) }), /promo/); await fails(product('dua', { promo_from: day(0) }), /promo/); await fails(product('dua', { cover_path: '../x.webp' }), /cover_path/);
   for (const url of ['https://contoh.id/x', 'http://lynk.id/x', 'https://lynk.id.jahat.id/x', 'javascript:alert(1)']) await fails(product('dua', { buy_url: url }), /buy_url/);
   await fails(product('dua', { sample_url: 'javascript:alert(1)' }), /sample_url/);
   await fails(as('anon', () => pg.query('select public.get_public_products()')), RLS);

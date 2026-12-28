@@ -2,10 +2,10 @@
 export interface PromoFields { price: number; promo_price: number | null; promo_from: string | null; promo_until: string | null }
 export type PromoState = 'NONE' | 'SCHEDULED' | 'RUNNING' | 'ENDED';
 
-/** `today` is a Jakarta date, YYYY-MM-DD. The last day still counts. */
+/** `today` is a Jakarta date, YYYY-MM-DD. The last day still counts; without one the promo runs until it is taken off. */
 export function promoState(product: PromoFields, today: string): PromoState {
-  if (product.promo_price === null || product.promo_until === null) return 'NONE';
-  if (product.promo_until < today) return 'ENDED';
+  if (product.promo_price === null) return 'NONE';
+  if (product.promo_until !== null && product.promo_until < today) return 'ENDED';
   return product.promo_from !== null && product.promo_from > today ? 'SCHEDULED' : 'RUNNING';
 }
 
