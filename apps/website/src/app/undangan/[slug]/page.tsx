@@ -2,9 +2,9 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { cache } from 'react';
-import { firstEvent, longDate, shownModel } from '@ruang-digital/business';
+import { emptyInvitation, firstEvent, longDate, shownModel } from '@ruang-digital/business';
 import { InvitationView } from '@/components/invitation/InvitationView';
-import { getInvitation, isSlug } from '@/lib/invitation';
+import { getInvitation, isSlug, photoLinks } from '@/lib/invitation';
 
 export const dynamic = 'force-dynamic';
 const load = cache((slug: string) => (isSlug(slug) ? getInvitation(slug) : Promise.resolve(null)));
@@ -20,7 +20,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 }
 
 export default async function InvitationPage({ params }: { params: Promise<{ slug: string }> }) {
-  const found = await load((await params).slug);
+  const { slug } = await params;
+  const found = await load(slug);
   if (!found) notFound();
   if (found.state !== 'LIVE') {
     return (
@@ -31,5 +32,5 @@ export default async function InvitationPage({ params }: { params: Promise<{ slu
       </section>
     );
   }
-  return <div className="inv-page"><InvitationView data={found.data} model={shownModel(found.model, found.plan)} marked={found.plan === 'FREE'} /></div>;
+  return <div className="inv-page"><InvitationView data={{ ...emptyInvitation(), ...found.data }} model={shownModel(found.model, found.plan)} marked={found.plan === 'FREE'} photos={photoLinks(slug, found.photos)} /></div>;
 }

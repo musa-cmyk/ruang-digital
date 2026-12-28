@@ -2,16 +2,18 @@
 
 import { useRouter } from 'next/navigation';
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
-import { CLOSING, emptyEvent, emptyInvitation, firstEvent, INVITATION_LIMITS, INVITATION_MODELS, INVITATION_PLANS, isInvitationModel, longDate, OPENINGS, planOf, readInvitation, rupiah, SAMPLE_INVITATION, ZONES, type InvitationData, type InvitationEvent, type InvitationModel, type InvitationPlan, type InvitationZone } from '@ruang-digital/business';
+import { CLOSING, emptyEvent, emptyInvitation, firstEvent, freeModel, INVITATION_LIMITS, INVITATION_MODELS, INVITATION_PLANS, INVITATION_STYLES, isInvitationModel, longDate, LOOKS, modelLook, modelOf, OPENINGS, PHOTO_PLACES, placesFor, planOf, QUOTES, readInvitation, rupiah, SAMPLE_INVITATION, ZONES, type InvitationData, type InvitationEvent, type InvitationModel, type InvitationPlan, type InvitationStyle, type InvitationZone, type Look, type PhotoPlace } from '@ruang-digital/business';
 import { Hint } from '@/components/layout/Hint';
-import { InvitationView } from './InvitationView';
+import { portrait } from './figures';
+import { InvitationView, type Photos } from './InvitationView';
+import { shrink } from './shrink';
 import './maker.css';
 import { rememberInvitation, SavedInvitations } from './saved';
 
 const DRAFT = 'rd-undangan-draf';
 const L = INVITATION_LIMITS;
 interface Draft { plan: InvitationPlan; model: InvitationModel; data: InvitationData }
-export interface Editing { token: string; plan: InvitationPlan | null; wanted: InvitationPlan; model: string; data: InvitationData }
+export interface Editing { token: string; plan: InvitationPlan | null; wanted: InvitationPlan; model: string; data: InvitationData; photos: PhotoPlace[] }
 
 /** Empty fields borrow the example, so the small phone never looks broken. */
 function filled(data: InvitationData): InvitationData {
@@ -24,7 +26,13 @@ export function InvitationMaker({ editing }: { editing?: Editing }) {
   const router = useRouter();
   const [plan, setPlan] = useState<InvitationPlan>(editing?.wanted ?? 'FREE');
   const [model, setModel] = useState<InvitationModel>(editing && isInvitationModel(editing.model) ? editing.model : 'lengkung');
-  const [data, setData] = useState<InvitationData>(editing?.data ?? emptyInvitation());
+  const [data, setData] = useState<InvitationData>({ ...emptyInvitation(), ...editing?.data });
+  const [style, setStyle] = useState<InvitationStyle>(modelOf(editing && isInvitationModel(editing.model) ? editing.model : 'lengkung').style);
+  const [photos, setPhotos] = useState<Photos>({});
+  const [busy, setBusy] = useState<PhotoPlace | null>(null);
+  /** Chosen here and not saved yet; null means the saved one has to go. */
+  const pending = useRef<Partial<Record<PhotoPlace, string | null>>>({});
+  const looked = useRef(Boolean(editing));
   const [ready, setReady] = useState(false);
   const [looking, setLooking] = useState(false);
   const [state, setState] = useState<'idle' | 'sending' | 'saved'>('idle');
@@ -38,11 +46,13 @@ export function InvitationMaker({ editing }: { editing?: Editing }) {
     if (!editing) {
       try {
         const draft = JSON.parse(localStorage.getItem(DRAFT) ?? 'null') as Draft | null;
-        if (draft?.data?.events?.length) { setData({ ...emptyInvitation(), ...draft.data }); if (isInvitationModel(draft.model)) setModel(draft.model); if (planOf(draft.plan)?.open) setPlan(draft.plan); }
+        if (draft?.data?.events?.length) { setData({ ...emptyInvitation(), ...draft.data }); looked.current = true; if (isInvitationModel(draft.model)) { setModel(draft.model); setStyle(modelOf(draft.model).style); } if (planOf(draft.plan)?.open) setPlan(draft.plan); }
       } catch { /* starts empty */ }
       const wanted = new URLSearchParams(window.location.search).get('model');
       if (isInvitationModel(wanted)) pickModel(wanted);
     }
+    // The photos of a saved invitation come through the edit link, so they also show before it is live.
+    if (editing) for (const place of editing.photos) void fetch('/api/undangan/foto', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token: editing.token, place, read: true }) }).then((response) => response.json()).then(({ image }: { image?: string }) => { if (image) setPhotos((now) => ({ [place]: image, ...now })); }).catch(() => { /* the saved photo stays saved */ });
     setReady(true);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- once, when the page opens
   }, []);
@@ -59,8 +69,34 @@ export function InvitationMaker({ editing }: { editing?: Editing }) {
 
   const change = (part: Partial<InvitationData>) => { setProblem(null); setState('idle'); setData((now) => ({ ...now, ...part })); };
   const changeEvent = (index: number, part: Partial<InvitationEvent>) => change({ events: data.events.map((event, at) => (at === index ? { ...event, ...part } : event)) });
-  function pickModel(id: InvitationModel) { setModel(id); setState('idle'); if (!INVITATION_MODELS.find((item) => item.id === id)!.free) setPlan((now) => (now === 'FREE' ? 'BASIC' : now)); }
-  function pickPlan(id: InvitationPlan) { setPlan(id); setState('idle'); if (id === 'FREE' && !INVITATION_MODELS.find((item) => item.id === model)!.free) setModel('lengkung'); }
+  function pickModel(id: InvitationModel) {
+    setModel(id); setStyle(modelOf(id).style); setState('idle');
+    if (!looked.current) setData((now) => ({ ...now, look: modelLook(id) }));
+    if (!modelOf(id).free) setPlan((now) => (now === 'FREE' ? 'BASIC' : now));
+  }
+  function pickPlan(id: InvitationPlan) { setPlan(id); setState('idle'); if (id === 'FREE') setModel((now) => freeModel(now)); }
+  function pickStyle(id: InvitationStyle) { setStyle(id); if (modelOf(model).style !== id) pickModel(INVITATION_MODELS.find((item) => item.style === id && item.free === (plan === 'FREE'))!.id); }
+  async function pickPhoto(place: PhotoPlace, file: File | undefined) {
+    if (!file) return;
+    setBusy(place); setProblem(null); setState('idle');
+    const image = await shrink(file, place === 'pair' || place === 'venue' ? 1100 : 800).catch(() => null);
+    setBusy(null);
+    if (!image) { setProblem({ field: `foto-${place}`, message: 'Foto ini belum bisa dibaca. Coba foto lain, atau tangkapan layarnya.' }); return; }
+    pending.current[place] = image.slice(image.indexOf(',') + 1);
+    setPhotos((now) => ({ ...now, [place]: image }));
+  }
+  function dropPhoto(place: PhotoPlace) { pending.current[place] = null; setPhotos(({ [place]: _gone, ...rest }) => rest); setState('idle'); }
+  /** One photo per message, after the words are safe. */
+  async function sendPhotos(token: string): Promise<boolean> {
+    const allowed = placesFor(plan);
+    let fine = true;
+    for (const [place, image] of Object.entries(pending.current) as Array<[PhotoPlace, string | null]>) {
+      if (image && !allowed.includes(place)) continue;
+      const response = await fetch('/api/undangan/foto', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token, place, image }) }).catch(() => null);
+      if (response?.ok) delete pending.current[place]; else fine = false;
+    }
+    return fine;
+  }
 
   const shown = useMemo(() => filled(data), [data]);
   const chosen = planOf(plan)!;
@@ -93,10 +129,11 @@ export function InvitationMaker({ editing }: { editing?: Editing }) {
     }
     if (!done || !answer.token) { fail(undefined, answer.message ?? 'Undangan belum tersimpan.'); return; }
     rememberInvitation(answer.token, `${read.value.nick1} & ${read.value.nick2}`);
-    if (editing) { setState('saved'); router.refresh(); return; }
+    const complete = await sendPhotos(answer.token);
+    if (editing) { if (!complete) { fail(undefined, 'Tulisannya tersimpan, tetapi ada foto yang belum terkirim. Tekan simpan sekali lagi.'); router.refresh(); return; } setState('saved'); router.refresh(); return; }
     setState('saved');
     try { localStorage.removeItem(DRAFT); } catch { /* nothing to clean */ }
-    router.push(`/undangan/ubah/${answer.token}`);
+    router.push(`/undangan/ubah/${answer.token}${complete ? '' : '?foto=ulang'}`);
   }
 
   const error = (field: string) => (problem?.field === field ? <p className="field-error" id={`${field}-salah`}>{problem.message}</p> : null);
@@ -120,10 +157,26 @@ export function InvitationMaker({ editing }: { editing?: Editing }) {
 
         <fieldset className="maker-models">
           <legend>Model</legend>
-          <div>{INVITATION_MODELS.map((item) => (
+          <div className="maker-styles" role="group" aria-label="Jenis gambar">{(Object.entries(INVITATION_STYLES) as Array<[InvitationStyle, string]>).map(([id, name]) => <button key={id} type="button" aria-pressed={style === id} onClick={() => pickStyle(id)}><StyleIcon style={id} /><span>{name}</span></button>)}</div>
+          <div className="maker-cards">{INVITATION_MODELS.filter((item) => item.style === style).map((item) => (
             <label key={item.id}><input type="radio" name="model" checked={model === item.id} onChange={() => pickModel(item.id)} />
               <img src={`/contoh/undangan/${item.id}.webp`} alt="" width={360} height={640} decoding="async" /><span><strong>{item.name}</strong><small>{item.free ? 'Gratis' : 'Basic'}</small></span></label>))}</div>
         </fieldset>
+
+        {style === 'foto' && <fieldset className="maker-part"><legend>Foto</legend>
+          <div className="maker-photos">{placesFor(plan).map((place) => (
+            <div key={place}>
+              <label className={photos[place] ? 'has-photo' : undefined}><input id={`foto-${place}`} type="file" accept="image/*" disabled={busy !== null} onChange={(event) => { void pickPhoto(place, event.target.files?.[0]); event.target.value = ''; }} {...bad(`foto-${place}`)} />
+                {photos[place] ? <img src={photos[place]} alt="" /> : <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l1.5-2h7L17 7h3v12H4z M12 10a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" /></svg>}
+                <span>{busy === place ? 'Menyiapkan...' : PHOTO_PLACES[place]}</span></label>
+              {photos[place] && <button type="button" onClick={() => dropPhoto(place)} aria-label={`Hapus ${PHOTO_PLACES[place].toLowerCase()}`}>Hapus</button>}
+              {error(`foto-${place}`)}
+            </div>))}</div>
+          <p className="maker-hint">Boleh dikosongkan, nanti diganti gambar bunga. Pakai foto milikmu sendiri.</p>
+        </fieldset>}
+        {style === 'kartun' && <fieldset className="maker-part"><legend>Busana tokoh</legend>
+          <div className="maker-looks">{(Object.entries(LOOKS) as Array<[Look, string]>).map(([id, name]) => <label key={id}><input type="radio" name="busana" checked={data.look === id} onChange={() => { looked.current = true; change({ look: id }); }} /><span><i dangerouslySetInnerHTML={{ __html: portrait('one', id) + portrait('two', id) }} />{name}</span></label>)}</div>
+        </fieldset>}
 
         <fieldset className="maker-part"><legend>Mempelai wanita</legend>
           <div className="field-pair">{line('nick1', 'Nama panggilan', L.nick, 'Ayu')}{line('full1', 'Nama lengkap', L.full, 'Ayu Larasati, S.Pd.')}</div>
@@ -163,20 +216,40 @@ export function InvitationMaker({ editing }: { editing?: Editing }) {
           <div className="field"><label htmlFor="closing">Penutup</label><textarea id="closing" rows={2} value={data.closing} maxLength={L.closing} placeholder={CLOSING} onChange={(e) => change({ closing: e.target.value })} {...bad('closing')} />{error('closing')}</div>
         </fieldset>
 
+        <fieldset className="maker-part"><legend>Tambahan <small>(boleh kosong)</small></legend>
+          <div className="field"><label htmlFor="rsvp">Nomor WhatsApp untuk konfirmasi hadir</label><input id="rsvp" type="tel" inputMode="tel" value={data.rsvp} maxLength={24} placeholder="0812 3456 7890" autoComplete="off" onChange={(event) => change({ rsvp: event.target.value })} {...bad('rsvp')} />{error('rsvp')}</div>
+          <div className="field"><label htmlFor="note">Pesan untuk tamu</label><textarea id="note" rows={2} value={data.note} maxLength={L.note} placeholder="Busana, parkir, atau protokol acara" onChange={(event) => change({ note: event.target.value })} {...bad('note')} />{error('note')}</div>
+          <div className="field"><label htmlFor="also">Turut mengundang, satu baris satu nama</label><textarea id="also" rows={3} value={data.also} maxLength={L.also} placeholder={'Keluarga besar Bapak ...\nKeluarga besar Ibu ...'} onChange={(event) => change({ also: event.target.value })} {...bad('also')} />{error('also')}</div>
+          <div className="field"><label htmlFor="quote">Ayat atau kutipan</label>
+            <div className="maker-words" role="group" aria-label="Contoh kutipan">{Object.values(QUOTES).map((quote) => <button key={quote.name} type="button" aria-pressed={data.quote === quote.text} onClick={() => change(data.quote === quote.text ? { quote: '', quoteBy: '' } : { quote: quote.text, quoteBy: quote.by })}>{quote.name}</button>)}</div>
+            <textarea id="quote" rows={3} value={data.quote} maxLength={L.quote} onChange={(event) => change({ quote: event.target.value })} {...bad('quote')} />{error('quote')}</div>
+          {data.quote && <div className="field"><label htmlFor="quoteBy">Sumber kutipan</label><input id="quoteBy" value={data.quoteBy} maxLength={L.quoteBy} autoComplete="off" onChange={(event) => change({ quoteBy: event.target.value })} {...bad('quoteBy')} />{error('quoteBy')}</div>}
+        </fieldset>
+
         <div className="maker-send">
           {tooEarly && <p className="maker-warn" role="status">{`Paket ${chosen.name} tayang ${chosen.life}, sedangkan acaramu ${longDate(first.date)}. Buat mendekati harinya${plan === 'FREE' ? ', atau pilih Basic yang tayang 3 bulan' : ''}.`}</p>}
-          <p>Nama dan alamat di undangan bisa dibaca siapa saja yang punya tautannya.</p>
+          <p>Isi undangan, termasuk foto dan nomor WhatsApp, bisa dilihat siapa saja yang punya tautannya.</p>
           {problem && <p role="alert" className="field-error">{problem.message}</p>}
-          <button type="submit" className="button water button-dark" disabled={state === 'sending'}>{state === 'sending' ? 'Menyimpan...' : editing ? 'Simpan perubahan' : plan === 'FREE' ? 'Buat undangan' : 'Buat dan lanjut bayar'}</button>
+          <button type="submit" className="button water button-dark" disabled={state === 'sending' || busy !== null}>{state === 'sending' ? 'Menyimpan...' : editing ? 'Simpan perubahan' : plan === 'FREE' ? 'Buat undangan' : 'Buat dan lanjut bayar'}</button>
           {editing && state === 'saved' && <p role="status">Tersimpan. Undangannya sudah berubah.</p>}
         </div>
       </form>
 
       <div className={`maker-look${looking ? ' is-looking' : ''}`} role={looking ? 'dialog' : undefined} aria-label="Pratinjau undangan">
         <button ref={close} type="button" className="maker-close" onClick={() => setLooking(false)}>Kembali mengisi</button>
-        <div className="maker-phone"><InvitationView data={shown} model={model} marked={plan === 'FREE'} preview /></div>
+        <div className="maker-phone"><InvitationView data={shown} model={model} marked={plan === 'FREE'} photos={photos} preview /></div>
       </div>
       <button ref={look} type="button" className="button button-lime maker-peek" onClick={() => setLooking(true)}>Lihat undangan</button>
     </section>
+  );
+}
+
+function StyleIcon({ style }: { style: InvitationStyle }) {
+  return (
+    <svg viewBox="0 0 32 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round">
+      {style === 'foto' ? <><path d="M3 3h26v18H3z" /><path d="M4 19l8-8 6 6 4-4 6 6" /><circle cx="21" cy="8" r="1.5" /></>
+        : style === 'kartun' ? <><circle cx="10" cy="7" r="4" /><circle cx="22" cy="7" r="4" /><path d="M4 22c0-6 3-9 6-9s6 3 6 9c0-6 3-9 6-9s6 3 6 9" /></>
+          : <path d="M5 20L11 4h1l6 16M7.5 14h8M22 12c5-2 6 0 6 3v5M28 16c-6-1-7 1-7 2.5S25 21 28 18" />}
+    </svg>
   );
 }

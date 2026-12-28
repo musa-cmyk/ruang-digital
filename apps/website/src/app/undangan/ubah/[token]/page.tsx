@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { planOf, rupiah } from '@ruang-digital/business';
+import { planOf, rupiah, type PhotoPlace } from '@ruang-digital/business';
 import { InvitationMaker } from '@/components/invitation/InvitationMaker';
 import { InvitationShare } from '@/components/invitation/InvitationShare';
 import { QrisPay } from '@/components/pay/QrisPay';
@@ -13,8 +13,8 @@ export const dynamic = 'force-dynamic';
 
 const date = (value: string) => new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Jakarta' }).format(new Date(value));
 
-export default async function OwnInvitationPage({ params }: { params: Promise<{ token: string }> }) {
-  const { token } = await params;
+export default async function OwnInvitationPage({ params, searchParams }: { params: Promise<{ token: string }>; searchParams: Promise<{ foto?: string }> }) {
+  const [{ token }, { foto }] = await Promise.all([params, searchParams]);
   if (!isLinkToken(token)) notFound();
   const own = await getOwnInvitation(token);
   if (!own) notFound();
@@ -30,6 +30,7 @@ export default async function OwnInvitationPage({ params }: { params: Promise<{ 
           <h1 translate="no">{couple}</h1>
           <p className="lead">{own.state === 'HIDDEN' ? 'Undangan ini sedang kami tutup. Hubungi kami lewat WhatsApp.' : own.state === 'EXPIRED' ? 'Masa tayangnya sudah habis.' : live ? `Sudah tayang sampai ${date(own.expires_at!)}.` : 'Belum tayang. Undangan terbuka setelah pembayaran masuk.'}</p>
           <p className="own-tag"><span translate="no">{number}</span><span>{planOf(own.plan ?? own.wanted)!.name}</span></p>
+          {foto === 'ulang' && <p role="alert" className="maker-warn">Tulisannya sudah tersimpan, tetapi ada foto yang belum terkirim. Pilih lagi fotonya di bawah, lalu simpan.</p>}
           {own.state !== 'OPEN' && <div className="actions"><a className="button water button-dark" href={whatsappLink(`Halo Ruang Digital, saya mau bertanya soal undangan ${number}.`)}>Tanya lewat WhatsApp</a></div>}
           {own.state === 'OPEN' && <InvitationShare token={token} title={couple} address={`/undangan/${own.slug}`} couple={couple} live={live} personal={own.plan !== null && own.plan !== 'FREE'} />}
         </div>
@@ -43,7 +44,7 @@ export default async function OwnInvitationPage({ params }: { params: Promise<{ 
           </aside>
         )}
       </section>
-      {own.state === 'OPEN' && <InvitationMaker editing={{ token, plan: own.plan, wanted: own.wanted, model: own.model, data: own.data }} />}
+      {own.state === 'OPEN' && <InvitationMaker editing={{ token, plan: own.plan, wanted: own.wanted, model: own.model, data: own.data, photos: Object.keys(own.photos) as PhotoPlace[] }} />}
     </>
   );
 }

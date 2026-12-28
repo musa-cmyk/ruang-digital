@@ -796,7 +796,8 @@ legend .hinted>.hint{margin-left:7px}
 .rack-pack strong{font-size:1.16rem;letter-spacing:-.03em}
 .rack-pack.is-full{background:var(--navy);color:var(--white)}
 .rack-pack:hover{background:var(--lime);color:var(--navy)}
-.invites{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;padding-bottom:clamp(40px,5vw,72px)}
+.invites{display:grid;grid-template-columns:repeat(4,1fr);gap:30px 18px;padding-bottom:clamp(40px,5vw,72px)}
+.invites small{color:var(--slate);font-size:.93rem}
 .invites a{display:grid;grid-template-columns:1fr auto;gap:0 10px;align-items:baseline;text-decoration:none}
 .invites a span{color:var(--slate);font-weight:600}
 .tiers-title{font-size:clamp(1.3rem,1.9vw,1.6rem)}
