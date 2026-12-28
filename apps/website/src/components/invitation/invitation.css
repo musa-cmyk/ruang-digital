@@ -122,72 +122,7 @@ position:relative;container-type:inline-size;min-height:var(--tall);overflow:cli
 .s-rumput{position:absolute;left:50%;bottom:0;width:max(170cqw,680px);translate:-50% 12%}
 .s-bukit{position:absolute;left:50%;bottom:calc(var(--tall)*.1);width:max(170cqw,760px);translate:-50% 0}
 
-/* Lengkung (free, photo). */
-.is-lengkung{--name:'Undangan Italiana'}
-.is-lengkung .inv-cover::before{content:'';position:absolute;inset:clamp(16px,5cqw,32px);border:1.5px solid #c9d6b8;border-radius:999px 999px 16px 16px}
-.is-lengkung .inv-cover .inv-words{padding-top:calc(var(--tall)*.17)}
-.is-lengkung .ranting{position:absolute;left:50%;top:calc(var(--tall)*.2);width:min(58cqw,300px);translate:-50% 0}
-.is-lengkung .inv-frame{position:absolute;left:50%;top:calc(var(--tall)*.055);width:min(80cqw,calc(var(--tall)*.46));height:calc(var(--tall)*.66);overflow:hidden;border-radius:999px 999px 0 0;translate:-50% 0;background:url(/contoh/undangan/foto-meja.webp) 66% 40%/cover}
-.is-lengkung .inv-frame::after{content:'';position:absolute;inset:8px;border:1.5px solid #ffffffa6;border-radius:inherit}
-.is-lengkung .inv-hero .inv-words{gap:4px;padding-bottom:calc(var(--tall)*.04)}
-.is-lengkung .inv-hero .inv-names{display:block;font-size:min(12.5cqw,4.4rem,calc(150cqw/var(--both)))}
-.is-lengkung .inv-hero .inv-names i{margin:0 .28em;font-size:.6em}
-.is-lengkung .inv-events article{padding-top:78px;border-radius:999px 999px 24px 24px}
-.is-lengkung{--petal:#dfe8cf}
-.is-lengkung.is-open .inv-frame img{animation:dekat 9s ease-out both}
 @keyframes dekat{from{transform:scale(1.12)}}
-
-/* Taman (free, cartoon). */
-.is-taman{--ground:#d5eee9;--ink:#23504a;--paper:#eef8f3;--text:#23504a;--button:#23504a;--button-ink:#fff;--name:'Undangan Marcellus';--latar:#cde9dc;--bunga:#f8b7a6;--aksen:#e8705c;--gambar:#bfe0d2;--gambar-tua:#5c9a88;--jas:#33506b;--jas-gelap:#243b52;--petal:#f8b7a6}
-.is-taman :is(.inv-cover,.inv-hero){background:linear-gradient(#bfe5ee,#e9f7ec 62%)}
-.is-taman .inv-cover button{background:#e8705c;color:#fff}
-.is-taman .inv-cover .s-gapura{position:absolute;left:50%;bottom:calc(var(--tall)*.07);width:min(118cqw,calc(var(--tall)*.74));translate:-50% 0}
-.is-taman .inv-cover .inv-words{align-content:end;padding-bottom:calc(var(--tall)*.17)}
-.is-taman .inv-cover .inv-names{font-size:min(11.5cqw,3.6rem,calc(88cqw/var(--long)))}
-.is-taman .s-panggung .s-gapura{position:absolute;left:50%;bottom:-2%;width:128%;translate:-50% 0}
-.s-mentari{position:absolute;right:-12%;top:-7%;width:min(46cqw,280px)}
-.sinar{animation:keliling 60s linear infinite}
-@keyframes keliling{to{transform:rotate(360deg)}}
-.s-awan{position:absolute;width:min(34cqw,200px);opacity:.92;animation:awan 34s ease-in-out infinite alternate}
-.s-awan.satu{left:4%;top:6%}.s-awan.dua{right:2%;top:33%;width:min(25cqw,150px);animation-duration:46s;animation-direction:alternate-reverse}.s-awan.tiga{left:-8%;top:40%;width:min(22cqw,130px)}
-@keyframes awan{from{transform:translateX(-8cqw)}to{transform:translateX(10cqw)}}
-.s-kupu{position:absolute;width:26px;animation:terbang 13s ease-in-out infinite alternate}
-.s-kupu.satu{left:12%;top:46%}.s-kupu.dua{right:14%;top:42%;animation-duration:17s;animation-delay:-6s}
-.sayap{transform-box:fill-box;transform-origin:100% 50%;animation:kepak .28s ease-in-out infinite alternate}.sayap.kanan{transform-origin:0 50%}
-@keyframes kepak{to{transform:scaleX(.35)}}
-@keyframes terbang{25%{transform:translate(26px,-34px) rotate(14deg)}50%{transform:translate(64px,-8px) rotate(-8deg)}75%{transform:translate(30px,30px) rotate(10deg)}to{transform:translate(-12px,-18px)}}
-
-/* Aksara (free, type only). */
-.is-aksara{--ground:#17324a;--ink:#eaf1f4;--paper:#eaf1f4;--text:#17324a;--card:#fff;--button:#c2405e;--button-ink:#fff;--name:'Undangan Bodoni';--round:0;--corner:0;text-align:left}
-.is-aksara .inv-words{justify-items:start;padding-inline:9cqw}
-.is-aksara .inv-names{justify-items:start;font-size:min(19cqw,6.4rem,calc(145cqw/var(--long)));line-height:.94;letter-spacing:-.045em}
-.is-aksara .inv-names i{color:#e98ba0;font-size:.6em;line-height:1.1}
-.is-aksara .inv-cover button{background:#c2405e;color:#fff}
-.is-aksara .inv-cover::after{content:'&';position:absolute;z-index:0;right:-9%;bottom:-11%;font:italic 400 min(120cqw,calc(var(--tall)*.72))/.9 'Undangan Bodoni',serif;color:#22455f}
-.is-aksara .inv-cover .inv-words{align-content:start;padding-top:calc(var(--tall)*.12)}
-.is-aksara .inv-hero{background:var(--paper);color:var(--text)}
-.is-aksara .inv-hero .inv-names{font-size:min(17cqw,5.8rem,calc(132cqw/var(--long)))}
-.is-aksara .inv-hero .inv-names i{color:#c2405e}
-.is-aksara .inv-scene b{position:absolute;font:400 min(98cqw,calc(var(--tall)*.62))/.8 'Undangan Bodoni',serif;letter-spacing:-.05em;color:#d3e0e7}
-.is-aksara .inv-scene b:first-child{left:-3%;top:4%}
-.is-aksara .inv-scene b:last-child{right:-2%;top:25%;color:#c2405e;opacity:.16}
-.is-aksara.is-open .inv-scene b{animation:masuk-kiri 1.4s .3s var(--ease) both}
-.is-aksara.is-open .inv-scene b:last-child{animation-name:masuk-kanan}
-@keyframes masuk-kiri{from{opacity:0;transform:translateX(-30%)}}
-@keyframes masuk-kanan{from{opacity:0;transform:translateX(30%)}}
-.is-aksara .inv-rest>section{padding-inline:9cqw}
-.is-aksara .inv-couple>i{color:#c2405e}
-.is-aksara .inv-rest>section:not(.inv-greet){border-top:1.5px solid #17324a2e}
-.is-aksara .inv-events{gap:0;padding-block:0}
-.is-aksara .inv-events article{justify-items:start;padding:34px 0;background:none}
-.is-aksara .inv-events article+article{border-top:1.5px solid #17324a2e}
-.is-aksara .inv-date{grid-template-columns:auto 1fr;gap:0 16px}
-.is-aksara .inv-date strong{grid-area:1/1/3/2;font-family:var(--name);font-size:5.2rem;letter-spacing:-.05em;color:#c2405e}
-.is-aksara .inv-date span:first-child{align-self:end;text-align:left}.is-aksara .inv-date span:last-child{align-self:start}
-.is-aksara :is(.inv-note,.inv-rsvp)>div{justify-items:start;padding:0;background:none}
-.is-aksara .inv-links{justify-content:flex-start}
-.is-aksara .inv-mark{justify-items:start;padding-inline:9cqw;max-width:560px;margin-inline:auto}
-
 /* Mawar (photo): the rose comes closer and lets you through. Petals fall. */
 .is-mawar{--ground:#060506;--ink:#fff;--paper:#0b090b;--text:#f0e8e4;--card:#1a1518;--button:#f3dcd6;--button-ink:#2a1218;--name:'Undangan Pinyon';--petal:#fbeae6;--mulai:1s}
 .is-mawar .inv-cover{background:none}
@@ -341,15 +276,15 @@ position:relative;container-type:inline-size;min-height:var(--tall);overflow:cli
 .inv .inv-cover .inv-names{font-size:min(5.2rem,calc(86cqw/var(--long)))}
 .inv .inv-hero .inv-names{font-size:min(4.6rem,calc(64cqw/var(--long)))}
 .is-kaya .inv-hero :is(.inv-words,.inv-frame){animation-name:none}.is-ladang.is-open .inv-hero .inv-frame{animation:turun 1.8s .5s cubic-bezier(.6,0,.2,1) both}
-.is-lengkung .inv-cover::before{inset:28px calc(50% - var(--tall)*.52)}.is-lengkung .inv-cover .inv-words{padding-top:calc(var(--tall)*.2)}.is-lengkung .ranting{top:calc(var(--tall)*.11);width:calc(var(--tall)*.44)}
+
 .is-mawar .inv-cover .inv-names,:is(.is-mawar,.is-ladang) .inv-hero .inv-names{display:block}.is-mawar .inv-cover .inv-names i{margin:0 .22em}:is(.is-mawar,.is-ladang) .inv-hero .inv-names i{margin:0 .22em}.is-mawar .inv-frame{inset:0 0 14%}.is-mawar .inv-frame img{object-position:50% 78%}.is-ladang .inv-frame{inset:0 0 25%}
-.is-taman .inv-cover .inv-words{padding-bottom:calc(var(--tall)*.24)}
-.is-lengkung .inv-frame{width:min(38cqw,calc(var(--tall)*.66))}
+
+
 .is-kartun .inv-hero .inv-names{display:block}.is-kartun .inv-hero .inv-names i{margin:0 .24em}.inv.is-kartun .inv-hero .inv-names{font-size:min(3.6rem,calc(74cqw/var(--both)))}
 :is(.is-mawar,.is-ladang).inv .inv-hero .inv-names{font-size:min(4.4rem,calc(78cqw/var(--both)))}
-.is-lengkung.inv .inv-hero .inv-names{font-size:min(4rem,calc(80cqw/var(--both)))}
-.is-taman .inv-cover .s-gapura{width:calc(var(--tall)*.9)}.inv.is-taman .inv-cover .inv-names{font-size:min(3.6rem,calc(46cqw/var(--long)))}
-.is-aksara .inv-scene b{font-size:min(44cqw,calc(var(--tall)*.8))}.is-aksara .inv-words{padding-inline:6cqw}
+
+
+
 .is-mawar .inv-art{background-size:auto,max(100%,calc(var(--tall)*1.3)) auto}
 .inv.is-ladang .inv-cover .inv-names,.inv.is-kawung .inv-cover .inv-names{font-size:min(4rem,calc(48cqw/var(--long)))}
 .s-joglo{width:calc(var(--tall)*.98)}.s-rumput,.s-bukit{width:max(100%,900px)}
@@ -357,6 +292,6 @@ position:relative;container-type:inline-size;min-height:var(--tall);overflow:cli
 .lampion-besar{width:calc(var(--tall)*.92)}.inv.is-lampion .inv-cover .inv-names{font-size:min(3.6rem,calc(44cqw/var(--long)))}}
 @media (prefers-reduced-motion:reduce){.inv *,.inv *::before,.inv *::after{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}.inv-fall{display:none}}
 /* A phone held sideways: everything smaller and on one line. */
-@media (max-height:500px) and (min-width:540px){.inv:not(.is-preview) :is(.inv-cover,.inv-hero) .inv-names{display:block;font-size:min(2.9rem,calc(74cqw/var(--both)))!important;line-height:1.1}.inv:not(.is-preview) :is(.inv-cover,.inv-hero) .inv-names i{margin:0 .24em;font-size:.6em}.inv:not(.is-preview) .inv-words{gap:3px!important;padding-block:18px!important}.inv:not(.is-preview) .inv-cover .inv-words{align-content:center!important;font-size:.95rem}.inv:not(.is-preview) .inv-cover button{min-height:40px;margin-top:6px}.inv:not(.is-preview) .inv-hero{min-height:var(--tall)}.is-lengkung .ranting,.is-lengkung .inv-cover::before{display:none}.is-lengkung .inv-frame{height:calc(var(--tall)*.6)}.is-ladang .inv-frame{inset-block-end:42%!important}.is-kartun .s-panggung{width:calc(var(--tall)*.42)!important}}
+@media (max-height:500px) and (min-width:540px){.inv:not(.is-preview) :is(.inv-cover,.inv-hero) .inv-names{display:block;font-size:min(2.9rem,calc(74cqw/var(--both)))!important;line-height:1.1}.inv:not(.is-preview) :is(.inv-cover,.inv-hero) .inv-names i{margin:0 .24em;font-size:.6em}.inv:not(.is-preview) .inv-words{gap:3px!important;padding-block:18px!important}.inv:not(.is-preview) .inv-cover .inv-words{align-content:center!important;font-size:.95rem}.inv:not(.is-preview) .inv-cover button{min-height:40px;margin-top:6px}.inv:not(.is-preview) .inv-hero{min-height:var(--tall)}.is-ladang .inv-frame{inset-block-end:42%!important}.is-kartun .s-panggung{width:calc(var(--tall)*.42)!important}}
 /* On an example page the buttons wait until the invitation is open, so they never cover its own button. */
 .inv-page:has(>.inv:not(.is-open)) .inv-use{display:none}

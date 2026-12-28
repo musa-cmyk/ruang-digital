@@ -4,13 +4,16 @@ import { memo, useEffect, useMemo, useRef, useState, type CSSProperties } from '
 import { calendarLink, firstEvent, guestFrom, hours, longDate, mapLink, modelOf, rsvpLink, startsAt, type InvitationData, type InvitationModel, type PhotoPlace } from '@ruang-digital/business';
 import { whatsappLink } from '@/lib/site';
 import { portrait } from './figures';
+import { facelessPortrait } from './faceless';
+import { bugenvil, hati, kisi, payungAtas, payungScene, pita } from './free';
 import { coverArt, scene, venueArt } from './scenes';
 import './invitation.css';
+import './free.css';
 
 const format = (date: string, options: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat('id-ID', { ...options, timeZone: 'UTC' }).format(new Date(`${date}T00:00:00Z`));
 const shortDate = (date: string) => format(date, { day: 'numeric', month: 'long', year: 'numeric' });
 /** What drifts through the air. The numbers follow from the index, so the server and the browser draw the same. */
-const FALLING: Record<InvitationModel, number> = { lengkung: 7, taman: 7, aksara: 0, mawar: 16, ladang: 14, joglo: 14, lampion: 12, kawung: 18 };
+const FALLING: Record<InvitationModel, number> = { jendela: 7, payung: 7, benang: 0, mawar: 16, ladang: 14, joglo: 14, lampion: 12, kawung: 18 };
 export type Photos = Partial<Record<PhotoPlace, string>>;
 
 const Drawing = memo(function Drawing({ html, className }: { html: string; className: string }) { return <div className={className} dangerouslySetInnerHTML={{ __html: html }} />; });
@@ -30,8 +33,10 @@ export function InvitationView({ data, model, marked, photos = {}, preview = fal
   const first = firstEvent(data);
   const { style } = modelOf(model);
   const couple = `${data.nick1} & ${data.nick2}`;
-  const stage = useMemo(() => scene(model, data.look), [model, data.look]);
-  const cover = useMemo(() => coverArt(model), [model]);
+  const stage = useMemo(() => (model === 'payung' ? payungScene(data.look) : scene(model, data.look)), [model, data.look]);
+  const cover = useMemo(() => (model === 'payung' ? payungAtas() : coverArt(model)), [model]);
+  const vine = useMemo(() => (model === 'jendela' ? bugenvil() : ''), [model]);
+  const face = model === 'payung' ? facelessPortrait : portrait;
 
   // The name of the guest sits after the # sign, so it stays in the browser.
   useEffect(() => {
@@ -65,21 +70,22 @@ export function InvitationView({ data, model, marked, photos = {}, preview = fal
     inside.current?.focus({ preventScroll: true });
     setTimeout(() => setCovered(false), 2200);
   };
-  const names = (Tag: 'h1' | 'p') => <Tag className="inv-names"><Name from={0}>{data.nick1}</Name><i>&amp;</i><Name from={data.nick1.length + 1}>{data.nick2}</Name></Tag>;
+  /** In Benang the thread itself is the "and" between the names. */
+  const names = (Tag: 'h1' | 'p', tied = true) => <Tag className="inv-names"><Name from={0}>{data.nick1}</Name>{model === 'benang' ? <i><em className="sr-only">&amp;</em><span dangerouslySetInnerHTML={{ __html: tied ? pita : hati }} /></i> : <i>&amp;</i>}<Name from={data.nick1.length + 1}>{data.nick2}</Name></Tag>;
   const guestName = guest || (preview && !marked ? 'Nama tamu' : '');
   const lines = (text: string) => text.split('\n').map((line) => line.trim()).filter(Boolean);
   const person = (place: 'one' | 'two', name: string, parents: string) => (
     <div data-in={place === 'one' ? 'kiri' : 'kanan'}>
-      {style === 'kartun' ? <Drawing className="inv-face" html={portrait(place, data.look)} /> : !marked && photos[place] ? <img className="inv-photo" src={photos[place]} alt={name} loading="lazy" decoding="async" /> : !marked && style === 'polos' ? <span className="inv-letter" aria-hidden="true">{name.slice(0, 1)}</span> : null}
+      {style === 'kartun' ? <Drawing className="inv-face" html={face(place, data.look)} /> : !marked && photos[place] ? <img className="inv-photo" src={photos[place]} alt={name} loading="lazy" decoding="async" /> : !marked && style === 'polos' ? <span className="inv-letter" aria-hidden="true">{name.slice(0, 1)}</span> : null}
       <h2>{name}</h2>{parents && <p>{parents}</p>}
     </div>
   );
 
   return (
-    <div ref={root} className={`inv is-${model} is-${style} ${marked ? 'is-ringan' : 'is-kaya'}${open ? ' is-open' : ''}${preview ? ' is-preview' : ''}`} translate="no" style={{ '--long': Math.max(data.nick1.length, data.nick2.length, 4), '--both': data.nick1.length + data.nick2.length + 3 } as CSSProperties}>
+    <div ref={root} className={`inv is-${model} is-${style} ${marked ? 'is-ringan' : 'is-kaya'}${open ? ' is-open' : ''}${preview ? ' is-preview' : ''}${data.nick1.length + data.nick2.length > 17 ? ' is-panjang' : ''}`} translate="no" style={{ '--long': Math.max(data.nick1.length, data.nick2.length, 4), '--both': data.nick1.length + data.nick2.length + 3 } as CSSProperties}>
       {covered && (
         <div className="inv-cover" inert={open}>
-          <Drawing className="inv-art" html={cover} />
+          {model === 'jendela' ? <div className="inv-art" aria-hidden="true"><div className="jendela"><div className="kaca">{photos.pair && <img src={photos.pair} alt="" decoding="async" />}</div><Drawing className="lengkung-atas" html={kisi} /><i className="daun-jendela kiri"><b /><b /></i><i className="daun-jendela kanan"><b /><b /></i></div><Drawing className="rambat" html={vine} /></div> : <Drawing className="inv-art" html={cover} />}
           <div className="inv-words">
             <p>Undangan pernikahan</p>
             {names('p')}
@@ -93,10 +99,10 @@ export function InvitationView({ data, model, marked, photos = {}, preview = fal
 
       <div className="inv-inside" ref={inside} tabIndex={-1} inert={!open}>
         <header className="inv-hero">
-          {style === 'foto' ? <div className={`inv-scene${photos.pair ? ' has-photo' : ''}`}><div className="inv-frame">{photos.pair && <img src={photos.pair} alt={couple} decoding="async" />}</div></div>
-            : style === 'kartun' ? <Drawing className="inv-scene" html={stage} />
+          {style === 'foto' ? <div className={`inv-scene${photos.pair ? ' has-photo' : ''}`}><div className="inv-frame">{photos.pair && <img src={photos.pair} alt={couple} decoding="async" />}</div>{vine && <Drawing className="rambat" html={vine} />}</div>
+            : model === 'benang' ? null : style === 'kartun' ? <Drawing className="inv-scene" html={stage} />
               : <div className="inv-scene" aria-hidden="true"><b>{data.nick1.slice(0, 1)}</b><b>{data.nick2.slice(0, 1)}</b></div>}
-          <div className="inv-words"><p>Kami akan menikah</p>{names('h1')}{first && <p>{longDate(first.date)}</p>}</div>
+          <div className="inv-words"><p>Kami akan menikah</p>{names('h1', false)}{first && <p>{longDate(first.date)}</p>}</div>
         </header>
 
         <div className="inv-rest">
