@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { Page } from '@/components/motion/Page';
 import Link from 'next/link';
-import { findModel, INVITATION_FROM, rupiah, TEMPLATE_CODES, TEMPLATE_PRICES } from '@ruang-digital/business';
+import { findModel, INVITATION_MODELS, INVITATION_PLANS, planOf, rupiah, TEMPLATE_CODES, TEMPLATE_PRICES } from '@ruang-digital/business';
 import { Closing } from '@/components/layout/Closing';
 import { Hint } from '@/components/layout/Hint';
 import { ModelCard } from '@/components/model/ModelCard';
@@ -24,7 +24,8 @@ const BUYING = [
   { title: 'Terima berkasnya', text: 'Dikirim lewat Lynk.id setelah pembayaran masuk.' },
 ];
 
-const INVITATIONS = [['nikah-adat', 'Pernikahan'], ['ulang-tahun', 'Ulang tahun'], ['nikah-malam', 'Resepsi'], ['aqiqah', 'Aqiqah']] as const;
+/** Half of the shelf, whichever the buyer likes. */
+const HALF = Math.floor(TEMPLATE_CODES.length / 2);
 
 export default async function StorePage() {
   const [products, works] = await Promise.all([getProducts(), getWorks()]);
@@ -36,20 +37,28 @@ export default async function StorePage() {
       content: (
         <section className="wrap" aria-labelledby="rak-template">
           <div className="shelf-head">
-            <div className="hinted"><h2 id="rak-template">Template website</h2><Hint>Buka salah satu untuk mencobanya. Berkasnya dikirim setelah lunas, lalu kamu ganti sendiri nama, tulisan, dan fotonya.</Hint></div>
-            <p className="rack-sums"><span>Satu <strong>{rupiah(TEMPLATE_PRICES.one)}</strong></span><span>Semua <strong>{rupiah(TEMPLATE_PRICES.all)}</strong></span><a href={whatsappLink(`Halo Ruang Digital, saya mau membeli semua template website (${rupiah(TEMPLATE_PRICES.all)}).`)} className="button water button-dark">Ambil semua</a></p>
+            <div className="hinted"><h2 id="rak-template">Template website</h2><Hint>Buka salah satu untuk mencobanya. Setiap template punya kode, sebutkan kodenya waktu membeli beberapa sekaligus. Berkasnya dikirim setelah lunas, lalu kamu ganti sendiri nama, tulisan, dan fotonya.</Hint></div>
+            <p className="rack-sums"><span>Satu <strong>{rupiah(TEMPLATE_PRICES.one)}</strong></span><a className="rack-pack" href={whatsappLink(`Halo Ruang Digital, saya mau membeli ${HALF} template website (${rupiah(TEMPLATE_PRICES.half)}). Kode yang saya pilih: `)}><span>{`Pilih ${HALF}`}</span><strong>{rupiah(TEMPLATE_PRICES.half)}</strong></a><a className="rack-pack is-full" href={whatsappLink(`Halo Ruang Digital, saya mau membeli semua template website (${rupiah(TEMPLATE_PRICES.all)}).`)}><span>{`Semua ${TEMPLATE_CODES.length}`}</span><strong>{rupiah(TEMPLATE_PRICES.all)}</strong></a></p>
           </div>
           <ul className="model-list">{TEMPLATE_CODES.map((code) => <li key={code}><ModelCard model={findModel(code)!} heading="h3" /></li>)}</ul>
         </section>
       ) },
-    { id: 'undangan', name: 'Undangan digital', soon: true, picture: <span className="rack-pic is-invite"><img src="/contoh/undangan/nikah-malam.webp" alt="" decoding="async" /><img src="/contoh/undangan/nikah-adat.webp" alt="" decoding="async" /><img src="/contoh/undangan/ulang-tahun.webp" alt="" decoding="async" /></span>,
+    { id: 'undangan', name: 'Undangan digital', picture: <span className="rack-pic is-invite"><img src="/contoh/undangan/mawar.webp" alt="" decoding="async" /><img src="/contoh/undangan/kawung.webp" alt="" decoding="async" /><img src="/contoh/undangan/ladang.webp" alt="" decoding="async" /></span>,
       content: (
         <section className="wrap" aria-labelledby="rak-undangan">
           <div className="shelf-head">
-            <div className="hinted"><h2 id="rak-undangan">Undangan digital</h2><Hint>Masih kami siapkan. Nanti ada yang gratis dengan tanda Ruang Digital, dan yang berbayar tanpa tanda.</Hint></div>
-            <p className="rack-sums"><span>Mulai <strong>{rupiah(INVITATION_FROM)}</strong></span><span>Ada yang <strong>gratis</strong></span><a href={whatsappLink('Halo Ruang Digital, tolong kabari saya kalau undangan digitalnya sudah siap.')} className="button water button-dark">Kabari saya</a></p>
+            <div className="hinted"><h2 id="rak-undangan">Undangan pernikahan</h2><Hint>Kamu isi sendiri nama, acara, dan tempatnya, lalu hasilnya langsung terlihat. Tautannya bisa dibagikan lewat WhatsApp.</Hint></div>
+            <p className="rack-sums"><Link href="/undangan/buat" className="button water button-dark">Buat undangan</Link></p>
           </div>
-          <ul className="invites">{INVITATIONS.map(([file, name]) => <li key={file}><span><img src={`/contoh/undangan/${file}.webp`} alt="" width={540} height={930} loading="lazy" decoding="async" /><em>Segera</em></span><strong>{name}</strong></li>)}</ul>
+          <ul className="invites">{INVITATION_MODELS.map((model) => <li key={model.id}><Link href={`/undangan/buat?model=${model.id}`} prefetch={false}><img src={`/contoh/undangan/${model.id}.webp`} alt="" width={540} height={960} loading="lazy" decoding="async" /><strong>{model.name}</strong><span>{model.free ? 'Gratis' : rupiah(planOf('BASIC')!.price)}</span></Link></li>)}</ul>
+          <h3 className="tiers-title">Paket undangan</h3>
+          <ul className="tiers">{INVITATION_PLANS.map((plan) => (
+            <li key={plan.id} className={plan.open ? 'is-open' : undefined}>
+              <p><strong>{plan.name}</strong>{!plan.open && <em>Segera</em>}</p>
+              <p className="tier-price">{plan.from && <small>Mulai</small>}{plan.price ? rupiah(plan.price) : 'Rp0'}</p>
+              <ul><li>{`Tayang ${plan.life}`}</li>{plan.gets.map((line) => <li key={line}>{line}</li>)}</ul>
+            </li>))}</ul>
+          <p className="tiers-next">Ulang tahun, aqiqah, dan khitanan menyusul.</p>
         </section>
       ) },
     ...(free.length > 0 ? [{ id: 'gratis', name: 'Aplikasi gratis', picture: <span className="rack-pic is-free">{free.slice(0, 1).map((work) => <img key={work.id} src={work.image} alt="" decoding="async" />)}</span>,

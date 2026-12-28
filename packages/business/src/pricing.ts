@@ -29,10 +29,8 @@ export const STARTING_PRICES: PriceLine[] = [
   { name: 'Toko online', art: 'shop', price: 2_500_000, about: 'Katalog, keranjang, dan pesanan.' },
 ];
 
-/** Files only: the buyer changes the contents. Paid in full before the files are sent. */
-export const TEMPLATE_PRICES = { one: 25_000, all: 99_000 } as const;
-/** Digital invitations start here. A free one with a watermark comes beside it. */
-export const INVITATION_FROM = 20_000;
+/** Files only: the buyer changes the contents. Paid in full before the files are sent. `half`: the buyer chooses half of what is in stock. */
+export const TEMPLATE_PRICES = { one: 20_000, half: 99_000, all: 149_000 } as const;
 
 export const TERMS = [
   { title: 'Uang muka 50%', text: 'Pengerjaan dimulai setelah uang muka diterima. Sisanya dilunasi sebelum serah terima.' },

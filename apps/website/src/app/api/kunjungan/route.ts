@@ -5,7 +5,7 @@ import { getWorks } from '@/lib/portfolio';
 import { getProducts } from '@/lib/store';
 
 export const runtime = 'nodejs';
-const PAGES = ['/', '/portfolio', '/services', '/etalase', '/request', '/contact', '/ulasan', '/privasi'];
+const PAGES = ['/', '/portfolio', '/services', '/etalase', '/request', '/contact', '/ulasan', '/privasi', '/undangan/buat'];
 const BOT = /bot|crawl|spider|slurp|preview|facebookexternalhit|whatsapp|headless|lighthouse|monitor|curl|python|wget/i;
 const done = () => new NextResponse(null, { status: 204, headers: { 'Cache-Control': 'no-store' } });
 

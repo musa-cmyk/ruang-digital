@@ -985,6 +985,12 @@ export type Database = {
         Update: never;
         Relationships: [];
       };
+      invitations: {
+        Row: import('./index').InvitationRead;
+        Insert: never;
+        Update: Pick<import('./index').InvitationRead, 'is_hidden'>;
+        Relationships: [];
+      };
       work_feedback: {
         Row: import('./index').WorkFeedbackRead;
         Insert: never;
@@ -1269,6 +1275,7 @@ export type Database = {
         Args: { p_client_id: string; p_quotation_version_id: string | null; p_name: string; p_description: string | null; p_start_date: string | null; p_deadline: string | null; p_milestones: string[] };
         Returns: string;
       };
+      activate_invitation: { Args: { p_id: string; p_price: number }; Returns: string };
       issue_credit_note: { Args: { p_invoice_id: string; p_amount: number; p_reason: string }; Returns: string };
       delete_invoice: { Args: { p_invoice_id: string }; Returns: undefined };
       delete_quotation: { Args: { p_quotation_id: string }; Returns: undefined };

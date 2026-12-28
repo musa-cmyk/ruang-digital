@@ -7,9 +7,11 @@ export const dynamic = 'force-dynamic';
 
 const TABLES = ['workspaces', 'user_profiles', 'business_profiles', 'bank_accounts', 'e_wallets', 'app_settings', 'briefs', 'work_records', 'credit_notes', 'clients', 'client_contacts', 'client_communications', 'inbound_requests', 'leads',
   'number_sequences', 'services', 'service_packages', 'service_package_features', 'quotations', 'quotation_versions', 'quotation_items', 'invoices', 'invoice_items', 'gateway_transactions',
-  'payments', 'payment_allocations', 'projects', 'milestones', 'tasks', 'portfolio_items', 'testimonials', 'work_ratings', 'work_feedback', 'cash_entries', 'store_products', 'site_visits', 'audit_logs'] as const;
+  'payments', 'payment_allocations', 'projects', 'milestones', 'tasks', 'portfolio_items', 'testimonials', 'work_ratings', 'work_feedback', 'cash_entries', 'store_products', 'invitations', 'site_visits', 'audit_logs'] as const;
 /** Tables without an id column. */
 const ORDER: Partial<Record<(typeof TABLES)[number], string>> = { gateway_transactions: 'order_id', site_visits: 'day,path', work_ratings: 'portfolio_item_id,visitor' };
+/** Tables with columns the owner may not read. */
+const COLUMNS: Partial<Record<(typeof TABLES)[number], string>> = { invitations: 'id,workspace_id,number,slug,kind,model,plan,wanted,data,is_hidden,created_at,updated_at,activated_at,expires_at' };
 const PAGE = 1000;
 
 /** Everything the owner may read, in one file. Read through the owner's own session, so the database rules still decide. */
@@ -24,7 +26,7 @@ export async function GET() {
   for (const table of TABLES) {
     data[table] = [];
     for (let from = 0; ; from += PAGE) {
-      const { data: rows, error } = await database.from(table).select('*').order(ORDER[table] ?? 'id').range(from, from + PAGE - 1);
+      const { data: rows, error } = await database.from(table).select(COLUMNS[table] ?? '*').order(ORDER[table] ?? 'id').range(from, from + PAGE - 1);
       // A backup with a hole in it is worse than none.
       if (error) { console.error('backup_failed', table, error.code); return new Response(`Cadangan belum bisa dibuat (bagian ${table}). Coba lagi sebentar.`, { status: 502 }); }
       data[table].push(...rows);
