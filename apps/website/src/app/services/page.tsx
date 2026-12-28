@@ -32,6 +32,7 @@ export default async function ServicesPage() {
                 <ul>{service.includes.map(item => <li key={item}>{item}</li>)}</ul>
                 <div className="actions">
                   <Link href={`/request?layanan=${service.id}`} className="button water button-dark">Minta penawaran</Link>
+                  {service.id !== 'template' && <Link href="/model" className="button water button-line">Lihat model contoh</Link>}
                   {service.id === 'template' && <Link href="/etalase" className="button water button-line">Lihat etalase</Link>}
                 </div>
               </div>

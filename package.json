@@ -21,6 +21,8 @@
     "test:testimonials-db": "node --test supabase/test/testimonials.test.mjs",
     "test:quotation-link-db": "node --test supabase/test/quotation-link.test.mjs",
     "test:order-tracking-db": "node --test supabase/test/order-tracking.test.mjs",
+    "test:briefs": "node --experimental-strip-types --import ./tools/test-resolve.mjs --test apps/owner/src/lib/briefs/__tests__/questions.test.mjs",
+    "test:order-form-db": "node --test supabase/test/order-form.test.mjs",
     "test:work-ratings-db": "node --test supabase/test/work-ratings.test.mjs",
     "test:portfolio-db": "node --test supabase/test/portfolio.test.mjs",
     "test:store-cash-db": "node --test supabase/test/store-cash.test.mjs",

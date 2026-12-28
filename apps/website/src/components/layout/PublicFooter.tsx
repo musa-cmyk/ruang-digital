@@ -12,6 +12,8 @@ export function PublicFooter() {
           <ul className="footer-pages">
             <li><Link href="/portfolio">Karya</Link></li>
             <li><Link href="/services">Layanan</Link></li>
+            <li><Link href="/model">Model contoh</Link></li>
+            <li><Link href="/harga">Harga</Link></li>
             <li><Link href="/etalase">Etalase</Link></li>
             <li><Link href="/request">Kirim kebutuhan</Link></li>
             <li><Link href="/pesanan">Pantau pesanan</Link></li>

@@ -18,3 +18,8 @@ export async function deleteBriefAction(id: string) {
   if (result.success) revalidatePath('/sales/briefs', 'layout');
   return result;
 }
+export async function deleteClientFileAction(briefId: string, path: string) {
+  const result = await service.deleteClientFile(briefId, path);
+  if (result.success) revalidatePath('/sales/briefs', 'layout');
+  return result;
+}

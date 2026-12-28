@@ -982,6 +982,8 @@ export type BriefRead = {
   lead_id: string | null;
   client_id: string | null;
   answers: Record<string, string>;
+  /** What the client sent last through the complete form; null when they never did. */
+  client_form: { service: string; answers: Record<string, string>; files_by: 'upload' | 'whatsapp' | 'none'; terms: string; sent_at: string } | null;
   outline: string | null;
   created_at: string;
   updated_at: string;

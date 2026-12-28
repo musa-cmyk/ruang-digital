@@ -7,6 +7,7 @@ import { ArrowLeft, Copy, FileText, ListTree, MessageCircle, Trash2 } from 'luci
 import { Button } from '@ruang-digital/ui/components/button';
 import type { BriefStatus } from '@ruang-digital/types';
 import { useConfirm } from '@/components/crm/useConfirm';
+import { ClientFiles } from './ClientFiles';
 import { deleteBriefAction, saveBriefAction } from '@/lib/briefs/actions';
 import { answered, BRIEF_SERVICES, BRIEF_STATUS, briefCode, claudeText, clientMessage, draftOutline, openQuestions, questionsFor } from '@/lib/briefs/questions';
 import type { BriefDetail } from '@/lib/briefs/service';
@@ -15,7 +16,7 @@ import { whatsappNumber } from '@/lib/finance/format';
 const field = 'mt-1 block w-full min-w-0 rounded-md border border-border bg-background px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring/50';
 const card = 'space-y-4 rounded-lg border border-border bg-surface p-4 sm:p-5';
 
-export function BriefEditor({ brief, person, clients }: BriefDetail) {
+export function BriefEditor({ brief, person, clients, files }: BriefDetail) {
   const router = useRouter();
   const { ask, dialog } = useConfirm();
   const [pending, start] = useTransition();
@@ -26,6 +27,9 @@ export function BriefEditor({ brief, person, clients }: BriefDetail) {
   const [answers, setAnswers] = useState(brief.answers);
   const [outline, setOutline] = useState(brief.outline ?? '');
   const [dirty, setDirty] = useState(false);
+  const form = brief.client_form;
+  /** What the client wrote where the sheet says something else, so nothing of theirs goes unseen. */
+  const theirs = (key: string) => { const said = form?.answers[key]; return said && said !== (answers[key] ?? '').trim() ? <span className="mt-1 block whitespace-pre-wrap break-words rounded-md bg-muted px-3 py-2 text-xs text-muted-foreground"><strong className="text-foreground">Kata klien:</strong> {said}</span> : null; };
   const [message, setMessage] = useState<{ error: boolean; text: string } | null>(null);
   const seen = useRef(brief.updated_at);
   const questions = questionsFor(service);
@@ -72,7 +76,7 @@ export function BriefEditor({ brief, person, clients }: BriefDetail) {
     });
   }
   async function remove() {
-    if (!(await ask({ title: `Hapus ${briefCode(brief.number)}?`, description: 'Semua jawaban dan garis besarnya hilang dan tidak bisa dikembalikan. Pesan dan data kliennya tetap ada.', confirmLabel: 'Hapus', variant: 'danger' }))) return;
+    if (!(await ask({ title: `Hapus ${briefCode(brief.number)}?`, description: 'Semua jawaban, garis besar, dan berkas dari kliennya hilang dan tidak bisa dikembalikan. Pesan dan data kliennya tetap ada.', confirmLabel: 'Hapus', variant: 'danger' }))) return;
     start(async () => {
       const result = await deleteBriefAction(brief.id).catch(() => null);
       if (result?.success) { setDirty(false); router.push('/sales/briefs'); router.refresh(); } else setMessage({ error: true, text: result ? result.error.message : 'Koneksi terputus. Coba lagi.' });
@@ -90,6 +94,7 @@ export function BriefEditor({ brief, person, clients }: BriefDetail) {
       <header className="space-y-1">
         <h1 className="text-2xl font-semibold text-foreground">{briefCode(brief.number)}, {title || 'Tanpa judul'}</h1>
         <p className="text-sm text-muted-foreground">{person ? <>Dari <Link href={person.href} className="font-semibold text-foreground hover:underline">{person.name}</Link>. </> : null}{asked - missing.length} dari {asked} hal sudah terjawab.</p>
+        {form && <p className="text-sm text-success">Diisi klien lewat formulir, {new Intl.DateTimeFormat('id-ID', { dateStyle: 'long', timeStyle: 'short', timeZone: 'Asia/Jakarta' }).format(new Date(form.sent_at))}. Dia sudah menyetujui harga dan ketentuan versi {new Intl.DateTimeFormat('id-ID', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(form.terms))}.</p>}
       </header>
 
       <section className={card}>
@@ -98,7 +103,7 @@ export function BriefEditor({ brief, person, clients }: BriefDetail) {
           <label className="text-sm text-muted-foreground sm:col-span-2">Mau dibuatkan apa<input value={title} minLength={2} maxLength={160} onChange={(event) => edit(setTitle)(event.target.value)} className={field} /></label>
           <label className="text-sm text-muted-foreground">Jenis<select value={service} onChange={(event) => edit(setService)(event.target.value)} className={field}>{Object.entries(BRIEF_SERVICES).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label>
           <label className="text-sm text-muted-foreground">Klien (boleh kosong)<select value={clientId} onChange={(event) => edit(setClientId)(event.target.value)} className={field}><option value="">Belum jadi klien</option>{clients.map((client) => <option key={client.id} value={client.id}>{client.name}</option>)}</select></label>
-          <label className="text-sm text-muted-foreground sm:col-span-2">Cerita klien, apa adanya<textarea rows={5} maxLength={8000} value={answers.story ?? ''} placeholder="Tempel pesan dari klien di sini" onChange={(event) => edit(setAnswers)({ ...answers, story: event.target.value })} className={field} /></label>
+          <label className="text-sm text-muted-foreground sm:col-span-2">Cerita klien, apa adanya<textarea rows={5} maxLength={8000} value={answers.story ?? ''} placeholder="Tempel pesan dari klien di sini" onChange={(event) => edit(setAnswers)({ ...answers, story: event.target.value })} className={field} />{theirs('story')}</label>
         </div>
       </section>
 
@@ -109,9 +114,11 @@ export function BriefEditor({ brief, person, clients }: BriefDetail) {
           {missing.length > 0 && !phone && <Button variant="outline" onClick={() => navigator.clipboard.writeText(clientMessage(person?.name ?? 'Kak', service, answers)).then(() => setMessage({ error: false, text: 'Pertanyaan disalin. Tempel di WhatsApp klien.' }), () => setMessage({ error: true, text: 'Tidak bisa menyalin otomatis di browser ini.' }))}><Copy aria-hidden="true" />Salin pertanyaan untuk klien</Button>}
         </div>
         <div className="grid gap-4 sm:grid-cols-2">
-          {questions.map((question) => <label key={question.key} className="text-sm text-muted-foreground"><span className={answered(answers, question.key) ? '' : 'font-medium text-foreground'}>{question.label}</span><textarea rows={3} maxLength={8000} value={answers[question.key] ?? ''} placeholder={question.hint} onChange={(event) => edit(setAnswers)({ ...answers, [question.key]: event.target.value })} className={field} /></label>)}
+          {questions.map((question) => <label key={question.key} className="text-sm text-muted-foreground"><span className={answered(answers, question.key) ? '' : 'font-medium text-foreground'}>{question.label}</span><textarea rows={3} maxLength={8000} value={answers[question.key] ?? ''} placeholder={question.hint} onChange={(event) => edit(setAnswers)({ ...answers, [question.key]: event.target.value })} className={field} />{theirs(question.key)}</label>)}
         </div>
       </section>
+
+      <ClientFiles briefId={brief.id} files={files} by={form?.files_by ?? null} />
 
       <section className={card}>
         <div className="flex flex-wrap items-center justify-between gap-3">

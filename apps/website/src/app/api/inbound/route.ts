@@ -1,7 +1,7 @@
 import { after, NextResponse, type NextRequest } from 'next/server';
 import { serviceLabel, validateWebsiteInquiry } from '@ruang-digital/business';
 import { saveInquiry } from '@/lib/inbound';
-import { getTracking } from '@/lib/order';
+import { getTracking, markSure } from '@/lib/order';
 import { CONTROL_URL, notifyOwner } from '@/lib/notify';
 
 export const runtime = 'nodejs';
@@ -24,13 +24,15 @@ export async function POST(request: NextRequest) {
   } catch { return reply(400, { message: 'Isi form tidak terbaca.' }); }
   // Honeypot: people never see this field, so a filled one is discarded silently.
   if (input && typeof input === 'object' && (input as Record<string, unknown>).situs) return reply(200, { status: 'accepted' });
-  const checked = validateWebsiteInquiry(input);
+  // Someone who is sure leaves a name and number here, and tells the rest in the complete form.
+  const sure = Boolean(input && typeof input === 'object' && (input as Record<string, unknown>).sure === true);
+  const checked = validateWebsiteInquiry(sure ? { ...(input as object), message: 'Sudah yakin mau pesan. Formulir lengkapnya menyusul.' } : input);
   if (!checked.valid) return reply(422, { message: 'Ada isian yang perlu diperbaiki.', errors: checked.errors });
   const ip = request.headers.get('x-real-ip') ?? request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ?? 'unknown';
   const outcome = await saveInquiry(checked.value, ip);
   // Only what is needed to decide to open the inbox. The phone number and the story stay in the database.
-  if (outcome === 'accepted') after(() => notifyOwner(`Permintaan baru dari ${checked.value.name}${checked.value.company ? ` (${checked.value.company})` : ''}.\nKebutuhan: ${serviceLabel(checked.value.service)}\nBuka: ${CONTROL_URL}/inbox`));
-  if (outcome === 'accepted') return reply(200, { status: 'accepted', track: await getTracking(checked.value.submissionId) });
+  if (outcome === 'accepted') after(() => notifyOwner(`${sure ? 'Ada yang mau pesan dan sedang mengisi formulir lengkap:' : 'Permintaan baru dari'} ${checked.value.name}${checked.value.company ? ` (${checked.value.company})` : ''}.\nKebutuhan: ${serviceLabel(checked.value.service)}\nBuka: ${CONTROL_URL}/inbox`));
+  if (outcome === 'accepted') return reply(200, { status: 'accepted', track: await (sure ? markSure : getTracking)(checked.value.submissionId) });
   if (outcome === 'rate_limited') return reply(429, { message: 'Sudah terlalu banyak kiriman dalam satu jam terakhir.' });
   return reply(503, { message: 'Form belum bisa terkirim.' });
 }
