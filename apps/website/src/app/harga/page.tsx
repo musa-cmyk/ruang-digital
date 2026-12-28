@@ -2,13 +2,14 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { FIXED_PRICES, rupiah, STARTING_PRICES, TERMS, type PriceLine } from '@ruang-digital/business';
 import { Page } from '@/components/motion/Page';
-import { PriceDrawing, TERM_DRAWINGS } from '@/components/price/art';
+import { TERM_DRAWINGS } from '@/components/price/art';
 import { whatsappLink } from '@/lib/site';
 
 export const metadata: Metadata = { title: 'Harga', description: 'Harga website dan aplikasi, uang muka, revisi, dan ketentuan pengerjaan di Ruang Digital.', alternates: { canonical: '/harga' } };
 
+const PHOTOS: Partial<Record<PriceLine['art'], string>> = { one: 'laptop', five: 'diskusi', sheet: 'guru', app: 'baut', shop: 'anyaman' };
 const Line = ({ line, from }: { line: PriceLine; from?: boolean }) => (
-  <li><PriceDrawing name={line.art} /><div><h3>{line.name}</h3><p className="price-sum">{from && <span>mulai</span>}<strong>{rupiah(line.price)}</strong>{line.unit && <span>{line.unit}</span>}</p><p>{line.about}</p></div></li>
+  <li>{PHOTOS[line.art] && <span className="price-photo"><img src={`/foto/${PHOTOS[line.art]}.webp`} alt="" width={1000} height={600} decoding="async" /></span>}<div><h3>{line.name}</h3><p className="price-sum">{from && <span>mulai</span>}<strong>{rupiah(line.price)}</strong>{line.unit && <span>{line.unit}</span>}</p><p>{line.about}</p></div></li>
 );
 
 export default function PricePage() {

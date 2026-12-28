@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { CopyLink, rememberOrder } from '@/components/order/saved';
 import { whatsappLink } from '@/lib/site';
-import { DoorDrawing, PickDrawing } from '@/components/price/art';
+import { SERVICES } from '@/lib/services';
 import { keepStart } from './start';
 
 type Status = { kind: 'idle' | 'sending' } | { kind: 'sent'; track: string | null } | { kind: 'failed'; message: string; whatsapp: string };
@@ -88,12 +88,12 @@ export function RequestForm({ works }: { works: Array<{ slug: string; title: str
     <form className="form" onSubmit={submit} noValidate>
       <fieldset className="doors">
         <legend>Kamu sudah sampai mana?</legend>
-        {DOORS.map((item) => <label key={item.id}><input type="radio" name="pintu" value={item.id} checked={door === item.id} onChange={() => { setDoor(item.id); setErrors({}); }} /><span><DoorDrawing name={item.id} /><strong>{item.title}</strong>{item.text}</span></label>)}
+        {DOORS.map((item) => <label key={item.id}><input type="radio" name="pintu" value={item.id} checked={door === item.id} onChange={() => { setDoor(item.id); setErrors({}); }} /><span><img src={`/foto/${item.id === 'ask' ? 'diskusi' : 'tulis'}.webp`} alt="" width={1000} height={521} decoding="async" /><strong>{item.title}</strong>{item.text}</span></label>)}
       </fieldset>
       {door === 'sure' ? (
         <fieldset className="service-picks has-art">
           <legend>Apa yang mau dibuat?</legend>
-          {WEBSITE_SERVICES.filter((item) => item.id !== 'lainnya').map(item => <label key={item.id}><input key={String(item.id === from.service)} type="radio" name="service" value={item.id} defaultChecked={item.id === from.service} aria-describedby={errors.service ? 'service-error' : undefined} /><PickDrawing service={item.id} /><span>{item.label}</span></label>)}
+          {WEBSITE_SERVICES.filter((item) => item.id !== 'lainnya').map(item => <label key={item.id}><input key={String(item.id === from.service)} type="radio" name="service" value={item.id} defaultChecked={item.id === from.service} aria-describedby={errors.service ? 'service-error' : undefined} /><img src={`/foto/${SERVICES.find((service) => service.id === item.id)?.photo ?? 'tulis'}.webp`} alt="" width={1000} height={600} loading="lazy" decoding="async" /><span>{item.label}</span></label>)}
           {problem('service')}
         </fieldset>
       ) : <div className="field"><label htmlFor="message">Pertanyaanmu</label><textarea key={from.message} {...field('message')} defaultValue={from.message} rows={5} maxLength={2800} placeholder="Contoh: Saya punya toko bangunan. Bisa dibuatkan catatan stok yang dibuka dari HP?" />{problem('message')}</div>}

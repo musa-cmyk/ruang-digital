@@ -2,7 +2,8 @@ import type { Metadata } from 'next';
 import { Page } from '@/components/motion/Page';
 import Link from 'next/link';
 import { SITE, whatsappLink } from '@/lib/site';
-import { Room } from '@/components/home/Room';
+import { Doors } from '@/components/home/Doors';
+import { Journey } from '@/components/home/Journey';
 import { Steps } from '@/components/home/Steps';
 import { ReviewIcon } from '@/components/home/ReviewIcon';
 import { VoiceRows } from '@/components/home/VoiceRows';
@@ -13,7 +14,6 @@ import { Closing } from '@/components/layout/Closing';
 import { MODELS } from '@ruang-digital/business';
 import { ModelCard } from '@/components/model/ModelCard';
 import { AppTour } from '@/components/work/AppTour';
-import { getWorks } from '@/lib/portfolio';
 import { getTestimonials } from '@/lib/testimonials';
 
 export const revalidate = 300;
@@ -40,7 +40,7 @@ const QUESTIONS = [
 ];
 
 export default async function HomePage() {
-  const [works, voices] = await Promise.all([getWorks(), getTestimonials()]);
+  const voices = await getTestimonials();
   return (
     <Page name="beranda">
       <section className="hero">
@@ -52,14 +52,15 @@ export default async function HomePage() {
             <Link href="/portfolio" className="button water button-line">Lihat karya</Link>
           </div>
         </div>
-        <Room works={works.slice(0, 5)} />
+        <Doors />
       </section>
+      <Journey />
       <section className="wrap section" aria-labelledby="layanan">
         <div className="section-head">
           <h2 id="layanan">Yang bisa kami buatkan</h2>
           <p className="lead">Setiap layanan punya contoh yang sudah jadi dan bisa kamu lihat.</p>
         </div>
-        <ServicePanels works={works} />
+        <ServicePanels />
       </section>
       <div className="wrap-wide"><Showroom /></div>
       <section className="wrap section" aria-labelledby="template">
@@ -67,7 +68,7 @@ export default async function HomePage() {
           <h2 id="template">Template yang sudah berjalan</h2>
           <p className="lead">Pilih satu, coba, lalu minta diubah sesuai usahamu.</p>
         </div>
-        <ul className="model-list">{MODELS.filter((model) => model.page).slice(0, 3).map((model) => <li key={model.code}><ModelCard model={model} heading="h3" /></li>)}</ul>
+        <ul className="model-list">{MODELS.filter((model) => ['W-1', 'T-1', 'W-3'].includes(model.code)).map((model) => <li key={model.code}><ModelCard model={model} heading="h3" /></li>)}</ul>
         <Link href="/model" className="button water button-line">Lihat semua model</Link>
       </section>
       <section className="wrap section" aria-labelledby="karya">

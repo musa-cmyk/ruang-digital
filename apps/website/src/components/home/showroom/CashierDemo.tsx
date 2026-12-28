@@ -1,27 +1,27 @@
 'use client';
 
 import { useState } from 'react';
-import { Art } from './art';
+import { Photo } from './art';
 
 const rupiah = (value: number) => `Rp${value.toLocaleString('id-ID')}`;
 const ITEMS = [
-  { name: 'Semen 40 kg', price: 62000, art: 'semen', kind: 'Bahan' },
-  { name: 'Cat tembok 5 kg', price: 145000, art: 'cat', kind: 'Cat' },
-  { name: 'Paku 1 kg', price: 21000, art: 'paku', kind: 'Bahan' },
-  { name: 'Kuas 3 inci', price: 14000, art: 'kuas', kind: 'Cat' },
-  { name: 'Pipa 1/2 inci', price: 32000, art: 'pipa', kind: 'Bahan' },
-  { name: 'Palu', price: 48000, art: 'palu', kind: 'Alat' },
+  { name: 'Telur 1 kg', price: 29000, art: 'telur', kind: 'Lauk' },
+  { name: 'Tomat 1 kg', price: 14000, art: 'tomat', kind: 'Sayur' },
+  { name: 'Cabai merah 1/4 kg', price: 12000, art: 'cabai', kind: 'Sayur' },
+  { name: 'Jeruk 1 kg', price: 24000, art: 'jeruk', kind: 'Buah' },
+  { name: 'Pisang 1 sisir', price: 18000, art: 'pisang', kind: 'Buah' },
+  { name: 'Roti gandum', price: 21000, art: 'roti', kind: 'Lauk' },
 ];
-const KINDS = ['Semua', 'Bahan', 'Cat', 'Alat'];
+const KINDS = ['Semua', 'Lauk', 'Sayur', 'Buah'];
 /** Exact money, then the notes someone would hand over. */
-const notes = (total: number) => [...new Set([total, Math.ceil(total / 50000) * 50000, Math.ceil(total / 100000) * 100000])].slice(0, 3);
+const notes = (total: number) => [...new Set([total, Math.ceil(total / 20000) * 20000, Math.ceil(total / 50000) * 50000])].slice(0, 3);
 
 export function CashierDemo() {
   const [cart, setCart] = useState([2, 1, 0, 0, 0, 0]);
   const [kind, setKind] = useState(KINDS[0]!);
   const [cash, setCash] = useState<number | null>(null);
   const [done, setDone] = useState<{ total: number; back: number } | null>(null);
-  const [today, setToday] = useState({ sales: 13, money: 1284000 });
+  const [today, setToday] = useState({ sales: 13, money: 684000 });
   const total = cart.reduce((sum, quantity, index) => sum + quantity * ITEMS[index]!.price, 0);
   const given = cash !== null && cash >= total ? cash : total;
   const change = (index: number, by: number) => { setDone(null); setCash(null); setCart(cart.map((quantity, i) => (i === index ? Math.min(99, Math.max(0, quantity + by)) : quantity))); };
@@ -32,7 +32,7 @@ export function CashierDemo() {
         <div className="try-chips" role="group" aria-label="Jenis barang">{KINDS.map((item) => <button key={item} type="button" aria-pressed={kind === item} onClick={() => setKind(item)}>{item}</button>)}</div>
         <ul>{ITEMS.map((item, index) => (kind === 'Semua' || kind === item.kind) && (
           <li key={item.name}><button type="button" onClick={() => change(index, 1)} aria-label={`Tambah ${item.name}, ${rupiah(item.price)}`}>
-            <span className={`try-pic is-${item.art}`}><Art name={item.art} />{cart[index]! > 0 && <b key={cart[index]}>{cart[index]}</b>}</span>
+            <span className="try-pic"><Photo name={item.art} />{cart[index]! > 0 && <b key={cart[index]}>{cart[index]}</b>}</span>
             <strong>{item.name}</strong><span>{rupiah(item.price)}</span>
           </button></li>
         ))}</ul>

@@ -36,20 +36,15 @@ export default async function ServicesPage() {
                   {service.id === 'template' && <Link href="/etalase" className="button water button-line">Lihat etalase</Link>}
                 </div>
               </div>
-              {examples.length > 0 && (
-                <div className="offer-show">
-                  <Link href={`/portfolio/${examples[0]!.slug}`} tabIndex={-1} aria-hidden="true"><img src={examples[0]!.image} alt="" loading="lazy" decoding="async" /></Link>
-                  <h3>Contoh yang sudah jadi</h3>
-                  <p>{examples.map(work => <Link key={work.id} href={`/portfolio/${work.slug}`}>{work.title}</Link>)}</p>
+              <div className="offer-show">
+                <div className="offer-scene">
+                  <img className="offer-photo" src={`/foto/${service.photo}.webp`} alt="" width={1000} height={625} loading="lazy" decoding="async" />
+                  {examples.length > 0 && <Link className="offer-screen" href={`/portfolio/${examples[0]!.slug}`} tabIndex={-1} aria-hidden="true"><img src={examples[0]!.image} alt="" loading="lazy" decoding="async" /></Link>}
+                  {service.id === 'template' && products.length > 0 && <Link href="/etalase" className="offer-covers" tabIndex={-1} aria-hidden="true">{products.slice(0, 3).map(product => <ProductCover key={product.slug} name={product.name} art={product.cover_art} color={product.cover_color} picture={product.cover} lazy />)}</Link>}
                 </div>
-              )}
-              {service.id === 'template' && products.length > 0 && (
-                <div className="offer-show">
-                  <Link href="/etalase" className="offer-covers" tabIndex={-1} aria-hidden="true">{products.slice(0, 3).map(product => <ProductCover key={product.slug} name={product.name} art={product.cover_art} color={product.cover_color} picture={product.cover} lazy />)}</Link>
-                  <h3>Contoh yang sudah jadi</h3>
-                  <p>{products.slice(0, 3).map(product => <Link key={product.slug} href={`/etalase/${product.slug}`}>{product.name}</Link>)}</p>
-                </div>
-              )}
+                {examples.length > 0 && <p><strong>Contoh yang sudah jadi</strong>{examples.map(work => <Link key={work.id} href={`/portfolio/${work.slug}`}>{work.title}</Link>)}</p>}
+                {service.id === 'template' && products.length > 0 && <p><strong>Contoh yang sudah jadi</strong>{products.slice(0, 3).map(product => <Link key={product.slug} href={`/etalase/${product.slug}`}>{product.name}</Link>)}</p>}
+              </div>
             </section>
           );
         })}
