@@ -1,7 +1,9 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { RememberOrder } from '@/components/order/saved';
+import Link from 'next/link';
 import { getOrder, orderNow, orderTitle } from '@/lib/order';
+import { getOrderForm } from '@/lib/order-form';
 import { isLinkToken } from '@/lib/quotation';
 import { whatsappLink } from '@/lib/site';
 
@@ -14,8 +16,9 @@ const STEPS = [['SENT', 'Kebutuhan terkirim'], ['TALK', 'Dibahas'], ['QUOTE', 'P
 export default async function OrderPage({ params }: { params: Promise<{ token: string }> }) {
   const { token } = await params;
   if (!isLinkToken(token)) notFound();
-  const order = await getOrder(token);
+  const [order, form] = await Promise.all([getOrder(token), getOrderForm(token).catch(() => null)]);
   if (!order) notFound();
+  const formOpen = form?.state === 'OPEN' && (order.step === 'SENT' || order.step === 'TALK');
   const { project, quotation, invoices } = order;
   const now = orderNow(order);
   const title = orderTitle(order);
@@ -35,6 +38,8 @@ export default async function OrderPage({ params }: { params: Promise<{ token: s
         <div className="order-now"><p>Status sekarang</p><h2>{now.label}</h2></div>
         <p>{now.text}</p>
         {project?.note && <div className="order-note"><p>Pesan dari kami</p><blockquote translate="no">{project.note}</blockquote>{project.note_at && <p>{date(project.note_at)}</p>}</div>}
+        {formOpen && <Link className="button water button-lime" href={`/pesanan/${token}/formulir`}>{form.sent_at ? 'Ubah formulir' : 'Isi formulir lengkap'}</Link>}
+        {formOpen && !form.sent_at && <p>Sudah cocok dan mau lanjut? Isi formulir ini supaya rancangannya pas.</p>}
         {quotation?.state === 'OPEN' && <a className="button water button-lime" href={`/penawaran/${quotation.token}`}>Baca penawaran</a>}
         {unpaid.map((invoice) => <a key={invoice.token} className="button water button-lime" href={`/bayar/${invoice.token}`}>{`Buka tagihan ${invoice.number}`}</a>)}
         <a className="button water order-chat" href={whatsappLink(`Halo Ruang Digital, saya mau bertanya soal pesanan ${title}.`)}>Tanya lewat WhatsApp</a>

@@ -28,7 +28,7 @@ const STEPS = [
 ];
 
 const QUESTIONS = [
-  { q: 'Berapa biayanya?', a: 'Tergantung isi pekerjaannya. Setelah kebutuhanmu jelas, kami kirim penawaran tertulis. Kamu bebas menolak atau meminta isinya disesuaikan.' },
+  { q: 'Berapa biayanya?', a: 'Website satu halaman Rp300.000 dan website profil Rp750.000. Aplikasi dan toko online tergantung isinya, jadi kami kirim penawaran tertulis dulu. Daftar lengkapnya ada di halaman Harga.' },
   { q: 'Berapa lama pengerjaannya?', a: 'Perkiraan waktunya tertulis di penawaran, karena website satu halaman dan aplikasi kasir jelas berbeda.' },
   { q: 'Saya belum paham teknologi. Bisa?', a: 'Bisa. Ceritakan saja pekerjaan sehari-harimu dengan bahasa biasa. Kami yang menerjemahkannya ke bentuk website atau aplikasi.' },
   { q: 'Apa yang perlu disiapkan?', a: 'Cukup cerita singkat soal usaha atau lembagamu dan masalah yang mau dibereskan. Foto, logo, dan data barang bisa menyusul.' },

@@ -14,6 +14,9 @@ export const getOrder = (token: string) => callDatabase<PublicOrder | null>('get
 /** The link for the form that was just sent. The order is safe either way, so a failure here only leaves the link out. */
 export const getTracking = (submissionId: string) => callDatabase<string | null>('get_request_tracking', { p_submission_id: submissionId }).catch(() => null);
 
+/** The same link for someone who goes on to the complete form. */
+export const markSure = (submissionId: string) => callDatabase<string | null>('mark_sure_request', { p_submission_id: submissionId }).catch(() => getTracking(submissionId));
+
 export function orderNow(order: PublicOrder): { label: string; text: string } {
   if (order.project) return CLIENT_STATUS[order.project.status] ?? CLIENT_STATUS.IN_PROGRESS!;
   if (order.step === 'CLOSED') return { label: 'Tidak dilanjutkan', text: 'Permintaan ini sudah ditutup. Hubungi kami kalau kamu masih membutuhkannya.' };

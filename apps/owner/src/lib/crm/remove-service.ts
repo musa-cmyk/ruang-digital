@@ -6,6 +6,7 @@
 import type { CrmResult } from '@ruang-digital/types';
 import { createClient } from '../supabase/server';
 import { getAuthorizedWorkspace } from './auth';
+import { removeClientFiles } from '../briefs/service';
 
 export type RemovableKind = 'clients' | 'leads' | 'inbound_requests';
 
@@ -20,7 +21,10 @@ export async function removeArchivedRecord(kind: RemovableKind, id: string): Pro
   const owner = await getAuthorizedWorkspace(supabase);
   if (!owner.success) return owner;
   const { error } = await supabase.rpc('delete_archived_record', { p_kind: kind, p_id: id });
-  if (!error) return { success: true, data: null };
+  if (!error) {
+    if (kind === 'inbound_requests') await removeClientFiles(supabase, id);
+    return { success: true, data: null };
+  }
   if (/in use/.test(error.message)) return { success: false, error: { code: 'CONFLICT', message: IN_USE[kind] } };
   if (/Archive the record/.test(error.message)) return { success: false, error: { code: 'CONFLICT', message: 'Arsipkan dulu, baru bisa dihapus.' } };
   if (/not found/.test(error.message)) return { success: false, error: { code: 'NOT_FOUND', message: 'Data tidak ditemukan.' } };

@@ -3,7 +3,7 @@
  * @description Owner access to design sheets: a client's request on its way to an outline.
  */
 
-import { WEBSITE_SERVICES } from '@ruang-digital/business';
+import { shownFileName, WEBSITE_SERVICES } from '@ruang-digital/business';
 import type { BriefRead, BriefStatus, CrmError, CrmResult, TablesInsert } from '@ruang-digital/types';
 import { getAuthorizedWorkspace } from '../crm/auth';
 import { createClient } from '../supabase/server';
@@ -21,7 +21,39 @@ async function ownerClient() {
 }
 
 export type BriefPerson = { name: string; phone: string | null; href: string } | null;
-export type BriefDetail = { brief: BriefRead; person: BriefPerson; clients: Array<{ id: string; name: string }> };
+export interface ClientFile { path: string; name: string; size: number; link: string | null }
+export type BriefDetail = { brief: BriefRead; person: BriefPerson; clients: Array<{ id: string; name: string }>; /** null when the list could not be read. */ files: ClientFile[] | null };
+
+const CLIENT_FILES = 'berkas-klien';
+type Supabase = Awaited<ReturnType<typeof createClient>>;
+/** The links open for one hour and save the file instead of showing it. */
+async function clientFiles(supabase: Supabase, requestId: string | null): Promise<ClientFile[] | null> {
+  if (!requestId) return [];
+  const bucket = supabase.storage.from(CLIENT_FILES);
+  const { data, error } = await bucket.list(requestId, { limit: 20, sortBy: { column: 'created_at', order: 'asc' } });
+  if (error) return null;
+  return Promise.all(data.map(async (file) => {
+    const path = `${requestId}/${file.name}`;
+    const name = shownFileName(path);
+    const signed = await bucket.createSignedUrl(path, 3600, { download: name });
+    return { path, name, size: Number(file.metadata?.size ?? 0), link: signed.data?.signedUrl ?? null };
+  }));
+}
+/** Files of a request that is being removed. A failure here never stops the removal itself. */
+export async function removeClientFiles(supabase: Supabase, requestId: string): Promise<void> {
+  try {
+    const { data } = await supabase.storage.from(CLIENT_FILES).list(requestId, { limit: 100 });
+    if (data?.length) await supabase.storage.from(CLIENT_FILES).remove(data.map((file) => `${requestId}/${file.name}`));
+  } catch { /* the rows matter more */ }
+}
+export async function deleteClientFile(briefId: string, path: string): Promise<CrmResult<null>> {
+  const { supabase, owner } = await ownerClient();
+  if (!owner.success) return owner;
+  const { data: brief } = await supabase.from('briefs').select('inbound_request_id').eq('id', briefId).maybeSingle();
+  if (!brief?.inbound_request_id || !path.startsWith(`${brief.inbound_request_id}/`)) return notFound;
+  const { data, error } = await supabase.storage.from(CLIENT_FILES).remove([path]);
+  return error || !data?.length ? { success: false, error: { code: 'DATABASE_ERROR', message: 'Berkasnya belum terhapus. Coba lagi sebentar.' } } : { success: true, data: null };
+}
 
 export async function listBriefs(): Promise<CrmResult<BriefRead[]>> {
   const { supabase, owner } = await ownerClient();
@@ -36,16 +68,17 @@ export async function getBrief(id: string): Promise<CrmResult<BriefDetail>> {
   const { data: brief, error } = await supabase.from('briefs').select('*').eq('id', id).maybeSingle();
   if (error) return error.code === '22P02' ? notFound : { success: false, error: briefError(error) };
   if (!brief) return notFound;
-  const [client, lead, request, clients] = await Promise.all([
+  const [client, lead, request, clients, files] = await Promise.all([
     brief.client_id ? supabase.from('clients').select('name, phone').eq('id', brief.client_id).maybeSingle() : null,
     brief.lead_id ? supabase.from('leads').select('contact_name, contact_phone').eq('id', brief.lead_id).maybeSingle() : null,
     brief.inbound_request_id ? supabase.from('inbound_requests').select('sender_name, sender_phone').eq('id', brief.inbound_request_id).maybeSingle() : null,
     supabase.from('clients').select('id, name').eq('workspace_id', owner.data.workspaceId).eq('status', 'ACTIVE').order('name'),
+    clientFiles(supabase, brief.inbound_request_id),
   ]);
   const person: BriefPerson = client?.data ? { name: client.data.name, phone: client.data.phone, href: `/crm/clients/${brief.client_id}` }
     : lead?.data ? { name: lead.data.contact_name, phone: lead.data.contact_phone, href: `/crm/leads/${brief.lead_id}` }
     : request?.data ? { name: request.data.sender_name, phone: request.data.sender_phone, href: `/inbox/${brief.inbound_request_id}` } : null;
-  return { success: true, data: { brief, person, clients: clients.data ?? [] } };
+  return { success: true, data: { brief, person, clients: clients.data ?? [], files } };
 }
 
 /** The website stores the label of the chosen service, older rows its id. */
@@ -92,12 +125,14 @@ export async function saveBrief(id: string, input: BriefInput): Promise<CrmResul
   const { data, error } = await supabase.from('briefs').update({ title: input.title.trim(), service: input.service, status: input.status, client_id: input.client_id, answers, outline: input.outline.trim() || null }).eq('id', id).eq('updated_at', input.seen).select('updated_at');
   if (error) return { success: false, error: briefError(error) };
   return data[0] ? { success: true, data: { updatedAt: data[0].updated_at } }
-    : { success: false, error: { code: 'CONFLICT', message: 'Rancangan ini sudah berubah di tempat lain, misalnya oleh Claude. Salin tulisanmu yang belum tersimpan, lalu muat ulang halaman.' } };
+    : { success: false, error: { code: 'CONFLICT', message: 'Rancangan ini sudah berubah di tempat lain, misalnya oleh Claude atau kiriman baru dari klien. Salin tulisanmu yang belum tersimpan, lalu muat ulang halaman.' } };
 }
 
 export async function deleteBrief(id: string): Promise<CrmResult<null>> {
   const { supabase, owner } = await ownerClient();
   if (!owner.success) return owner;
+  const { data: brief } = await supabase.from('briefs').select('inbound_request_id').eq('id', id).maybeSingle();
   const { error } = await supabase.from('briefs').delete().eq('id', id);
+  if (!error && brief?.inbound_request_id) await removeClientFiles(supabase, brief.inbound_request_id);
   return error ? { success: false, error: briefError(error) } : { success: true, data: null };
 }

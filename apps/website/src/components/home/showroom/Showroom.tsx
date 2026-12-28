@@ -37,7 +37,7 @@ export function Showroom() {
           {drop}
           {TABS.map((item, index) => <button key={item.id} ref={element => { refs.current[index] = element; }} type="button" role="tab" id={`tab-${item.id}`} aria-selected={active === index} aria-controls="panel-coba" tabIndex={active === index ? 0 : -1} onClick={() => setActive(index)}><strong>{item.label}</strong><span>{item.about}</span></button>)}
         </div>
-        <p className="showroom-note">Contoh kecil dengan data karangan. Tidak ada yang disimpan.</p>
+        <p className="showroom-note">Contoh kecil dengan data karangan. Tidak ada yang disimpan. <Link href="/model">Lihat model lengkapnya</Link></p>
       </div>
       <div className="showroom-stage" role="tabpanel" id="panel-coba" aria-labelledby={`tab-${tab.id}`}>
         <tab.Demo key={tab.id} />

@@ -16,7 +16,7 @@ export default async function RequestPage() {
       <section className="wrap request">
         <div className="request-intro">
           <h1>Kirim kebutuhan</h1>
-          <p className="lead">Tulis dengan bahasa sehari-hari. Kami membalas lewat WhatsApp untuk membahasnya dulu, sebelum ada biaya apa pun.</p>
+          <p className="lead">Pilih yang sesuai denganmu. Keduanya kami balas lewat WhatsApp, dan belum ada biaya apa pun.</p>
           <NextSteps title="Setelah terkirim" />
         </div>
         <RequestForm works={works} />

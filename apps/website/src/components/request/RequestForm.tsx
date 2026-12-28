@@ -1,19 +1,33 @@
 'use client';
 
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { WEBSITE_SERVICES, serviceLabel, validateWebsiteInquiry, type WebsiteInquiryErrors, type WebsiteServiceId } from '@ruang-digital/business';
+import { findModel, WEBSITE_SERVICES, serviceLabel, validateWebsiteInquiry, type WebsiteInquiryErrors, type WebsiteServiceId } from '@ruang-digital/business';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { CopyLink, rememberOrder } from '@/components/order/saved';
 import { whatsappLink } from '@/lib/site';
+import { keepStart } from './start';
 
 type Status = { kind: 'idle' | 'sending' } | { kind: 'sent'; track: string | null } | { kind: 'failed'; message: string; whatsapp: string };
 
+type Door = 'ask' | 'sure';
+/** The database needs a sentence; the real story comes in the complete form. */
+const SURE = 'Sudah yakin mau pesan. Formulir lengkapnya menyusul.';
+const DOORS: Array<{ id: Door; title: string; text: string }> = [
+  { id: 'ask', title: 'Masih tanya-tanya', text: 'Tulis pertanyaanmu. Selesai dalam semenit.' },
+  { id: 'sure', title: 'Sudah yakin mau pesan', text: 'Isi formulir lengkap supaya rancangannya langsung pas.' },
+];
+
 export function RequestForm({ works }: { works: Array<{ slug: string; title: string }> }) {
-  const [from, setFrom] = useState<{ service?: WebsiteServiceId; message?: string }>({});
+  const router = useRouter();
+  const [door, setDoor] = useState<Door>('ask');
+  const [from, setFrom] = useState<{ service?: WebsiteServiceId; message?: string; model?: string }>({});
   useEffect(() => {
     const query = new URLSearchParams(window.location.search);
     const work = works.find((item) => item.slug === query.get('karya'));
-    setFrom({ service: WEBSITE_SERVICES.find((item) => item.id === query.get('layanan'))?.id, message: work && `Saya mau aplikasi atau situs seperti ${work.title}. ` });
+    const model = findModel(query.get('model'));
+    setFrom({ service: WEBSITE_SERVICES.find((item) => item.id === query.get('layanan'))?.id ?? model?.service, model: model?.code, message: work ? `Saya mau aplikasi atau situs seperti ${work.title}. ` : model && `Saya tertarik dengan model ${model.code}, ${model.name}. ` });
+    if (model || query.get('pintu') === 'pesan') setDoor('sure');
   }, [works]);
   const submissionId = useRef('');
   const outcome = useRef<HTMLDivElement>(null);
@@ -26,7 +40,8 @@ export function RequestForm({ works }: { works: Array<{ slug: string; title: str
     if (status.kind === 'sending') return;
     const form = event.currentTarget;
     submissionId.current ||= crypto.randomUUID();
-    const data = { ...Object.fromEntries(new FormData(form)), submissionId: submissionId.current };
+    const sure = door === 'sure';
+    const data: Record<string, unknown> = { ...Object.fromEntries(new FormData(form)), submissionId: submissionId.current, ...(sure ? { sure, message: SURE } : { service: from.service ?? 'lainnya' }) };
     const checked = validateWebsiteInquiry(data);
     if (!checked.valid) {
       setErrors(checked.errors);
@@ -43,6 +58,7 @@ export function RequestForm({ works }: { works: Array<{ slug: string; title: str
       if (response.ok) {
         const { track = null } = (await response.json().catch(() => ({}))) as { track?: string | null };
         if (track) rememberOrder(track, service === 'lainnya' ? 'Pesananmu' : serviceLabel(service));
+        if (track && sure) { keepStart({ model: from.model, story: from.model ? undefined : from.message }); router.push(`/pesanan/${track}/formulir`); return; }
         setStatus({ kind: 'sent', track });
         return;
       }
@@ -57,10 +73,10 @@ export function RequestForm({ works }: { works: Array<{ slug: string; title: str
   if (status.kind === 'sent') {
     return (
       <div className="form-sent" ref={outcome} tabIndex={-1}>
-        <h2>Kebutuhanmu sudah terkirim</h2>
-        <p>Kami akan membalas ke nomor WhatsApp yang kamu tulis.</p>
-        {status.track && <><p>Simpan tautan pesananmu. Di sana kamu bisa melihat sampai mana prosesnya, kapan saja.</p><div className="actions"><Link className="button water button-dark" href={`/pesanan/${status.track}`}>Pantau pesanan</Link><CopyLink path={`/pesanan/${status.track}`} /></div></>}
-        <button type="button" className="button water button-line" onClick={() => { submissionId.current = ''; setStatus({ kind: 'idle' }); }}>Kirim kebutuhan lain</button>
+        <h2>{door === 'sure' ? 'Pesananmu sudah kami catat' : 'Pertanyaanmu sudah terkirim'}</h2>
+        <p>{door === 'sure' ? 'Tautan formulir lengkapnya kami kirim ke nomor WhatsApp yang kamu tulis.' : 'Kami akan membalas ke nomor WhatsApp yang kamu tulis.'}</p>
+        {status.track && <><p>Simpan tautan ini. Di sana kamu bisa melihat sampai mana prosesnya, dan mengisi formulir lengkap kalau sudah cocok.</p><div className="actions"><Link className="button water button-dark" href={`/pesanan/${status.track}`}>Pantau pesanan</Link><CopyLink path={`/pesanan/${status.track}`} /></div></>}
+        <button type="button" className="button water button-line" onClick={() => { submissionId.current = ''; setStatus({ kind: 'idle' }); }}>Kirim yang lain</button>
       </div>
     );
   }
@@ -69,20 +85,22 @@ export function RequestForm({ works }: { works: Array<{ slug: string; title: str
   const problem = (name: keyof WebsiteInquiryErrors) => errors[name] && <span className="field-error" id={`${name}-error`}>{errors[name]}</span>;
   return (
     <form className="form" onSubmit={submit} noValidate>
-      <fieldset className="service-picks">
-        <legend>Apa yang kamu butuhkan?</legend>
-        {WEBSITE_SERVICES.map(item => <label key={item.id}><input key={String(item.id === from.service)} type="radio" name="service" value={item.id} defaultChecked={item.id === from.service} aria-describedby={errors.service ? 'service-error' : undefined} /><span>{item.label}</span></label>)}
-        {problem('service')}
+      <fieldset className="doors">
+        <legend>Kamu sudah sampai mana?</legend>
+        {DOORS.map((item) => <label key={item.id}><input type="radio" name="pintu" value={item.id} checked={door === item.id} onChange={() => { setDoor(item.id); setErrors({}); }} /><span><strong>{item.title}</strong>{item.text}</span></label>)}
       </fieldset>
-      <div className="field"><label htmlFor="message">Ceritakan kebutuhanmu</label><textarea key={from.message} {...field('message')} defaultValue={from.message} rows={6} maxLength={2800} placeholder="Contoh: Saya punya toko bangunan. Stok masih dicatat di buku dan sering selisih." />{problem('message')}</div>
+      {door === 'sure' ? (
+        <fieldset className="service-picks">
+          <legend>Apa yang mau dibuat?</legend>
+          {WEBSITE_SERVICES.filter((item) => item.id !== 'lainnya').map(item => <label key={item.id}><input key={String(item.id === from.service)} type="radio" name="service" value={item.id} defaultChecked={item.id === from.service} aria-describedby={errors.service ? 'service-error' : undefined} /><span>{item.label}</span></label>)}
+          {problem('service')}
+        </fieldset>
+      ) : <div className="field"><label htmlFor="message">Pertanyaanmu</label><textarea key={from.message} {...field('message')} defaultValue={from.message} rows={5} maxLength={2800} placeholder="Contoh: Saya punya toko bangunan. Bisa dibuatkan catatan stok yang dibuka dari HP?" />{problem('message')}</div>}
       <div className="field-pair">
         <div className="field"><label htmlFor="name">Nama</label><input {...field('name')} autoComplete="name" maxLength={100} />{problem('name')}</div>
         <div className="field"><label htmlFor="phone">Nomor WhatsApp</label><input {...field('phone')} type="tel" inputMode="tel" autoComplete="tel" maxLength={25} />{problem('phone')}</div>
       </div>
-      <div className="field-pair">
-        <div className="field"><label htmlFor="company">Usaha atau lembaga (boleh kosong)</label><input {...field('company')} autoComplete="organization" maxLength={150} />{problem('company')}</div>
-        <div className="field"><label htmlFor="budget">Perkiraan anggaran (boleh kosong)</label><input {...field('budget')} maxLength={60} />{problem('budget')}</div>
-      </div>
+      {door === 'sure' && <div className="field"><label htmlFor="company">Usaha atau lembaga (boleh kosong)</label><input {...field('company')} autoComplete="organization" maxLength={150} />{problem('company')}</div>}
       <div className="trap" aria-hidden="true"><label htmlFor="situs">Jangan isi kolom ini</label><input id="situs" name="situs" tabIndex={-1} autoComplete="off" /></div>
       {status.kind === 'failed' && (
         <div className="form-failed" role="alert" ref={outcome} tabIndex={-1}>
@@ -90,8 +108,8 @@ export function RequestForm({ works }: { works: Array<{ slug: string; title: str
           <a className="button water button-lime" href={status.whatsapp} target="_blank" rel="noopener noreferrer">Kirim lewat WhatsApp</a>
         </div>
       )}
-      <button type="submit" className="button water button-dark" disabled={status.kind === 'sending'}>{status.kind === 'sending' ? 'Mengirim…' : 'Kirim kebutuhan'}</button>
-      <p className="form-note">Nama dan nomormu hanya dipakai untuk membalas dan membahas kebutuhan ini. <a href="/privasi">Baca soal privasi</a></p>
+      <button type="submit" className="button water button-dark" disabled={status.kind === 'sending'}>{status.kind === 'sending' ? 'Mengirim…' : door === 'sure' ? 'Lanjut ke formulir lengkap' : 'Kirim pertanyaan'}</button>
+      <p className="form-note">Nama dan nomormu hanya dipakai untuk membalas dan membahas kebutuhan ini. {door === 'sure' && <>Harganya bisa kamu baca dulu di <a href="/harga">halaman harga</a>. </>}<a href="/privasi">Baca soal privasi</a></p>
     </form>
   );
 }

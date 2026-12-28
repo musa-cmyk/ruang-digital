@@ -270,6 +270,12 @@ export function InboxDetailClient({
 
       {inbound.status !== 'REJECTED' && inbound.status !== 'ARCHIVED' && (
         <section className="space-y-3 rounded-lg border border-border bg-surface p-5">
+          <div><h2 className="font-semibold text-foreground">Formulir lengkap</h2><p className="mt-1 text-sm text-muted-foreground">Kirim ini kalau dia sudah cocok dan mau lanjut. Jawabannya langsung mengisi Rancangan, dan kamu mendapat kabar di Telegram.</p></div>
+          <TrackingLink form siteUrl={siteUrl} token={inbound.tracking_token} phone={inbound.sender_phone} message={`Halo ${inbound.sender_name}, senang kebutuhanmu cocok dengan kami. Supaya rancangannya pas, tolong isi formulir ini. Yang belum tahu boleh dikosongkan:`} />
+        </section>
+      )}
+      {inbound.status !== 'REJECTED' && inbound.status !== 'ARCHIVED' && (
+        <section className="space-y-3 rounded-lg border border-border bg-surface p-5">
           <div><h2 className="font-semibold text-foreground">Tautan pantau untuk klien</h2><p className="mt-1 text-sm text-muted-foreground">Satu tautan dari sekarang sampai proyeknya selesai. Statusnya ikut berubah sendiri.</p></div>
           <TrackingLink siteUrl={siteUrl} token={inbound.tracking_token} phone={inbound.sender_phone} message={`Halo ${inbound.sender_name}, kebutuhanmu sudah kami terima. Sampai mana prosesnya bisa kamu lihat di sini:`} />
         </section>
