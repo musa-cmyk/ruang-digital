@@ -14,8 +14,9 @@ const PARTS = [
   { title: 'Di mana disimpannya', text: `Di aplikasi kontrol Ruang Digital yang hanya bisa dibuka pengelolanya, ${SITE.owner}. Situs dan datanya berjalan di layanan ${HOST} dan Supabase.${TELEGRAM}` },
   { title: 'Hitungan pengunjung', text: 'Kami menghitung berapa orang yang membuka tiap halaman per hari, supaya tahu karya mana yang diminati. Tanpa cookie, dan tanpa mencatat siapa kamu. Kode acak untuk membedakan pengunjung dihapus pada kunjungan pertama di hari berikutnya.' },
   { title: 'Tautan pesanan', text: 'Setelah mengirim form, kamu mendapat tautan rahasia untuk memantau pesanan. Halamannya menampilkan status, tahap pekerjaan, penawaran, dan tagihanmu, tanpa nomor WhatsApp dan ceritamu. Isi formulir lengkap bisa dibuka dari tautan yang sama, jadi jangan membagikannya. Browsermu mengingat tautan dan jawaban yang belum terkirim di perangkat ini saja.' },
+  { title: 'Undangan digital', text: 'Yang kamu tulis di undangan (nama, orang tua, tanggal, dan alamat acara) bisa dibaca siapa saja yang punya tautannya, dan halamannya kami minta tidak dimasukkan ke mesin pencari. Nama tamu ada di ujung tautan dan tidak dikirim ke kami. Undangan dihapus dari data kami setelah masa tayangnya lewat 30 hari.' },
   { title: 'Bintang, suka, dan masukan', text: 'Kalau kamu memberi bintang atau suka, browsermu menyimpan kode acak supaya satu browser dihitung sekali dan nilainya bisa kamu ubah. Masukan untuk karya gratis hanya dibaca pengelola, dan namanya boleh dikosongkan.' },
-  { title: 'Pencegah spam', text: 'Alamat internet pengirim form, ulasan, nilai, dan masukan diubah menjadi kode acak untuk membatasi kiriman berulang. Situs ini tidak memasang iklan atau pelacak dari pihak lain.' },
+  { title: 'Pencegah spam', text: 'Alamat internet pengirim form, undangan, ulasan, nilai, dan masukan diubah menjadi kode acak untuk membatasi kiriman berulang. Situs ini tidak memasang iklan atau pelacak dari pihak lain.' },
 ];
 
 export default function PrivacyPage() {

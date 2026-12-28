@@ -1,0 +1,35 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import { cache } from 'react';
+import { firstEvent, longDate, shownModel } from '@ruang-digital/business';
+import { InvitationView } from '@/components/invitation/InvitationView';
+import { getInvitation, isSlug } from '@/lib/invitation';
+
+export const dynamic = 'force-dynamic';
+const load = cache((slug: string) => (isSlug(slug) ? getInvitation(slug) : Promise.resolve(null)));
+
+/** The title and picture show in the chat when the link is shared. Search engines stay out. */
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const found = await load((await params).slug);
+  const robots = { index: false, follow: false };
+  if (found?.state !== 'LIVE') return { title: { absolute: 'Undangan' }, robots, openGraph: { title: 'Undangan', description: '' } };
+  const title = `Undangan pernikahan ${found.data.nick1} & ${found.data.nick2}`;
+  const description = longDate(firstEvent(found.data)?.date ?? '');
+  return { title: { absolute: title }, description, robots, referrer: 'no-referrer', openGraph: { title, description, siteName: '', images: [{ url: `/contoh/undangan/kartu-${shownModel(found.model, found.plan)}.jpg`, width: 600, height: 600 }] } };
+}
+
+export default async function InvitationPage({ params }: { params: Promise<{ slug: string }> }) {
+  const found = await load((await params).slug);
+  if (!found) notFound();
+  if (found.state !== 'LIVE') {
+    return (
+      <section className="wrap page-head inv-page">
+        <h1>{found.state === 'EXPIRED' ? 'Undangan ini sudah berakhir' : 'Undangan ini belum bisa dibuka'}</h1>
+        <p className="lead">{found.state === 'EXPIRED' ? 'Masa tayangnya sudah habis.' : 'Tanyakan ke pengirimnya, mungkin belum selesai disiapkan.'}</p>
+        <div className="actions"><Link className="button water button-line" href="/undangan/buat">Buat undangan sendiri</Link></div>
+      </section>
+    );
+  }
+  return <div className="inv-page"><InvitationView data={found.data} model={shownModel(found.model, found.plan)} marked={found.plan === 'FREE'} /></div>;
+}

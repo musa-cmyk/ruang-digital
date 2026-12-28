@@ -5,7 +5,7 @@ import { listPortfolio } from '@/lib/portfolio/service';
 import { listVisits } from '@/lib/visits/service';
 import { summarizeVisits } from '@/lib/visits/summary';
 
-const PAGES: Record<string, string> = { '/': 'Beranda', '/portfolio': 'Karya', '/services': 'Layanan', '/etalase': 'Etalase', '/request': 'Kirim kebutuhan', '/contact': 'Kontak', '/ulasan': 'Beri ulasan', '/privasi': 'Privasi' };
+const PAGES: Record<string, string> = { '/': 'Beranda', '/portfolio': 'Karya', '/services': 'Layanan', '/etalase': 'Etalase', '/request': 'Kirim kebutuhan', '/contact': 'Kontak', '/ulasan': 'Beri ulasan', '/privasi': 'Privasi', '/undangan/buat': 'Buat undangan' };
 const slugOf = (title: string) => title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const cell = 'py-2.5 text-right tabular-nums text-foreground';
 

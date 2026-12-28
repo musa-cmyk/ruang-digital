@@ -33,7 +33,7 @@ export default function PricePage() {
         <ul className="packs">
           <Pack name="Template saja" about="Berkasnya kamu terima setelah lunas, lalu kamu ganti sendiri nama, tulisan, dan fotonya." count={1}
             scene={<div className="pack-scene is-fan">{shot('w-14')}{shot('w-12')}{shot('w-8')}{shot('w-7')}{shot('w-10')}</div>}
-            sums={<><Sum name="Satu template" price={TEMPLATE_PRICES.one} /><Sum name={`Semua, ${TEMPLATE_CODES.length} template`} price={TEMPLATE_PRICES.all} /></>}>
+            sums={<><Sum name="Satu template" price={TEMPLATE_PRICES.one} /><Sum name={`Pilih ${Math.floor(TEMPLATE_CODES.length / 2)} template`} price={TEMPLATE_PRICES.half} /><Sum name={`Semua, ${TEMPLATE_CODES.length} template`} price={TEMPLATE_PRICES.all} /></>}>
             <Link href="/etalase#template" className="button water button-line">Pilih template</Link>
           </Pack>
           <Pack name="Tampilan jadi" about="Website yang sudah berisi dan bisa dibuka orang. Pesanan pengunjung masuk lewat WhatsApp, belum ada login." look="is-lime" count={2}

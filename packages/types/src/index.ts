@@ -893,6 +893,8 @@ export type PortfolioItemRead = {
 /** What a visitor's browser thinks of a work. The website shows stars and likes, never dislikes. */
 export type WorkRatingRead = { portfolio_item_id: string; visitor: string; workspace_id: string; stars: number | null; vote: number | null; ip_hash: string; created_at: string; updated_at: string };
 /** A visitor's wish or problem with a free work. */
+/** Columns the OWNER may read. The edit link and the visitor code stay out. */
+export type InvitationRead = { id: string; workspace_id: string; number: number; slug: string; kind: string; model: string; plan: string | null; wanted: string; data: Json; is_hidden: boolean; created_at: string; updated_at: string; activated_at: string | null; expires_at: string | null };
 export type WorkFeedbackRead = { id: string; workspace_id: string; portfolio_item_id: string; submission_id: string; name: string | null; message: string; status: 'NEW' | 'DONE'; ip_hash: string; created_at: string };
 
 /** Money that does not pass through an invoice. */

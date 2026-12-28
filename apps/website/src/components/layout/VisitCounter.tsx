@@ -29,7 +29,7 @@ export function VisitCounter() {
     return () => window.removeEventListener('hashchange', mark);
   }, []);
   useEffect(() => {
-    if (/^\/(bayar|penawaran|testimoni|pesanan)\//.test(pathname) || navigator.webdriver) return;
+    if (/^\/(bayar|penawaran|testimoni|pesanan|undangan)\/(?!buat$)/.test(pathname) || navigator.webdriver) return;
     const timer = setTimeout(() => countVisit(pathname), 1500); // someone who stays, not one who passes through
     return () => clearTimeout(timer);
   }, [pathname]);
