@@ -3,8 +3,6 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
-import { SocialIcons } from './SocialIcons';
-import { LanguageButton } from '@ruang-digital/ui/components/language';
 import { useGlide } from '@/components/motion/Glide';
 import { Logo } from '@ruang-digital/ui/components/logo';
 
@@ -42,7 +40,6 @@ export function PublicHeader() {
     <header className="header">
       <div className="wrap header-row">
         <Link href="/" className="logo-link"><Logo /></Link>
-        <LanguageButton className="lang-button lang-top" />
         <button type="button" className="menu-button" aria-expanded={open} aria-controls="menu" onClick={() => setOpen(!open)}><i aria-hidden="true" />{open ? 'Tutup' : 'Menu'}</button>
         <nav id="menu" className={open ? 'nav is-open' : 'nav'} aria-label="Navigasi utama">
           <div className="nav-links" ref={row}>
@@ -50,8 +47,6 @@ export function PublicHeader() {
             {LINKS.map((link, index) => <Link key={link.href} style={{ '--n': index } as CSSProperties} href={link.href} aria-current={current(link.href)} onClick={() => setOpen(false)}>{link.label}</Link>)}
           </div>
           <div className="nav-side">
-            <LanguageButton className="lang-button lang-side" />
-            <SocialIcons />
             <Link href="/request" className="button button-line water" aria-current={pathname === '/request' ? 'page' : undefined} onClick={() => setOpen(false)}>Kirim kebutuhan</Link>
           </div>
         </nav>

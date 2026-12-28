@@ -19,7 +19,7 @@ export default defineConfig({
       htmlHandling: "none",
       notFoundHandling: "none",
       // Pictures and samples go straight out, so they never use the daily request allowance.
-      runWorkerFirst: ["/*", "!/_next/static/*", "!/*/_next/static/*", "!/karya/*", "!/produk/*", "!/contoh/*"],
+      runWorkerFirst: ["/*", "!/_next/static/*", "!/*/_next/static/*", "!/karya/*", "!/produk/*", "!/contoh/*", "!/foto/*"],
     },
     env: {
       ...cache.env,

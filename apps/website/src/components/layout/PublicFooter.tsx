@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { SITE, whatsappLink } from '@/lib/site';
+import { LanguageButton } from '@ruang-digital/ui/components/language';
 import { Logo } from '@ruang-digital/ui/components/logo';
 
 export function PublicFooter() {
@@ -32,6 +33,7 @@ export function PublicFooter() {
           </ul>
         </div>
       </div>
+      <div className="wrap footer-end"><LanguageButton className="lang-button" /><p>Foto suasana dari Unsplash</p></div>
       <p className="footer-line">{SITE.tagline}</p>
     </footer>
   );

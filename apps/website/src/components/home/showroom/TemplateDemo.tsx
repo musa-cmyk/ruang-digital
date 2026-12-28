@@ -1,15 +1,15 @@
 'use client';
 
 import { useState, type CSSProperties } from 'react';
-import { Art } from './art';
+import { Photo } from './art';
 
 const LAYOUTS = [{ name: 'Katalog', use: 'Untuk yang punya banyak barang' }, { name: 'Profil', use: 'Untuk memperkenalkan usaha' }, { name: 'Acara', use: 'Untuk undangan dan pendaftaran' }];
 const MOODS = [{ name: 'Pandan', paper: '#E3EDD3', ink: '#24401F', pop: '#F2B632' }, { name: 'Bata', paper: '#FFE0D1', ink: '#5A2114', pop: '#F0643C' }, { name: 'Malam', paper: '#1C2A44', ink: '#F4F6FA', pop: '#A3FF3F' }];
 
 function Page({ layout }: { layout: number }) {
-  if (layout === 0) return <div className="tpl is-catalog"><p><strong>Rumah Anyam</strong><span>Keranjang (2)</span></p><ul>{[['tas', 'Tas pandan'], ['anyam', 'Keranjang'], ['tikar', 'Tikar'], ['topi', 'Topi']].map(([art, name]) => <li key={art}><span><Art name={art!} /></span>{name}</li>)}</ul></div>;
-  if (layout === 1) return <div className="tpl is-profile"><div><strong>Rumah Anyam</strong><p>Kami menganyam pandan sejak 1998, satu tas butuh dua hari.</p><b>Kenali kami</b></div><Art name="tas" /></div>;
-  return <div className="tpl is-event"><p className="tpl-date"><b>12</b>Juli</p><div><strong>Belajar menganyam bersama Rumah Anyam</strong><p>Sabtu, 09.00. Bahan disediakan.</p><b>Daftar</b></div><Art name="topi" /></div>;
+  if (layout === 0) return <div className="tpl is-catalog"><p><strong>Rumah Anyam</strong><span>Keranjang (2)</span></p><ul>{[['tas', 'Tas rotan'], ['keranjang', 'Keranjang'], ['lampu', 'Lampu'], ['kain', 'Batik']].map(([art, name]) => <li key={art}><span><Photo name={art!} /></span>{name}</li>)}</ul></div>;
+  if (layout === 1) return <div className="tpl is-profile"><div><strong>Rumah Anyam</strong><p>Kami menganyam rotan sejak 1998, satu tas butuh dua hari.</p><b>Kenali kami</b></div><Photo name="tas" /></div>;
+  return <div className="tpl is-event"><p className="tpl-date"><b>12</b>Juli</p><div><strong>Belajar membatik bersama Rumah Anyam</strong><p>Sabtu, 09.00. Bahan disediakan.</p><b>Daftar</b></div><Photo name="canting" /></div>;
 }
 
 export function TemplateDemo() {

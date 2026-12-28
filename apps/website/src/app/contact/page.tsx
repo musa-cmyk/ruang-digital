@@ -24,6 +24,7 @@ export default function ContactPage() {
             <Link className="button water button-line" href="/request">Isi form kebutuhan</Link>
           </div>
           <p className="social">Yang membalas pesanmu: {SITE.owner}, pengelola Ruang Digital.</p>
+          <img className="contact-photo" src="/foto/diskusi.webp" alt="" width={1000} height={400} decoding="async" />
         </div>
         <NextSteps title="Setelah kamu menghubungi kami" />
         <ul className="elsewhere">{ELSEWHERE.map((place) => <li key={place.name}><a href={place.href}><strong>{place.name}</strong><span>{place.text}</span></a></li>)}</ul>

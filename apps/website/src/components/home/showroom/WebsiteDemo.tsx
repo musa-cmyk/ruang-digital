@@ -1,12 +1,12 @@
 'use client';
 
 import { useState, type CSSProperties } from 'react';
-import { Art } from './art';
+import { Photo } from './art';
 
 const COLORS = [{ name: 'Hijau', value: '#15703C' }, { name: 'Biru', value: '#1D4ED8' }, { name: 'Merah', value: '#B4232A' }, { name: 'Ungu', value: '#6D28D9' }, { name: 'Hitam', value: '#0B1220' }];
 const KINDS = [
   { id: 'Kuliner', art: 'nasi', name: 'Dapur Bu Sari', line: 'Pesan hari ini, ambil besok pagi.', button: 'Pesan sekarang', items: ['Nasi kotak', 'Kue basah', 'Tumpeng'] },
-  { id: 'Kerajinan', art: 'anyam', name: 'Rumah Anyam', line: 'Dianyam dengan tangan, dari pandan pilihan.', button: 'Lihat koleksi', items: ['Tas', 'Keranjang', 'Tikar'] },
+  { id: 'Kerajinan', art: 'keranjang', name: 'Rumah Anyam', line: 'Dianyam dengan tangan, dari rotan pilihan.', button: 'Lihat koleksi', items: ['Tas', 'Keranjang', 'Lampu'] },
   { id: 'Jasa servis', art: 'servis', name: 'Bengkel Pak Edi', line: 'Datang ke rumah, garansi satu bulan.', button: 'Panggil teknisi', items: ['Pompa air', 'Mesin cuci', 'Kulkas'] },
 ];
 
@@ -20,7 +20,7 @@ export function WebsiteDemo() {
   const choose = (index: number) => { if (KINDS.some((item) => item.name === name) || !name.trim()) setName(KINDS[index]!.name); setKind(index); };
   const page = (
     <><div className="try-bar"><strong>{title}</strong><span>Menu</span><span>Lokasi</span></div>
-      <div className="try-hero"><div><p>{title}</p><span>{shop.line}</span><b>{shop.button}</b></div><Art name={shop.art} /></div>
+      <div className="try-hero"><div><p>{title}</p><span>{shop.line}</span><b>{shop.button}</b></div><Photo name={shop.art} /></div>
       <ul>{shop.items.map((item) => <li key={item}><i />{item}</li>)}</ul></>
   );
   return (
