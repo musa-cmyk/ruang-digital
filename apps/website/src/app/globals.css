@@ -733,6 +733,7 @@ legend .hinted>.hint{margin-left:10px}
 .hint-box:popover-open{animation:hint-in .16s cubic-bezier(.23,1,.32,1)}
 @keyframes hint-in{from{opacity:0;transform:translateY(6px)}}
 .rows-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px}
+.rows-head>.hinted{flex:1 1 280px}
 .model-rows{display:grid;gap:14px;margin-top:clamp(16px,1.800vw,28px)}
 .model-rows>div{overflow:hidden;padding-block:8px}
 .model-rows ul{display:flex;width:max-content;margin:0;padding:0;list-style:none;animation:voices var(--time) linear infinite}
