@@ -1,9 +1,6 @@
 import type { Metadata } from 'next';
-<<<<<<< ours
 import { WEBSITE_SERVICES } from '@ruang-digital/business';
-=======
 import { Page } from '@/components/motion/Page';
->>>>>>> theirs
 import { getWorks } from '@/lib/portfolio';
 import { NextSteps } from '@/components/layout/NextSteps';
 import { RequestForm } from '@/components/request/RequestForm';
@@ -15,15 +12,6 @@ export default async function RequestPage({ searchParams }: { searchParams: Prom
   const service = WEBSITE_SERVICES.find(item => item.id === layanan)?.id;
   const work = typeof karya === 'string' ? (await getWorks().catch(() => [])).find(item => item.slug === karya) : undefined;
   return (
-<<<<<<< ours
-    <section className="wrap request">
-      <div className="request-intro">
-        <h1>Kirim kebutuhan</h1>
-        <p className="lead">Tulis dengan bahasa sehari-hari. Kami membalas lewat WhatsApp untuk membahasnya dulu, sebelum ada biaya apa pun.</p>
-      </div>
-      <RequestForm initialService={service} initialMessage={work && `Saya mau aplikasi atau situs seperti ${work.title}. `} />
-    </section>
-=======
     <Page name="kirim">
       <section className="wrap request">
         <div className="request-intro">
@@ -31,9 +19,8 @@ export default async function RequestPage({ searchParams }: { searchParams: Prom
           <p className="lead">Tulis dengan bahasa sehari-hari. Kami membalas lewat WhatsApp untuk membahasnya dulu, sebelum ada biaya apa pun.</p>
           <NextSteps title="Setelah terkirim" />
         </div>
-        <RequestForm works={works} />
+        <RequestForm initialService={service} initialMessage={work && `Saya mau aplikasi atau situs seperti ${work.title}. `} />
       </section>
     </Page>
->>>>>>> theirs
   );
 }
