@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { FIXED_PRICES, MODELS, modelsFor, questionsFor, readOrderForm, safeFileName, shownFileName, TERMS_VERSION } from '../src/index.ts';
@@ -21,7 +22,8 @@ test('file names stay readable and harmless', () => {
   assert.equal(shownFileName('abc/0123abcd-Logo.png'), 'Logo.png');
 });
 test('every service has something to show and prices are whole', () => {
-  assert.equal(new Set(MODELS.map((model) => model.code)).size, 6);
+  assert.equal(new Set(MODELS.map((model) => model.code)).size, MODELS.length);
+  for (const model of MODELS) if (model.page) assert.ok(existsSync(new URL(`../../../apps/website/public/contoh/template/${model.page}.html`, import.meta.url)), model.code);
   for (const service of ['website', 'kasir', 'sekolah']) assert.ok(modelsFor(service).length);
   assert.ok(FIXED_PRICES.every((line) => Number.isInteger(line.price)));
   assert.ok(questionsFor('kasir').some((question) => question.key === 'items'));

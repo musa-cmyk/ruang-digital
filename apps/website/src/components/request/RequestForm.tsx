@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { CopyLink, rememberOrder } from '@/components/order/saved';
 import { whatsappLink } from '@/lib/site';
+import { DoorDrawing, PickDrawing } from '@/components/price/art';
 import { keepStart } from './start';
 
 type Status = { kind: 'idle' | 'sending' } | { kind: 'sent'; track: string | null } | { kind: 'failed'; message: string; whatsapp: string };
@@ -14,8 +15,8 @@ type Door = 'ask' | 'sure';
 /** The database needs a sentence; the real story comes in the complete form. */
 const SURE = 'Sudah yakin mau pesan. Formulir lengkapnya menyusul.';
 const DOORS: Array<{ id: Door; title: string; text: string }> = [
-  { id: 'ask', title: 'Masih tanya-tanya', text: 'Tulis pertanyaanmu. Selesai dalam semenit.' },
-  { id: 'sure', title: 'Sudah yakin mau pesan', text: 'Isi formulir lengkap supaya rancangannya langsung pas.' },
+  { id: 'ask', title: 'Masih tanya-tanya', text: 'Selesai dalam semenit.' },
+  { id: 'sure', title: 'Sudah yakin mau pesan', text: 'Langsung isi formulirnya.' },
 ];
 
 export function RequestForm({ works }: { works: Array<{ slug: string; title: string }> }) {
@@ -87,12 +88,12 @@ export function RequestForm({ works }: { works: Array<{ slug: string; title: str
     <form className="form" onSubmit={submit} noValidate>
       <fieldset className="doors">
         <legend>Kamu sudah sampai mana?</legend>
-        {DOORS.map((item) => <label key={item.id}><input type="radio" name="pintu" value={item.id} checked={door === item.id} onChange={() => { setDoor(item.id); setErrors({}); }} /><span><strong>{item.title}</strong>{item.text}</span></label>)}
+        {DOORS.map((item) => <label key={item.id}><input type="radio" name="pintu" value={item.id} checked={door === item.id} onChange={() => { setDoor(item.id); setErrors({}); }} /><span><DoorDrawing name={item.id} /><strong>{item.title}</strong>{item.text}</span></label>)}
       </fieldset>
       {door === 'sure' ? (
-        <fieldset className="service-picks">
+        <fieldset className="service-picks has-art">
           <legend>Apa yang mau dibuat?</legend>
-          {WEBSITE_SERVICES.filter((item) => item.id !== 'lainnya').map(item => <label key={item.id}><input key={String(item.id === from.service)} type="radio" name="service" value={item.id} defaultChecked={item.id === from.service} aria-describedby={errors.service ? 'service-error' : undefined} /><span>{item.label}</span></label>)}
+          {WEBSITE_SERVICES.filter((item) => item.id !== 'lainnya').map(item => <label key={item.id}><input key={String(item.id === from.service)} type="radio" name="service" value={item.id} defaultChecked={item.id === from.service} aria-describedby={errors.service ? 'service-error' : undefined} /><PickDrawing service={item.id} /><span>{item.label}</span></label>)}
           {problem('service')}
         </fieldset>
       ) : <div className="field"><label htmlFor="message">Pertanyaanmu</label><textarea key={from.message} {...field('message')} defaultValue={from.message} rows={5} maxLength={2800} placeholder="Contoh: Saya punya toko bangunan. Bisa dibuatkan catatan stok yang dibuka dari HP?" />{problem('message')}</div>}

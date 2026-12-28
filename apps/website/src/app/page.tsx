@@ -10,6 +10,8 @@ import { ServicePanels } from '@/components/home/ServicePanels';
 import { Showroom } from '@/components/home/showroom/Showroom';
 import { Headline } from '@/components/language/Headline';
 import { Closing } from '@/components/layout/Closing';
+import { MODELS } from '@ruang-digital/business';
+import { ModelCard } from '@/components/model/ModelCard';
 import { AppTour } from '@/components/work/AppTour';
 import { getWorks } from '@/lib/portfolio';
 import { getTestimonials } from '@/lib/testimonials';
@@ -60,6 +62,14 @@ export default async function HomePage() {
         <ServicePanels works={works} />
       </section>
       <div className="wrap-wide"><Showroom /></div>
+      <section className="wrap section" aria-labelledby="template">
+        <div className="section-head">
+          <h2 id="template">Template yang sudah berjalan</h2>
+          <p className="lead">Pilih satu, coba, lalu minta diubah sesuai usahamu.</p>
+        </div>
+        <ul className="model-list">{MODELS.filter((model) => model.page).slice(0, 3).map((model) => <li key={model.code}><ModelCard model={model} heading="h3" /></li>)}</ul>
+        <Link href="/model" className="button water button-line">Lihat semua model</Link>
+      </section>
       <section className="wrap section" aria-labelledby="karya">
         <div className="section-head">
           <h2 id="karya">Kami pakai buatan sendiri</h2>

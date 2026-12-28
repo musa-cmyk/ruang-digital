@@ -1,11 +1,12 @@
 /**
  * @file packages/business/src/models.ts
+ * `page` names a complete page in apps/website/public/contoh/template, which runs in a frame of its own.
  * @description Example models a client can point at. All of them use made-up data and are marked as examples on the site.
  */
 
 import type { WebsiteServiceId } from './website-inquiry';
 
-export interface Model { code: string; name: string; for: string; service: WebsiteServiceId; also?: WebsiteServiceId[]; includes: string[]; changes: string[] }
+export interface Model { code: string; name: string; for: string; service: WebsiteServiceId; also?: WebsiteServiceId[]; includes: string[]; changes: string[]; page?: string }
 
 export const MODELS: Model[] = [
   { code: 'W-1', name: 'Website usaha makanan', for: 'Katering, warung, dan kue rumahan', service: 'website',
@@ -16,6 +17,12 @@ export const MODELS: Model[] = [
     includes: ['Tanggal dan tempat', 'Susunan acara', 'Form pendaftaran', 'Yang perlu dibawa'], changes: ['Nama dan warna acara', 'Susunan acara', 'Isian pendaftaran'] },
   { code: 'T-1', name: 'Katalog toko', for: 'Kerajinan, pakaian, dan barang jadi', service: 'kasir', also: ['website'],
     includes: ['Daftar barang dan jenisnya', 'Keranjang belanja', 'Pesanan dikirim ke WhatsApp'], changes: ['Barang, harga, dan foto', 'Nama, logo, dan warna', 'Jenis barang'] },
+  { code: 'T-2', name: 'Etalase produk perawatan', for: 'Skincare, sabun, dan produk rumahan', service: 'kasir', also: ['website'], page: 'rak-perawatan',
+    includes: ['Rak produk yang bisa dipilih', 'Warna halaman mengikuti produk', 'Tas belanja dan jumlahnya'], changes: ['Produk, harga, dan gambar', 'Nama, logo, dan warna', 'Tujuan tombol pesan'] },
+  { code: 'W-4', name: 'Halaman tokoh dan cerita', for: 'Maskot, buku cerita, film pendek, dan gim', service: 'website', page: 'penjaga-suluh',
+    includes: ['Pembuka dengan cahaya yang mengikuti jari', 'Kisah dalam tiga gambar', 'Pilihan warna tokoh', 'Perlengkapan tokoh'], changes: ['Tokoh dan namanya', 'Isi cerita', 'Warna dan tulisan'] },
+  { code: 'E-1', name: 'Kumpulan efek gerak', for: 'Tambahan untuk website yang ingin lebih hidup', service: 'website', also: ['template'], page: 'efek-gerak',
+    includes: ['Huruf jadi stiker', 'Kartu mengorbit dan bertumpuk', 'Tulisan tangan dan bayangan warna', 'Jam buka dari titik'], changes: ['Kata dan gambar', 'Warna', 'Efek mana yang dipakai'] },
   { code: 'K-1', name: 'Kasir toko', for: 'Toko bangunan, kelontong, dan warung', service: 'kasir',
     includes: ['Nota belanja', 'Hitung kembalian', 'Penjualan hari ini'], changes: ['Daftar barang dan harga', 'Bentuk nota', 'Catatan stok atau utang'] },
   { code: 'S-1', name: 'Absensi kelas', for: 'Wali kelas dan guru', service: 'sekolah',

@@ -201,4 +201,4 @@ export function OrderForm({ token, saved }: { token: string; saved: SavedForm })
 /** Kept as one readable sentence, because the owner reads it as an answer. */
 const NOTE = '. Yang diubah: ';
 function modelText(code: string, note: string) { const model = findModel(code); return model ? `${model.code}, ${model.name}${note ? `${NOTE}${note}` : ''}` : ''; }
-function readModel(text = ''): { code: string | null; note: string } { const model = findModel(/^[A-Z]-\d/.exec(text)?.[0]); const at = text.indexOf(NOTE); return { code: model?.code ?? null, note: model && at > 0 ? text.slice(at + NOTE.length) : '' }; }
+function readModel(text = ''): { code: string | null; note: string } { const model = findModel(/^[A-Z]-\d+/.exec(text)?.[0]); const at = text.indexOf(NOTE); return { code: model?.code ?? null, note: model && at > 0 ? text.slice(at + NOTE.length) : '' }; }
