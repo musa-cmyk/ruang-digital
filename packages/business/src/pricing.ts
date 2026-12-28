@@ -11,21 +11,22 @@ export const DOWN_PAYMENT = 50;
 export const FREE_REVISIONS = 2;
 export const WARRANTY_DAYS = 30;
 
-export interface PriceLine { name: string; price: number; unit?: string; about: string }
+export type PriceArt = 'one' | 'five' | 'plus' | 'revise' | 'care' | 'sheet' | 'app' | 'shop';
+export interface PriceLine { name: string; art: PriceArt; price: number; unit?: string; about: string }
 
 /** Not negotiable. */
 export const FIXED_PRICES: PriceLine[] = [
-  { name: 'Website satu halaman', price: 300_000, about: 'Memakai salah satu model yang ada. Tulisan dan foto dari kamu.' },
-  { name: 'Website profil', price: 750_000, about: 'Sampai lima halaman, misalnya beranda, tentang, layanan, galeri, dan kontak.' },
-  { name: 'Tambah satu halaman', price: 50_000, unit: 'per halaman', about: 'Untuk website yang sedang kami kerjakan atau sudah jadi.' },
-  { name: 'Revisi tambahan', price: 50_000, unit: 'per sesi', about: 'Setelah dua revisi gratis terpakai. Satu sesi boleh berisi beberapa perubahan sekaligus.' },
-  { name: 'Perawatan website', price: 150_000, unit: 'per bulan', about: 'Boleh tidak diambil. Isi perawatannya tertulis di penawaran.' },
+  { name: 'Website satu halaman', art: 'one', price: 300_000, about: 'Dari salah satu model. Tulisan dan foto darimu.' },
+  { name: 'Website profil', art: 'five', price: 750_000, about: 'Sampai lima halaman.' },
+  { name: 'Tambah satu halaman', art: 'plus', price: 50_000, unit: 'per halaman', about: 'Bisa menyusul kapan saja.' },
+  { name: 'Revisi tambahan', art: 'revise', price: 50_000, unit: 'per sesi', about: 'Setelah dua revisi gratis. Satu sesi boleh beberapa perubahan.' },
+  { name: 'Perawatan website', art: 'care', price: 150_000, unit: 'per bulan', about: 'Boleh tidak diambil. Isinya tertulis di penawaran.' },
 ];
 /** The final amount depends on the contents and is written in the quotation. */
 export const STARTING_PRICES: PriceLine[] = [
-  { name: 'Aplikasi dari Google Sheets', price: 750_000, about: 'Absensi, nilai, kas, atau catatan lain yang datanya tetap di Google Sheets.' },
-  { name: 'Aplikasi web khusus', price: 2_000_000, about: 'Kasir, stok, atau aplikasi lain yang dibuat mengikuti cara kerjamu.' },
-  { name: 'Toko online', price: 2_500_000, about: 'Katalog, keranjang, dan pesanan pembeli di satu tempat.' },
+  { name: 'Aplikasi dari Google Sheets', art: 'sheet', price: 750_000, about: 'Absensi, nilai, atau kas.' },
+  { name: 'Aplikasi web khusus', art: 'app', price: 2_000_000, about: 'Kasir, stok, atau lainnya.' },
+  { name: 'Toko online', art: 'shop', price: 2_500_000, about: 'Katalog, keranjang, dan pesanan.' },
 ];
 
 export const TERMS = [

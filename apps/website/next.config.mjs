@@ -12,6 +12,8 @@ const nextConfig = {
   transpilePackages: ['@ruang-digital/ui', '@ruang-digital/types', '@ruang-digital/config', '@ruang-digital/business'],
   headers: async () => [
     { source: '/:path*', headers: securityHeaders },
+    // Example pages run inside a frame of this site.
+    { source: '/contoh/template/:path*', headers: [{ key: 'X-Frame-Options', value: 'SAMEORIGIN' }] },
     // Invoice links are secrets: keep them out of other sites' logs, search engines and shared caches.
     { source: '/bayar/:path*', headers: [{ key: 'Referrer-Policy', value: 'same-origin' }, { key: 'X-Robots-Tag', value: 'noindex, nofollow' }, { key: 'Cache-Control', value: 'private, no-store' }] },
     { source: '/testimoni/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }, { key: 'Cache-Control', value: 'private, no-store' }] },

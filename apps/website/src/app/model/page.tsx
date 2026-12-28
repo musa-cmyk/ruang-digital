@@ -1,9 +1,12 @@
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { MODELS } from '@ruang-digital/business';
+import { ModelCard } from '@/components/model/ModelCard';
 import { Page } from '@/components/motion/Page';
 
 export const metadata: Metadata = { title: 'Model contoh', description: 'Contoh website dan aplikasi yang bisa dicoba dan dijadikan acuan sebelum memesan.', alternates: { canonical: '/model' } };
+
+// Pages that run by themselves come first.
+const ORDER = [...MODELS].sort((a, b) => Number(Boolean(b.page)) - Number(Boolean(a.page)));
 
 export default function ModelsPage() {
   return (
@@ -13,14 +16,7 @@ export default function ModelsPage() {
         <p className="lead">Coba dulu, lalu sebutkan kodenya waktu memesan. Nama dan datanya karangan, dan semuanya bisa disesuaikan.</p>
       </section>
       <ul className="wrap model-list">
-        {MODELS.map((model) => (
-          <li key={model.code}>
-            <Link href={`/model/${model.code.toLowerCase()}`}>
-              <img src={`/contoh/model-${model.code.toLowerCase()}.webp`} alt="" width={640} height={400} loading="lazy" decoding="async" />
-              <span className="model-code">{model.code}</span><h2>{model.name}</h2><p>{model.for}</p>
-            </Link>
-          </li>
-        ))}
+        {ORDER.map((model) => <li key={model.code}><ModelCard model={model} /></li>)}
       </ul>
     </Page>
   );
