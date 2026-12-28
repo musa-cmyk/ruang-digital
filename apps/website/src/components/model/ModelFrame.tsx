@@ -39,7 +39,7 @@ export function ModelFrame({ code }: { code: string }) {
         {page ? <a className="model-full" href={`/contoh/template/${page}.html`} target="_blank" rel="noopener" aria-label="Buka layar penuh" title="Layar penuh">{FULL}</a>
           : <button type="button" className="model-full" aria-label="Buka layar penuh" title="Layar penuh" onClick={() => { void view.current?.requestFullscreen?.().catch(() => undefined); }}>{FULL}</button>}
       </div>
-      {Site ? <div className="model-view" ref={view} onClick={onClick} tabIndex={0} role="region" aria-label="Isi model contoh" translate="no"><Site /></div> : <iframe className="model-view" src={`/contoh/template/${page}.html`} title="Isi model contoh" sandbox="allow-scripts" />}
+      {Site ? <div className="model-view" ref={view} onClick={onClick} tabIndex={0} role="region" aria-label="Isi model contoh" translate="no"><Site /></div> : <iframe className="model-view" src={`/contoh/template/${page}.html`} title="Isi model contoh" sandbox="allow-scripts allow-forms" />}
       <p className={note ? 'model-note is-shown' : 'model-note'} role="status">{note}</p>
     </div>
   );

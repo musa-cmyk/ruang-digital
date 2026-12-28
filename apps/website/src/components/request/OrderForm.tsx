@@ -40,6 +40,7 @@ export function OrderForm({ token, saved }: { token: string; saved: SavedForm })
   const [problem, setProblem] = useState('');
   const [sent, setSent] = useState<Sent>({ kind: 'idle' });
   const [ready, setReady] = useState(false);
+  const picks = useRef<HTMLDivElement>(null);
   const top = useRef<HTMLDivElement>(null);
   const set = (name: string, value: string) => { setProblem(''); setAnswers((now) => ({ ...now, [name]: value })); };
 
@@ -124,6 +125,12 @@ export function OrderForm({ token, saved }: { token: string; saved: SavedForm })
   );
   const chosen = readModel(answers.model);
   const models = modelsFor(service);
+  useEffect(() => { // The list scrolls in its own box, so bring the chosen model into view.
+    const box = picks.current; const label = box?.querySelector(':checked')?.closest('label');
+    if (!box || !label || !chosen.code) return;
+    const at = label.offsetTop - box.offsetTop;
+    if (at < box.scrollTop || at + label.offsetHeight > box.scrollTop + box.clientHeight) box.scrollTop = at - 8;
+  }, [chosen.code, service, step]);
   return (
     <section className="wrap request order-form">
       <div className="request-intro">
@@ -142,7 +149,7 @@ export function OrderForm({ token, saved }: { token: string; saved: SavedForm })
           {models.length > 0 && <fieldset className="model-picks">
             <legend>Ada model yang mendekati?</legend>
             <p className="form-note">Model ini contoh untuk acuan. Nama, warna, dan isinya nanti mengikuti usahamu. <a href="/model" target="_blank" rel="noopener">Coba modelnya</a></p>
-            <div>
+            <div ref={picks}>
               {models.map((model) => <label key={model.code}><input type="radio" name="model" checked={chosen.code === model.code} onChange={() => set('model', modelText(model.code, chosen.note))} /><img src={`/contoh/model-${model.code.toLowerCase()}.webp`} alt="" width={640} height={400} loading="lazy" decoding="async" /><span><strong>{model.code}</strong>{model.name}</span></label>)}
               <label className="no-model"><input type="radio" name="model" checked={!chosen.code} onChange={() => set('model', '')} /><span>Tanpa model, mulai dari ceritaku</span></label>
             </div>
