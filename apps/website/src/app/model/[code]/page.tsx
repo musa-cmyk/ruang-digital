@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { findModel, MODELS } from '@ruang-digital/business';
+import { ModelCard } from '@/components/model/ModelCard';
 import { ModelFrame } from '@/components/model/ModelFrame';
 import { Page } from '@/components/motion/Page';
 
@@ -15,20 +16,18 @@ export async function generateMetadata({ params }: { params: Promise<{ code: str
 export default async function ModelPage({ params }: { params: Promise<{ code: string }> }) {
   const model = findModel((await params).code);
   if (!model) notFound();
-  const next = MODELS[(MODELS.indexOf(model) + 1) % MODELS.length]!;
+  const others = [1, 2, 3].map((step) => MODELS[(MODELS.indexOf(model) + step) % MODELS.length]!);
   return (
     <Page name={`model-${model.code}`}>
       <section className="wrap-wide model-page">
         <header>
-          <div><p className="model-code">{model.code}</p><h1>{model.name}</h1></div>
+          <h1>{model.name} <span className="model-code">{model.code}</span></h1>
           <div className="actions"><Link href={`/request?model=${model.code}`} className="button water button-dark">Pesan seperti ini</Link><Link href="/model" className="button water button-line">Semua model</Link></div>
         </header>
         <ModelFrame code={model.code} />
-        <div className="model-facts">
-          <section><h2>Yang ada di model ini</h2><ul>{model.includes.map((item) => <li key={item}>{item}</li>)}</ul></section>
-          <section><h2>Yang bisa diubah</h2><ul>{model.changes.map((item) => <li key={item}>{item}</li>)}</ul></section>
-          <section><h2>Cocok untuk</h2><p>{model.for}</p><p><Link href={`/model/${next.code.toLowerCase()}`}>{`Lihat berikutnya: ${next.name}`}</Link></p></section>
-        </div>
+        <ul className="model-has" aria-label="Yang ada di model ini">{model.includes.map((item) => <li key={item}>{item}</li>)}</ul>
+        <h2 className="model-more">Model lainnya</h2>
+        <ul className="model-list">{others.map((other) => <li key={other.code}><ModelCard model={other} heading="h3" /></li>)}</ul>
       </section>
     </Page>
   );

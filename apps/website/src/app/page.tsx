@@ -68,7 +68,7 @@ export default async function HomePage() {
           <h2 id="template">Template yang sudah berjalan</h2>
           <p className="lead">Pilih satu, coba, lalu minta diubah sesuai usahamu.</p>
         </div>
-        <ul className="model-list">{MODELS.filter((model) => ['W-1', 'T-1', 'W-3'].includes(model.code)).map((model) => <li key={model.code}><ModelCard model={model} heading="h3" /></li>)}</ul>
+        <ul className="model-list">{MODELS.filter((model) => ['T-2', 'W-4', 'K-1'].includes(model.code)).map((model) => <li key={model.code}><ModelCard model={model} heading="h3" /></li>)}</ul>
         <Link href="/model" className="button water button-line">Lihat semua model</Link>
       </section>
       <section className="wrap section" aria-labelledby="karya">

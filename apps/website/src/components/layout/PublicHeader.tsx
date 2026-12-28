@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { useGlide } from '@/components/motion/Glide';
+import { LanguageButton } from '@ruang-digital/ui/components/language';
 import { Logo } from '@ruang-digital/ui/components/logo';
 
 const LINKS = [
@@ -40,6 +41,7 @@ export function PublicHeader() {
     <header className="header">
       <div className="wrap header-row">
         <Link href="/" className="logo-link"><Logo /></Link>
+        <LanguageButton className="lang-button" />
         <button type="button" className="menu-button" aria-expanded={open} aria-controls="menu" onClick={() => setOpen(!open)}><i aria-hidden="true" />{open ? 'Tutup' : 'Menu'}</button>
         <nav id="menu" className={open ? 'nav is-open' : 'nav'} aria-label="Navigasi utama">
           <div className="nav-links" ref={row}>
