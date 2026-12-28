@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { MODELS } from '@ruang-digital/business';
+import { Hint } from '@/components/layout/Hint';
 import { ModelList } from '@/components/model/ModelList';
 import { Page } from '@/components/motion/Page';
 
@@ -14,8 +15,7 @@ export default function ModelsPage() {
   return (
     <Page name="model">
       <section className="wrap page-head is-split">
-        <h1>Model contoh</h1>
-        <p className="lead">Coba dulu, lalu sebutkan kodenya waktu memesan. Nama dan datanya karangan, dan semuanya bisa disesuaikan.</p>
+        <div className="hinted"><h1>Model contoh</h1><Hint>Coba dulu, lalu sebutkan kodenya waktu memesan. Nama dan datanya karangan, dan semuanya bisa disesuaikan.</Hint></div>
       </section>
       <ModelList models={ORDER} />
     </Page>

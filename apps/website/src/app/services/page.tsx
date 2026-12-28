@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { Hint } from '@/components/layout/Hint';
 import { Page } from '@/components/motion/Page';
 import Link from 'next/link';
 import { getWorks } from '@/lib/portfolio';
@@ -15,8 +16,7 @@ export default async function ServicesPage() {
   return (
     <Page name="layanan">
       <section className="wrap page-head is-split">
-        <h1>Layanan</h1>
-        <p className="lead">Isi pekerjaan bisa ditambah atau dikurangi. Yang disepakati akan tertulis di penawaran.</p>
+        <div className="hinted"><h1>Layanan</h1><Hint>Isi pekerjaan bisa ditambah atau dikurangi. Yang disepakati akan tertulis di penawaran.</Hint></div>
         <nav className="jump" aria-label="Pilih layanan">{SERVICES.map(service => <a key={service.id} href={`#${service.id}`}>{service.title}</a>)}</nav>
       </section>
       <div className="wrap offers">

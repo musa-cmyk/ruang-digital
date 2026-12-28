@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
+import { Hint } from '@/components/layout/Hint';
 import { ANSWER_LIMIT, BRIEF_SERVICES, FILE_BYTES, FILE_LIMIT, FILE_TYPES, findModel, FIXED_PRICES, modelsFor, questionsFor, rupiah, safeFileName, shownFileName, STARTING_PRICES, TERMS, TERMS_VERSION, type FilesBy, type Question } from '@ruang-digital/business';
 import { rememberOrder } from '@/components/order/saved';
 import type { SavedForm } from '@/lib/order-form';
@@ -147,8 +148,8 @@ export function OrderForm({ token, saved }: { token: string; saved: SavedForm })
             {Object.entries(BRIEF_SERVICES).map(([id, label]) => <label key={id}><input type="radio" name="service" checked={service === id} onChange={() => { setService(id); if (chosen.code && !modelsFor(id).some((model) => model.code === chosen.code)) set('model', ''); }} /><span>{label}</span></label>)}
           </fieldset>
           {models.length > 0 && <fieldset className="model-picks">
-            <legend>Ada model yang mendekati?</legend>
-            <p className="form-note">Model ini contoh untuk acuan. Nama, warna, dan isinya nanti mengikuti usahamu. <a href="/model" target="_blank" rel="noopener">Coba modelnya</a></p>
+            <legend><span className="hinted">Ada model yang mendekati?<Hint>Model ini contoh untuk acuan. Nama, warna, dan isinya nanti mengikuti usahamu.</Hint></span></legend>
+            <p className="form-note"><a href="/model" target="_blank" rel="noopener">Coba modelnya</a></p>
             <div ref={picks}>
               {models.map((model) => <label key={model.code}><input type="radio" name="model" checked={chosen.code === model.code} onChange={() => set('model', modelText(model.code, chosen.note))} /><img src={`/contoh/model-${model.code.toLowerCase()}.webp`} alt="" width={640} height={400} loading="lazy" decoding="async" /><span><strong>{model.code}</strong>{model.name}</span></label>)}
               <label className="no-model"><input type="radio" name="model" checked={!chosen.code} onChange={() => set('model', '')} /><span>Tanpa model, mulai dari ceritaku</span></label>
@@ -170,13 +171,13 @@ export function OrderForm({ token, saved }: { token: string; saved: SavedForm })
             {files.length > 0 && <ul>{files.map((file) => <li key={file.path}><span translate="no">{shownFileName(file.path)}</span><button type="button" onClick={() => void remove(file.path)} aria-label={`Hapus ${shownFileName(file.path)}`}>Hapus</button></li>)}</ul>}
             {uploads.length > 0 && <ul aria-live="polite">{uploads.map((upload) => <li key={upload.name} className={upload.state === 'failed' ? 'is-failed' : undefined}><span translate="no">{upload.name}</span><span>{upload.state === 'busy' ? 'Mengunggah…' : upload.message}</span></li>)}</ul>}
             {filesBy === 'upload' && files.length < FILE_LIMIT && <label className="button water button-line file-button">Pilih berkas<input type="file" multiple accept={ENDINGS} onChange={(event) => { const list = event.currentTarget.files; void add(list).then(() => undefined); event.currentTarget.value = ''; }} /></label>}
-            <p className="form-note">Paling banyak 5 berkas, masing-masing 5 MB. Foto, PDF, Word, Excel, atau teks. Jangan mengunggah KTP, kata sandi, atau data pribadi orang lain.</p>
+            <div className="hinted"><p className="form-note">Jangan mengunggah KTP, kata sandi, atau data pribadi orang lain.</p><Hint>Paling banyak 5 berkas, masing-masing 5 MB. Foto, PDF, Word, Excel, atau teks.</Hint></div>
           </div>}
         </>}
 
         {step === 3 && <>
           {pick(LAST_ONES).map(ask)}
-          <p className="form-note">Kisaran ini membantu kami menyesuaikan isinya. Harga akhirnya disepakati lewat WhatsApp dan ditulis di penawaran.</p>
+          <div className="hinted"><p className="form-note">Kisaran saja, belum harga akhir.</p><Hint>Kisaran ini membantu kami menyesuaikan isinya. Harga akhirnya disepakati lewat WhatsApp dan ditulis di penawaran.</Hint></div>
         </>}
 
         {step === 4 && <>
