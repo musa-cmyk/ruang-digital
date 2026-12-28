@@ -671,7 +671,7 @@ li:nth-child(2n) .character-eyes{animation-delay:-1.9s}li:nth-child(3n) .charact
 .form-top{scroll-margin-top:96px;outline:0}
 .form-top p{color:var(--slate);font-weight:600}
 .form-top h2{font-size:clamp(1.44rem,1.92vw,1.76rem)}
-.model-picks>div{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin-top:14px}
+.model-picks>div{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;max-height:min(560px,70svh);margin-top:14px;padding:4px;overflow-y:auto;overscroll-behavior:auto}
 .model-picks label{position:relative;display:block;overflow:hidden;border:2px solid #C3CAD5;border-radius:14px;cursor:pointer}
 .model-picks label:has(:checked){border-color:var(--navy);background:var(--lime)}
 .model-picks label:has(:focus-visible){outline:3px solid var(--navy);outline-offset:2px}
@@ -714,6 +714,10 @@ li:nth-child(2n) .character-eyes{animation-delay:-1.9s}li:nth-child(3n) .charact
 .model-code{display:inline-block;padding:2px 12px;border-radius:99px;background:var(--navy);color:var(--white);font-weight:800}
 .model-page .model-code{margin-bottom:10px}
 .model-list{display:grid;grid-template-columns:repeat(3,1fr);gap:36px 24px;padding-bottom:clamp(52px,6vw,88px)}
+.model-kinds{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:clamp(24px,2.600vw,36px)}
+.model-kinds button{min-height:44px;padding:8px 18px;border:2px solid #C3CAD5;border-radius:99px;background:none;color:var(--navy);font:inherit;font-weight:650;cursor:pointer}
+.model-kinds button[aria-pressed=true]{border-color:var(--navy);background:var(--navy);color:var(--white)}
+.model-kinds button:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
 .model-list a{display:grid;justify-items:start;text-decoration:none}
 .model-shot{position:relative;display:block;width:100%;aspect-ratio:16/10;margin-bottom:16px;overflow:hidden;border-radius:18px;box-shadow:0 0 0 1px #0B122022;transition:transform .45s cubic-bezier(.23,1,.32,1)}
 .model-shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}

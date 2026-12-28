@@ -11,7 +11,7 @@ import { ServicePanels } from '@/components/home/ServicePanels';
 import { Showroom } from '@/components/home/showroom/Showroom';
 import { Headline } from '@/components/language/Headline';
 import { Closing } from '@/components/layout/Closing';
-import { MODELS } from '@ruang-digital/business';
+import { findModel } from '@ruang-digital/business';
 import { ModelCard } from '@/components/model/ModelCard';
 import { AppTour } from '@/components/work/AppTour';
 import { getTestimonials } from '@/lib/testimonials';
@@ -68,7 +68,7 @@ export default async function HomePage() {
           <h2 id="template">Template yang sudah berjalan</h2>
           <p className="lead">Pilih satu, coba, lalu minta diubah sesuai usahamu.</p>
         </div>
-        <ul className="model-list">{MODELS.filter((model) => ['T-2', 'W-4', 'K-1'].includes(model.code)).map((model) => <li key={model.code}><ModelCard model={model} heading="h3" /></li>)}</ul>
+        <ul className="model-list">{['W-5', 'W-7', 'W-12', 'W-14', 'W-8', 'K-1'].map((code) => findModel(code)!).map((model) => <li key={model.code}><ModelCard model={model} heading="h3" /></li>)}</ul>
         <Link href="/model" className="button water button-line">Lihat semua model</Link>
       </section>
       <section className="wrap section" aria-labelledby="karya">
