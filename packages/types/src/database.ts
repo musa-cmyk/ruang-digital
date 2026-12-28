@@ -474,6 +474,7 @@ export type Database = {
           reviewed_at: string | null;
           reviewed_by: string | null;
           created_at: string;
+          tracking_token: string;
           updated_at: string;
         };
         Insert: {
@@ -999,7 +1000,7 @@ export type Database = {
       projects: {
         Row: import('./index').ProjectRead;
         Insert: never;
-        Update: Partial<Pick<import('./index').ProjectRead, 'name' | 'description' | 'start_date' | 'deadline'>>;
+        Update: Partial<Pick<import('./index').ProjectRead, 'name' | 'description' | 'start_date' | 'deadline' | 'client_note' | 'inbound_request_id'>>;
         Relationships: [];
       };
       milestones: {

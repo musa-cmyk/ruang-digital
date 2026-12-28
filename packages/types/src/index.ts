@@ -402,6 +402,8 @@ export interface InboundRequestRead {
   reviewed_by: string | null;
   created_at: string;
   updated_at: string;
+  /** The link the sender follows the order with. */
+  tracking_token: string;
 }
 
 export type InboundRequest = InboundRequestRead;
@@ -818,10 +820,15 @@ export type ProjectRead = {
   created_at: string;
   updated_at: string;
   created_by: string | null;
+  /** The client's own link, and what the client reads there. */
+  tracking_token: string;
+  inbound_request_id: string | null;
+  client_note: string | null;
+  client_note_at: string | null;
 };
 
 /** Project with calculated progress and lateness (view project_overview). */
-export type ProjectOverview = ProjectRead & { client_name: string; progress: number; open_tasks: number; total_tasks: number; is_overdue: boolean };
+export type ProjectOverview = Omit<ProjectRead, 'tracking_token' | 'inbound_request_id' | 'client_note' | 'client_note_at'> & { client_name: string; progress: number; open_tasks: number; total_tasks: number; is_overdue: boolean };
 export type MilestoneRead = { id: string; project_id: string; name: string; weight: number; is_done: boolean; sort_order: number; created_at: string };
 export type TaskRead = {
   id: string;

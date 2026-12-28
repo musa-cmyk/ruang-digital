@@ -10,13 +10,15 @@ import type { ProjectDetail } from '@/lib/projects/service';
 import { addStageAction, addTaskAction, deleteStageAction, deleteTaskAction, setProjectStatusAction, updateProjectAction, updateStageAction, updateTaskAction } from '@/lib/projects/actions';
 import { PROJECT_STATUS, TASK_PRIORITY, isClosed, needsReason } from '@/lib/projects/labels';
 import { longDate } from '@/lib/finance/format';
+import { ProjectTrackingPanel } from '@/components/tracking/ProjectTrackingPanel';
+import type { ProjectTracking } from '@/lib/tracking/service';
 import { ProgressBar, ProjectStatusBadge } from './ProjectParts';
 import { TaskRow } from './TaskRow';
 import { useConfirm } from '@/components/crm/useConfirm';
 
 const field = 'mt-1 block w-full min-w-0 rounded-md border border-border bg-background px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring/50';
 
-export function ProjectDetailClient({ project, stages, tasks, today, quotation }: ProjectDetail & { today: string; quotation: { id: string; number: string } | null }) {
+export function ProjectDetailClient({ project, stages, tasks, today, quotation, tracking, siteUrl }: ProjectDetail & { tracking: ProjectTracking | null; siteUrl: string; today: string; quotation: { id: string; number: string } | null }) {
   const router = useRouter();
   const [pending, start] = useTransition();
   const [message, setMessage] = useState<{ error: boolean; text: string } | null>(null);
@@ -89,6 +91,8 @@ export function ProjectDetailClient({ project, stages, tasks, today, quotation }
       </section>
       {message && <p role={message.error ? 'alert' : 'status'} className={`rounded-md border p-3 text-sm ${message.error ? 'border-danger/40 text-danger' : 'border-success/40 text-success'}`}>{message.text}</p>}
       {locked && <p className="text-sm text-muted-foreground">Proyek ini sudah ditutup, jadi tugasnya tidak bisa diubah. Untuk melanjutkan, ganti statusnya di atas.</p>}
+
+      {tracking ? <ProjectTrackingPanel project={project} tracking={tracking} siteUrl={siteUrl} /> : <p role="alert" className="rounded-md border border-danger/40 p-3 text-sm text-danger">Tautan pantau belum bisa dimuat. Coba lagi sebentar.</p>}
 
       <ol className="space-y-4">
         {stages.map((stage) => {

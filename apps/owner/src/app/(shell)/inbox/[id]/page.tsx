@@ -5,6 +5,7 @@
 
 import { notFound } from 'next/navigation';
 import { PageLayout } from '@/components/page';
+import { WEBSITE_URL } from '@/lib/finance/format';
 import { getInboundRequestById } from '@/lib/crm/inbox-service';
 import { listClients } from '@/lib/crm/clients-service';
 import { InboxDetailClient } from '@/components/crm/InboxDetailClient';
@@ -38,7 +39,7 @@ export default async function InboxDetailPage(props: {
 
   return (
     <PageLayout>
-      <InboxDetailClient inbound={inbound} clients={clients} />
+      <InboxDetailClient inbound={inbound} clients={clients} siteUrl={WEBSITE_URL} />
     </PageLayout>
   );
 }

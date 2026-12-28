@@ -12,6 +12,7 @@ const PARTS = [
   { title: 'Dipakai untuk apa', text: 'Untuk membalas pesanmu, membuat penawaran, mengerjakan proyek, dan menagihnya. Datamu tidak kami jual dan tidak kami pakai untuk iklan.' },
   { title: 'Di mana disimpannya', text: `Di aplikasi kontrol Ruang Digital yang hanya bisa dibuka pengelolanya, ${SITE.owner}. Situs dan datanya berjalan di layanan Vercel dan Supabase.${TELEGRAM}` },
   { title: 'Hitungan pengunjung', text: 'Kami menghitung berapa orang yang membuka tiap halaman per hari, supaya tahu karya mana yang diminati. Tanpa cookie, dan tanpa mencatat siapa kamu. Kode acak untuk membedakan pengunjung dihapus pada kunjungan pertama di hari berikutnya.' },
+  { title: 'Tautan pesanan', text: 'Setelah mengirim form, kamu mendapat tautan rahasia untuk memantau pesanan. Halamannya menampilkan status, tahap pekerjaan, penawaran, dan tagihanmu, tanpa nomor WhatsApp dan ceritamu. Browsermu mengingat tautan itu di perangkat ini saja.' },
   { title: 'Bintang, suka, dan masukan', text: 'Kalau kamu memberi bintang atau suka, browsermu menyimpan kode acak supaya satu browser dihitung sekali dan nilainya bisa kamu ubah. Masukan untuk karya gratis hanya dibaca pengelola, dan namanya boleh dikosongkan.' },
   { title: 'Pencegah spam', text: 'Alamat internet pengirim form, ulasan, nilai, dan masukan diubah menjadi kode acak untuk membatasi kiriman berulang. Situs ini tidak memasang iklan atau pelacak dari pihak lain.' },
 ];
