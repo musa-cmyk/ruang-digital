@@ -913,6 +913,8 @@ export type StoreProductRead = {
   audience: StoreAudience;
   cover_art: StoreCoverArt;
   cover_color: StoreCoverColor;
+  /** The product's own cover. Null: drawn from cover_art and cover_color. */
+  cover_path: string | null;
   image_path: string | null;
   price: number;
   promo_price: number | null;

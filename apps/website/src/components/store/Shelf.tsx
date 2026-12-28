@@ -21,7 +21,7 @@ export function Shelf({ products }: { products: Product[] }) {
       <ul className="shelf">
         {shown.map((product) => (
           <li key={product.slug}>
-            <Link href={`/etalase/${product.slug}`} className="shelf-book" aria-label={product.name}><ProductCover name={product.name} art={product.cover_art} color={product.cover_color} /></Link>
+            <Link href={`/etalase/${product.slug}`} className="shelf-book" aria-label={product.name}><ProductCover name={product.name} art={product.cover_art} color={product.cover_color} picture={product.cover} /></Link>
             <div className="shelf-text">
               <Price product={product} />
               <h3><Link href={`/etalase/${product.slug}`}>{product.name}</Link></h3>
