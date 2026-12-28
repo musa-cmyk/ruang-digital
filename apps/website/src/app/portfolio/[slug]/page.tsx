@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { Page, SamePicture } from '@/components/motion/Page';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Voice } from '@/components/home/Voice';
@@ -32,7 +33,7 @@ export default async function WorkPage({ params }: Props) {
   const index = works.findIndex((item) => item.id === work.id);
   const next = works.length > 1 ? works[(index + 1) % works.length] : undefined;
   return (
-    <>
+    <Page name={`karya-${work.slug}`}>
       <article className="wrap work-page">
         <p className="work-back"><Link href="/portfolio">Semua karya</Link></p>
         <header>
@@ -43,12 +44,12 @@ export default async function WorkPage({ params }: Props) {
             <div className="actions"><OpenLink work={work} className="button button-dark water" /><Link href={askLink(work)} className="button button-line water">Minta yang seperti ini</Link></div>
           </div>
         </header>
-        <WorkScreens work={work} eager />
+        <SamePicture name={`gambar-${work.slug}`}><div><WorkScreens work={work} eager /></div></SamePicture>
         {story.some(([, text]) => text) && <div className="work-story">{story.map(([title, text]) => text && <section key={title}><h2>{title}</h2><p>{text}</p></section>)}</div>}
         {mine.length > 0 && <section className="work-voices" aria-labelledby="kata-pemakai"><h2 id="kata-pemakai">Kata pemakainya</h2><div>{mine.slice(0, 3).map((voice) => <Voice key={voice.id} quote={voice.quote} name={voice.author_name} role={voice.author_role} avatar={voice.avatar} />)}</div></section>}
         {next && <p className="work-next">Karya berikutnya: <Link href={`/portfolio/${next.slug}`}>{next.title}</Link></p>}
       </article>
       <Closing title="Mau yang seperti ini untuk usahamu?" />
-    </>
+    </Page>
   );
 }

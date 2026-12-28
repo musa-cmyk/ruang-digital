@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { Page } from '@/components/motion/Page';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { lines } from '@ruang-digital/business';
@@ -24,7 +25,7 @@ export default async function ProductPage({ params }: Props) {
   const ask = whatsappLink(`Halo Ruang Digital, saya mau tanya soal ${product.name}.`);
   const text = [['Yang kamu butuhkan', product.needs], ['Yang belum bisa', product.limits]] as const;
   return (
-    <>
+    <Page name={`etalase-${product.slug}`}>
       <article className="wrap product">
         <p className="work-back"><Link href="/etalase">Semua produk</Link></p>
         <div className="product-row">
@@ -58,6 +59,6 @@ export default async function ProductPage({ params }: Props) {
           </div>
         </div>
       </section>
-    </>
+    </Page>
   );
 }

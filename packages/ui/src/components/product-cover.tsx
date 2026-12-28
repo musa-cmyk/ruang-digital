@@ -23,8 +23,8 @@ const ART: Record<CoverArt, ReactNode> = {
   buku: <><rect x="14" width="142" height="130" rx="8" fill="#fff" /><rect x="30" y="18" width="70" height="12" rx="6" fill="#33415A" /><g fill="#D3DAE4"><rect x="30" y="44" width="110" height="7" rx="3" /><rect x="30" y="60" width="96" height="7" rx="3" /><rect x="30" y="76" width="106" height="7" rx="3" /></g><rect x="30" y="98" width="16" height="16" rx="5" fill="#A3FF3F" stroke="#0B1220" strokeWidth="2" /><path d="M34 106l3 3 6-7" fill="none" stroke="#0B1220" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" /><rect x="54" y="102" width="70" height="8" rx="4" fill="#D3DAE4" /></>,
 };
 
-export function ProductCover({ name, art, color, picture, className }: { name: string; art: CoverArt; color: CoverColor; picture?: string | null; className?: string }) {
-  if (picture) return <div className={className} aria-hidden="true"><img src={picture} alt="" width={856} height={1128} style={{ display: 'block', width: '100%', height: 'auto', aspectRatio: '214 / 282', objectFit: 'cover', borderRadius: '2.5% 5% 5% 2.5% / 1.9% 3.8% 3.8% 1.9%' }} /></div>;
+export function ProductCover({ name, art, color, picture, className, lazy }: { name: string; art: CoverArt; color: CoverColor; picture?: string | null; className?: string; lazy?: boolean }) {
+  if (picture) return <div className={className} aria-hidden="true"><img src={picture} alt="" loading={lazy ? 'lazy' : undefined} width={856} height={1128} style={{ display: 'block', width: '100%', height: 'auto', aspectRatio: '214 / 282', objectFit: 'cover', borderRadius: '2.5% 5% 5% 2.5% / 1.9% 3.8% 3.8% 1.9%' }} /></div>;
   const paint = PAINT[color];
   return (
     <div className={className} aria-hidden="true" style={{ containerType: 'inline-size', width: '100%' }}>

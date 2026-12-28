@@ -1,6 +1,9 @@
 import type { Metadata } from 'next';
+import { Page } from '@/components/motion/Page';
 import Link from 'next/link';
 import { getWorks } from '@/lib/portfolio';
+import { ProductCover } from '@ruang-digital/ui/components/product-cover';
+import { getProducts } from '@/lib/store';
 import { SERVICES } from '@/lib/services';
 
 export const metadata: Metadata = { title: 'Layanan', description: 'Pembuatan website, aplikasi kasir, aplikasi sekolah, dan template digital dari Ruang Digital.', alternates: { canonical: '/services' } };
@@ -8,31 +11,48 @@ export const metadata: Metadata = { title: 'Layanan', description: 'Pembuatan we
 export const revalidate = 300;
 
 export default async function ServicesPage() {
-  const works = await getWorks();
+  const [works, products] = await Promise.all([getWorks(), getProducts()]);
   return (
-    <>
-      <section className="wrap page-head">
+    <Page name="layanan">
+      <section className="wrap page-head is-split">
         <h1>Layanan</h1>
         <p className="lead">Isi pekerjaan bisa ditambah atau dikurangi. Yang disepakati akan tertulis di penawaran.</p>
+        <nav className="jump" aria-label="Pilih layanan">{SERVICES.map(service => <a key={service.id} href={`#${service.id}`}>{service.title}</a>)}</nav>
       </section>
       <div className="wrap offers">
-        {SERVICES.map(service => (
-          <section key={service.id} id={service.id} className="offer" aria-labelledby={`judul-${service.id}`}>
-            <div>
-              <h2 id={`judul-${service.id}`}>{service.title}</h2>
-              <p>{service.summary}</p>
-              <p className="fits">Cocok untuk: {service.fits}</p>
-              <Link href={`/request?layanan=${service.id}`} className="button water button-dark">Minta penawaran</Link>
-              {service.id === 'template' && <Link href="/etalase" className="button water button-line">Lihat etalase</Link>}
-            </div>
-            <div>
-              <h3>Yang bisa dimasukkan</h3>
-              <ul>{service.includes.map(item => <li key={item}>{item}</li>)}</ul>
-              {works.some(work => work.category === service.id) && <div className="offer-works"><h3>Contoh yang sudah jadi</h3>{works.filter(work => work.category === service.id).slice(0, 3).map(work => <Link key={work.id} href={`/portfolio#${work.slug}`}><img src={work.image} alt="" loading="lazy" decoding="async" /><span>{work.title}</span></Link>)}</div>}
-            </div>
-          </section>
-        ))}
+        {SERVICES.map(service => {
+          const examples = works.filter(work => work.category === service.id).slice(0, 3);
+          return (
+            <section key={service.id} id={service.id} className="offer" aria-labelledby={`judul-${service.id}`}>
+              <div>
+                <h2 id={`judul-${service.id}`}>{service.title}</h2>
+                <p>{service.summary}</p>
+                <p className="fits">Cocok untuk: {service.fits}</p>
+                <h3>Yang bisa dimasukkan</h3>
+                <ul>{service.includes.map(item => <li key={item}>{item}</li>)}</ul>
+                <div className="actions">
+                  <Link href={`/request?layanan=${service.id}`} className="button water button-dark">Minta penawaran</Link>
+                  {service.id === 'template' && <Link href="/etalase" className="button water button-line">Lihat etalase</Link>}
+                </div>
+              </div>
+              {examples.length > 0 && (
+                <div className="offer-show">
+                  <Link href={`/portfolio/${examples[0]!.slug}`} tabIndex={-1} aria-hidden="true"><img src={examples[0]!.image} alt="" loading="lazy" decoding="async" /></Link>
+                  <h3>Contoh yang sudah jadi</h3>
+                  <p>{examples.map(work => <Link key={work.id} href={`/portfolio/${work.slug}`}>{work.title}</Link>)}</p>
+                </div>
+              )}
+              {service.id === 'template' && products.length > 0 && (
+                <div className="offer-show">
+                  <Link href="/etalase" className="offer-covers" tabIndex={-1} aria-hidden="true">{products.slice(0, 3).map(product => <ProductCover key={product.slug} name={product.name} art={product.cover_art} color={product.cover_color} picture={product.cover} lazy />)}</Link>
+                  <h3>Contoh yang sudah jadi</h3>
+                  <p>{products.slice(0, 3).map(product => <Link key={product.slug} href={`/etalase/${product.slug}`}>{product.name}</Link>)}</p>
+                </div>
+              )}
+            </section>
+          );
+        })}
       </div>
-    </>
+    </Page>
   );
 }
