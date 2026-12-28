@@ -43,7 +43,7 @@ export default async function StorePage() {
           <ul className="model-list">{TEMPLATE_CODES.map((code) => <li key={code}><ModelCard model={findModel(code)!} heading="h3" /></li>)}</ul>
         </section>
       ) },
-    { id: 'undangan', name: 'Undangan digital', picture: <span className="rack-pic is-invite"><img src="/contoh/undangan/mawar.webp" alt="" decoding="async" /><img src="/contoh/undangan/taman.webp" alt="" decoding="async" /><img src="/contoh/undangan/lampion.webp" alt="" decoding="async" /></span>,
+    { id: 'undangan', name: 'Undangan digital', picture: <span className="rack-pic is-invite"><img src="/contoh/undangan/mawar.webp" alt="" decoding="async" /><img src="/contoh/undangan/payung.webp" alt="" decoding="async" /><img src="/contoh/undangan/lampion.webp" alt="" decoding="async" /></span>,
       content: (
         <section className="wrap" aria-labelledby="rak-undangan">
           <div className="shelf-head">

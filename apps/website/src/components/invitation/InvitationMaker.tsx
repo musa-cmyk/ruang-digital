@@ -2,8 +2,9 @@
 
 import { useRouter } from 'next/navigation';
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
-import { CLOSING, emptyEvent, emptyInvitation, firstEvent, freeModel, INVITATION_LIMITS, INVITATION_MODELS, INVITATION_PLANS, INVITATION_STYLES, isInvitationModel, longDate, LOOKS, modelLook, modelOf, OPENINGS, PHOTO_PLACES, placesFor, planOf, QUOTES, readInvitation, rupiah, SAMPLE_INVITATION, ZONES, type InvitationData, type InvitationEvent, type InvitationModel, type InvitationPlan, type InvitationStyle, type InvitationZone, type Look, type PhotoPlace } from '@ruang-digital/business';
+import { CLOSING, currentModel, emptyEvent, emptyInvitation, firstEvent, freeModel, INVITATION_LIMITS, INVITATION_MODELS, INVITATION_PLANS, INVITATION_STYLES, isInvitationModel, longDate, LOOKS, modelLook, modelOf, OPENINGS, PHOTO_PLACES, placesFor, planOf, QUOTES, readInvitation, rupiah, SAMPLE_INVITATION, ZONES, type InvitationData, type InvitationEvent, type InvitationModel, type InvitationPlan, type InvitationStyle, type InvitationZone, type Look, type PhotoPlace } from '@ruang-digital/business';
 import { Hint } from '@/components/layout/Hint';
+import { facelessPortrait } from './faceless';
 import { portrait } from './figures';
 import { InvitationView, type Photos } from './InvitationView';
 import { shrink } from './shrink';
@@ -25,9 +26,9 @@ function filled(data: InvitationData): InvitationData {
 export function InvitationMaker({ editing }: { editing?: Editing }) {
   const router = useRouter();
   const [plan, setPlan] = useState<InvitationPlan>(editing?.wanted ?? 'FREE');
-  const [model, setModel] = useState<InvitationModel>(editing && isInvitationModel(editing.model) ? editing.model : 'lengkung');
+  const [model, setModel] = useState<InvitationModel>(editing ? currentModel(editing.model) : 'jendela');
   const [data, setData] = useState<InvitationData>({ ...emptyInvitation(), ...editing?.data });
-  const [style, setStyle] = useState<InvitationStyle>(modelOf(editing && isInvitationModel(editing.model) ? editing.model : 'lengkung').style);
+  const [style, setStyle] = useState<InvitationStyle>(modelOf(editing ? currentModel(editing.model) : 'jendela').style);
   const [photos, setPhotos] = useState<Photos>({});
   const [busy, setBusy] = useState<PhotoPlace | null>(null);
   /** Chosen here and not saved yet; null means the saved one has to go. */
@@ -175,7 +176,7 @@ export function InvitationMaker({ editing }: { editing?: Editing }) {
           <p className="maker-hint">Boleh dikosongkan, nanti diganti gambar bunga. Pakai foto milikmu sendiri.</p>
         </fieldset>}
         {style === 'kartun' && <fieldset className="maker-part"><legend>Busana tokoh</legend>
-          <div className="maker-looks">{(Object.entries(LOOKS) as Array<[Look, string]>).map(([id, name]) => <label key={id}><input type="radio" name="busana" checked={data.look === id} onChange={() => { looked.current = true; change({ look: id }); }} /><span><i dangerouslySetInnerHTML={{ __html: portrait('one', id) + portrait('two', id) }} />{name}</span></label>)}</div>
+          <div className="maker-looks">{(Object.entries(LOOKS) as Array<[Look, string]>).map(([id, name]) => <label key={id}><input type="radio" name="busana" checked={data.look === id} onChange={() => { looked.current = true; change({ look: id }); }} /><span><i dangerouslySetInnerHTML={{ __html: (['one', 'two'] as const).map((who) => (model === 'payung' ? facelessPortrait : portrait)(who, id)).join('') }} />{name}</span></label>)}</div>
         </fieldset>}
 
         <fieldset className="maker-part"><legend>Mempelai wanita</legend>

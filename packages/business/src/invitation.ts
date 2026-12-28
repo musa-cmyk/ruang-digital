@@ -6,7 +6,7 @@
 export type InvitationPlan = 'FREE' | 'BASIC' | 'PREMIUM' | 'LUXURY';
 /** `open` levels can be made now; the others are announced only. */
 export const INVITATION_PLANS: Array<{ id: InvitationPlan | 'CUSTOM'; name: string; price: number; from?: boolean; life: string; days: number; open: boolean; gets: string[] }> = [
-  { id: 'FREE', name: 'Gratis', price: 0, life: '30 hari', days: 30, open: true, gets: ['Tiga model: foto, kartun, polos', 'Animasi ringan', 'Peta dan simpan ke kalender', 'Konfirmasi lewat WhatsApp', 'Ada tanda Ruang Digital'] },
+  { id: 'FREE', name: 'Gratis', price: 0, life: '30 hari', days: 30, open: true, gets: ['Tiga model: foto, tokoh tanpa wajah, nama saja', 'Animasi ringan', 'Peta dan simpan ke kalender', 'Konfirmasi lewat WhatsApp', 'Ada tanda Ruang Digital'] },
   { id: 'BASIC', name: 'Basic', price: 20_000, life: '3 bulan', days: 90, open: true, gets: ['Semua model', 'Pembuka dan animasi khas tiap model', 'Sampai 4 foto', 'Nama tamu di undangan', 'Hitung mundur', 'Tanpa tanda'] },
   { id: 'PREMIUM', name: 'Premium', price: 50_000, life: '6 bulan', days: 180, open: false, gets: ['Animasi berlapis dan musik', 'Galeri foto', 'Daftar hadir dan ucapan tamu', 'Amplop digital'] },
   { id: 'LUXURY', name: 'Luxury', price: 99_000, life: '1 tahun', days: 365, open: false, gets: ['Pembuka seperti film pendek', 'Cerita kalian yang bergerak', 'Kami yang mengisi'] },
@@ -15,13 +15,13 @@ export const INVITATION_PLANS: Array<{ id: InvitationPlan | 'CUSTOM'; name: stri
 export const planOf = (id: string | null | undefined) => INVITATION_PLANS.find((plan) => plan.id === id);
 
 
-/** Every level has designs with photos, with cartoons, and with neither. */
+/** Every level has designs with photos, with drawn figures, and with names only. */
 export type InvitationStyle = 'foto' | 'kartun' | 'polos';
-export const INVITATION_STYLES: Record<InvitationStyle, string> = { foto: 'Foto', kartun: 'Kartun', polos: 'Polos' };
+export const INVITATION_STYLES: Record<InvitationStyle, string> = { foto: 'Foto', kartun: 'Ilustrasi', polos: 'Nama saja' };
 export const INVITATION_MODELS = [
-  { id: 'lengkung', name: 'Lengkung', style: 'foto', free: true },
-  { id: 'taman', name: 'Taman', style: 'kartun', free: true },
-  { id: 'aksara', name: 'Aksara', style: 'polos', free: true },
+  { id: 'jendela', name: 'Jendela', style: 'foto', free: true },
+  { id: 'payung', name: 'Payung', style: 'kartun', free: true },
+  { id: 'benang', name: 'Benang', style: 'polos', free: true },
   { id: 'mawar', name: 'Mawar', style: 'foto', free: false },
   { id: 'ladang', name: 'Ladang', style: 'foto', free: false },
   { id: 'joglo', name: 'Joglo', style: 'kartun', free: false },
@@ -33,7 +33,10 @@ export type InvitationModel = (typeof INVITATION_MODELS)[number]['id'];
 export const isInvitationModel = (id: unknown): id is InvitationModel => INVITATION_MODELS.some((model) => model.id === id);
 /** A design that is not paid for falls back to the free one of the same style. */
 export const freeModel = (model: InvitationModel): InvitationModel => (modelOf(model).free ? model : INVITATION_MODELS.find((item) => item.free && item.style === modelOf(model).style)!.id);
-export const shownModel = (model: string, plan: string | null): InvitationModel => (!isInvitationModel(model) ? 'lengkung' : plan === 'FREE' ? freeModel(model) : model);
+/** The first free designs were replaced on 29 December 2026; invitations made with them show the new one. */
+const REPLACED: Record<string, InvitationModel> = { lengkung: 'jendela', taman: 'payung', aksara: 'benang' };
+export const currentModel = (model: string): InvitationModel => (isInvitationModel(model) ? model : (REPLACED[model] ?? 'jendela'));
+export const shownModel = (model: string, plan: string | null): InvitationModel => (plan === 'FREE' ? freeModel(currentModel(model)) : currentModel(model));
 
 /** Photos of an invitation, and which of them a level may show. */
 export const PHOTO_PLACES = { pair: 'Foto berdua', venue: 'Foto lokasi', one: 'Foto mempelai wanita', two: 'Foto mempelai pria' } as const;

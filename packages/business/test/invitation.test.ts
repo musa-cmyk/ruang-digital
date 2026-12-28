@@ -44,11 +44,13 @@ test('slug, guest link, hours and the first event', () => {
   assert.equal(new Date(startsAt(firstEvent(data)!, 'WIB')).toISOString(), '2027-06-12T01:00:00.000Z');
 });
 test('a design that is not paid for falls back to the free one', () => {
-  assert.equal(shownModel('kawung', 'FREE'), 'aksara');
-  assert.equal(shownModel('joglo', 'FREE'), 'taman');
-  assert.equal(shownModel('mawar', 'FREE'), 'lengkung');
+  assert.equal(shownModel('kawung', 'FREE'), 'benang');
+  assert.equal(shownModel('joglo', 'FREE'), 'payung');
+  assert.equal(shownModel('mawar', 'FREE'), 'jendela');
   assert.equal(shownModel('kawung', 'BASIC'), 'kawung');
-  assert.equal(shownModel('tidak-ada', 'BASIC'), 'lengkung');
+  assert.equal(shownModel('tidak-ada', 'BASIC'), 'jendela');
+  assert.equal(shownModel('taman', 'FREE'), 'payung');
+  assert.equal(shownModel('aksara', 'BASIC'), 'benang');
 });
 test('every level has a photo, a cartoon and a plain design', () => {
   for (const free of [true, false]) assert.deepEqual([...new Set(INVITATION_MODELS.filter((model) => model.free === free).map((model) => model.style))].sort(), ['foto', 'kartun', 'polos']);

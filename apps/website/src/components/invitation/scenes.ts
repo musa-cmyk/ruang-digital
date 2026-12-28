@@ -5,18 +5,7 @@ import { couple, flower, leaf } from './figures';
 const layer = (name: string, box: string, inner: string) => `<svg class="s-${name}" viewBox="${box}" aria-hidden="true">${inner}</svg>`;
 const range = (count: number) => Array.from({ length: count }, (_, index) => index);
 
-const cloud = (name: string) => layer(`awan ${name}`, '0 0 160 60', '<path d="M24 52c-22 0-22-24-4-26 0-20 26-26 36-10 10-14 36-10 38 8 14-8 32 0 30 14 18 0 18 14 2 14z" fill="#fff"/>');
-/** Flowers along a half circle on two legs. */
-const arch = () => {
-  const points = [...range(5).map((i) => [40, 380 - i * 38]), ...range(13).map((i) => { const a = Math.PI - (i * Math.PI) / 12; return [190 + Math.cos(a) * 150, 192 - Math.sin(a) * 150]; }), ...range(5).map((i) => [340, 228 + i * 38])] as Array<[number, number]>;
-  const colours = ['#fff', 'var(--bunga)', 'var(--aksen)', '#fff', 'var(--bunga)', '#ffe08a'];
-  return layer('gapura', '0 0 380 400', `<path d="M40 400V192a150 150 0 0 1 300 0v208" fill="none" stroke="#b98d62" stroke-width="7"/>${points.map(([x, y], i) => leaf(x, y, i * 47, 26) + leaf(x, y, i * 47 + 160, 24)).join('')}${points.map(([x, y], i) => flower(x + Math.sin(i * 5) * 5, y + Math.cos(i * 3) * 5, 13 + (i % 3) * 3.5, colours[i % colours.length]!)).join('')}`);
-};
-const butterfly = (name: string, colour: string) => layer(`kupu ${name}`, '-20 -16 40 32', `<g class="sayap"><path d="M0 0C-6-16-20-14-18-3-17 5-6 5 0 0zM0 0C-4 12-15 15-14 7-13 2-5 1 0 0z" fill="${colour}"/></g><g class="sayap kanan"><path d="M0 0C6-16 20-14 18-3 17 5 6 5 0 0zM0 0C4 12 15 15 14 7 13 2 5 1 0 0z" fill="${colour}"/></g><path d="M0-6V8" stroke="#3b2420" stroke-width="2" stroke-linecap="round"/>`);
 const grass = (ground: string, blooms: string[]) => layer('rumput', '0 0 800 150', `<path d="M0 50C130 6 270 4 400 34s280 24 400-8v124H0z" fill="${ground}"/>${range(22).map((i) => { const x = 14 + i * 37, y = 66 + ((i * 53) % 62); return leaf(x, y, -120, 18) + leaf(x, y, -60, 18) + flower(x, y - 12, 7 + (i % 3) * 2, blooms[i % blooms.length]!); }).join('')}`);
-
-const garden = (look: Look) => `${layer('mentari', '-100 -100 200 200', `<g class="sinar">${range(12).map((i) => `<path d="M-4-60h8L2-88h-4z" fill="#ffd76a" transform="rotate(${i * 30})"/>`).join('')}</g><circle r="46" fill="#ffd76a"/>`)}${cloud('satu')}${cloud('dua')}${cloud('tiga')}
-${layer('bukit', '0 0 800 220', '<path d="M0 120C120 30 230 40 340 100S600 20 800 90v130H0z" fill="#a9d6b4"/><path d="M0 170C160 100 300 120 430 160s260 0 370-20v80H0z" fill="#8cc49b"/>')}<div class="s-panggung">${arch()}${couple(look)}</div>${grass('#74b184', ['#fff', '#ffd9d0', '#ffe08a'])}${butterfly('satu', '#f0876f')}${butterfly('dua', '#fff')}`;
 
 /** A joglo: three roofs above four posts, warm light inside. */
 const joglo = () => layer('joglo', '0 0 800 520', `<path d="M400 14l12 26h-24z" fill="#e0b25a"/><path d="M322 116l46-78h64l46 78z" fill="#8a3b22"/><path d="M206 202l106-86h176l106 86z" fill="#7a321d"/><path d="M18 284l176-82h412l176 82z" fill="#6a2a18"/><path d="M322 116h156M206 202h388M18 284h764" stroke="#e0b25a" stroke-width="7" stroke-linecap="round"/>
@@ -33,15 +22,13 @@ const lantern = (tone = 0) => `<svg viewBox="0 0 80 110" aria-hidden="true"><ell
 const night = (look: Look) => `<div class="s-bintang"></div>${range(9).map((i) => `<div class="s-lampion" style="--x:${[8, 74, 40, 88, 22, 60, 2, 50, 80][i]};--w:${[13, 17, 9, 10, 8, 12, 9, 7, 8][i]};--t:${[17, 21, 25, 19, 28, 23, 30, 27, 32][i]}s;--d:${[-3, -11, -7, -15, -20, -2, -24, -13, -8][i]}s">${lantern(i)}</div>`).join('')}
 ${layer('bukit', '0 0 800 260', '<path d="M0 150C90 60 180 90 270 130S470 30 560 90s170 20 240 0v170H0z" fill="#3a2a66"/><path d="M0 200c140-60 270-50 400-10s270 0 400-30v100H0z" fill="#291c4d"/>')}<div class="s-panggung">${couple(look)}</div>${grass('#1d1439', ['#ffb7a1', '#ffe3a3', '#c9b3ff'])}`;
 
-export const scene = (model: InvitationModel, look: Look) => (model === 'taman' ? garden(look) : model === 'joglo' ? pendopo(look) : model === 'lampion' ? night(look) : '');
+export const scene = (model: InvitationModel, look: Look) => (model === 'joglo' ? pendopo(look) : model === 'lampion' ? night(look) : '');
 
 /** What covers the invitation before it is opened. */
 export function coverArt(model: InvitationModel): string {
-  if (model === 'taman') return `${cloud('satu')}${cloud('dua')}${arch()}${grass('#74b184', ['#fff', '#ffd9d0', '#ffe08a'])}`;
   if (model === 'joglo') return `<i class="belah kiri">${gunungan()}</i><i class="belah kanan">${gunungan()}</i>`;
   if (model === 'lampion') return `<div class="s-bintang"></div><div class="lampion-besar">${lantern(0)}</div>`;
   if (model === 'kawung' || model === 'ladang') return '<i class="belah kiri"></i><i class="belah kanan"></i>';
-  if (model === 'lengkung') return `<svg class="ranting" viewBox="0 0 300 80" aria-hidden="true"><g fill="none" stroke="#c9d6b8" stroke-width="2.5" stroke-linecap="round"><path d="M150 40C110 34 70 40 22 62M150 40c40-6 80 0 128 22"/></g><g>${range(7).map((i) => leaf(138 - i * 17, 39 + i * i * 0.55, 200 - i * 4, 22) + leaf(138 - i * 17, 39 + i * i * 0.55, 150 - i * 5, 18) + leaf(162 + i * 17, 39 + i * i * 0.55, -20 + i * 4, 22) + leaf(162 + i * 17, 39 + i * i * 0.55, 30 + i * 5, 18)).join('').replaceAll('#6f9a6a', '#a9bf97')}</g>${flower(150, 40, 15, '#f7e6dc')}${flower(128, 44, 10, '#e9b9a4')}${flower(172, 44, 10, '#e9b9a4')}</svg>`;
   return '';
 }
 
