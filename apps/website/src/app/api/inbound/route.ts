@@ -1,6 +1,7 @@
 import { after, NextResponse, type NextRequest } from 'next/server';
 import { serviceLabel, validateWebsiteInquiry } from '@ruang-digital/business';
 import { saveInquiry } from '@/lib/inbound';
+import { getTracking } from '@/lib/order';
 import { CONTROL_URL, notifyOwner } from '@/lib/notify';
 
 export const runtime = 'nodejs';
@@ -29,7 +30,7 @@ export async function POST(request: NextRequest) {
   const outcome = await saveInquiry(checked.value, ip);
   // Only what is needed to decide to open the inbox. The phone number and the story stay in the database.
   if (outcome === 'accepted') after(() => notifyOwner(`Permintaan baru dari ${checked.value.name}${checked.value.company ? ` (${checked.value.company})` : ''}.\nKebutuhan: ${serviceLabel(checked.value.service)}\nBuka: ${CONTROL_URL}/inbox`));
-  if (outcome === 'accepted') return reply(200, { status: 'accepted' });
+  if (outcome === 'accepted') return reply(200, { status: 'accepted', track: await getTracking(checked.value.submissionId) });
   if (outcome === 'rate_limited') return reply(429, { message: 'Sudah terlalu banyak kiriman dalam satu jam terakhir.' });
   return reply(503, { message: 'Form belum bisa terkirim.' });
 }

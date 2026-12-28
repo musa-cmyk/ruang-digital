@@ -66,3 +66,4 @@ export * from './website-inquiry';
 export * from './testimonial';
 export * from './store';
 export * from './owner-digest';
+export * from './order-status';

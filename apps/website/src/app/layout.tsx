@@ -20,7 +20,7 @@ export const viewport: Viewport = { themeColor: '#0B1220' };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="id" suppressHydrationWarning>
+    <html lang="id" data-scroll-behavior="smooth" suppressHydrationWarning>
       <head><script dangerouslySetInnerHTML={{ __html: languageScript }} /></head>
       <body><PublicShell>{children}</PublicShell><Language /></body>
     </html>

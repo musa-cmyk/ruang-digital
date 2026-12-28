@@ -2,9 +2,11 @@
 
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { WEBSITE_SERVICES, serviceLabel, validateWebsiteInquiry, type WebsiteInquiryErrors, type WebsiteServiceId } from '@ruang-digital/business';
+import Link from 'next/link';
+import { CopyLink, rememberOrder } from '@/components/order/saved';
 import { whatsappLink } from '@/lib/site';
 
-type Status = { kind: 'idle' | 'sending' | 'sent' } | { kind: 'failed'; message: string; whatsapp: string };
+type Status = { kind: 'idle' | 'sending' } | { kind: 'sent'; track: string | null } | { kind: 'failed'; message: string; whatsapp: string };
 
 export function RequestForm({ works }: { works: Array<{ slug: string; title: string }> }) {
   const [from, setFrom] = useState<{ service?: WebsiteServiceId; message?: string }>({});
@@ -38,7 +40,12 @@ export function RequestForm({ works }: { works: Array<{ slug: string; title: str
     const whatsapp = whatsappLink(`${opening}\n\n${message}`.slice(0, 1800));
     try {
       const response = await fetch('/api/inbound', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
-      if (response.ok) { setStatus({ kind: 'sent' }); return; }
+      if (response.ok) {
+        const { track = null } = (await response.json().catch(() => ({}))) as { track?: string | null };
+        if (track) rememberOrder(track, service === 'lainnya' ? 'Pesananmu' : serviceLabel(service));
+        setStatus({ kind: 'sent', track });
+        return;
+      }
       const body = (await response.json().catch(() => null)) as { message?: string; errors?: WebsiteInquiryErrors } | null;
       if (body?.errors) setErrors(body.errors);
       setStatus({ kind: 'failed', message: body?.message ?? 'Form belum bisa terkirim.', whatsapp });
@@ -52,6 +59,7 @@ export function RequestForm({ works }: { works: Array<{ slug: string; title: str
       <div className="form-sent" ref={outcome} tabIndex={-1}>
         <h2>Kebutuhanmu sudah terkirim</h2>
         <p>Kami akan membalas ke nomor WhatsApp yang kamu tulis.</p>
+        {status.track && <><p>Simpan tautan pesananmu. Di sana kamu bisa melihat sampai mana prosesnya, kapan saja.</p><div className="actions"><Link className="button water button-dark" href={`/pesanan/${status.track}`}>Pantau pesanan</Link><CopyLink path={`/pesanan/${status.track}`} /></div></>}
         <button type="button" className="button water button-line" onClick={() => { submissionId.current = ''; setStatus({ kind: 'idle' }); }}>Kirim kebutuhan lain</button>
       </div>
     );

@@ -7,6 +7,7 @@
 
 import * as React from 'react';
 import Link from 'next/link';
+import { TrackingLink } from '@/components/tracking/TrackingLink';
 import { Archive, Ban, Building2, Eye, Mail, MessageCircle, UserPlus } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { Button } from '@ruang-digital/ui/components/button';
@@ -30,11 +31,13 @@ import {
 export interface InboxDetailClientProps {
   inbound: InboundRequestRead;
   clients: ClientRead[];
+  siteUrl: string;
 }
 
 export function InboxDetailClient({
   inbound,
   clients,
+  siteUrl,
 }: InboxDetailClientProps) {
   const router = useRouter();
 
@@ -264,6 +267,13 @@ export function InboxDetailClient({
           </div>
         </div>
       </div>
+
+      {inbound.status !== 'REJECTED' && inbound.status !== 'ARCHIVED' && (
+        <section className="space-y-3 rounded-lg border border-border bg-surface p-5">
+          <div><h2 className="font-semibold text-foreground">Tautan pantau untuk klien</h2><p className="mt-1 text-sm text-muted-foreground">Satu tautan dari sekarang sampai proyeknya selesai. Statusnya ikut berubah sendiri.</p></div>
+          <TrackingLink siteUrl={siteUrl} token={inbound.tracking_token} phone={inbound.sender_phone} message={`Halo ${inbound.sender_name}, kebutuhanmu sudah kami terima. Sampai mana prosesnya bisa kamu lihat di sini:`} />
+        </section>
+      )}
 
       {/* DETAIL CONTENT */}
       <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
