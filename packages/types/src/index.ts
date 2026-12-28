@@ -883,6 +883,11 @@ export type PortfolioItemRead = {
   updated_at: string;
 };
 
+/** What a visitor's browser thinks of a work. The website shows stars and likes, never dislikes. */
+export type WorkRatingRead = { portfolio_item_id: string; visitor: string; workspace_id: string; stars: number | null; vote: number | null; ip_hash: string; created_at: string; updated_at: string };
+/** A visitor's wish or problem with a free work. */
+export type WorkFeedbackRead = { id: string; workspace_id: string; portfolio_item_id: string; submission_id: string; name: string | null; message: string; status: 'NEW' | 'DONE'; ip_hash: string; created_at: string };
+
 /** Money that does not pass through an invoice. */
 export type CashDirection = 'IN' | 'OUT';
 export type CashEntryRead = {

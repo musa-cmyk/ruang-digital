@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react';
 
 /** Set only on the owner's own devices, by the button on the visitors page of the control app. Visitors get nothing stored. */
 const OWN_DEVICE = 'rd-perangkat-pemilik';
-const isOwnDevice = () => { try { return localStorage.getItem(OWN_DEVICE) === '1'; } catch { return false; } };
+export const isOwnDevice = () => { try { return localStorage.getItem(OWN_DEVICE) === '1'; } catch { return false; } };
 
 /** No cookie, and nothing stored in a visitor's browser. Pages behind a secret link are never counted. */
 export function countVisit(path: string) {

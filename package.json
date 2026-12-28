@@ -20,6 +20,7 @@
     "test:projects-db": "node --test supabase/test/projects.test.mjs",
     "test:testimonials-db": "node --test supabase/test/testimonials.test.mjs",
     "test:quotation-link-db": "node --test supabase/test/quotation-link.test.mjs",
+    "test:work-ratings-db": "node --test supabase/test/work-ratings.test.mjs",
     "test:portfolio-db": "node --test supabase/test/portfolio.test.mjs",
     "test:store-cash-db": "node --test supabase/test/store-cash.test.mjs",
     "test:e-wallets-db": "node --test supabase/test/e-wallets.test.mjs",

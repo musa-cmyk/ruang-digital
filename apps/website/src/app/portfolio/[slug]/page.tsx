@@ -4,6 +4,9 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { Voice } from '@/components/home/Voice';
 import { Closing } from '@/components/layout/Closing';
+import { FeedbackButton } from '@/components/work/FeedbackButton';
+import { Icon } from '@/components/work/icons';
+import { Stars, Thumbs } from '@/components/work/Opinions';
 import { OpenLink } from '@/components/work/OpenLink';
 import { WorkScreens } from '@/components/work/WorkScreens';
 import { askLink, getWorks, kindOf, shareImage } from '@/lib/portfolio';
@@ -42,6 +45,7 @@ export default async function WorkPage({ params }: Props) {
             <p className="work-kind">{kindOf(work)}</p>
             <p className="lead">{work.summary}</p>
             <div className="actions"><OpenLink work={work} className="button button-dark water" /><Link href={askLink(work)} className="button button-line water">Minta yang seperti ini</Link></div>
+            <div className="work-opinion"><Stars work={work} /><Thumbs work={work} />{work.is_free && <FeedbackButton work={{ id: work.id, title: work.title }} className="feedback-link"><Icon name="idea" />Beri masukan</FeedbackButton>}</div>
           </div>
         </header>
         <SamePicture name={`gambar-${work.slug}`}><div><WorkScreens work={work} eager /></div></SamePicture>

@@ -6,7 +6,7 @@ export interface LogRow { id: string; action: string; entity_type: string; entit
 const THING: Record<string, [name: string, path?: string]> = {
   invoices: ['Invoice', '/finance/invoices/'], payments: ['Pembayaran'], credit_notes: ['Nota kredit'], quotations: ['Penawaran', '/sales/quotations/'], quotation_versions: ['Penawaran'],
   clients: ['Klien', '/crm/clients/'], leads: ['Calon klien', '/crm/leads/'], inbound_requests: ['Pesan masuk', '/inbox/'], projects: ['Proyek', '/projects/'], tasks: ['Tugas'], milestones: ['Tahap'],
-  portfolio_items: ['Karya'], testimonials: ['Testimoni'], store_products: ['Barang etalase'], cash_entries: ['Catatan uang'], bank_accounts: ['Rekening bank'], e_wallets: ['E-wallet'], business_profiles: ['Profil usaha'],
+  portfolio_items: ['Karya'], testimonials: ['Testimoni'], work_feedback: ['Masukan karya'], store_products: ['Barang etalase'], cash_entries: ['Catatan uang'], bank_accounts: ['Rekening bank'], e_wallets: ['E-wallet'], business_profiles: ['Profil usaha'],
   owner_security: ['Keamanan'], briefs: ['Rancangan', '/sales/briefs/'], work_records: ['Catatan pekerjaan'], services: ['Layanan'], service_packages: ['Paket layanan'], app_settings: ['Pengaturan'],
 };
 const KIND: Record<string, string> = { REQUEST: 'Permintaan klien', PRODUCT: 'Produk', CONTRACT: 'Kontrak', MAINTENANCE: 'Perawatan', DEPLOYMENT: 'Penayangan', INCIDENT: 'Gangguan', HANDOVER: 'Serah terima', DOCUMENT: 'Dokumen' };

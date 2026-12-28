@@ -1,6 +1,6 @@
 import type { BriefRead, InboundRequestRead, InvoiceOverview, LeadRead, PaymentRead, ProjectOverview, QuotationRead, QuotationVersionRead, TestimonialRead, WorkRecordRead } from '@ruang-digital/types';
 
-export type AttentionKind = 'invoice' | 'inbox' | 'lead' | 'quotation' | 'project' | 'task' | 'testimonial' | 'record' | 'brief';
+export type AttentionKind = 'invoice' | 'inbox' | 'lead' | 'quotation' | 'project' | 'task' | 'testimonial' | 'record' | 'brief' | 'feedback';
 export interface AttentionItem { id: string; kind: AttentionKind; title: string; detail: string; href: string; late: boolean; amount?: number }
 
 export interface DashboardInput {
@@ -13,6 +13,7 @@ export interface DashboardInput {
   testimonials?: Array<Pick<TestimonialRead, 'id' | 'source' | 'author_name' | 'submitted_at' | 'published_at' | 'project_id'>>;
   records?: WorkRecordRead[];
   briefs?: BriefRead[];
+  feedback?: Array<{ id: string; title: string; created_at: string }>;
   quotations: Array<{ quotation: QuotationRead; latestVersion: QuotationVersionRead | null }>;
 }
 
@@ -27,7 +28,7 @@ const when = (today: string, date: string) => {
 export const isOpenInvoice = (invoice: InvoiceOverview) => !invoice.is_practice && OPEN_INVOICE.includes(invoice.payment_status);
 
 /** What the owner should act on now: late first, then today, then the rest. Dates are Jakarta YYYY-MM-DD. */
-export function attentionItems({ today, invoices, requests, leads, quotations, projects, tasks, testimonials = [], records = [], briefs = [] }: DashboardInput): AttentionItem[] {
+export function attentionItems({ today, invoices, requests, leads, quotations, projects, tasks, testimonials = [], records = [], briefs = [], feedback = [] }: DashboardInput): AttentionItem[] {
   const items: Array<AttentionItem & { order: number }> = [];
   for (const invoice of invoices) {
     if (invoice.is_practice) continue;
@@ -41,6 +42,7 @@ export function attentionItems({ today, invoices, requests, leads, quotations, p
   for (const request of requests) if (request.status === 'NEW') items.push({ id: request.id, kind: 'inbox', title: `Permintaan baru dari ${request.sender_name}`, detail: request.company_name || 'Belum dibaca', href: `/inbox/${request.id}`, late: false, order: 0 });
   // Two weeks is enough of a reminder; not publishing one is a valid answer too.
   for (const item of testimonials) if (item.source !== 'OWNER' && item.submitted_at && !item.published_at && days(item.submitted_at.slice(0, 10), today) <= 14) items.push({ id: item.id, kind: 'testimonial', title: `${item.source === 'VISITOR' ? 'Ulasan pengunjung' : 'Testimoni baru'} dari ${item.author_name}`, detail: 'Baca dulu, lalu tampilkan di situs kalau cocok.', href: '/projects/testimonials', late: false, order: 2 });
+  for (const item of feedback) items.push({ id: item.id, kind: 'feedback', title: `Masukan untuk ${item.title}`, detail: 'Dari pengunjung situs. Baca, lalu tandai selesai.', href: '/projects/portfolio#masukan', late: false, order: 3 });
   for (const lead of leads) {
     if (lead.archived_at || CLOSED_LEAD.includes(lead.status) || !lead.follow_up_date) continue;
     const left = days(today, lead.follow_up_date);
