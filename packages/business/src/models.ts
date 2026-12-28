@@ -18,15 +18,15 @@ export const MODELS: Model[] = [
   { code: 'T-1', name: 'Katalog toko', for: 'Kerajinan, pakaian, dan barang jadi', service: 'kasir', also: ['website'],
     includes: ['Daftar barang dan jenisnya', 'Keranjang belanja', 'Pesanan dikirim ke WhatsApp'], changes: ['Barang, harga, dan foto', 'Nama, logo, dan warna', 'Jenis barang'] },
   { code: 'T-2', name: 'Etalase produk perawatan', for: 'Skincare, sabun, dan produk rumahan', service: 'kasir', also: ['website'], page: 'rak-perawatan',
-    includes: ['Rak produk yang bisa dipilih', 'Warna halaman mengikuti produk', 'Tas belanja dan jumlahnya'], changes: ['Produk, harga, dan gambar', 'Nama, logo, dan warna', 'Tujuan tombol pesan'] },
+    includes: ['Foto pembuka berganti sendiri', 'Rak produk dan isi tiap barang', 'Tas belanja', 'Pesan lewat WhatsApp'], changes: ['Produk, harga, dan gambar', 'Nama, logo, dan warna', 'Tujuan tombol pesan'] },
   { code: 'W-4', name: 'Halaman tokoh dan cerita', for: 'Maskot, buku cerita, film pendek, dan gim', service: 'website', page: 'penjaga-suluh',
-    includes: ['Pembuka dengan cahaya yang mengikuti jari', 'Kisah dalam tiga gambar', 'Pilihan warna tokoh', 'Perlengkapan tokoh'], changes: ['Tokoh dan namanya', 'Isi cerita', 'Warna dan tulisan'] },
+    includes: ['Cahaya mengikuti jari', 'Kisah lima adegan', 'Hujan dan kilat', 'Lentera yang bisa dinyalakan'], changes: ['Tokoh dan namanya', 'Foto dan isi cerita', 'Warna dan tulisan'] },
   { code: 'E-1', name: 'Kumpulan efek gerak', for: 'Tambahan untuk website yang ingin lebih hidup', service: 'website', also: ['template'], page: 'efek-gerak',
-    includes: ['Huruf jadi stiker', 'Kartu mengorbit dan bertumpuk', 'Tulisan tangan dan bayangan warna', 'Jam buka dari titik'], changes: ['Kata dan gambar', 'Warna', 'Efek mana yang dipakai'] },
-  { code: 'K-1', name: 'Kasir toko', for: 'Toko bangunan, kelontong, dan warung', service: 'kasir',
-    includes: ['Nota belanja', 'Hitung kembalian', 'Penjualan hari ini'], changes: ['Daftar barang dan harga', 'Bentuk nota', 'Catatan stok atau utang'] },
-  { code: 'S-1', name: 'Absensi kelas', for: 'Wali kelas dan guru', service: 'sekolah',
-    includes: ['Tandai kehadiran siswa', 'Rekap langsung jadi', 'Daftar yang tidak hadir'], changes: ['Nama kelas dan siswa', 'Pilihan kehadiran', 'Rekap per minggu atau bulan'] },
+    includes: ['Huruf berisi foto', 'Jejak dan tumpukan foto', 'Sebelum dan sesudah', 'Lingkaran dan bilah berputar'], changes: ['Kata dan gambar', 'Warna', 'Efek mana yang dipakai'] },
+  { code: 'K-1', name: 'Kasir toko', for: 'Toko bangunan, kelontong, dan warung', service: 'kasir', page: 'kasir-warung',
+    includes: ['Kasir dan struk', 'Stok barang', 'Catatan bon', 'Riwayat dan laporan'], changes: ['Daftar barang dan harga', 'Bentuk nota', 'Catatan stok atau utang'] },
+  { code: 'S-1', name: 'Absensi kelas', for: 'Wali kelas dan guru', service: 'sekolah', page: 'absensi-kelas',
+    includes: ['Absensi harian', 'Rekap 20 hari', 'Catatan tiap siswa', 'Pesan untuk orang tua'], changes: ['Nama kelas dan siswa', 'Pilihan kehadiran', 'Rekap per minggu atau bulan'] },
 ];
 export const findModel = (code: string | null | undefined) => MODELS.find((model) => model.code.toLowerCase() === code?.toLowerCase());
 export const modelsFor = (service: string) => MODELS.filter((model) => service === 'lainnya' || model.service === service || model.also?.some((item) => item === service));
