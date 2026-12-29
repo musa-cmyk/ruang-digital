@@ -78,7 +78,9 @@ test('one press makes the client, invoice, payment and key, and a second press n
   const page = await see(token);
   assert.equal(page.status, 'PAID'); assert.match(page.key, /^[2-9A-Z]{4}-/); assert.match(page.invoice, /^[0-9a-f]{64}$/); assert.match(page.invoice_number, /^INV-/); assert.equal(page.bank, undefined);
   const bill = await s('select public.get_public_invoice($1)', [page.invoice]);
-  assert.equal(Number(bill.total), page.amount); assert.equal(Number(bill.paid), page.amount); assert.equal(bill.client_name, 'Budi Santoso');
+  assert.equal(Number(bill.total), page.amount); assert.equal(Number(bill.paid), page.amount); assert.equal(bill.client_name, 'Budi Santoso'); assert.equal(bill.client_phone, '+6281234567890');
+  assert.equal(Number(bill.items[0].total), 99000); assert.equal(Number(bill.discount), page.cut); assert.equal(bill.payments[0].way, 'QRIS');
+  await fails(pg.query('update public.invoices set discount=0 where total=$1', [page.amount]), /immutable/);
   assert.equal(await one("select count(*)::int from public.payments where method='E_WALLET'"), 1);
   assert.equal(await one("select count(*)::int from public.cash_entries where category='PRODUCT_SALE'"), 0, 'the money is not counted twice');
   assert.deepEqual(await one('select codes from public.box_keys where token=$1', [page.key]), ['W-5', 'X-1']);
@@ -105,4 +107,17 @@ test('cancelling, limits and closed doors', async () => {
   for (const role of ['anon', 'authenticated']) await fails(as(role, () => one('select public.get_purchase($1)', [token])), /permission denied/);
   await fails(as('anon', () => one('select count(*) from public.purchases')), /permission denied/);
   await fails(s('select public.confirm_purchase($1,$2)', [row, 'QRIS']), /permission denied/);
+});
+
+test('the lines are kept as they were bought, and must add up', async () => {
+  const items = [{ description: 'Template Rumah makan\nKode W-5', quantity: 1, unit: 'template', unit_price: 20000 }, { description: 'Template Barbershop\nKode W-7', quantity: 1, unit: 'template', unit_price: 20000 }];
+  const start9 = (n, price) => s('select public.start_purchase($1,$2,$3,$4,$5,$6,$7,$8,$9)', [id(n), 'Siti', '+6281200000000', '2 template', ['W-5', 'W-7'], false, price, 'ip9', JSON.stringify(items)]);
+  await fails(start9(300, 30000), /add up/);
+  const { token } = await start9(301, 40000);
+  await o('select public.confirm_purchase($1,$2)', [await one('select id from public.purchases where token=$1', [token]), 'DANA']);
+  const page = await see(token), bill = await s('select public.get_public_invoice($1)', [page.invoice]);
+  assert.deepEqual(bill.items.map((item) => item.description), items.map((item) => item.description));
+  assert.equal(Number(bill.total), 40000 - page.cut);
+  const row = (await as('authenticated', () => pg.query('select total, discount, paid, balance, payment_status, client_phone from public.invoice_overview where public_token=$1', [page.invoice]))).rows[0];
+  assert.deepEqual([Number(row.balance), row.payment_status, Number(row.discount)], [0, 'PAID', page.cut]);
 });

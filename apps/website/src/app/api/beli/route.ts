@@ -21,7 +21,7 @@ export async function POST(request: NextRequest) {
     const order = templateOrder(input.kode.filter((code) => typeof code === 'string').slice(0, 200) as string[], pack, priceBook(await getPrices()));
     if (!order) return reply(422, { message: 'Pilih templatenya dulu.' });
     if (order.price !== input.harga) return reply(409, { message: `Harganya baru berubah menjadi ${rupiah(order.price)}. Muat ulang halaman, lalu pesan lagi.` });
-    const made = await startPurchase({ submission: String(input.submission), name, phone, title: order.title, codes: order.codes, all: order.all, price: order.price, ip: anonymous(request, key).ip });
+    const made = await startPurchase({ submission: String(input.submission), name, phone, title: order.title, codes: order.codes, all: order.all, price: order.price, items: order.items, ip: anonymous(request, key).ip });
     if (made.status !== 'OK') return reply(429, { message: 'Hari ini sudah banyak pesanan dari jaringanmu. Coba lagi besok, atau hubungi kami lewat WhatsApp.' });
     return reply(200, { token: made.token });
   } catch (error) { console.error('purchase_failed', error instanceof Error ? error.message : 'unknown'); return reply(503, { message: 'Pesanannya belum tersimpan. Coba lagi sebentar.' }); }

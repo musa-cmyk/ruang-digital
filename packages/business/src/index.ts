@@ -74,5 +74,6 @@ export * from './pricing';
 export * from './prices';
 export * from './purchase';
 export * from './web-push';
+export * from './invoice-pdf';
 export * from './invitation';
 export * from './order-form';

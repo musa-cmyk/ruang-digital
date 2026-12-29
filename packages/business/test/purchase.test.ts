@@ -10,6 +10,7 @@ test('a few templates cost their own price and bring no components', () => {
   assert.deepEqual([one.tier, one.price, one.components, one.codes, one.all], ['ONE', 20_000, 0, ['W-5'], false]);
   assert.match(one.title, /W-5 Rumah makan/);
   assert.equal(templateOrder(some(4), 'ONE', usual)!.price, 80_000);
+  for (const count of [1, 3, 8, HALF_COUNT + 2]) { const order = templateOrder(some(count), 'ONE', usual)!; assert.equal(order.items.reduce((sum, item) => sum + item.unit_price * item.quantity, 0), order.price); assert.ok(order.items.every((item) => item.description.length <= 500)); }
   assert.equal(templateOrder([], 'ONE', usual), null);
   assert.equal(templateOrder(['W-999', 'X-2'], 'HALF', usual), null, 'only real templates count');
 });

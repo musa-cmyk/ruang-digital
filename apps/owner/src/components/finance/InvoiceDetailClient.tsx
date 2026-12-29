@@ -3,15 +3,15 @@
 import { useRef, useState, useTransition, type FormEvent } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { ArrowLeft, Ban, Copy, FlaskConical, MessageCircle, Printer, Send, Trash2, Undo2 } from 'lucide-react';
+import { ArrowLeft, Ban, Copy, Download, FlaskConical, MessageCircle, Printer, Send, Trash2, Undo2 } from 'lucide-react';
+import { localPhone } from '@ruang-digital/business';
 import { Button } from '@ruang-digital/ui/components/button';
-import type { BankAccountRead, EWalletRead, BusinessProfileRead, CrmResult } from '@ruang-digital/types';
+import type { CrmResult } from '@ruang-digital/types';
 import type { InvoiceDetail } from '@/lib/finance/service';
 import { deleteInvoiceAction, issueInvoiceAction, markInvoicePracticeAction, recordPaymentAction, reversePaymentAction, voidInvoiceAction } from '@/lib/finance/actions';
 import { PAYMENT_METHOD, jakartaDate, longDate, paymentLink, rupiah, shortDate } from '@/lib/finance/format';
 import { ConfirmModal } from '@/components/crm/ConfirmModal';
 import { InvoiceForm } from './InvoiceForm';
-import { InvoicePrintDocument } from './InvoicePrintDocument';
 import { PracticeBadge } from './PracticeMark';
 import { InvoiceStatusBadge } from './InvoiceStatusBadge';
 import { ReasonDialog } from './ReasonDialog';
@@ -20,7 +20,7 @@ import { MoneyInput } from '@/components/form/MoneyInput';
 const field = 'mt-1 block w-full min-w-0 rounded-md border border-border bg-background px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring/50';
 type Dialog = { kind: 'issue' } | { kind: 'void' } | { kind: 'delete' } | { kind: 'practice' } | { kind: 'reverse'; paymentId: string; amount: number } | null;
 
-export function InvoiceDetailClient({ invoice, items, payments, credits, business, bank, wallets }: InvoiceDetail & { business: BusinessProfileRead | null; bank: BankAccountRead | null; wallets: EWalletRead[] }) {
+export function InvoiceDetailClient({ invoice, items, payments, credits }: InvoiceDetail) {
   const router = useRouter();
   const [pending, start] = useTransition();
   const [dialog, setDialog] = useState<Dialog>(null);
@@ -56,14 +56,6 @@ export function InvoiceDetailClient({ invoice, items, payments, credits, busines
     });
   }
 
-  function print() {
-    if (dirty) { setMessage({ error: true, text: 'Simpan draft dulu supaya perubahan ikut tercetak.' }); return; }
-    const title = document.title;
-    document.title = `Invoice ${invoice.invoice_number ?? 'Draft'}`;
-    window.addEventListener('afterprint', () => { document.title = title; }, { once: true });
-    window.print();
-  }
-
   function record(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
@@ -76,7 +68,6 @@ export function InvoiceDetailClient({ invoice, items, payments, credits, busines
 
   return (
     <>
-      <InvoicePrintDocument invoice={invoice} items={items} business={business} bank={bank} wallets={wallets} />
       <div className="space-y-6 print:hidden">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <Link href="/finance/invoices" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground"><ArrowLeft className="size-4" aria-hidden="true" />Kembali ke invoice</Link>
@@ -84,7 +75,8 @@ export function InvoiceDetailClient({ invoice, items, payments, credits, busines
             <Button variant="outline" disabled={pending} onClick={() => (dirty ? setMessage({ error: true, text: 'Simpan draft dulu.' }) : setDialog({ kind: 'practice' }))}><FlaskConical aria-hidden="true" />{invoice.is_practice ? 'Jadikan sungguhan' : 'Tandai uji coba'}</Button>
             {invoice.status !== 'VOID' && Number(invoice.paid) === 0 && !invoice.is_practice && <Button variant="outline" disabled={pending} onClick={() => setDialog({ kind: 'void' })}><Ban aria-hidden="true" />Batalkan</Button>}
             {payments.every((payment) => payment.is_test) && <Button variant="outline" className="text-danger" disabled={pending} onClick={() => setDialog({ kind: 'delete' })}><Trash2 aria-hidden="true" />Hapus</Button>}
-            <Button variant="outline" onClick={print}><Printer aria-hidden="true" />Cetak / Simpan PDF</Button>
+            <Button asChild variant="outline"><a href={`/api/invoice/${invoice.id}`} target="_blank" rel="noopener" onClick={(event) => { if (dirty) { event.preventDefault(); setMessage({ error: true, text: 'Simpan draft dulu supaya perubahan ikut tercetak.' }); } }}><Printer aria-hidden="true" />Lihat dan cetak</a></Button>
+            <Button asChild variant="outline"><a href={`/api/invoice/${invoice.id}?unduh`} download onClick={(event) => { if (dirty) { event.preventDefault(); setMessage({ error: true, text: 'Simpan draft dulu supaya perubahan ikut tersimpan.' }); } }}><Download aria-hidden="true" />Unduh PDF</a></Button>
             {invoice.status === 'DRAFT' && <Button disabled={pending} onClick={() => (dirty ? setMessage({ error: true, text: 'Simpan draft dulu sebelum menerbitkan.' }) : setDialog({ kind: 'issue' }))}><Send aria-hidden="true" />Terbitkan</Button>}
           </div>
         </div>
@@ -93,10 +85,13 @@ export function InvoiceDetailClient({ invoice, items, payments, credits, busines
             <div className="flex flex-wrap items-center gap-3"><h1 className="text-2xl font-semibold text-foreground">{invoice.invoice_number ?? 'Draft invoice'}</h1><InvoiceStatusBadge status={invoice.payment_status} />{invoice.is_practice && <PracticeBadge />}</div>
             {invoice.is_practice && <p className="text-sm text-muted-foreground">Tidak masuk hitungan uang dan tidak memakai nomor resmi.</p>}
             <p className="text-sm text-foreground">Untuk <Link href={`/crm/clients/${invoice.client_id}`} className="font-semibold hover:underline">{invoice.client_name}</Link></p>
+            {[invoice.client_phone && localPhone(invoice.client_phone), invoice.client_email, invoice.client_address].some(Boolean) && <p translate="no" className="text-sm text-muted-foreground">{[invoice.client_phone && localPhone(invoice.client_phone), invoice.client_email, invoice.client_address].filter(Boolean).join(', ')}</p>}
+            {invoice.issued_at && <p className="text-sm text-muted-foreground">{`Diterbitkan ${longDate(invoice.issued_at)}`}</p>}
             {invoice.due_date && <p className="text-sm text-muted-foreground">Jatuh tempo {longDate(invoice.due_date)}</p>}
             {invoice.void_reason && <p className="text-sm text-muted-foreground">Alasan dibatalkan: {invoice.void_reason}</p>}
           </div>
           <dl className="grid grid-cols-[auto_auto] gap-x-6 gap-y-1 text-sm tabular-nums">
+            {Number(invoice.discount) > 0 && <><dt className="text-muted-foreground">Subtotal</dt><dd className="text-right text-foreground">{rupiah(Number(invoice.total) + Number(invoice.discount))}</dd><dt className="text-muted-foreground">Potongan kode unik</dt><dd className="text-right text-foreground">−{rupiah(invoice.discount)}</dd></>}
             <dt className="text-muted-foreground">Total</dt><dd className="text-right font-semibold text-foreground">{rupiah(invoice.total)}</dd>
             <dt className="text-muted-foreground">Sudah dibayar</dt><dd className="text-right text-foreground">{rupiah(invoice.paid)}</dd>
             {Number(invoice.credited) > 0 && <><dt className="text-muted-foreground">Dikurangi nota kredit</dt><dd className="text-right text-foreground">{rupiah(invoice.credited)}</dd></>}
@@ -109,7 +104,7 @@ export function InvoiceDetailClient({ invoice, items, payments, credits, busines
           <section className="overflow-x-auto rounded-lg border border-border bg-surface p-5 sm:p-6">
             <table className="w-full text-sm tabular-nums">
               <thead><tr className="border-b border-border text-left text-xs text-muted-foreground"><th className="py-2 pr-3">Pekerjaan</th><th className="py-2 pr-3 text-right">Jumlah</th><th className="py-2 pr-3 text-right">Harga</th><th className="py-2 text-right">Total</th></tr></thead>
-              <tbody>{items.map((item) => <tr key={item.id} className="border-b border-border/70"><td className="min-w-44 py-3 pr-3 text-foreground">{item.description}</td><td className="whitespace-nowrap py-3 pr-3 text-right">{Number(item.quantity).toLocaleString('id-ID')} {item.unit}</td><td className="whitespace-nowrap py-3 pr-3 text-right">{rupiah(item.unit_price)}</td><td className="whitespace-nowrap py-3 text-right font-medium text-foreground">{rupiah(item.total)}</td></tr>)}</tbody>
+              <tbody>{items.map((item) => <tr key={item.id} className="border-b border-border/70"><td className="min-w-44 py-3 pr-3 text-foreground">{item.description.split('\n').map((line, index) => <span key={index} className={index ? 'block text-xs text-muted-foreground' : 'block'}>{line}</span>)}</td><td className="whitespace-nowrap py-3 pr-3 text-right">{Number(item.quantity).toLocaleString('id-ID')} {item.unit}</td><td className="whitespace-nowrap py-3 pr-3 text-right">{rupiah(item.unit_price)}</td><td className="whitespace-nowrap py-3 text-right font-medium text-foreground">{rupiah(item.total)}</td></tr>)}</tbody>
             </table>
             {invoice.notes && <p className="mt-4 whitespace-pre-wrap text-sm text-muted-foreground">{invoice.notes}</p>}
           </section>
