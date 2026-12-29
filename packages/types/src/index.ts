@@ -1002,3 +1002,5 @@ export type CreditNoteRead = {
   created_at: string;
   created_by: string | null;
 };
+export type BoxItemRead = { id: string; workspace_id: string; code: string; kind: 'TEMPLATE' | 'UNDANGAN' | 'JURNAL' | 'APLIKASI' | 'LAINNYA'; title: string; summary: string | null; picture_path: string | null; link: string | null; price: number | null; file_path: string | null; file_name: string | null; file_size: number | null; is_published: boolean; created_at: string; updated_at: string };
+export type BoxKeyRead = { id: string; workspace_id: string; number: number; token: string; holder: string; codes: string[]; all_templates: boolean; is_closed: boolean; downloads: number; created_at: string; last_used_at: string | null };

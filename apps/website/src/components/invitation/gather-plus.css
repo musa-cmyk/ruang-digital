@@ -211,7 +211,7 @@
 .is-samsa.is-open .j-pintu.is-atas{transform:translateY(-52%)}.is-samsa.is-open .j-pintu.is-bawah{transform:translateY(52%)}.is-samsa.is-open .j-pintu.is-kiri{transform:translateX(-52%)}.is-samsa.is-open .j-pintu.is-kanan{transform:translateX(52%)}
 .is-samsa .inv-cover .inv-words{padding:0}
 .j-kunci{position:absolute;left:50%;top:50%;width:min(136cqw,calc(var(--tall)*.78));translate:-50% -50%}
-.j-kunci svg{display:block;width:100%;overflow:visible;filter:drop-shadow(0 14px 22px #03131cb3)}
+.j-kunci svg{display:block;width:100%;overflow:visible}
 .j-kunci path:last-child{display:none}
 .is-samsa .inv-cover .inv-words{justify-items:center;align-items:center}
 .j-pusat{position:relative;display:grid;justify-items:center;gap:5px;width:min(72cqw,calc(var(--tall)*.42))}

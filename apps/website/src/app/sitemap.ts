@@ -8,5 +8,5 @@ export const revalidate = 3600;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [works, products] = await Promise.all([getWorks().catch(() => []), getProducts().catch(() => [])]);
-  return ['', '/portfolio', ...works.map((work) => `/portfolio/${work.slug}`), '/services', '/harga', '/model', ...MODELS.map((model) => `/model/${model.code.toLowerCase()}`), '/etalase', '/undangan/buat', ...products.map((product) => `/etalase/${product.slug}`), '/request', '/contact', '/ulasan', '/privasi'].map((path) => ({ url: `${SITE.url}${path}` }));
+  return ['', '/portfolio', ...works.map((work) => `/portfolio/${work.slug}`), '/services', '/harga', '/model', ...MODELS.map((model) => `/model/${model.code.toLowerCase()}`), '/etalase', '/boxqu', '/undangan/buat', ...products.map((product) => `/etalase/${product.slug}`), '/request', '/contact', '/ulasan', '/privasi'].map((path) => ({ url: `${SITE.url}${path}` }));
 }
