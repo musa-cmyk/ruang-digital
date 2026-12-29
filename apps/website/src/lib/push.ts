@@ -1,5 +1,5 @@
 import { pushMessage, sendPush, type PushDevice, type PushKeys } from '@ruang-digital/business';
-import { callDatabase } from './database.ts';
+import { callDatabase } from './database';
 
 /** The same message as on Telegram, as a notification on every device where the owner switched it on. Never stops the visitor's request. */
 export async function pushOwner(text: string, app: string): Promise<void> {
