@@ -72,8 +72,8 @@
 .b-kawanan .is-dua{right:6%;transform:scaleX(-1) scale(.82);transform-origin:50% 100%}
 .b-lompat{position:absolute;left:0;bottom:calc(var(--tall)*.12);width:100%}
 .b-lompat .b-domba{left:0;bottom:0;width:min(23cqw,calc(var(--tall)*.13),130px);opacity:0}
-.is-bulan.is-open .inv-hero .b-lompat{animation:lintas 7s 2.4s linear infinite both}
-.is-bulan.is-open .inv-hero .b-lompat .b-domba{animation:lompat 7s 2.4s infinite both}
+.is-bulan.is-open .inv-hero .b-lompat{animation:lintas 7s 2.4s linear both}
+.is-bulan.is-open .inv-hero .b-lompat .b-domba{animation:lompat 7s 2.4s both}
 @keyframes lintas{0%{transform:translateX(-26%)}42%,to{transform:translateX(104%)}}
 @keyframes lompat{0%{opacity:1;transform:none;animation-timing-function:cubic-bezier(.2,.6,.4,1)}21%{transform:translateY(calc(var(--tall)*-.33)) rotate(4deg);animation-timing-function:cubic-bezier(.6,0,.8,.4)}42%{opacity:1;transform:rotate(14deg)}43%,to{opacity:0}}
 .b-potret{position:relative;overflow:hidden;width:min(58cqw,250px)!important;aspect-ratio:1;border-radius:50%;background:#14275c}

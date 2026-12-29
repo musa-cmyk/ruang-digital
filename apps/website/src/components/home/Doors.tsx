@@ -1,5 +1,6 @@
 'use client';
 
+import { small } from '@/lib/small';
 import Link from 'next/link';
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 
@@ -34,7 +35,7 @@ export function Doors() {
         <li key={door.id} className={open === index ? 'is-open' : undefined} style={{ '--n': index, '--at': door.at, '--wide': door.wide, '--at-x': `${door.at}%` } as CSSProperties} onPointerEnter={(event) => { if (event.pointerType === 'mouse') { setHeld(true); setOpen(index); } }}>
           <Link href={door.href} onFocus={() => { setHeld(true); setOpen(index); }} onBlur={() => setHeld(false)} onClick={(event) => { if (open !== index) { event.preventDefault(); setHeld(true); setOpen(index); } }}>
             <img className="door-photo" src={`/foto/pintu-${door.id}.webp`} alt="" width={1060} height={552} fetchPriority={index === 0 ? 'high' : undefined} decoding="async" />
-            <img className="door-screen" src={door.screen} alt="" width={640} height={400} decoding="async" />
+            <img className="door-screen" src={small(door.screen)} alt="" width={480} height={300} decoding="async" />
             <span className="door-name"><strong>{door.name}</strong><span>{door.text}</span></span>
           </Link>
         </li>

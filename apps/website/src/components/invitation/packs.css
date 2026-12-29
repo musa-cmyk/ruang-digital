@@ -49,8 +49,6 @@
 .folder-phone{position:absolute;right:4%;top:50%;overflow:hidden;width:min(226px,calc((var(--sheet) - 2*var(--s) - 34px)/2));aspect-ratio:9/18;border:6px solid #0B1220;border-radius:34px;background:#0B1220;box-shadow:0 26px 54px #0b122066;translate:0 -50%;rotate:3deg}
 .folder-phone img{display:block;width:100%;height:100%;border-radius:27px;object-fit:cover}
 .folder-phone.is-behind{right:47%;width:min(196px,calc((var(--sheet) - 2*var(--s) - 74px)/2));rotate:-7deg}
-.folder-live{position:absolute;inset:0;display:block;overflow:hidden;border-radius:27px;container-type:size;transform:translateZ(0);animation:muncul .5s}
-@keyframes muncul{from{opacity:0}}
 /* On a phone the picture looks out from under the words. */
 @media (max-width:960px){
 .folders{--tab:40px;--s:clamp(11px,2.2svh,24px);--sheet:clamp(392px,calc(100svh - var(--top) - 4*var(--s) - var(--tab) - 12px),720px)}
@@ -89,38 +87,30 @@
 /* Premium: things that float around the phone. */
 .art-premium,.art-luxury{position:absolute;inset:0}
 .art-premium .folder-phone{right:50%;translate:50% -50%;rotate:none}
-.chip{position:absolute;display:flex;align-items:center;border-radius:18px;background:#fff;color:#0B1220;box-shadow:0 14px 34px #02140d73;animation:melayang 4.6s ease-in-out infinite alternate}
+.chip{position:absolute;display:flex;align-items:center;border-radius:18px;background:#fff;color:#0B1220;box-shadow:0 14px 34px #02140d73}
 .chip b{font-size:.93rem}
 .is-music{left:0;top:15%;gap:4px;height:50px;padding:0 18px}
-.is-music i{width:4px;height:22px;border-radius:4px;background:#0E6B4A;transform-origin:50% 50%;animation:nada .7s ease-in-out infinite alternate}
-.is-music i:nth-child(2n){animation-duration:.48s}.is-music i:nth-child(3n){animation-duration:.93s}.is-music b{margin-left:10px}
-.is-photos{right:0;top:31%;gap:6px;padding:8px;animation-duration:5.4s;animation-delay:-2s}
+.is-music i{width:4px;height:22px;border-radius:4px;background:#0E6B4A;transform-origin:50% 50%}
+.is-music i:nth-child(2n){transform:scaleY(.5)}.is-music i:nth-child(3n){transform:scaleY(.78)}.is-music i:nth-child(4n){transform:scaleY(.3)}.is-music b{margin-left:10px}
+.is-photos{right:0;top:31%;gap:6px;padding:8px}
 .is-photos img{display:block;width:58px;height:76px;border-radius:11px;object-fit:cover}
-.is-wish{left:2%;bottom:17%;display:grid;max-width:230px;padding:12px 18px;line-height:1.35;animation-duration:5s;animation-delay:-3s}
+.is-wish{left:2%;bottom:17%;display:grid;max-width:230px;padding:12px 18px;line-height:1.35}
 .is-wish small{font-size:.9rem;color:#4A5568}
-.is-envelope{position:absolute;right:5%;bottom:9%;width:118px;filter:drop-shadow(0 12px 20px #02140d73);animation:melayang 4s -1s ease-in-out infinite alternate}
-@keyframes melayang{from{transform:translateY(7px)}to{transform:translateY(-9px)}}
-@keyframes nada{from{transform:scaleY(.25)}}
+.is-envelope{position:absolute;right:5%;bottom:9%;width:118px;filter:drop-shadow(0 12px 20px #02140d73)}
 /* Luxury: a small cinema and a strip of film. */
 .screen{position:absolute;left:0;right:0;top:9%;overflow:hidden;aspect-ratio:16/9;border-radius:18px;box-shadow:0 0 90px #ffb86a40,0 0 0 1.5px #ffffff2e}
-.screen img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 40%;animation:kamera 11s ease-in-out infinite alternate}
-@keyframes kamera{from{transform:scale(1.06) translateY(3%)}to{transform:scale(1.32) translateY(-4%)}}
+.screen img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 40%;transform:scale(1.14)}
 .screen::after{content:'';position:absolute;inset:0;background:linear-gradient(#0B1220 9%,#0b122000 9% 91%,#0B1220 91%),linear-gradient(#0b122000 50%,#0b1220b3)}
-.screen b{position:absolute;z-index:1;left:0;right:0;bottom:15%;color:#fff;font:400 clamp(1.9rem,3.2vw,2.7rem)/1.2 'Undangan Pinyon',cursive;text-align:center;animation:tulis-film 5.5s ease-in-out infinite alternate}
-@keyframes tulis-film{0%,12%{clip-path:inset(-20% 100% -30% 0)}62%,to{clip-path:inset(-20% -5% -30% 0)}}
+.screen b{position:absolute;z-index:1;left:0;right:0;bottom:15%;color:#fff;font:400 clamp(1.9rem,3.2vw,2.7rem)/1.2 'Undangan Pinyon',cursive;text-align:center}
 .film{position:absolute;left:-6%;right:-14%;bottom:12%;overflow:hidden;padding:16px 0;background:repeating-linear-gradient(90deg,#0000 0 9px,#E9B84F 9px 18px) 0 5px/100% 6px repeat-x,repeating-linear-gradient(90deg,#0000 0 9px,#E9B84F 9px 18px) 0 calc(100% - 5px)/100% 6px repeat-x,#1b2538;rotate:-3deg}
-.film span{display:flex;gap:8px;width:max-content;animation:gulung 26s linear infinite}
+.film span{display:flex;gap:8px;width:max-content}
 .film img{display:block;width:104px;height:92px;border-radius:6px;object-fit:cover}
-@keyframes gulung{to{transform:translateX(-560px)}}
 /* Custom: a design that is still being drawn. */
 .art-custom{position:absolute;inset:0;margin:auto;width:min(100%,440px);height:100%;overflow:visible}
 .art-custom .grid{stroke:#1c12041f;stroke-width:1.5}
-.art-custom .ink path{stroke:#1c1204;stroke-width:4;stroke-dasharray:1;animation:gambar 9s ease-in-out infinite}
-.art-custom .ink path:nth-child(2){animation-delay:.7s}.art-custom .ink path:nth-child(3){animation-delay:1.4s;stroke:#c2392c}.art-custom .ink path:nth-child(4){animation-delay:2.1s}
-@keyframes gambar{0%{stroke-dashoffset:1}38%,86%{stroke-dashoffset:0;opacity:1}96%,to{stroke-dashoffset:0;opacity:0}}
-.art-custom .pencil{animation:pensil 9s ease-in-out infinite}
-@keyframes pensil{0%{transform:translate(142px,24px)}12%{transform:translate(304px,150px)}22%{transform:translate(270px,392px)}32%{transform:translate(150px,300px)}44%{transform:translate(206px,98px)}58%{transform:translate(262px,300px)}70%,to{transform:translate(330px,250px)}}
-.folder:not(.is-open) .folder-show *{animation-play-state:paused!important}
+.art-custom .ink path{stroke:#1c1204;stroke-width:4}
+.art-custom .ink path:nth-child(3){stroke:#c2392c}
+.art-custom .pencil{transform:translate(300px,250px)}
 
 .compare-button{margin-top:28px}
 .compare{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .5s cubic-bezier(.3,.9,.25,1),visibility 0s .5s}
@@ -140,4 +130,4 @@
 .compare .no{display:block;margin:auto;color:#6B7688}
 @media (max-width:700px){.compare table{border-spacing:3px 0;font-size:.76rem}.compare thead i:first-child{display:none}.compare thead td{width:27%}.compare thead th{height:132px}.compare thead span{height:calc(60px + var(--i)*17px);padding:8px 3px;border-radius:12px 12px 0 0}.compare thead strong{font-size:.7rem;letter-spacing:-.03em}.compare thead b{font-size:1rem}.compare tbody :is(th,td){padding-inline:0}.compare tbody td{font-size:.72rem;letter-spacing:-.02em}}
 @media (max-width:380px){.compare table{border-spacing:2px 0;font-size:.7rem}.compare thead strong{font-size:.62rem}.compare thead b{font-size:.88rem}.compare tbody td{font-size:.65rem}}
-@media (prefers-reduced-motion:reduce){.folder-show *{animation:none!important}.folder,.compare{transition:none}}
+@media (prefers-reduced-motion:reduce){.folder,.compare{transition:none}}

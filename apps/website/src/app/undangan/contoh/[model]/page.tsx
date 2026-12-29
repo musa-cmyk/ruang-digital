@@ -19,7 +19,7 @@ export default async function SampleInvitationPage({ params }: { params: Promise
   return (
     <div className="inv-page">
       <InvitationView data={sampleOf(model)} model={model} marked={modelOf(model).free} photos={SAMPLE_PHOTOS[model]} />
-      <p className="inv-use"><Link href={kindOfModel(model) === 'nikah' ? '/etalase#undangan' : `/etalase#undangan-${kindOfModel(model)}`}>Model lain</Link><Link href={`/undangan/buat?model=${model}`}>Pakai model ini</Link></p>
+      <p className="inv-use"><Link prefetch={false} href={kindOfModel(model) === 'nikah' ? '/etalase#undangan' : `/etalase#undangan-${kindOfModel(model)}`}>Model lain</Link><Link prefetch={false} href={`/undangan/buat?model=${model}`}>Pakai model ini</Link></p>
     </div>
   );
 }

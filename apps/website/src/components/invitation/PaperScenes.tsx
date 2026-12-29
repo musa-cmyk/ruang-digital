@@ -58,7 +58,7 @@ export function PaperScene({ model, data, photo, couple }: { model: PaperModel; 
   return (
     <div className="inv-scene" aria-hidden="true">
       {model === 'joglo' && <><Sheet name="joglo-surya" /><Hill name="joglo-gunung" /><i className="pk-tanah" /><Sheet name="joglo-rumah" /><Sheet name="joglo-janur" /><Sheet name="joglo-janur" flip /><Couple model={model} look={data.look} /><Sheet name="joglo-bunga" /><Sheet name="joglo-bunga" flip /></>}
-      {model === 'lampion' && <><i className="pk-bintang" /><Sheet name="lampion-bulan" /><Sheet name="lampion-awan" as="awan is-1" /><Sheet name="lampion-awan" as="awan is-2" /><Hill name="lampion-bukit-1" />{[0, 1, 2, 3, 4, 5, 6].map((n) => <Sheet key={n} name={n % 3 ? 'lampion-kecil-a' : 'lampion-kecil-b'} as={`naik is-${n}`} />)}<Hill name="lampion-bukit-2" /><Couple model={model} look={data.look} /><Hill name="lampion-depan" /></>}
+      {model === 'lampion' && <><i className="pk-bintang" /><Sheet name="lampion-bulan" /><Sheet name="lampion-awan" as="awan is-1" /><Sheet name="lampion-awan" as="awan is-2" /><Hill name="lampion-bukit-1" />{[0, 1, 3, 5].map((n) => <Sheet key={n} name={n % 3 ? 'lampion-kecil-a' : 'lampion-kecil-b'} as={`naik is-${n}`} />)}<Hill name="lampion-bukit-2" /><Couple model={model} look={data.look} /><Hill name="lampion-depan" /></>}
       {model === 'kawung' && <>{[1, 2, 3].map((n) => <Sheet key={n} name={`kawung-cincin-${n}`} as={`cincin is-${n}`} />)}</>}
       <Grain />
     </div>
