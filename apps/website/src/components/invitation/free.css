@@ -6,7 +6,7 @@
 .is-jendela{--kayu:#1b5a58;--kayu-tua:#123f3f;--ground:#123f3f;--ink:#fff;--paper:#f1f4f0;--text:#17393a;--card:#fff;--button:#c2286a;--button-ink:#fff;--name:'Undangan Italiana';--petal:#d9437f;--mulai:1.6s;--corner:18px}
 .is-jendela .inv-cover{background:none;color:var(--text)}
 .is-jendela.is-open>.inv-cover{transform:none}
-.is-jendela{--jh:min(calc(var(--tall)*.6),calc(76cqw*1.579))}
+.is-jendela{--jh:min(calc(var(--tall)*.57),calc(76cqw*1.579))}
 .is-jendela .inv-art{perspective:900px;perspective-origin:50% 38%;background:#e9e3d8;transition:opacity .3s 1.5s linear}
 /* Stepping through the window is stepping into the light: it covers the change from the small photo to the large one. */
 .is-jendela .inv-cover::after{content:'';position:absolute;inset:0;background:radial-gradient(80% 60% at 50% 40%,#fffdf4,#fff3d6e6);opacity:0;pointer-events:none}
@@ -111,7 +111,7 @@
 .p-badan{--samping:var(--geser);--angkat:0px;--tegak:0deg;--skala:1;--putar:0deg;position:absolute;left:50%;top:50%;width:0;height:0;perspective:1500px;perspective-origin:0 0}
 .is-payung.is-open .p-badan{--samping:0px;--angkat:var(--naik);--tegak:76deg;--skala:var(--kecil);--putar:45deg}
 .p-badan>*{position:absolute;transition:transform 1.85s .1s cubic-bezier(.56,0,.16,1)}
-.p-badan b{left:calc(var(--r)*var(--w)*-.5);bottom:0;width:calc(var(--r)*var(--w));height:calc(var(--r)*var(--h) + 1px);transform-origin:50% 100%;transform:translate3d(var(--samping),var(--angkat),0) rotateX(var(--tegak)) scale3d(var(--skala),var(--skala),var(--skala)) rotateZ(calc(var(--putar) + var(--ruas))) translate3d(0,calc(var(--r)*var(--jauh)),calc(var(--r)*var(--tinggi))) rotateX(var(--miring));background:linear-gradient(rgb(40 0 8/var(--gelap)),rgb(40 0 8/var(--gelap))),linear-gradient(rgb(255 226 170/var(--terang)),rgb(255 226 170/var(--terang))),url(/contoh/undangan/payung-ruas-a.webp) 50% calc(100% + var(--r)*var(--from))/calc(var(--r)*var(--full)) calc(var(--r)*var(--all))}
+.p-badan b{left:calc(var(--r)*var(--w)*-.5);bottom:0;width:calc(var(--r)*var(--w));height:calc(var(--r)*var(--h) + 2px);transform-origin:50% 100%;transform:translate3d(var(--samping),var(--angkat),0) rotateX(var(--tegak)) scale3d(var(--skala),var(--skala),var(--skala)) rotateZ(calc(var(--putar) + var(--ruas))) translate3d(0,calc(var(--r)*var(--jauh)),calc(var(--r)*var(--tinggi))) rotateX(var(--miring));background:linear-gradient(rgb(40 0 8/var(--gelap)),rgb(40 0 8/var(--gelap))),linear-gradient(rgb(255 226 170/var(--terang)),rgb(255 226 170/var(--terang))),url(/contoh/undangan/payung-ruas-a.webp) 50% calc(100% + var(--r)*var(--from))/calc(var(--r)*var(--full)) calc(var(--r)*var(--all))}
 .p-badan b.tua{background-image:linear-gradient(rgb(40 0 8/var(--gelap)),rgb(40 0 8/var(--gelap))),linear-gradient(rgb(255 226 170/var(--terang)),rgb(255 226 170/var(--terang))),url(/contoh/undangan/payung-ruas-b.webp)}
 .p-badan b.rumbai{left:calc(var(--r)*-.2588);bottom:auto;top:0;width:calc(var(--r)*.5176);height:calc(var(--r)*.1104);transform-origin:50% 0;background:url(/contoh/undangan/payung-rumbai.webp) 50% 0/100% 100%}
 .p-tiang,.p-tutup,.p-pucuk{transform:translate3d(var(--samping),var(--angkat),0) rotateX(var(--tegak)) scale3d(var(--skala),var(--skala),var(--skala)) translateZ(calc(var(--r)*var(--tinggi))) rotateX(var(--miring))}
@@ -163,7 +163,7 @@
 .lipat.bawah b{background:linear-gradient(#0b2c3633,#0b2c36cc)}
 .is-benang.is-open .lipat b{opacity:.6}
 .is-benang.is-open .lipat.atas{transform:translateY(-12%) rotateX(-104deg);opacity:0}.is-benang.is-open .lipat.bawah{transform:translateY(12%) rotateX(104deg);opacity:0}
-.is-benang .inv-names{font-size:min(24cqw,calc(var(--tall)*.13),calc(160cqw/var(--long)));line-height:1}
+.is-benang .inv-names{font-size:min(24cqw,calc(var(--tall)*.13),calc(142cqw/var(--long)));line-height:1}
 .is-benang :is(.inv-cover,.inv-hero) .inv-names{width:100cqw;margin-inline:-7cqw;gap:0}
 .is-benang .inv-names i{position:relative;display:block;width:100%;height:min(34cqw,calc(var(--tall)*.2));font-size:1rem;line-height:1}
 /* The ring sits at 49.3% by 50.4% of the picture, and that point is what gets centred. */
@@ -182,7 +182,7 @@
 .is-benang .inv-hero{background:var(--kertas) 50%/300px}
 .is-benang .inv-hero::before{content:'';position:absolute;z-index:-1;inset:max(4.5cqw,16px) max(4.5cqw,16px) 0;border-radius:999px 999px 0 0;background:linear-gradient(#eefaf6b3,#eefaf6e6),var(--kertas) 30%/260px;box-shadow:inset 0 14px 22px #0b2c3661,inset 9px 0 16px -6px #0b2c3640,inset -9px 0 16px -6px #0b2c3633,0 1px 0 #ffffffb3}
 .is-benang .inv-hero .inv-words{align-content:center;gap:20px;padding-bottom:7cqw}
-.is-benang .inv-hero .inv-names{font-size:min(24cqw,calc(var(--tall)*.14),calc(152cqw/var(--long)))}
+.is-benang .inv-hero .inv-names{font-size:min(24cqw,calc(var(--tall)*.14),calc(128cqw/var(--long)))}
 .is-benang.is-open .inv-hero .inv-words>.inv-names{animation:none}
 /* Drawn in from the left without repainting: the frame and the picture move against each other. */
 .is-benang.is-open .inv-hero .b-pita{overflow:hidden;clip-path:inset(0);animation:tarik 1.5s 1.15s cubic-bezier(.5,0,.15,1) both}
@@ -227,7 +227,11 @@
 .is-jendela .inv-cover{--jh:calc(var(--tall)*.57)}.ranting{left:-2%;width:calc(var(--tall)*.86)}.bayang{left:2%;width:calc(var(--tall)*.86)}.ranting-depan{right:-3%}.tembok{background-size:cover}
 .inv.is-jendela .inv-cover .inv-names{font-size:min(4rem,calc(var(--tall)*.085))}.inv.is-jendela .inv-hero .inv-names{font-size:min(4.4rem,calc(84cqw/var(--both)))}
 .inv.is-payung .inv-cover .inv-names{font-size:min(4.4rem,calc(var(--tall)*.095),calc(var(--tall)*.62/var(--long)))}.inv.is-payung .inv-cover .inv-words{padding-inline:0}
-.is-payung .inv-hero{--r:max(62cqw,calc(var(--tall)*.72));--geser:23.256cqw;--kecil:.3;--cw:calc(var(--tall)*.48);--naik:calc(var(--tall)*-.05);overflow:visible;z-index:2}.p-badan{perspective:4200px}.is-payung .inv-hero .inv-scene{clip-path:none}.is-payung .p-bunga{left:0;right:0;width:auto;margin:0;height:calc(var(--tall)*.26);aspect-ratio:auto;background-size:auto 100%;background-repeat:repeat-x}.is-payung .p-bunga-depan{left:0;right:0;bottom:0;height:calc(var(--tall)*.12);background-size:100% 200%}.is-payung:not(.is-open) :is(.p-bunga,.p-bunga-depan){visibility:hidden}.p-surya{width:46cqw}.inv.is-payung .inv-hero .inv-names{font-size:min(3.8rem,calc(var(--tall)*.08),calc(84cqw/var(--both)))}
+.is-payung .inv-hero{--r:max(62cqw,calc(var(--tall)*.72));--geser:23.256cqw;--kecil:.3;--cw:calc(var(--tall)*.48);--naik:calc(var(--tall)*-.025);overflow:visible;z-index:2}.p-badan{perspective:4200px}.is-payung .inv-hero .inv-scene{clip-path:none}.is-payung .p-bunga{left:0;right:0;width:auto;margin:0;height:calc(var(--tall)*.26);aspect-ratio:auto;background-size:auto 100%;background-repeat:repeat-x}.is-payung .p-bunga-depan{left:0;right:0;bottom:0;height:calc(var(--tall)*.12);background-size:100% 200%}.is-payung:not(.is-open) :is(.p-bunga,.p-bunga-depan){visibility:hidden}.p-surya{width:46cqw}.inv.is-payung .inv-hero .inv-names{font-size:min(3.8rem,calc(var(--tall)*.08),calc(84cqw/var(--both)))}
 .inv.is-benang .inv-cover .inv-names{font-size:min(6.4rem,calc(var(--tall)*.14))}.inv.is-benang .inv-hero .inv-names{font-size:min(6rem,calc(var(--tall)*.14),calc(84cqw/var(--long)))}.is-benang .inv-hero::after{display:none}.is-benang .inv-hero::before{inset:26px;border-radius:999px}.is-benang .inv-hero .b-pita{width:min(66cqw,calc(var(--tall)*.98))}.is-benang .inv-hero{overflow:hidden}.is-benang .inv-quote p{font-size:1.6rem}.is-benang .inv-date strong{font-size:6rem}
 .is-payung .inv-quote blockquote,.is-jendela .inv-quote blockquote{padding-inline:44px}}
 @media (max-height:500px) and (min-width:540px){.inv:not(.is-preview) :is(.jendela,.ranting,.bayang),.inv:not(.is-preview) .rambat,.inv:not(.is-preview) .p-tiga{display:none}.inv:not(.is-preview).is-benang .inv-names i{display:inline-block!important;width:auto}.inv:not(.is-preview).is-benang .b-pita{display:none}}
+
+.is-preview.is-payung .inv-cover .inv-words{font-size:.8rem}
+/* Tablets: the flowers stay low, so the two of them are not buried. */
+@container (min-width:540px) and (max-width:899px){.is-payung .p-bunga{left:0;right:0;width:auto;margin:0;height:calc(var(--tall)*.22);aspect-ratio:auto;background-size:auto 100%;background-repeat:repeat-x}.is-payung .p-bunga-depan{bottom:-6%;height:calc(var(--tall)*.12)}.is-payung .inv-hero{--r:max(66cqw,calc(var(--tall)*.52));--kecil:.46}}

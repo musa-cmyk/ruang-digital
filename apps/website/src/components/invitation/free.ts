@@ -19,17 +19,19 @@ const whole = pieces.reduce((sum, piece) => sum + piece.length, 0), chord = 2 * 
 const SPIN = 45;
 const towards = (rib: number) => 180 - Math.abs(((rib * 30 + SPIN) % 360) - 180);
 /** Pieces are drawn from the back to the front and each carries its own place, so the browser has nothing to sort. */
-export const payungTiga = `<div class="p-tiga"><div class="p-badan"><i class="p-tiang"></i>${range(RIBS).sort((one, two) => towards(one) - towards(two)).map((rib) => {
+const cloth = (rib: number) => {
   let done = 0;
   const light = Math.cos(((rib * 30 + 40) * Math.PI) / 180);
-  const cloth = pieces.map((piece) => {
-    const wide = 2 * piece.outer * Math.sin(HALF), narrow = (piece.inner / piece.outer) * 50;
-    const style = `--w:${n(wide)};--h:${n(piece.length)};--full:${n(chord)};--all:${n(whole)};--from:${n(done)};clip-path:polygon(${n(50 - narrow - 0.6)}% 101%,-0.6% -1%,100.6% -1%,${n(50 + narrow + 0.6)}% 101%);--jauh:${n(-piece.inner * Math.cos(HALF))};--tinggi:${n(piece.high)};--miring:${n(piece.slope)}deg`;
+  return pieces.map((piece) => {
+    const wide = 2 * piece.outer * Math.sin(HALF), narrow = (piece.inner / piece.outer) * 50, pad = (0.6 * chord) / wide;
+    const style = `--w:${n(wide)};--h:${n(piece.length)};--full:${n(chord)};--all:${n(whole)};--from:${n(done)};clip-path:polygon(${n(50 - narrow - pad)}% 102%,${n(-pad)}% -2%,${n(100 + pad)}% -2%,${n(50 + narrow + pad)}% 102%);--jauh:${n(-piece.inner * Math.cos(HALF))};--tinggi:${n(piece.high)};--miring:${n(piece.slope)}deg`;
     done += piece.length;
     return `<b class="${rib % 2 ? 'tua' : ''}" style="--ruas:${rib * 30}deg;${style};--gelap:${n(Math.max(0, -light) * 0.4)};--terang:${n(Math.max(0, light) * 0.16)}"></b>`;
   });
-  const fringe = `<b class="rumbai" style="--ruas:${rib * 30}deg;--jauh:${n(-Math.cos(HALF) - 0.004)};--tinggi:-.01;--miring:90deg"></b>`;
-  return towards(rib) < 90 ? fringe + cloth.reverse().join('') : cloth.join('') + fringe;
-}).join('')}<i class="p-tutup"></i><i class="p-pucuk"></i></div></div>`;
+};
+const fringe = (rib: number) => `<b class="rumbai" style="--ruas:${rib * 30}deg;--jauh:${n(-Math.cos(HALF) - 0.004)};--tinggi:-.01;--miring:90deg"></b>`;
+const ribs = range(RIBS).sort((one, two) => towards(one) - towards(two)), far = ribs.filter((rib) => towards(rib) < 90), near = ribs.filter((rib) => towards(rib) >= 90);
+/** The far half goes ring by ring from the rim inwards, the near half rib by rib. */
+export const payungTiga = `<div class="p-tiga"><div class="p-badan"><i class="p-tiang"></i>${far.map(fringe).join('')}${range(pieces.length).reverse().map((ring) => far.map((rib) => cloth(rib)[ring]).join('')).join('')}${near.map((rib) => cloth(rib).join('') + fringe(rib)).join('')}<i class="p-tutup"></i><i class="p-pucuk"></i></div></div>`;
 export const payungMedali = '<div class="p-medali"><img src="/contoh/undangan/payung-medali.webp" alt=""></div>';
 export const payungScene = (look: Look) => `<div class="p-surya"></div><div class="p-pasangan">${facelessCouple(look)}</div>${payungTiga}<div class="p-bunga"></div><div class="p-bunga-depan"></div>`;
