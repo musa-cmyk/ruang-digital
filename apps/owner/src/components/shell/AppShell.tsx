@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { cookies } from 'next/headers';
 import { MenuPreferencesProvider } from './MenuPreferences';
+import { MenuStatusProvider } from './MenuStatus';
 import { SidebarRegion } from './Sidebar';
 import { COMPACT_COOKIE, MENU_COOKIE, OLD_MENU_COOKIE, parseArchived } from './navigation';
 import { TopBar } from './TopBar';
@@ -14,6 +15,7 @@ export async function AppShell({ children }: AppShellProps) {
   const saved = await cookies();
   return (
     <MenuPreferencesProvider archived={parseArchived(saved.get(MENU_COOKIE)?.value, saved.get(OLD_MENU_COOKIE)?.value)} compact={saved.get(COMPACT_COOKIE)?.value === '1'}>
+    <MenuStatusProvider stamp={Date.now()}>
     <div
       className="flex h-dvh min-h-screen w-full overflow-hidden bg-background text-foreground"
       data-shell-root="true"
@@ -47,6 +49,7 @@ export async function AppShell({ children }: AppShellProps) {
         </main>
       </div>
     </div>
+    </MenuStatusProvider>
     </MenuPreferencesProvider>
   );
 }

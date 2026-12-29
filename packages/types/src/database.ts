@@ -997,6 +997,12 @@ export type Database = {
         Update: Partial<Omit<import('./index').BoxItemRead, 'id' | 'workspace_id' | 'created_at'>>;
         Relationships: [];
       };
+      push_devices: {
+        Row: import('./index').PushDeviceRead;
+        Insert: never;
+        Update: never;
+        Relationships: [];
+      };
       purchases: {
         Row: import('./index').PurchaseRead;
         Insert: never;
@@ -1299,6 +1305,9 @@ export type Database = {
         Args: { p_client_id: string; p_quotation_version_id: string | null; p_name: string; p_description: string | null; p_start_date: string | null; p_deadline: string | null; p_milestones: string[] };
         Returns: string;
       };
+      ensure_push_keys: { Args: { p_public: string | null; p_private: string | null }; Returns: string | null };
+      save_push_device: { Args: { p_endpoint: string; p_p256dh: string; p_auth: string; p_label: string }; Returns: string };
+      get_my_push_targets: { Args: Record<string, never>; Returns: unknown };
       confirm_purchase: { Args: { p_id: string; p_method: string }; Returns: { status: string } };
       cancel_purchase: { Args: { p_id: string }; Returns: string };
       create_box_key: { Args: { p_holder: string; p_codes: string[]; p_all_templates: boolean; p_price: number }; Returns: string };

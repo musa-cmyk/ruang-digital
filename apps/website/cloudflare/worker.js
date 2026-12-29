@@ -2,6 +2,7 @@ import { WorkerEntrypoint } from 'cloudflare:workers';
 import site from 'vinext/server/fetch-handler';
 import { answerOwner, morningText, OWNER_QUESTIONS } from '@ruang-digital/business';
 import { callDatabase } from '../src/lib/database.ts';
+import { notifyOwner } from './notify.js';
 
 export * from 'vinext/server/fetch-handler';
 
@@ -11,12 +12,11 @@ const digest = () => callDatabase('get_owner_digest', {});
 export default {
   ...site,
   fetch: (request, env, ctx) => site.fetch(request, env, ctx),
-  async scheduled(_event, env) {
+  async scheduled() {
     try {
       const data = await digest();
       if (!data) return console.error('digest_empty');
-      const status = await env.OWNER_BOT.notify(morningText(data));
-      if (status !== 200) console.error('digest_not_sent', status);
+      await notifyOwner(morningText(data));
     } catch { console.error('digest_failed'); }
   },
 };

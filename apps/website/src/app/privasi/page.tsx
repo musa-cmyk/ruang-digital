@@ -6,7 +6,7 @@ export const metadata: Metadata = { title: 'Privasi', description: 'Data yang di
 // Said only while it is true: on Vercel the two keys lib/notify.ts uses must be set, on Cloudflare the bot is always connected.
 const HOST = process.env.SITE_HOST ?? 'Vercel';
 const TELEGRAM = HOST === 'Cloudflare' || (process.env.TELEGRAM_BOT_TOKEN && process.env.TELEGRAM_CHAT_ID)
-  ? ' Saat ada pesan baru, pengelola mendapat pemberitahuan lewat Telegram berisi nama, usaha, dan jenis kebutuhanmu, tanpa nomor dan ceritamu.' : '';
+  ? ' Saat ada pesan baru, pengelola mendapat pemberitahuan lewat Telegram dan di perangkatnya, berisi nama, usaha, dan jenis kebutuhanmu, tanpa nomor dan ceritamu.' : '';
 
 const PARTS = [
   { title: 'Data yang kami terima', text: 'Hanya yang kamu tulis sendiri di form kebutuhan: nama, nomor WhatsApp, usaha atau lembaga, perkiraan anggaran, dan ceritamu. Di formulir lengkap: jawabanmu dan berkas yang kamu unggah. Kalau kamu menyetujui penawaran, nama dan waktu persetujuannya juga tercatat. Ulasan berisi nama, usaha, dan kalimatmu, dan baru tampil di situs setelah kamu izinkan dan kami baca.' },

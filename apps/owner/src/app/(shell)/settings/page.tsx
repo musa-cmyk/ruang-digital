@@ -4,6 +4,7 @@ import {
   AppearanceSettings,
   BackupSection,
   TelegramSection,
+  PushSection,
   MfaEnrollmentSettings,
   MfaSwitch,
   BusinessProfileSection,
@@ -14,12 +15,13 @@ import {
 } from '@/components/settings';
 import { getBusinessSettingsSnapshot } from '@/lib/settings';
 import { listEWallets } from '@/lib/settings/wallets';
+import { listDevices } from '@/lib/push/service';
 import { getOwnerLoginContext } from '@/lib/supabase/owner-context';
 import { createClient } from '@/lib/supabase/server';
 import { CANONICAL_REVISION_LIMIT } from '@ruang-digital/config';
 
 export default async function SettingsPage() {
-  const [snapshotResult, wallets, context] = await Promise.all([getBusinessSettingsSnapshot(), listEWallets(), createClient().then(getOwnerLoginContext)]);
+  const [snapshotResult, wallets, devices, context] = await Promise.all([getBusinessSettingsSnapshot(), listEWallets(), listDevices(), createClient().then(getOwnerLoginContext)]);
   const mfaRequired = context?.mfa_required !== false;
 
   return (
@@ -29,6 +31,10 @@ export default async function SettingsPage() {
         description="Konfigurasi aplikasi dan identitas bisnis."
       />
       <div className="w-full max-w-4xl space-y-6">
+        <FormSection title="Notifikasi di perangkat" description="Muncul langsung di HP atau laptop, juga saat aplikasinya ditutup.">
+          {devices.success ? <PushSection devices={devices.data} /> : <p role="alert" className="text-sm text-danger">{devices.error.message}</p>}
+        </FormSection>
+
         {!snapshotResult.success ? (
           <div
             role="alert"
