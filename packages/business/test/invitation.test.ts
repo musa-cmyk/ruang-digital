@@ -84,3 +84,11 @@ test('a birthday needs one name and an age, and keeps nothing of a couple', () =
   assert.equal(freeModel('karcis'), 'karcis');
   assert.ok(decodeURIComponent(rsvpLink({ rsvp: '62812', nick1: 'Dara', nick2: '' }, true, 'Sari', 'ulang-tahun')).endsWith('di ulang tahun Dara.'));
 });
+test('aqiqah and khitanan need a name only, and keep a day of birth where it belongs', () => {
+  for (const kind of ['aqiqah', 'khitanan'] as const) {
+    assert.equal(modelsOf(kind).length, 3);
+    for (const model of modelsOf(kind)) { const read = readInvitation({ ...sampleOf(model.id), age: '7', born: '2027-05-29', nick2: 'x' }, kind); assert.ok(read.valid && !read.value.age && !read.value.nick2 && read.value.born === (kind === 'aqiqah' ? '2027-05-29' : '')); }
+    const nameless = readInvitation({ ...sampleOf(modelsOf(kind)[0]!.id), nick1: '' }, kind); assert.ok(!nameless.valid && nameless.field === 'nick1');
+  }
+  const wrong = readInvitation({ ...sampleOf('bulan'), born: '2027-02-30' }, 'aqiqah'); assert.ok(!wrong.valid && wrong.field === 'born');
+});

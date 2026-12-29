@@ -66,7 +66,7 @@ export default async function StorePage() {
     { id: 'undangan', name: 'Undangan digital', picture: <span className="rack-pic is-invite"><img src="/contoh/undangan/mawar.webp" alt="" decoding="async" /><img src="/contoh/undangan/payung.webp" alt="" decoding="async" /><img src="/contoh/undangan/lampion.webp" alt="" decoding="async" /></span>,
       content: (
         <section className="wrap" aria-label="Undangan digital">
-          <Kinds shelves={{ nikah: <InviteShelf kind="nikah" />, 'ulang-tahun': <InviteShelf kind="ulang-tahun" /> }} />
+          <Kinds shelves={{ nikah: <InviteShelf kind="nikah" />, 'ulang-tahun': <InviteShelf kind="ulang-tahun" />, aqiqah: <InviteShelf kind="aqiqah" />, khitanan: <InviteShelf kind="khitanan" /> }} />
           <Packs />
         </section>
       ) },
