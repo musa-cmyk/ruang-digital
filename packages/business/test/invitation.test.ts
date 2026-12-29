@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { calendarLink, emptyInvitation, firstEvent, guestFrom, guestLink, hours, INVITATION_MODELS, invitationSlug, mapLink, readInvitation, rsvpNumber, safeMap, SAMPLE_INVITATION, shownModel, startsAt } from '../src/invitation.ts';
+import { calendarLink, emptyInvitation, firstEvent, guestFrom, guestLink, hours, INVITATION_MODELS, INVITATION_PLANS, PLAN_FEATURES, invitationSlug, mapLink, readInvitation, rsvpNumber, safeMap, SAMPLE_INVITATION, shownModel, startsAt } from '../src/invitation.ts';
 
 const sample = () => structuredClone(SAMPLE_INVITATION);
 test('a complete invitation passes, an empty one names the first field', () => {
@@ -69,4 +69,7 @@ test('older invitations without the new parts are still read', () => {
   const { look: _a, quote: _b, quoteBy: _c, note: _d, also: _e, rsvp: _f, ...old } = sample();
   const read = readInvitation(old);
   assert.ok(read.valid && read.value.look === 'hijab' && read.value.rsvp === '');
+});
+test('a higher level never loses what a lower one has', () => {
+  for (const { name, values } of PLAN_FEATURES) { assert.equal(values.length, INVITATION_PLANS.length); values.forEach((value, index) => assert.ok(!values[index - 1] || value, name)); }
 });
