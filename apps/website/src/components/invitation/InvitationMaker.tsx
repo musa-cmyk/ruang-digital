@@ -2,7 +2,7 @@
 
 import { useRouter } from 'next/navigation';
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
-import { currentModel, emptyEvent, emptyInvitation, firstEvent, freeModel, honored, INVITATION_KINDS, INVITATION_LIMITS, INVITATION_PLANS, INVITATION_STYLES, isInvitationModel, KIND_WORDS, kindOfModel, longDate, LOOKS, modelLook, modelOf, modelsOf, photoName, placesFor, planOf, readInvitation, rupiah, sampleOf, ZONES, type InvitationData, type InvitationEvent, type InvitationModel, type InvitationPlan, type InvitationStyle, type InvitationZone, type Look, type MadeKind, type PhotoPlace } from '@ruang-digital/business';
+import { currentModel, emptyEvent, emptyInvitation, firstEvent, freeModel, honored, INVITATION_KINDS, INVITATION_LIMITS, INVITATION_PLANS, INVITATION_STYLES, isInvitationModel, isMadeKind, KIND_WORDS, kindOfModel, longDate, LOOKS, modelLook, modelOf, modelsOf, photoName, placesFor, planOf, readInvitation, rupiah, sampleOf, ZONES, type InvitationData, type InvitationEvent, type InvitationModel, type InvitationPlan, type InvitationStyle, type InvitationZone, type Look, type MadeKind, type PhotoPlace } from '@ruang-digital/business';
 import { Hint } from '@/components/layout/Hint';
 import { facelessPortrait } from './faceless';
 import { portrait } from './figures';
@@ -21,7 +21,7 @@ export interface Editing { token: string; plan: InvitationPlan | null; wanted: I
 function filled(data: InvitationData, model: InvitationModel): InvitationData {
   const sample = sampleOf(model);
   const events = data.events.map((event, index) => { const from = sample.events[Math.min(index, sample.events.length - 1)]!; return { ...event, name: event.name || from.name, date: event.date || from.date, start: event.start || from.start, place: event.place || from.place, address: event.address || (event.place ? '' : from.address) }; });
-  if (kindOfModel(model) !== 'nikah') return { ...data, age: data.age || sample.age, nick1: data.nick1 || sample.nick1, nick2: '', full1: data.full1 || (data.nick1 ? '' : sample.full1), parents1: data.parents1 || (data.nick1 ? '' : sample.parents1), events };
+  if (kindOfModel(model) !== 'nikah') return { ...data, age: data.age || sample.age, born: data.born || (data.nick1 ? '' : sample.born), nick1: data.nick1 || sample.nick1, nick2: '', full1: data.full1 || (data.nick1 ? '' : sample.full1), parents1: data.parents1 || (data.nick1 ? '' : sample.parents1), events };
   return { ...data, nick1: data.nick1 || sample.nick1, nick2: data.nick2 || sample.nick2, full1: data.full1 || (data.nick1 ? '' : sample.full1), full2: data.full2 || (data.nick2 ? '' : sample.full2), parents1: data.parents1 || (data.nick1 ? '' : sample.parents1), parents2: data.parents2 || (data.nick2 ? '' : sample.parents2), events };
 }
 
@@ -55,7 +55,7 @@ export function InvitationMaker({ editing }: { editing?: Editing }) {
       } catch { /* starts empty */ }
       const asked = new URLSearchParams(window.location.search), wanted = asked.get('model'), occasion = asked.get('acara');
       if (isInvitationModel(wanted)) pickModel(wanted);
-      else if (occasion === 'ulang-tahun' || occasion === 'nikah') pickKind(occasion);
+      else if (isMadeKind(occasion)) pickKind(occasion);
     }
     // The photos of a saved invitation come through the edit link, so they also show before it is live.
     if (editing) for (const place of editing.photos) void fetch('/api/undangan/foto', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token: editing.token, place, read: true }) }).then((response) => response.json()).then(({ image }: { image?: string }) => { if (image) setPhotos((now) => ({ [place]: image, ...now })); }).catch(() => { /* the saved photo stays saved */ });
@@ -203,6 +203,10 @@ export function InvitationMaker({ editing }: { editing?: Editing }) {
           <div className="field-pair">{line('nick1', 'Nama panggilan', L.nick, 'Dara')}{line('age', 'Usia (angka)', 3, '6')}</div>
           {line('full1', 'Nama lengkap (boleh kosong)', L.full, 'Dara Anindita')}
           {line('parents1', 'Orang tua (boleh kosong)', L.parents, 'Putri Bapak ... dan Ibu ...')}
+        </fieldset> : kind !== 'nikah' ? <fieldset className="maker-part"><legend>{kind === 'aqiqah' ? 'Anak yang diaqiqahi' : 'Anak yang dikhitan'}</legend>
+          <div className="field-pair">{line('nick1', 'Nama panggilan', L.nick, kind === 'aqiqah' ? 'Aisyah' : 'Fathan')}{line('full1', 'Nama lengkap (boleh kosong)', L.full, kind === 'aqiqah' ? 'Aisyah Humaira' : 'Fathan Akbar')}</div>
+          <div className={kind === 'aqiqah' ? 'field-pair' : undefined}>{line('parents1', 'Orang tua (boleh kosong)', L.parents, kind === 'aqiqah' ? 'Putri Bapak ... dan Ibu ...' : 'Putra Bapak ... dan Ibu ...')}
+            {kind === 'aqiqah' && <div className="field"><label htmlFor="born">Tanggal lahir (boleh kosong)</label><input id="born" type="date" value={data.born} onChange={(event) => change({ born: event.target.value })} {...bad('born')} />{error('born')}</div>}</div>
         </fieldset> : <>
         <fieldset className="maker-part"><legend>Mempelai wanita</legend>
           <div className="field-pair">{line('nick1', 'Nama panggilan', L.nick, 'Ayu')}{line('full1', 'Nama lengkap', L.full, 'Ayu Larasati, S.Pd.')}</div>
