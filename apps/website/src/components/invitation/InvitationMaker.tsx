@@ -5,7 +5,7 @@ import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import { currentModel, emptyEvent, emptyInvitation, firstEvent, freeModel, honored, INVITATION_KINDS, INVITATION_LIMITS, INVITATION_PLANS, INVITATION_STYLES, isInvitationModel, isMadeKind, KIND_WORDS, kindOfModel, longDate, LOOKS, modelLook, modelOf, modelsOf, photoName, placesFor, planOf, readInvitation, rupiah, sampleOf, ZONES, type InvitationData, type InvitationEvent, type InvitationModel, type InvitationPlan, type InvitationStyle, type InvitationZone, type Look, type MadeKind, type PhotoPlace } from '@ruang-digital/business';
 import { Hint } from '@/components/layout/Hint';
 import { facelessPortrait } from './faceless';
-import { portrait } from './figures';
+import { isPaper, PaperFace } from './PaperScenes';
 import { InvitationView, type Photos } from './InvitationView';
 import { KindPicture } from './KindPicture';
 import { shrink } from './shrink';
@@ -196,7 +196,7 @@ export function InvitationMaker({ editing }: { editing?: Editing }) {
           <p className="maker-hint">Boleh dikosongkan, nanti diganti gambar yang sesuai. Pakai foto milikmu sendiri.</p>
         </fieldset>}
         {style === 'kartun' && kind === 'nikah' && <fieldset className="maker-part"><legend>Busana tokoh</legend>
-          <div className="maker-looks">{(Object.entries(LOOKS) as Array<[Look, string]>).map(([id, name]) => <label key={id}><input type="radio" name="busana" checked={data.look === id} onChange={() => { looked.current = true; change({ look: id }); }} /><span><i dangerouslySetInnerHTML={{ __html: (['one', 'two'] as const).map((who) => (model === 'payung' ? facelessPortrait : portrait)(who, id)).join('') }} />{name}</span></label>)}</div>
+          <div className="maker-looks">{(Object.entries(LOOKS) as Array<[Look, string]>).map(([id, name]) => <label key={id}><input type="radio" name="busana" checked={data.look === id} onChange={() => { looked.current = true; change({ look: id }); }} /><span>{isPaper(model) ? <i className="is-kertas"><PaperFace who="one" model={model} look={id} /><PaperFace who="two" model={model} look={id} /></i> : <i dangerouslySetInnerHTML={{ __html: (['one', 'two'] as const).map((who) => facelessPortrait(who, id)).join('') }} aria-hidden="true" />}{name}</span></label>)}</div>
         </fieldset>}
 
         {kind === 'ulang-tahun' ? <fieldset className="maker-part"><legend>Yang berulang tahun</legend>

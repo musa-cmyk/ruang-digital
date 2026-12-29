@@ -26,6 +26,6 @@ export function WindowCover({ photo }: { photo?: string }) {
 }
 
 /** Two folded sheets of Benang that meet behind the ribbon. */
-export function PaperCover() {
+export function FoldedCover() {
   return <div className="inv-art" aria-hidden="true"><div className="lipat atas"><b /></div><div className="lipat bawah"><b /></div></div>;
 }

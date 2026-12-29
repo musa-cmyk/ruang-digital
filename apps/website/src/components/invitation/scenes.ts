@@ -1,36 +1,4 @@
-import type { InvitationModel, Look } from '@ruang-digital/business';
-import { couple, flower, leaf } from './figures';
-
-/** Drawings behind and around the couple. Each layer is its own picture, so the layers can move at different speeds. */
-const layer = (name: string, box: string, inner: string) => `<svg class="s-${name}" viewBox="${box}" aria-hidden="true">${inner}</svg>`;
-const range = (count: number) => Array.from({ length: count }, (_, index) => index);
-
-const grass = (ground: string, blooms: string[]) => layer('rumput', '0 0 800 150', `<path d="M0 50C130 6 270 4 400 34s280 24 400-8v124H0z" fill="${ground}"/>${range(22).map((i) => { const x = 14 + i * 37, y = 66 + ((i * 53) % 62); return leaf(x, y, -120, 18) + leaf(x, y, -60, 18) + flower(x, y - 12, 7 + (i % 3) * 2, blooms[i % blooms.length]!); }).join('')}`);
-
-/** A joglo: three roofs above four posts, warm light inside. */
-const joglo = () => layer('joglo', '0 0 800 520', `<path d="M400 14l12 26h-24z" fill="#e0b25a"/><path d="M322 116l46-78h64l46 78z" fill="#8a3b22"/><path d="M206 202l106-86h176l106 86z" fill="#7a321d"/><path d="M18 284l176-82h412l176 82z" fill="#6a2a18"/><path d="M322 116h156M206 202h388M18 284h764" stroke="#e0b25a" stroke-width="7" stroke-linecap="round"/>
-<g stroke="#4f1d10" stroke-width="2.5" opacity=".55">${range(9).map((i) => `<path d="M${342 + i * 14.5} 54l${-14 + i * 3.5} 60"/>`).join('')}${range(15).map((i) => `<path d="M${316 + i * 12} 120l${-84 + i * 12} 78"/>`).join('')}${range(25).map((i) => `<path d="M${200 + i * 16.6} 206l${-150 + i * 12.5} 74"/>`).join('')}</g>
-<path d="M70 288h660v190H70z" fill="#f3b45e" opacity=".3"/><path d="M150 288h500v190H150z" fill="#ffcf7d" opacity=".34"/><path d="M60 288h680v20H60z" fill="#4a1d10"/>${range(34).map((i) => `<path d="M${64 + i * 20} 308l10 13 10-13z" fill="#e0b25a"/>`).join('')}
-${[92, 262, 514, 684].map((x) => `<path d="M${x} 308h24v160h-24z" fill="#4a1d10"/><path d="M${x - 5} 308h34v10h-34zM${x - 7} 460h38v14h-38z" fill="#e0b25a"/>`).join('')}<path d="M44 474h712v18H44zM20 492h760v28H20z" fill="#a9694a"/><path d="M44 474h712M20 492h760" stroke="#d69a72" stroke-width="3"/>`);
-/** The mountain figure that opens and closes a wayang play. Drawn for this design. */
-export const gunungan = () => `<svg class="gunungan" viewBox="0 0 300 520" aria-hidden="true"><path d="M150 6c10 60 128 130 128 268 0 70-34 110-62 134v36H84v-36c-28-24-62-64-62-134C22 136 140 66 150 6z" fill="#7a1f1c" stroke="#e7bb62" stroke-width="7"/><path d="M150 44c14 56 104 116 104 226 0 60-30 96-54 118H100c-24-22-54-58-54-118C46 160 136 100 150 44z" fill="none" stroke="#e7bb62" stroke-width="2.5" stroke-dasharray="2 9" stroke-linecap="round"/><g fill="none" stroke="#e7bb62" stroke-width="5" stroke-linecap="round"><path d="M150 386V118"/><path d="M150 330c-40-6-72-26-78-62M150 330c40-6 72-26 78-62M150 272c-34-6-60-24-62-58M150 272c34-6 60-24 62-58M150 214c-24-6-42-20-42-46M150 214c24-6 42-20 42-46"/></g><g fill="#f1cf86">${[[72, 262], [228, 262], [88, 208], [212, 208], [108, 162], [192, 162], [150, 108]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="11"/><circle cx="${x}" cy="${y}" r="4.5" fill="#7a1f1c"/>`).join('')}</g><path d="M104 388h92v-34l-46-28-46 28z" fill="#e7bb62"/><path d="M128 388v-24a22 22 0 0 1 44 0v24z" fill="#7a1f1c"/><path d="M84 444h132v24H84zM138 468h24v52h-24z" fill="#e7bb62"/></svg>`;
-const lamp = (name: string) => `<svg class="s-lampu ${name}" viewBox="0 0 60 190" aria-hidden="true"><path d="M30 0v92" stroke="#e0b25a" stroke-width="2.5"/><circle cx="30" cy="132" r="29" fill="#ffd98a" opacity=".22"/><path d="M18 92h24l6 12H12z" fill="#e0b25a"/><path d="M13 104h34l-5 44H18z" fill="#ffe2a1"/><path d="M13 104h34l-5 44H18zM30 104v44" fill="none" stroke="#a8741f" stroke-width="2.5"/><path d="M18 148h24l-4 10H22zM30 158v22" fill="#e0b25a" stroke="#e0b25a" stroke-width="3"/></svg>`;
-const mayang = (name: string) => `<svg class="s-mayang ${name}" viewBox="0 0 120 330" aria-hidden="true"><path d="M60 330V120" stroke="#5f7d45" stroke-width="9"/>${range(11).map((i) => { const a = -172 + i * 16.4; return `<g transform="translate(60 140) rotate(${a})"><path d="M0 0C30-16 74-14 100 14 70 8 34 10 0 0z" fill="${i % 2 ? '#e8d36b' : '#9dbb5a'}"/></g>`; }).join('')}${flower(60, 130, 18, '#fff')}${flower(42, 146, 14, '#f0876f')}${flower(78, 146, 14, '#f0876f')}${flower(60, 160, 14, '#ffd76a')}<path d="M28 268h64l-9 62H37z" fill="#e0b25a"/></svg>`;
-const pendopo = (look: Look) => `${layer('bulan', '0 0 120 120', '<circle cx="60" cy="60" r="58" fill="#ffe9b8" opacity=".16"/><circle cx="60" cy="60" r="42" fill="#ffe9b8"/>')}${joglo()}${lamp('kiri')}${lamp('kanan')}<div class="s-panggung">${couple(look)}</div>${mayang('kiri')}${mayang('kanan')}`;
-
-const lantern = (tone = 0) => `<svg viewBox="0 0 80 110" aria-hidden="true"><ellipse cx="40" cy="58" rx="40" ry="46" fill="#ffb65c" opacity=".2"/><path d="M14 34C14 12 66 12 66 34l-7 54H21z" fill="${['#ff9d4d', '#ffb35e', '#f77f5b'][tone % 3]}"/><path d="M27 32c0-10 26-10 26 0l-4 54H31z" fill="#ffe3a3" opacity=".85"/><path d="M20 88h40l-3 7H23z" fill="#8c3b2b"/></svg>`;
-const night = (look: Look) => `<div class="s-bintang"></div>${range(9).map((i) => `<div class="s-lampion" style="--x:${[8, 74, 40, 88, 22, 60, 2, 50, 80][i]};--w:${[13, 17, 9, 10, 8, 12, 9, 7, 8][i]};--t:${[17, 21, 25, 19, 28, 23, 30, 27, 32][i]}s;--d:${[-3, -11, -7, -15, -20, -2, -24, -13, -8][i]}s">${lantern(i)}</div>`).join('')}
-${layer('bukit', '0 0 800 260', '<path d="M0 150C90 60 180 90 270 130S470 30 560 90s170 20 240 0v170H0z" fill="#3a2a66"/><path d="M0 200c140-60 270-50 400-10s270 0 400-30v100H0z" fill="#291c4d"/>')}<div class="s-panggung">${couple(look)}</div>${grass('#1d1439', ['#ffb7a1', '#ffe3a3', '#c9b3ff'])}`;
-
-export const scene = (model: InvitationModel, look: Look) => (model === 'joglo' ? pendopo(look) : model === 'lampion' ? night(look) : '');
-
-/** What covers the invitation before it is opened. */
-export function coverArt(model: InvitationModel): string {
-  if (model === 'joglo') return `<i class="belah kiri">${gunungan()}</i><i class="belah kanan">${gunungan()}</i>`;
-  if (model === 'lampion') return `<div class="s-bintang"></div><div class="lampion-besar">${lantern(0)}</div>`;
-  if (model === 'kawung' || model === 'ladang') return '<i class="belah kiri"></i><i class="belah kanan"></i>';
-  return '';
-}
+const flower = (x: number, y: number, r: number, c: string, m = '#f7d774') => `<g transform="translate(${x} ${y})">${[0, 72, 144, 216, 288].map((a) => `<ellipse cy="${-r * 0.62}" rx="${r * 0.5}" ry="${r * 0.62}" fill="${c}" transform="rotate(${a})"/>`).join('')}<circle r="${r * 0.34}" fill="${m}"/></g>`;
 
 /** Where the event is: a mosque or a hall, for the cartoon designs. */
 export const venueArt = (words: string) => (/masjid|mushol|musala|mesjid/i.test(words)

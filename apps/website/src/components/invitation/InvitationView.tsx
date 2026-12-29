@@ -5,15 +5,16 @@ import { calendarLink, firstEvent, guestFrom, honored, hours, invitationTitle, k
 import { whatsappLink } from '@/lib/site';
 import { PartyCover, PartyHero, PartyPerson, type PartyModel } from './Birthday';
 import { ChildCover, ChildHero, ChildPerson } from './Child';
-import { portrait } from './figures';
-import { PaperCover, WindowCover } from './FreeCovers';
+import { FoldedCover, WindowCover } from './FreeCovers';
 import { facelessPortrait } from './faceless';
 import { payungMedali, payungScene } from './free';
-import { coverArt, scene, venueArt } from './scenes';
+import { isPaper, PaperCover, PaperFace, PaperScene } from './PaperScenes';
+import { venueArt } from './scenes';
 import './invitation.css';
 import './free.css';
 import './birthday.css';
 import './child.css';
+import './paper.css';
 
 const format = (date: string, options: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat('id-ID', { ...options, timeZone: 'UTC' }).format(new Date(`${date}T00:00:00Z`));
 const shortDate = (date: string) => format(date, { day: 'numeric', month: 'long', year: 'numeric' });
@@ -45,9 +46,8 @@ export function InvitationView({ data, model, marked, photos = {}, preview = fal
   const child = kind === 'aqiqah' || kind === 'khitanan' ? (model as Parameters<typeof ChildCover>[0]['model']) : null;
   const solo = party ?? child;
   const couple = honored(data);
-  const stage = useMemo(() => (model === 'payung' ? payungScene(data.look) : scene(model, data.look)), [model, data.look]);
-  const cover = useMemo(() => (model === 'payung' ? payungMedali : coverArt(model)), [model]);
-  const face = model === 'payung' ? facelessPortrait : portrait;
+  const paper = isPaper(model) ? model : null;
+  const stage = useMemo(() => (model === 'payung' ? payungScene(data.look) : ''), [model, data.look]);
 
   // The name of the guest sits after the # sign, so it stays in the browser.
   useEffect(() => {
@@ -79,7 +79,7 @@ export function InvitationView({ data, model, marked, photos = {}, preview = fal
     root.current?.scrollTo(0, 0);
     setOpen(true);
     if (!play) inside.current?.focus({ preventScroll: true });
-    setTimeout(() => setCovered(false), 2200);
+    setTimeout(() => setCovered(false), paper ? 3000 : 2200);
   };
   useEffect(() => {
     if (!play) return;
@@ -93,17 +93,17 @@ export function InvitationView({ data, model, marked, photos = {}, preview = fal
   const lines = (text: string) => text.split('\n').map((line) => line.trim()).filter(Boolean);
   const person = (place: 'one' | 'two', name: string, parents: string) => (
     <div data-in={place === 'one' ? 'kiri' : 'kanan'}>
-      {style === 'kartun' ? <Drawing className="inv-face" html={face(place, data.look)} /> : !marked && photos[place] ? <img className="inv-photo" src={photos[place]} alt={name} loading="lazy" decoding="async" /> : !marked && style === 'polos' ? <span className="inv-letter" aria-hidden="true">{name.slice(0, 1)}</span> : null}
+      {paper && style === 'kartun' ? <PaperFace who={place} model={paper} look={data.look} /> : style === 'kartun' ? <Drawing className="inv-face" html={facelessPortrait(place, data.look)} /> : !marked && photos[place] ? <img className="inv-photo" src={photos[place]} alt={name} loading="lazy" decoding="async" /> : !marked && style === 'polos' ? <span className="inv-letter" aria-hidden="true">{name.slice(0, 1)}</span> : null}
       <h2>{name}</h2>{parents && <p>{parents}</p>}
     </div>
   );
 
   return (
-    <div ref={root} className={`inv is-${model} is-${style} ${marked ? 'is-ringan' : 'is-kaya'}${open ? ' is-open' : ''}${preview ? ' is-preview' : ''}${child ? ' is-anak' : ''}${solo && /\s/.test(data.nick1.trim()) && wide(data.nick1) > 8 ? ' is-dua' : ''}${!solo && data.nick1.length + data.nick2.length > 17 ? ' is-panjang' : ''}`} translate="no" style={{ '--long': solo ? Math.max(3.2, ...data.nick1.split(' ').map(wide)).toFixed(2) : Math.max(data.nick1.length, data.nick2.length, 4), '--both': data.nick1.length + data.nick2.length + 3 } as CSSProperties}>
+    <div ref={root} className={`inv is-${model} is-${style} ${marked ? 'is-ringan' : 'is-kaya'}${open ? ' is-open' : ''}${preview ? ' is-preview' : ''}${child ? ' is-anak' : ''}${paper ? ' is-kertas' : ''}${solo && /\s/.test(data.nick1.trim()) && wide(data.nick1) > 8 ? ' is-dua' : ''}${!solo && data.nick1.length + data.nick2.length > 17 ? ' is-panjang' : ''}`} translate="no" style={{ '--long': solo ? Math.max(3.2, ...data.nick1.split(' ').map(wide)).toFixed(2) : Math.max(data.nick1.length, data.nick2.length, 4), '--both': data.nick1.length + data.nick2.length + 3 } as CSSProperties}>
       {covered && (
         <div className="inv-cover" inert={open}>
-          {party ? <PartyCover model={party} data={data} photos={photos} names={names('p')} date={shortDate} guest={guestName} onOpen={lift} /> : child ? <ChildCover model={child} data={data} photos={photos} names={names('p')} date={shortDate} guest={guestName} onOpen={lift} /> : <>
-          {model === 'jendela' ? <WindowCover photo={photos.pair} /> : model === 'benang' ? <PaperCover /> : <Drawing className="inv-art" html={cover} />}
+          {party ? <PartyCover model={party} data={data} photos={photos} names={names('p')} date={shortDate} guest={guestName} onOpen={lift} /> : child ? <ChildCover model={child} data={data} photos={photos} names={names('p')} date={shortDate} guest={guestName} onOpen={lift} /> : paper ? <PaperCover model={paper} data={data} names={names('p')} date={shortDate} guest={guestName} onOpen={lift} /> : <>
+          {model === 'jendela' ? <WindowCover photo={photos.pair} /> : model === 'benang' ? <FoldedCover /> : <Drawing className="inv-art" html={payungMedali} />}
           <div className="inv-words">
             <p>Undangan pernikahan</p>
             {names('p')}
@@ -118,9 +118,9 @@ export function InvitationView({ data, model, marked, photos = {}, preview = fal
 
       <div className="inv-inside" ref={inside} tabIndex={-1} inert={!open}>
         {party ? <PartyHero model={party} data={data} photos={photos} names={names('h1')} date={longDate} /> : child ? <ChildHero model={child} data={data} photos={photos} names={names('h1')} date={longDate} /> : <header className="inv-hero">
-          {style === 'foto' ? <div className={`inv-scene${photos.pair ? ' has-photo' : ''}`}><div className="inv-frame">{photos.pair && <img src={photos.pair} alt={couple} decoding="async" />}</div>{model === 'jendela' && <div className="rambat" aria-hidden="true"><img src="/contoh/undangan/jendela-bugenvil.webp" alt="" /></div>}</div>
+          {paper ? <PaperScene model={paper} data={data} photo={photos.pair} couple={couple} /> : style === 'foto' ? <div className={`inv-scene${photos.pair ? ' has-photo' : ''}`}><div className="inv-frame">{photos.pair && <img src={photos.pair} alt={couple} decoding="async" />}</div>{model === 'jendela' && <div className="rambat" aria-hidden="true"><img src="/contoh/undangan/jendela-bugenvil.webp" alt="" /></div>}</div>
             : model === 'benang' ? null : style === 'kartun' ? <Drawing className="inv-scene" html={stage} />
-              : <div className="inv-scene" aria-hidden="true"><b>{data.nick1.slice(0, 1)}</b><b>{data.nick2.slice(0, 1)}</b></div>}
+              : null}
           <div className="inv-words"><p>Kami akan menikah</p>{names('h1')}{first && <p>{longDate(first.date)}</p>}</div>
         </header>}
 
