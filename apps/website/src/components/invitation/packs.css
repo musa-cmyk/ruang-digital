@@ -21,7 +21,6 @@
 .folder-body{position:absolute;inset:var(--tab) 0 auto;height:var(--sheet);overflow:hidden;border-radius:26px;background:var(--fold);color:var(--on);box-shadow:0 -10px 26px -16px #0b122059}
 .folder:first-child .folder-body{border-top-left-radius:0}
 .folder:nth-child(5) .folder-body{border-top-right-radius:0}
-@media (hover:hover){.folder:not(.is-open):has(>.folder-tab:hover){translate:0 -8px}}
 .folder :focus-visible{outline-color:var(--on);outline-offset:-5px}
 .folder .button:focus-visible{outline-offset:3px}
 .folder-in{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);gap:30px;height:100%;padding:24px 40px 26px}

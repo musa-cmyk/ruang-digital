@@ -20,8 +20,7 @@
 .kardus{--w:min(22vw,300px,36svh);--h:calc(var(--w)*.62);--d:calc(var(--w)*.76);position:relative;display:grid;place-items:center;width:100%;height:calc(var(--w)*1.72);padding:0;border:0;background:none;perspective:1300px;-webkit-tap-highlight-color:transparent}
 .kardus:focus-visible{outline-offset:-8px;border-radius:24px}
 .kd-bayang{position:absolute;left:50%;top:78%;width:calc(var(--w)*1.950);height:calc(var(--w)*.62);translate:-50% -50%;background:radial-gradient(closest-side,#0b122038,#0b122000)}
-.kd-kotak{position:relative;width:var(--w);height:var(--h);transform-style:preserve-3d;transform:translateY(38%) rotateX(-24deg) rotateY(-32deg);transition:transform .6s cubic-bezier(.23,1,.32,1)}
-@media (hover:hover){.kardus:hover .kd-kotak{transform:translateY(38%) rotateX(-27deg) rotateY(-24deg)}}
+.kd-kotak{position:relative;width:var(--w);height:var(--h);transform-style:preserve-3d;transform:translateY(38%) rotateX(-24deg) rotateY(-32deg)}
 .kd-sisi,.kd-tutup{position:absolute;transform-style:preserve-3d}
 .kd-sisi{left:50%;top:0;height:100%}
 .kd-sisi>i,.kd-tutup>i{position:absolute;inset:0 -.6px;backface-visibility:hidden;background-color:var(--luar);background-image:repeating-linear-gradient(90deg,#0000 0 5px,#5a34100d 5px 6px)}
@@ -62,15 +61,13 @@
 .box-room{padding-bottom:clamp(56px,7vw,100px)}
 .box-room .model-kinds{margin-bottom:0}
 .box-count{margin:18px 0 14px;color:var(--slate);font-weight:650}
-.box-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px 20px;transition:opacity .2s}
-.box-grid.is-busy{opacity:.72}
+.box-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px 20px}
 .box-grid :is(a,button){display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 10px;align-items:baseline;width:100%;padding:0;border:0;background:none;text-align:left;text-decoration:none}
 .box-grid u{grid-column:1/-1;justify-self:start;margin-top:8px;font-weight:700;text-underline-offset:.22em}
 .box-pic{position:relative;grid-column:1/-1;display:grid;place-items:center;overflow:hidden;aspect-ratio:1/1.040;margin-bottom:12px;border-radius:22px;background:var(--panel)}
-.box-pic img{display:block;width:88%;aspect-ratio:16/10;border-radius:10px;object-fit:cover;object-position:top;box-shadow:0 0 0 1px #0b12201a,0 14px 26px -12px #0b122059;transition:transform .35s cubic-bezier(.23,1,.32,1)}
+.box-pic img{display:block;width:88%;aspect-ratio:16/10;border-radius:10px;object-fit:cover;object-position:top;box-shadow:0 0 0 1px #0b12201a,0 14px 26px -12px #0b122059}
 .box-pic.is-tall img{position:absolute;inset:7% 0;width:auto;height:86%;margin-inline:auto;aspect-ratio:auto;max-width:86%;border-radius:12px}
 .box-pic b{display:grid;place-items:center;width:46%;aspect-ratio:1;border-radius:14px;background:#D3A26A;color:#4b2c0f;font:800 4rem/1 'BoxQu Stensil',Impact,sans-serif}
-@media (hover:hover){.box-grid a:hover img{transform:translateY(-5px)}}
 .box-grid em{font-style:normal;font-weight:700}.box-grid small{grid-column:1/-1;color:var(--slate);font-size:.94rem}
 .box-end{display:grid;justify-content:center;min-height:50px;margin-top:34px}
 @media (max-width:1020px){.box-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.box-mine ul{grid-template-columns:1fr}}
