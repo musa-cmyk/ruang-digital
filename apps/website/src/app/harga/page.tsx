@@ -39,7 +39,7 @@ export default async function PricePage() {
         <ul className="packs">
           <Pack name="Template saja" about="Berkasnya kamu terima setelah lunas, lalu kamu ganti sendiri nama, tulisan, dan fotonya." count={1}
             scene={<div className="pack-scene is-fan">{shot('w-14')}{shot('w-12')}{shot('w-8')}{shot('w-7')}{shot('w-10')}</div>}
-            sums={<><Sum name="Satu template" price={single} from={single.from} /><Sum name={`Pilih ${HALF_COUNT} template`} about={`Ditambah ${COMPONENT_PACKS.HALF.count} komponen siap salin.`} price={half} /><Sum name={`Semua, ${TEMPLATE_CODES.length} template`} about={`Ditambah ${COMPONENT_PACKS.ALL.count} komponen siap salin.`} price={all} /></>}>
+            sums={<><Sum name="Satu template" price={single} from={single.from} /><Sum name={`Pilih ${HALF_COUNT} template`} about={`Ditambah ${COMPONENT_PACKS.HALF.count} komponen siap salin.`} price={half} /><Sum name={`Semua, ${TEMPLATE_CODES.length} template`} about={`Ditambah ${COMPONENT_PACKS.ALL.count} komponen siap salin. Template baru yang menyusul ikut terbuka.`} price={all} /></>}>
             <Link href="/beli" className="button water button-line">Pilih template</Link>
           </Pack>
           <Pack name="Tampilan jadi" about="Website yang sudah berisi dan bisa dibuka orang. Pesanan pengunjung masuk lewat WhatsApp, belum ada login." look="is-lime" count={2}

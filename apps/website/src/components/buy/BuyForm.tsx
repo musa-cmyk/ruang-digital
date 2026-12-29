@@ -78,7 +78,7 @@ export function BuyForm({ prices }: { prices: LivePrice[] }) {
         <h2>Pesananmu</h2>
         {order ? (
           <>
-            <ul className="buy-gets"><li>{`${order.templates} template website`}</li>{order.components > 0 && <li>{`${order.components} komponen siap salin`}</li>}</ul>
+            <ul className="buy-gets"><li>{`${order.templates} template website`}</li>{order.components > 0 && <li>{`${order.components} komponen siap salin`}</li>}{order.all && <li>Template baru yang menyusul</li>}</ul>
             {order.tier === 'HALF' && left > 0 && <p className="buy-tip">{pack === 'HALF' ? `Masih bisa pilih ${left} lagi tanpa tambah biaya.` : `Harga paket sudah lebih murah. Kamu masih bisa pilih ${left} lagi tanpa tambah biaya.`}</p>}
             {order.tier === 'ALL' && pack !== 'ALL' && <p className="buy-tip">Sebanyak ini lebih murah ambil semuanya.</p>}
             <p className="buy-total"><span>Total</span><strong>{rupiah(order.price)}</strong></p>
