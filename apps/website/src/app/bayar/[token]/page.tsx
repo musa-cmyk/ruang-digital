@@ -42,10 +42,11 @@ export default async function InvoicePage({ params, searchParams }: { params: Pr
         <p className="lead">Untuk {invoice.client_name}. Jatuh tempo {date(invoice.due_date)}.</p>
         <ul className="invoice-items">
           {invoice.items.map((item, index) => (
-            <li key={index}><span>{item.description}{(item.quantity !== 1 || invoice!.items.length > 1) && <small>{Number(item.quantity).toLocaleString('id-ID')} {item.unit} × {rupiah(item.unit_price)}</small>}</span><strong>{rupiah(item.total)}</strong></li>
+            <li key={index}><span>{item.description.split('\n')[0]}{item.description.includes('\n') && <small>{item.description.split('\n').slice(1).join(' ')}</small>}{(item.quantity !== 1 || invoice!.items.length > 1) && <small>{Number(item.quantity).toLocaleString('id-ID')} {item.unit} × {rupiah(item.unit_price)}</small>}</span><strong>{rupiah(item.total)}</strong></li>
           ))}
         </ul>
         <dl className="invoice-sum">
+          {Number(invoice.discount ?? 0) > 0 && <div><dt>Potongan kode unik</dt><dd>{`-${rupiah(Number(invoice.discount))}`}</dd></div>}
           <div><dt>Total</dt><dd>{rupiah(invoice.total)}</dd></div>
           {credited > 0 && <div><dt>Dikurangi nota kredit</dt><dd>{rupiah(credited)}</dd></div>}
           {invoice.paid > 0 && <div><dt>Sudah dibayar</dt><dd>{rupiah(invoice.paid)}</dd></div>}

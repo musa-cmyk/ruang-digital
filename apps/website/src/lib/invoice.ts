@@ -12,9 +12,15 @@ export interface PublicInvoice {
   paid: number;
   /** Lowered by credit notes. */
   credited?: number;
+  /** Already taken off `total`. */
+  discount?: number;
   client_name: string;
+  client_phone?: string | null;
+  client_email?: string | null;
+  client_address?: string | null;
+  payments?: Array<{ paid_at: string; amount: number; way: string }>;
   items: Array<{ description: string; quantity: number; unit: string; unit_price: number; total: number }>;
-  business: { name: string; address: string; phone: string; email: string } | null;
+  business: { name: string; address: string; phone: string; email: string; tax_id?: string | null } | null;
   bank: { bank_name: string; account_number: string; account_holder_name: string } | null;
   wallets: Array<{ provider: EWalletProvider; number: string; holder_name: string }>;
   qris?: { payload: string; name: string } | null;

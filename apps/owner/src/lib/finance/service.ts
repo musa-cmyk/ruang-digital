@@ -77,6 +77,14 @@ export async function getInvoice(id: string): Promise<CrmResult<InvoiceDetail>> 
   return { success: true, data: { invoice: invoice.data, items: items.data ?? [], payments, credits: credits.data ?? [] } };
 }
 
+/** How the buyer paid on the site, which says more than "e-wallet". */
+export async function purchaseWay(invoiceId: string): Promise<string | null> {
+  const { supabase, owner } = await ownerClient();
+  if (!owner.success) return null;
+  const { data } = await supabase.from('purchases').select('method').eq('workspace_id', owner.data.workspaceId).eq('invoice_id', invoiceId).maybeSingle();
+  return data?.method ?? null;
+}
+
 export interface PaymentRow { payment: PaymentRead; clientName: string; invoices: Array<{ id: string; number: string }>; unallocated: number }
 
 export async function listPayments(): Promise<CrmResult<PaymentRow[]>> {

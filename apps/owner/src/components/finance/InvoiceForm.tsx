@@ -11,8 +11,8 @@ import { jakartaDate, rupiah } from '@/lib/finance/format';
 import { MoneyInput } from '@/components/form/MoneyInput';
 
 const field = 'mt-1 block w-full min-w-0 rounded-md border border-border bg-background px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring/50';
-interface Row { key: number; description: string; quantity: string; unit: string; price: string }
-const blank = (key: number): Row => ({ key, description: '', quantity: '1', unit: 'paket', price: '' });
+interface Row { key: number; description: string; /** Printed small under the work. */ detail: string; quantity: string; unit: string; price: string }
+const blank = (key: number): Row => ({ key, description: '', detail: '', quantity: '1', unit: 'paket', price: '' });
 
 interface Props { clients?: ClientRead[]; invoice?: InvoiceOverview; items?: InvoiceItemRead[]; onDirty?: (dirty: boolean) => void }
 
@@ -23,7 +23,7 @@ export function InvoiceForm({ clients = [], invoice, items = [], onDirty }: Prop
   const [dueDate, setDueDate] = useState(invoice?.due_date ?? jakartaDate(7));
   const [practice, setPractice] = useState(false);
   const [notes, setNotes] = useState(invoice?.notes ?? '');
-  const [rows, setRows] = useState<Row[]>(items.length ? items.map((item, key) => ({ key, description: item.description, quantity: String(Number(item.quantity)), unit: item.unit, price: String(Number(item.unit_price)) })) : [blank(0)]);
+  const [rows, setRows] = useState<Row[]>(items.length ? items.map((item, key) => ({ key, description: item.description.split('\n')[0]!, detail: item.description.split('\n').slice(1).join(' '), quantity: String(Number(item.quantity)), unit: item.unit, price: String(Number(item.unit_price)) })) : [blank(0)]);
   const [message, setMessage] = useState<{ error: boolean; text: string } | null>(null);
   const total = rows.reduce((sum, row) => sum + (Number(row.quantity) || 0) * (Number(row.price) || 0), 0);
   const change = (key: number, part: Partial<Row>) => { onDirty?.(true); setRows(rows.map((row) => (row.key === key ? { ...row, ...part } : row))); };
@@ -35,7 +35,7 @@ export function InvoiceForm({ clients = [], invoice, items = [], onDirty }: Prop
       try {
         const result = await saveInvoiceDraftAction({
           invoiceId: invoice?.id ?? null, clientId: clientId || null, dueDate: dueDate || null, notes: notes || null,
-          items: rows.map((row) => ({ description: row.description, quantity: Number(row.quantity), unit: row.unit, unit_price: Number(row.price) })),
+          items: rows.map((row) => ({ description: [row.description.trim(), row.detail.trim()].filter(Boolean).join('\n'), quantity: Number(row.quantity), unit: row.unit, unit_price: Number(row.price) })),
         });
         if (!result.success) { setMessage({ error: true, text: result.error.message }); return; }
         onDirty?.(false);
@@ -65,10 +65,11 @@ export function InvoiceForm({ clients = [], invoice, items = [], onDirty }: Prop
         <legend className="mb-2 font-semibold text-foreground">Yang ditagih</legend>
         {rows.map((row, index) => (
           <div key={row.key} className="grid grid-cols-2 gap-3 border-b border-border pb-4 sm:grid-cols-[minmax(0,1fr)_5rem_6rem_9rem_2.25rem] sm:items-end">
-            <label className="col-span-2 text-sm text-muted-foreground sm:col-span-1">Pekerjaan<input required maxLength={500} value={row.description} onChange={(e) => change(row.key, { description: e.target.value })} className={field} /></label>
+            <label className="col-span-2 text-sm text-muted-foreground sm:col-span-1">Pekerjaan<input required maxLength={150} value={row.description} onChange={(e) => change(row.key, { description: e.target.value })} className={field} /></label>
             <label className="text-sm text-muted-foreground">Jumlah<input required type="number" min="0.001" step="0.001" value={row.quantity} onChange={(e) => change(row.key, { quantity: e.target.value })} className={field} /></label>
             <label className="text-sm text-muted-foreground">Satuan<input required maxLength={30} value={row.unit} onChange={(e) => change(row.key, { unit: e.target.value })} className={field} /></label>
             <label className="text-sm text-muted-foreground">Harga (Rp)<MoneyInput required value={row.price} onChange={(price) => change(row.key, { price })} className={field} /></label>
+            <label className="order-last col-span-2 text-sm text-muted-foreground sm:col-span-4">Rincian (boleh kosong)<input maxLength={340} value={row.detail} onChange={(e) => change(row.key, { detail: e.target.value })} className={field} /></label>
             <Button type="button" variant="ghost" size="icon" disabled={rows.length === 1} aria-label={`Hapus baris ${index + 1}`} onClick={() => { onDirty?.(true); setRows(rows.filter((item) => item.key !== row.key)); }}><Trash2 aria-hidden="true" /></Button>
           </div>
         ))}

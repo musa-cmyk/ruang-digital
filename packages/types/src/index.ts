@@ -755,6 +755,10 @@ export type InvoiceOverview = InvoiceRead & {
   paid: number;
   /** Lowered by credit notes; not money received. */
   credited: number;
+  /** Already taken off total. */
+  discount: number;
+  client_email: string | null;
+  client_address: string | null;
   balance: number;
   payment_status: InvoicePaymentStatus;
 };
