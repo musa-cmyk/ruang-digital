@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useState, type CSSProperties } from 'react';
 import { ProductCover } from '@ruang-digital/ui/components/product-cover';
 import type { Product } from '@/lib/store';
+import { small } from '@/lib/small';
 import { Price } from './Price';
 
 const NAMES = { sekolah: 'Sekolah', usaha: 'Usaha', umum: 'Umum' } as const;
@@ -24,7 +25,7 @@ export function Shelf({ products }: { products: Product[] }) {
       <ul className="shelf" style={{ '--columns': columns(shown.length) } as CSSProperties}>
         {shown.map((product) => (
           <li key={product.slug}>
-            <Link href={`/etalase/${product.slug}`} className="shelf-book" aria-label={product.name}><ProductCover name={product.name} art={product.cover_art} color={product.cover_color} picture={product.cover} /></Link>
+            <Link href={`/etalase/${product.slug}`} className="shelf-book" aria-label={product.name}><ProductCover name={product.name} art={product.cover_art} color={product.cover_color} picture={product.cover && small(product.cover)} lazy /></Link>
             <div className="shelf-price"><Price product={product} /></div>
             <h3><Link href={`/etalase/${product.slug}`}>{product.name}</Link></h3>
             <p className="shelf-about">{product.tagline}</p>

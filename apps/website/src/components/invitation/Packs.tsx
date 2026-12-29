@@ -1,30 +1,33 @@
 'use client';
 
 import Link from 'next/link';
-import { lazy, Suspense, useCallback, useEffect, useId, useRef, useState, type CSSProperties } from 'react';
+import { useCallback, useEffect, useId, useRef, useState, type CSSProperties } from 'react';
 import { flushSync } from 'react-dom';
 import { INVITATION_PLANS, PLAN_FEATURES, rupiah, type InvitationModel } from '@ruang-digital/business';
 import { whatsappLink } from '@/lib/site';
 import './packs.css';
 
-// The moving invitation is fetched only when somebody reaches the folders.
-const LivePhone = lazy(() => import('./LivePhone'));
 const EXAMPLES: Partial<Record<string, { show: InvitationModel; beside: InvitationModel }>> = { FREE: { show: 'payung', beside: 'benang' }, BASIC: { show: 'joglo', beside: 'lampion' } };
 
 const Yes = () => <svg className="yes" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" /></svg>;
 const No = () => <svg className="no" viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 10h9" /></svg>;
 const cost = (plan: (typeof INVITATION_PLANS)[number]) => (plan.price ? rupiah(plan.price) : 'Rp0');
 
-/** Where the folders are: how far each one still has to go before it reaches its place in the pile. */
+/** What stays the same while scrolling is measured once for each window size; only the place of the list is read every time. */
+let kept: { key: string; items: HTMLElement[]; at: number[]; rise: number; height: number; sheet: number; sticky: boolean; end: number } | null = null;
 function measure(list: HTMLOListElement) {
-  const items = [...list.children] as HTMLElement[];
-  const styles = items.map((item) => getComputedStyle(item));
-  const tops = styles.map((style) => parseFloat(style.top) || 0);
-  let down = 0;
+  const key = `${window.innerWidth}x${window.innerHeight}`;
+  if (!kept || kept.key !== key || kept.items[0] !== list.firstElementChild) {
+    const items = [...list.children] as HTMLElement[];
+    const styles = items.map((item) => getComputedStyle(item));
+    const tops = styles.map((style) => parseFloat(style.top) || 0);
+    let down = 0;
+    const at = items.map((item, index) => { down += parseFloat(styles[index]!.marginTop) || 0; const place = down - tops[index]!; down += item.offsetHeight; return place; });
+    const body = items[0]!.querySelector<HTMLElement>('.folder-body')!;
+    kept = { key, items, at, rise: tops[1]! - tops[0]!, height: body.offsetTop + body.offsetHeight, sheet: body.offsetHeight, sticky: styles[0]!.position === 'sticky', end: tops[4]! + items[4]!.offsetHeight };
+  }
   const box = list.getBoundingClientRect();
-  const left = items.map((item, index) => { down += parseFloat(styles[index]!.marginTop) || 0; const at = box.top + down - tops[index]!; down += item.offsetHeight; return at; });
-  const body = items[0]!.querySelector<HTMLElement>('.folder-body')!;
-  return { items, left, rise: tops[1]! - tops[0]!, height: body.offsetTop + body.offsetHeight, sheet: body.offsetHeight, sticky: styles[0]!.position === 'sticky', slack: box.bottom - (tops[4]! + items[4]!.offsetHeight) };
+  return { ...kept, left: kept.at.map((place) => box.top + place), slack: box.bottom - kept.end };
 }
 const NATURAL = [0, 1, 2, 3, 4];
 const LAST = NATURAL.length - 1;
@@ -37,9 +40,7 @@ const calm = () => window.matchMedia('(prefers-reduced-motion:reduce)').matches;
 export function Packs() {
   const [order, setOrder] = useState(NATURAL);
   const [reached, setReached] = useState(0);
-  const [live, setLive] = useState(-1);
   const [flat, setFlat] = useState(false);
-  const [near, setNear] = useState(false);
   const [compare, setCompare] = useState(false);
   const list = useRef<HTMLOListElement>(null);
   const now = useRef(NATURAL);
@@ -93,16 +94,15 @@ export function Packs() {
     };
     const later = () => { frame ||= requestAnimationFrame(read); };
     const watch = new IntersectionObserver(([entry]) => {
-      setNear(entry!.isIntersecting);
       window.removeEventListener('scroll', later);
       if (entry!.isIntersecting) { window.addEventListener('scroll', later, { passive: true }); later(); }
     }, { rootMargin: '200px' });
     watch.observe(box);
     window.addEventListener('resize', later);
-    return () => { watch.disconnect(); cancelAnimationFrame(frame); window.removeEventListener('scroll', later); window.removeEventListener('resize', later); };
+    // Letters that arrive late change the heights.
+    void document.fonts?.ready.then(() => { kept = null; later(); });
+    return () => { kept = null; watch.disconnect(); cancelAnimationFrame(frame); window.removeEventListener('scroll', later); window.removeEventListener('resize', later); };
   }, [move]);
-  // The moving invitation is heavy to start, so it waits until the folder lies still.
-  useEffect(() => { const wait = setTimeout(() => setLive(front), 1200); return () => clearTimeout(wait); }, [front]);
 
   function choose(index: number) {
     if (!list.current) return;
@@ -143,8 +143,8 @@ export function Packs() {
                   </div>
                   <div className="folder-show" aria-hidden="true" inert>
                     {example ? <>
-                      <span className="folder-phone is-behind"><img src={`/contoh/undangan/${example.beside}.webp`} alt="" width={540} height={960} loading="lazy" decoding="async" /></span>
-                      <span className="folder-phone"><img src={`/contoh/undangan/${example.show}.webp`} alt="" width={540} height={960} loading="lazy" decoding="async" />{live === index && near && <Suspense><LivePhone key={example.show} model={example.show} /></Suspense>}</span>
+                      <span className="folder-phone is-behind"><img src={`/kecil/contoh/undangan/${example.beside}.webp`} alt="" width={440} height={782} loading="lazy" decoding="async" /></span>
+                      <span className="folder-phone"><img src={`/kecil/contoh/undangan/${example.show}.webp`} alt="" width={440} height={782} loading="lazy" decoding="async" /></span>
                     </> : plan.id === 'PREMIUM' ? <PremiumArt /> : plan.id === 'LUXURY' ? <LuxuryArt /> : <CustomArt />}
                   </div>
                 </div>

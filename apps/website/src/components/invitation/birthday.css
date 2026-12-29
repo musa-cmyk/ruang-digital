@@ -128,7 +128,7 @@
 .is-karcis.is-open>.inv-cover{opacity:0;transition:opacity .2s 1.2s}
 .is-karcis .inv-hero{background:#d8402a}
 .k-sinar{overflow:hidden}
-.k-sinar::before{content:'';position:absolute;left:50%;top:44%;width:260cqmax;aspect-ratio:1;translate:-50% -50%;background:repeating-conic-gradient(#d8402a 0 7.5deg,#c93621 7.5deg 15deg);animation:keliling 120s linear infinite}
+.k-sinar::before{content:'';position:absolute;left:50%;top:44%;width:260cqmax;aspect-ratio:1;translate:-50% -50%;background:repeating-conic-gradient(#d8402a 0 7.5deg,#c93621 7.5deg 15deg)}
 .is-karcis .inv-hero .inv-words{align-content:center;gap:10px;padding:0 5cqw calc(var(--tall)*.17)}
 .is-karcis .inv-hero .inv-words>p{font-weight:700}
 .is-karcis .inv-hero .inv-names{font-size:min(39cqw,calc(var(--tall)*.23),calc(121cqw/var(--long)));line-height:.98;rotate:-7deg;margin-block:.1em .22em;text-shadow:0 .012em 0 #8c1f12,0 .025em 0 #8c1f12,0 .037em 0 #8c1f12,0 .05em 0 #8c1f12,0 .062em 0 #8c1f12,0 .075em 0 #8c1f12}
@@ -160,3 +160,4 @@
 .is-karcis .inv-quote p,.is-lilin .inv-quote p{font-size:1.7rem}}
 /* A phone on its side: only what fits. */
 @media (max-height:500px) and (min-width:540px){.inv:not(.is-preview) .l-bendera{display:none}.inv:not(.is-preview).is-lilin.is-kartun .inv-hero .inv-words{padding-top:14px}.inv:not(.is-preview).is-lilin :is(.inv-cover,.inv-hero) .inv-names{font-size:2.2rem!important}.inv:not(.is-preview).is-angka .a-dinding svg{translate:-24% 0}.inv:not(.is-preview).is-angka .inv-cover .inv-words{justify-items:end}.inv:not(.is-preview).is-karcis .inv-hero .k-kaki,.inv:not(.is-preview).is-karcis .k-atas .k-lencana{display:none}}
+.is-tenang .l-mata{animation:none!important}

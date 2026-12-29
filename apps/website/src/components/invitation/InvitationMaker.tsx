@@ -181,7 +181,7 @@ export function InvitationMaker({ editing }: { editing?: Editing }) {
           <div className="maker-styles" role="group" aria-label="Jenis gambar">{(Object.entries(INVITATION_STYLES) as Array<[InvitationStyle, string]>).map(([id, name]) => <button key={id} type="button" aria-pressed={style === id} onClick={() => pickStyle(id)}><StyleIcon style={id} /><span>{name}</span></button>)}</div>
           <div className="maker-cards">{modelsOf(kind).filter((item) => item.style === style).map((item) => (
             <label key={item.id}><input type="radio" name="model" checked={model === item.id} onChange={() => pickModel(item.id)} />
-              <img src={`/contoh/undangan/${item.id}.webp`} alt="" width={360} height={640} decoding="async" /><span><strong>{item.name}</strong><small>{item.free ? 'Gratis' : 'Basic'}</small></span></label>))}</div>
+              <img src={`/kecil/contoh/undangan/${item.id}.webp`} alt="" width={440} height={782} loading="lazy" decoding="async" /><span><strong>{item.name}</strong><small>{item.free ? 'Gratis' : 'Basic'}</small></span></label>))}</div>
         </fieldset>
 
         {style === 'foto' && <fieldset className="maker-part"><legend>Foto</legend>

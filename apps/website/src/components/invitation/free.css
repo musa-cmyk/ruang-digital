@@ -27,10 +27,8 @@
 .kaca img{width:100%;height:100%;object-fit:cover;object-position:50% 35%;transform:scale(1.14);transition:transform 1.8s .2s cubic-bezier(.4,0,.2,1)}
 .is-jendela.is-open .kaca img{transform:none}
 .engsel{position:absolute;top:32.9%;bottom:4.83%;width:41.05%}
-.engsel.kiri{left:8.95%;transform-origin:0 50%;animation:angin 5s ease-in-out infinite alternate}
-.engsel.kanan{right:8.95%;transform-origin:100% 50%;animation:angin-kanan 6.4s ease-in-out infinite alternate}
-@keyframes angin{from{transform:rotateY(-1deg)}to{transform:rotateY(-10deg)}}
-@keyframes angin-kanan{from{transform:rotateY(2deg)}to{transform:rotateY(8deg)}}
+.engsel.kiri{left:8.95%;transform-origin:0 50%}
+.engsel.kanan{right:8.95%;transform-origin:100% 50%}
 .is-jendela.is-open :is(.ruang,.engsel){animation-play-state:paused}
 .daun{position:absolute;inset:0;transform-origin:inherit;transition:transform 1.45s cubic-bezier(.42,0,.12,1)}
 .kiri>.daun{transform-origin:0 50%}.kanan>.daun{transform-origin:100% 50%;transition-delay:.09s}
@@ -53,7 +51,7 @@
 .ranting img,.rambat img{display:block;width:100%;transform-origin:0 0;animation:goyang 6s ease-in-out infinite alternate}
 .ranting-depan{position:absolute;right:-24%;bottom:-3%;width:min(70cqw,calc(var(--tall)*.4));transform-origin:100% 100%;transition:transform 1s .2s cubic-bezier(.55,0,.35,1)}
 .is-jendela.is-open .ranting-depan{transform:translate(70%,60%) scale(2.6)}
-.ranting-depan img{display:block;width:100%;transform-origin:100% 100%;animation:goyang 7.5s -2s ease-in-out infinite alternate}
+.ranting-depan img{display:block;width:100%;transform-origin:100% 100%}
 @keyframes goyang{from{transform:rotate(-1.4deg)}to{transform:rotate(2.2deg)}}
 .rambat{position:absolute;pointer-events:none}
 .is-jendela .inv-cover .inv-words{align-content:end;gap:5px;padding-bottom:calc(var(--tall)*.06);transition:opacity .4s,transform .6s}
@@ -94,7 +92,7 @@
 .is-payung .inv-art{overflow:visible;transition:opacity .5s .12s,transform .75s cubic-bezier(.4,0,.6,1)}
 .is-payung.is-open .inv-art{opacity:0;transform:translateY(8%) scale(1.5)}
 .p-medali{position:absolute;left:50%;top:50%;width:min(112cqw,calc(var(--tall)*.66));translate:-50% -50%;filter:drop-shadow(0 22px 20px #4a0d0a8c)}
-.p-medali img{display:block;width:100%;animation:keliling 140s linear infinite}
+.p-medali img{display:block;width:100%}
 @keyframes keliling{to{transform:rotate(360deg)}}
 .is-payung .inv-cover .inv-words{gap:calc(var(--tall)*.006);padding-inline:14cqw;transition:opacity .35s,transform .7s}
 .is-payung.is-open .inv-cover .inv-words{opacity:0;transform:scale(.7)}
@@ -106,8 +104,7 @@
 .inv.is-payung .inv-hero .inv-words{align-content:start;gap:2px;padding-top:calc(var(--tall)*.045)}
 .inv.is-payung .inv-hero .inv-names{display:block;font-size:min(13.5cqw,calc(var(--tall)*.085),calc(150cqw/var(--both)));line-height:1.12}
 .is-payung .inv-hero .inv-names i{margin:0 .24em;font-size:.72em}
-.p-tiga{position:absolute;inset:0;z-index:2;animation:apung 6.5s ease-in-out infinite alternate}
-@keyframes apung{from{transform:rotate(-1.1deg)}to{transform:rotate(1.1deg)}}
+.p-tiga{position:absolute;inset:0;z-index:2}
 .p-badan{--samping:var(--geser);--angkat:0px;--tegak:0deg;--skala:1;--putar:0deg;position:absolute;left:50%;top:50%;width:0;height:0;perspective:1500px;perspective-origin:0 0}
 .is-payung.is-open .p-badan{--samping:0px;--angkat:var(--naik);--tegak:76deg;--skala:var(--kecil);--putar:45deg}
 .p-badan>*{position:absolute;transition:transform 1.85s .1s cubic-bezier(.56,0,.16,1)}
@@ -127,11 +124,8 @@
 @keyframes muncul-berdua{from{opacity:0;transform:translateY(9%)}}
 .f-tokoh{display:block;width:100%;overflow:visible}
 .f-tokoh g{transform-box:fill-box}
-.f-kepala{transform-origin:50% 90%;animation:sandar 5s ease-in-out infinite alternate}
-.f-pria .f-kepala{animation-name:sandar-pria}
-@keyframes sandar{from{transform:rotate(1deg)}to{transform:rotate(4.5deg)}}
-@keyframes sandar-pria{from{transform:rotate(-1deg)}to{transform:rotate(-4deg)}}
-.f-goyang{transform-origin:50% 100%;animation:ayun 1.5s ease-in-out infinite alternate}
+.f-kepala{transform-origin:50% 90%;transform:rotate(2.5deg)}
+.f-pria .f-kepala{transform:rotate(-2.5deg)}
 .p-bunga{position:absolute;z-index:4;left:50%;bottom:-2%;width:max(150cqw,calc(var(--tall)*.8));aspect-ratio:1200/330;margin-left:calc(max(150cqw,var(--tall)*.8)*-.5);background:url(/contoh/undangan/payung-bunga.webp) 50% 100%/100% 100%}
 .p-bunga-depan{position:absolute;z-index:5;left:-14%;right:-14%;bottom:-9%;height:calc(var(--tall)*.17);background:url(/contoh/undangan/payung-depan.webp) 50% 0/100% 100% no-repeat}
 .is-payung:not(.is-open) :is(.p-bunga,.p-bunga-depan){transform:translateY(110%)}

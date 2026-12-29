@@ -10,6 +10,7 @@ import { KindAsk, Kinds } from '@/components/invitation/Kinds';
 import { Packs } from '@/components/invitation/Packs';
 import { Shelf } from '@/components/store/Shelf';
 import { getWorks } from '@/lib/portfolio';
+import { small } from '@/lib/small';
 import { whatsappLink } from '@/lib/site';
 import { getProducts } from '@/lib/store';
 
@@ -40,7 +41,7 @@ function InviteShelf({ kind }: { kind: MadeKind }) {
         <div className="hinted"><h2 id={`rak-${kind}`}>{title}</h2><Hint>Buka salah satu untuk melihat geraknya. Kalau cocok, kamu isi sendiri namanya, lalu tautannya dibagikan lewat WhatsApp.</Hint></div>
         <p className="rack-sums"><Link href={kind === 'nikah' ? '/undangan/buat' : `/undangan/buat?acara=${kind}`} className="button water button-dark">Buat undangan</Link></p>
       </div>
-      <ul className="invites">{models.map((model) => <li key={model.id}><Link href={`/undangan/contoh/${model.id}`} prefetch={false}><img src={`/contoh/undangan/${model.id}.webp`} alt="" width={540} height={960} loading="lazy" decoding="async" /><strong>{model.name}</strong><span>{model.free ? 'Gratis' : rupiah(planOf('BASIC')!.price)}</span><small>{INVITATION_STYLES[model.style]}</small></Link></li>)}{models.length % 4 === 3 && <KindAsk title={title} />}</ul>
+      <ul className="invites">{models.map((model) => <li key={model.id}><Link href={`/undangan/contoh/${model.id}`} prefetch={false}><img src={`/kecil/contoh/undangan/${model.id}.webp`} alt="" width={440} height={782} loading="lazy" decoding="async" /><strong>{model.name}</strong><span>{model.free ? 'Gratis' : rupiah(planOf('BASIC')!.price)}</span><small>{INVITATION_STYLES[model.style]}</small></Link></li>)}{models.length % 4 === 3 && <KindAsk title={title} />}</ul>
     </>
   );
 }
@@ -51,9 +52,9 @@ export default async function StorePage() {
   // Four works that look different from each other, so the picture shows there is more than one.
   const shown = [...SHOWN.flatMap((slug) => free.find((work) => work.slug === slug) ?? []), ...free.filter((work) => !SHOWN.includes(work.slug))].slice(0, 4);
   const racks: Rack[] = [
-    ...(products.length > 0 ? [{ id: 'buku', name: 'Buku dan jurnal', picture: <span className="rack-pic is-books">{products.slice(0, 3).map((product) => product.cover && <img key={product.slug} src={product.cover} alt="" decoding="async" />)}</span>,
+    ...(products.length > 0 ? [{ id: 'buku', name: 'Buku dan jurnal', picture: <span className="rack-pic is-books">{products.slice(0, 3).map((product) => product.cover && <img key={product.slug} src={small(product.cover)} alt="" loading="lazy" decoding="async" />)}</span>,
       content: <section className="wrap" aria-labelledby="siap-pakai"><Shelf products={products} /><ol className="buy-steps" aria-label="Cara membeli">{BUYING.map((step) => <li key={step.title}><strong>{step.title}</strong><span>{step.text}</span></li>)}</ol></section> }] : []),
-    { id: 'template', name: 'Template website', picture: <span className="rack-pic is-web"><img src="/contoh/model-w-9.webp" alt="" decoding="async" /><img src="/contoh/model-w-7.webp" alt="" decoding="async" /></span>,
+    { id: 'template', name: 'Template website', picture: <span className="rack-pic is-web"><img src="/kecil/contoh/model-w-9.webp" alt="" loading="lazy" decoding="async" /><img src="/kecil/contoh/model-w-7.webp" alt="" loading="lazy" decoding="async" /></span>,
       content: (
         <section className="wrap" aria-labelledby="rak-template">
           <div className="shelf-head">
@@ -63,19 +64,19 @@ export default async function StorePage() {
           <ul className="model-list">{TEMPLATE_CODES.map((code) => <li key={code}><ModelCard model={findModel(code)!} heading="h3" /></li>)}</ul>
         </section>
       ) },
-    { id: 'undangan', name: 'Undangan digital', picture: <span className="rack-pic is-invite"><img src="/contoh/undangan/mawar.webp" alt="" decoding="async" /><img src="/contoh/undangan/payung.webp" alt="" decoding="async" /><img src="/contoh/undangan/lampion.webp" alt="" decoding="async" /></span>,
+    { id: 'undangan', name: 'Undangan digital', picture: <span className="rack-pic is-invite"><img src="/kecil/contoh/undangan/mawar.webp" alt="" loading="lazy" decoding="async" /><img src="/kecil/contoh/undangan/payung.webp" alt="" loading="lazy" decoding="async" /><img src="/kecil/contoh/undangan/lampion.webp" alt="" loading="lazy" decoding="async" /></span>,
       content: (
         <section className="wrap" aria-label="Undangan digital">
           <Kinds shelves={{ nikah: <InviteShelf kind="nikah" />, 'ulang-tahun': <InviteShelf kind="ulang-tahun" />, aqiqah: <InviteShelf kind="aqiqah" />, khitanan: <InviteShelf kind="khitanan" /> }} />
           <Packs />
         </section>
       ) },
-    ...(free.length > 0 ? [{ id: 'gratis', name: 'Aplikasi gratis', picture: <span className="rack-pic is-free">{shown.map((work) => <img key={work.id} src={work.image} alt="" decoding="async" />)}</span>,
+    ...(free.length > 0 ? [{ id: 'gratis', name: 'Aplikasi gratis', picture: <span className="rack-pic is-free">{shown.map((work) => <img key={work.id} src={small(work.image)} alt="" loading="lazy" decoding="async" />)}</span>,
       content: (
         <section className="wrap" aria-labelledby="rak-gratis">
           <div className="shelf-head"><div className="hinted"><h2 id="rak-gratis">Aplikasi gratis</h2><Hint>Buatan kami yang boleh dipakai siapa saja.</Hint></div></div>
           <ul className="free-shelf">{free.map((work) => (
-            <li key={work.id}><Link href={`/portfolio/${work.slug}`}><img src={work.image} alt="" loading="lazy" decoding="async" /><strong>{work.title}</strong><span>{work.category === 'android' ? 'Aplikasi Android' : 'Dibuka di browser'}</span></Link></li>
+            <li key={work.id}><Link href={`/portfolio/${work.slug}`}><img src={small(work.image)} alt="" loading="lazy" decoding="async" /><strong>{work.title}</strong><span>{work.category === 'android' ? 'Aplikasi Android' : 'Dibuka di browser'}</span></Link></li>
             ))}
             <li className="free-more"><Link href="/portfolio"><strong>Lihat semua karya</strong><span>Termasuk pesanan khusus.</span></Link></li>
           </ul>

@@ -22,7 +22,7 @@ function Tile({ model, copy, near }: { model: Model; copy: boolean; near: boolea
     <li aria-hidden={copy || undefined}>
       <Link href={`/model/${code}`} tabIndex={copy ? -1 : undefined} onPointerEnter={enter} onPointerLeave={leave}>
         <span className="model-shot">
-          <img src={`/contoh/model-${code}.webp`} alt="" width={640} height={400} loading={near ? 'eager' : 'lazy'} decoding="async" draggable={false} />
+          <img src={`/kecil/contoh/model-${code}.webp`} alt="" width={640} height={400} loading={near ? 'eager' : 'lazy'} decoding="async" draggable={false} />
           {scale > 0 && <iframe src={`/contoh/template/${model.page}.html#jalan`} title="" sandbox="allow-scripts" tabIndex={-1} aria-hidden="true" className={ready ? 'is-ready' : undefined} style={{ transform: `scale(${scale})` }} onLoad={() => setReady(true)} />}
         </span>
         <strong>{model.name}</strong><span className="model-kind">{model.code}</span>

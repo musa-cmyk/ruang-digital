@@ -38,7 +38,7 @@ position:relative;container-type:inline-size;min-height:var(--tall);overflow:cli
 .inv-hero .inv-words{align-content:end;padding-bottom:calc(var(--tall)*.09)}
 .inv-hero .inv-names{font-size:min(16cqw,5.2rem,calc(140cqw/var(--long)))}
 .inv-frame img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 35%}
-.is-away *{animation-play-state:paused!important}
+.is-away *,.is-tenang .inv-hero :not(.inv-frame,.inv-words),.is-tenang .inv-hero :not(.inv-frame,.inv-words)::before{animation-play-state:paused!important}
 
 /* The rest. */
 .inv-rest>section{max-width:560px;margin-inline:auto;padding:clamp(30px,8.5cqw,48px) 8cqw}
@@ -92,13 +92,12 @@ position:relative;container-type:inline-size;min-height:var(--tall);overflow:cli
 .is-kaya.is-open .inv-hero .inv-name b{animation:huruf .9s var(--ease) both;animation-delay:calc(var(--mulai,.55s) + .15s + var(--i)*.055s)}
 @keyframes huruf{from{opacity:0;transform:translateY(55%) rotate(9deg)}}
 .is-kaya .inv-links a:first-child,.is-kaya .inv-cover button{position:relative;overflow:hidden}
-.is-kaya .inv-links a:first-child::after,.is-kaya .inv-cover button::after{content:'';position:absolute;inset:0 -60%;background:linear-gradient(105deg,#0000 42%,#ffffff8c 50%,#0000 58%);transform:translateX(-60%);animation:kilau 4.5s 1.5s infinite}
+.is-kaya .inv-cover button::after{content:'';position:absolute;inset:0 -60%;background:linear-gradient(105deg,#0000 42%,#ffffff8c 50%,#0000 58%);transform:translateX(-60%);animation:kilau 4.5s 1.5s 3 both}
 @keyframes kilau{30%,to{transform:translateX(60%)}}
 .inv-fall{position:fixed;inset:0;z-index:4;overflow:hidden;pointer-events:none;contain:strict;opacity:.82}
-.inv-fall i{position:absolute;left:calc(var(--x)*1%);top:-6%;width:calc(15px*var(--s));height:calc(15px*var(--s));animation:jatuh var(--t) var(--d) linear infinite}
-.inv-fall i::before{content:'';display:block;width:100%;height:100%;border-radius:90% 8% 90% 8%;background:var(--petal,#f2c4b5);animation:putar calc(var(--t)*.42) linear infinite alternate}
+.inv-fall i{position:absolute;left:calc(var(--x)*1%);top:-6%;width:calc(15px*var(--s));height:calc(15px*var(--s));animation:jatuh var(--t) var(--d) linear both}
+.inv-fall i::before{content:'';display:block;width:100%;height:100%;border-radius:90% 8% 90% 8%;background:var(--petal,#f2c4b5);rotate:calc(var(--x)*3.6deg)}
 @keyframes jatuh{from{transform:translate3d(0,0,0)}50%{transform:translate3d(calc(var(--g)*14px),calc(var(--tall)*.56),0)}to{transform:translate3d(calc(var(--g)*-9px),calc(var(--tall)*1.14),0)}}
-@keyframes putar{from{transform:rotate3d(1,.4,.2,-20deg)}to{transform:rotate3d(1,.8,.4,300deg)}}
 @keyframes kedip{0%,93%,to{transform:none}96%{transform:scaleY(.08)}}
 @keyframes ayun{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
 @keyframes apung{from{transform:translateY(0)}to{transform:translateY(-10px)}}
@@ -108,7 +107,6 @@ position:relative;container-type:inline-size;min-height:var(--tall);overflow:cli
 
 @keyframes dekat{from{transform:scale(1.12)}}
 @keyframes jauh{from{transform:scale(1.02)}to{transform:scale(1.14) translateY(-2%)}}
-@keyframes cahaya{from{opacity:.3}}
 
 /* While scrolling away, the layers of the opening scene move at their own speed. */
 @supports (animation-timeline:scroll()){.is-kaya .inv-hero .inv-words{animation:lapis-kata linear both;animation-timeline:scroll();animation-range:0 var(--tall)}@keyframes lapis-kata{to{translate:0 calc(var(--tall)*.22);opacity:.15}}.is-kaya .inv-hero .inv-frame{animation:lapis-foto linear both;animation-timeline:scroll();animation-range:0 var(--tall)}@keyframes lapis-foto{to{translate:var(--geser,0) calc(var(--tall)*.12)}}}

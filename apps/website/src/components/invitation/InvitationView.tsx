@@ -36,6 +36,9 @@ const wide = (word: string) => [...word].reduce((sum, letter) => sum + (/[mwMW@]
 export function InvitationView({ data, model, marked, photos = {}, preview = false, play = false }: { data: InvitationData; model: InvitationModel; marked: boolean; photos?: Photos; preview?: boolean; /** Opens by itself, for a picture that moves. */ play?: boolean }) {
   const [open, setOpen] = useState(false);
   const [covered, setCovered] = useState(true);
+  const [calm, setCalm] = useState(false);
+  const [fallen, setFallen] = useState(false);
+  const timers = useRef<Array<ReturnType<typeof setTimeout>>>([]);
   const [guest, setGuest] = useState('');
   const root = useRef<HTMLDivElement>(null);
   const inside = useRef<HTMLDivElement>(null);
@@ -57,7 +60,7 @@ export function InvitationView({ data, model, marked, photos = {}, preview = fal
     window.addEventListener('hashchange', read);
     return () => window.removeEventListener('hashchange', read);
   }, [preview, marked]);
-  useEffect(() => { if (preview) { setOpen(false); setCovered(true); root.current?.scrollTo(0, 0); } }, [preview, model]);
+  useEffect(() => { timers.current.forEach(clearTimeout); if (preview) { setOpen(false); setCalm(false); setFallen(false); setCovered(true); root.current?.scrollTo(0, 0); } }, [preview, model]);
   // On the real page the page itself scrolls, so it is held still while the cover is closed.
   useEffect(() => {
     if (preview || open) return;
@@ -79,7 +82,9 @@ export function InvitationView({ data, model, marked, photos = {}, preview = fal
     root.current?.scrollTo(0, 0);
     setOpen(true);
     if (!play) inside.current?.focus({ preventScroll: true });
-    setTimeout(() => setCovered(false), paper ? 3000 : 2200);
+    timers.current = [setTimeout(() => setCovered(false), paper ? 3000 : 2200)];
+    // Everything that sways comes to rest, so an open invitation asks almost nothing of the phone.
+    timers.current.push(setTimeout(() => setCalm(true), 10_000), setTimeout(() => setFallen(true), 18_000));
   };
   useEffect(() => {
     if (!play) return;
@@ -99,7 +104,7 @@ export function InvitationView({ data, model, marked, photos = {}, preview = fal
   );
 
   return (
-    <div ref={root} className={`inv is-${model} is-${style} ${marked ? 'is-ringan' : 'is-kaya'}${open ? ' is-open' : ''}${preview ? ' is-preview' : ''}${child ? ' is-anak' : ''}${paper ? ' is-kertas' : ''}${solo && /\s/.test(data.nick1.trim()) && wide(data.nick1) > 8 ? ' is-dua' : ''}${!solo && data.nick1.length + data.nick2.length > 17 ? ' is-panjang' : ''}`} translate="no" style={{ '--long': solo ? Math.max(3.2, ...data.nick1.split(' ').map(wide)).toFixed(2) : Math.max(data.nick1.length, data.nick2.length, 4), '--both': data.nick1.length + data.nick2.length + 3 } as CSSProperties}>
+    <div ref={root} className={`inv is-${model} is-${style} ${marked ? 'is-ringan' : 'is-kaya'}${open ? ' is-open' : ''}${calm ? ' is-tenang' : ''}${preview ? ' is-preview' : ''}${child ? ' is-anak' : ''}${paper ? ' is-kertas' : ''}${solo && /\s/.test(data.nick1.trim()) && wide(data.nick1) > 8 ? ' is-dua' : ''}${!solo && data.nick1.length + data.nick2.length > 17 ? ' is-panjang' : ''}`} translate="no" style={{ '--long': solo ? Math.max(3.2, ...data.nick1.split(' ').map(wide)).toFixed(2) : Math.max(data.nick1.length, data.nick2.length, 4), '--both': data.nick1.length + data.nick2.length + 3 } as CSSProperties}>
       {covered && (
         <div className="inv-cover" inert={open}>
           {party ? <PartyCover model={party} data={data} photos={photos} names={names('p')} date={shortDate} guest={guestName} onOpen={lift} /> : child ? <ChildCover model={child} data={data} photos={photos} names={names('p')} date={shortDate} guest={guestName} onOpen={lift} /> : paper ? <PaperCover model={paper} data={data} names={names('p')} date={shortDate} guest={guestName} onOpen={lift} /> : <>
@@ -114,7 +119,7 @@ export function InvitationView({ data, model, marked, photos = {}, preview = fal
           </>}
         </div>
       )}
-      {open && FALLING[model] > 0 && <div className="inv-fall" aria-hidden="true">{Array.from({ length: marked ? Math.min(7, FALLING[model]) : FALLING[model] }, (_, i) => <i key={i} style={{ '--x': (i * 37 + 11) % 100, '--s': 0.6 + ((i * 7) % 10) / 12, '--t': `${9 + ((i * 5) % 9)}s`, '--d': `${-((i * 31) % 18)}s`, '--g': ((i * 13) % 7) - 3 } as CSSProperties} />)}</div>}
+      {open && !fallen && FALLING[model] > 0 && <div className="inv-fall" aria-hidden="true">{Array.from({ length: Math.min(marked ? 6 : 8, FALLING[model]) }, (_, i) => <i key={i} style={{ '--x': (i * 37 + 11) % 100, '--s': 0.6 + ((i * 7) % 10) / 12, '--t': `${9 + ((i * 5) % 9)}s`, '--d': `${-((i * 31) % 18)}s`, '--g': ((i * 13) % 7) - 3 } as CSSProperties} />)}</div>}
 
       <div className="inv-inside" ref={inside} tabIndex={-1} inert={!open}>
         {party ? <PartyHero model={party} data={data} photos={photos} names={names('h1')} date={longDate} /> : child ? <ChildHero model={child} data={data} photos={photos} names={names('h1')} date={longDate} /> : <header className="inv-hero">

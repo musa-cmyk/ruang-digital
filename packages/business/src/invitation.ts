@@ -8,8 +8,8 @@ export type InvitationPlan = 'FREE' | 'BASIC' | 'PREMIUM' | 'LUXURY';
 export const INVITATION_PLANS: Array<{ id: InvitationPlan | 'CUSTOM'; name: string; price: number; from?: boolean; life: string; days: number; open: boolean; gets: string[] }> = [
   { id: 'FREE', name: 'Gratis', price: 0, life: '30 hari', days: 30, open: true, gets: ['Tiga model: foto, ilustrasi, nama saja', 'Animasi ringan', 'Peta dan simpan ke kalender', 'Konfirmasi lewat WhatsApp', 'Ada tanda Ruang Digital'] },
   { id: 'BASIC', name: 'Basic', price: 20_000, life: '3 bulan', days: 90, open: true, gets: ['Semua model', 'Pembuka dan animasi khas tiap model', 'Sampai 4 foto', 'Nama tamu di undangan', 'Hitung mundur', 'Tanpa tanda'] },
-  { id: 'PREMIUM', name: 'Premium', price: 50_000, life: '6 bulan', days: 180, open: false, gets: ['Animasi berlapis dan musik', 'Galeri foto', 'Daftar hadir dan ucapan tamu', 'Amplop digital'] },
-  { id: 'LUXURY', name: 'Luxury', price: 99_000, life: '1 tahun', days: 365, open: false, gets: ['Pembuka seperti film pendek', 'Cerita kalian yang bergerak', 'Kami yang mengisi'] },
+  { id: 'PREMIUM', name: 'Premium', price: 50_000, life: '6 bulan', days: 180, open: false, gets: ['Kami yang mengisi, satu kali revisi', 'Animasi berlapis dan musik', 'Galeri foto', 'Daftar hadir dan ucapan tamu', 'Amplop digital'] },
+  { id: 'LUXURY', name: 'Luxury', price: 99_000, life: '1 tahun', days: 365, open: false, gets: ['Pembuka seperti film pendek', 'Cerita kalian yang bergerak', 'Dua kali revisi'] },
   { id: 'CUSTOM', name: 'Custom', price: 250_000, from: true, life: '1 tahun', days: 365, open: false, gets: ['Desain dan animasi baru khusus acaramu'] },
 ];
 /** What sets the levels apart, in the order they are added. One value per level: a word, yes, or no. */
@@ -25,7 +25,8 @@ export const PLAN_FEATURES: Array<{ name: string; values: [string | boolean, str
   { name: 'Daftar hadir dan ucapan', values: [false, false, true, true, true], says: String },
   { name: 'Amplop digital', values: [false, false, true, true, true], says: String },
   { name: 'Cerita kalian', values: [false, false, false, true, true], says: String },
-  { name: 'Kami yang mengisi', values: [false, false, false, true, true], says: String },
+  { name: 'Kami yang mengisi', values: [false, false, true, true, true], says: String },
+  { name: 'Revisi', values: [false, false, '1 kali', '2 kali', '2 kali'], says: (value) => `Revisi ${value}` },
   { name: 'Desain baru dari nol', values: [false, false, false, false, true], says: String },
 ];
 export const planOf = (id: string | null | undefined) => INVITATION_PLANS.find((plan) => plan.id === id);
