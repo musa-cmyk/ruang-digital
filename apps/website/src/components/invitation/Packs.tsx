@@ -1,7 +1,8 @@
 'use client';
 
 import Link from 'next/link';
-import { lazy, Suspense, useEffect, useId, useRef, useState, type CSSProperties } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useId, useRef, useState, type CSSProperties } from 'react';
+import { flushSync } from 'react-dom';
 import { INVITATION_PLANS, PLAN_FEATURES, rupiah, type InvitationModel } from '@ruang-digital/business';
 import { whatsappLink } from '@/lib/site';
 import './packs.css';
@@ -14,43 +15,124 @@ const Yes = () => <svg className="yes" viewBox="0 0 20 20" aria-hidden="true"><p
 const No = () => <svg className="no" viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 10h9" /></svg>;
 const cost = (plan: (typeof INVITATION_PLANS)[number]) => (plan.price ? rupiah(plan.price) : 'Rp0');
 
-/** Five folders, each one a step higher. The open one comes to the front; what it holds grows with the level. */
+/** Where the folders are: how far each one still has to go before it reaches its place in the pile. */
+function measure(list: HTMLOListElement) {
+  const items = [...list.children] as HTMLElement[];
+  const styles = items.map((item) => getComputedStyle(item));
+  const tops = styles.map((style) => parseFloat(style.top) || 0);
+  let down = 0;
+  const box = list.getBoundingClientRect();
+  const left = items.map((item, index) => { down += parseFloat(styles[index]!.marginTop) || 0; const at = box.top + down - tops[index]!; down += item.offsetHeight; return at; });
+  const body = items[0]!.querySelector<HTMLElement>('.folder-body')!;
+  return { items, left, rise: tops[1]! - tops[0]!, height: body.offsetTop + body.offsetHeight, sheet: body.offsetHeight, sticky: styles[0]!.position === 'sticky', slack: box.bottom - (tops[4]! + items[4]!.offsetHeight) };
+}
+const NATURAL = [0, 1, 2, 3, 4];
+const LAST = NATURAL.length - 1;
+const calm = () => window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/**
+ * Five folders that pile up while the visitor scrolls, each one in front of the one before.
+ * Once all five lie there, a click pulls one out: it rises while those in front of it sink, and only when nothing overlaps does it change places.
+ */
 export function Packs() {
-  const [open, setOpen] = useState(1);
+  const [order, setOrder] = useState(NATURAL);
+  const [reached, setReached] = useState(0);
+  const [live, setLive] = useState(-1);
+  const [flat, setFlat] = useState(false);
   const [near, setNear] = useState(false);
   const [compare, setCompare] = useState(false);
-  const root = useRef<HTMLElement>(null);
+  const list = useRef<HTMLOListElement>(null);
+  const now = useRef(NATURAL);
+  const busy = useRef(false);
+  const next = useRef<number | null>(null);
   const id = useId();
+  const mixed = order !== NATURAL;
+  const front = mixed ? order[LAST]! : reached;
+
+  const arrange = useCallback((to: number[]) => { now.current = to; setOrder(to); }, []);
+  /** First half: `up` rises and `down` sinks until they no longer touch. Then the order changes. Second half: everything goes to its new place. */
+  const move = useCallback(async (to: number[], up: number | null, down: number[]) => {
+    if (!list.current) return;
+    const { items, rise, height } = measure(list.current);
+    if (calm()) { arrange(to); return; }
+    busy.current = true;
+    const from = now.current;
+    const place = (index: number, ranks: number[], extra = 0, turn = 0) => `translateY(${(ranks.indexOf(index) - index) * rise + extra}px) rotate(${turn}deg)`;
+    const clear = height - rise + 26, lift = up === null ? 0 : Math.round(clear * 0.4);
+    const moving = up === null ? down : [up, ...down];
+    const away = (index: number) => place(index, from, index === up ? -lift : clear - lift, index === up ? -1 : 0);
+    try {
+      const first = moving.map((index) => items[index]!.animate([{ transform: place(index, from) }, { transform: away(index) }], { duration: 430, easing: 'cubic-bezier(.45,0,.25,1)', fill: 'forwards' }));
+      await Promise.all(first.map((animation) => animation.finished));
+      flushSync(() => arrange(to));
+      const second = moving.map((index) => items[index]!.animate([{ transform: away(index) }, { transform: place(index, to) }], { duration: 620, easing: 'cubic-bezier(.35,0,.12,1)' }));
+      first.forEach((animation) => animation.cancel());
+      await Promise.all(second.map((animation) => animation.finished));
+    } catch { arrange(to); } finally { busy.current = false; }
+  }, [arrange]);
+  const pull = useCallback(async (index: number) => {
+    if (busy.current) { next.current = index; return; }
+    const rank = now.current.indexOf(index);
+    if (rank < LAST) await move([...now.current.filter((item) => item !== index), index], index, now.current.slice(rank + 1));
+    const wanted = next.current;
+    next.current = null;
+    if (wanted !== null && wanted !== index) await pull(wanted);
+  }, [move]);
+
   useEffect(() => {
-    const watch = new IntersectionObserver(([entry]) => setNear(entry!.isIntersecting), { rootMargin: '200px' });
-    if (root.current) watch.observe(root.current);
-    return () => watch.disconnect();
-  }, []);
-  function show(index: number, tab: HTMLElement) {
-    setOpen(index);
-    if (!window.matchMedia('(max-width:960px)').matches) return;
-    // On a phone the folder above closes at the same time, so the chosen one is brought back into view.
-    setTimeout(() => { const at = tab.getBoundingClientRect().top; if (at < 76 || at > window.innerHeight * 0.5) window.scrollTo({ top: window.scrollY + at - 84, behavior: window.matchMedia('(prefers-reduced-motion:reduce)').matches ? 'instant' : 'smooth' }); }, 540);
+    const box = list.current;
+    if (!box) return;
+    let frame = 0;
+    const read = () => {
+      frame = 0;
+      const { left, sheet, sticky } = measure(box);
+      setFlat(!sticky);
+      setReached(Math.max(0, left.findLastIndex((distance) => distance <= sheet * 0.45)));
+      // Scrolling back takes the pile apart again, from the last folder on, so the order has to be the usual one.
+      if (left[LAST]! > 50 && now.current !== NATURAL && !busy.current) void move(NATURAL, null, [1, 2, 3, 4]);
+    };
+    const later = () => { frame ||= requestAnimationFrame(read); };
+    const watch = new IntersectionObserver(([entry]) => {
+      setNear(entry!.isIntersecting);
+      window.removeEventListener('scroll', later);
+      if (entry!.isIntersecting) { window.addEventListener('scroll', later, { passive: true }); later(); }
+    }, { rootMargin: '200px' });
+    watch.observe(box);
+    window.addEventListener('resize', later);
+    return () => { watch.disconnect(); cancelAnimationFrame(frame); window.removeEventListener('scroll', later); window.removeEventListener('resize', later); };
+  }, [move]);
+  // The moving invitation is heavy to start, so it waits until the folder lies still.
+  useEffect(() => { const wait = setTimeout(() => setLive(front), 1200); return () => clearTimeout(wait); }, [front]);
+
+  function choose(index: number) {
+    if (!list.current) return;
+    const { left, slack, sticky } = measure(list.current);
+    if (!sticky) return;
+    const by = (top: number) => window.scrollBy({ top, behavior: calm() ? 'instant' : 'smooth' });
+    if (left[LAST]! > 1 && !mixed) { if (index !== front) by(left[index]!); return; }
+    if (slack < 0) by(slack);
+    void pull(index);
   }
   return (
-    <section className="packs-box" ref={root} aria-labelledby={`${id}-judul`}>
+    <section className="packs-box" aria-labelledby={`${id}-judul`}>
       <h3 id={`${id}-judul`}>Paket undangan</h3>
-      <ol className="folders" style={{ '--open': open } as CSSProperties}>
+      <ol className="folders" ref={list}>
         {INVITATION_PLANS.map((plan, index) => {
-          const shown = index === open;
+          const shown = index === front;
+          const covered = !flat && (mixed ? !shown : index < front);
           const has = PLAN_FEATURES.filter((feature) => feature.values[index]);
           const lacks = PLAN_FEATURES.filter((feature) => !feature.values[index]);
           const example = EXAMPLES[plan.id];
           return (
-            <li key={plan.id} className={`folder is-${plan.id.toLowerCase()}${shown ? ' is-open' : ''}`} style={{ '--i': index, '--step': Math.max(index, open) } as CSSProperties}>
-              <button type="button" className="folder-tab" aria-expanded={shown} aria-controls={`${id}-${index}`} onClick={(event) => show(index, event.currentTarget)}>
+            <li key={plan.id} className={`folder is-${plan.id.toLowerCase()}${shown ? ' is-open' : ''}`} style={{ '--i': index, '--at': order.indexOf(index) } as CSSProperties}>
+              <button type="button" className="folder-tab" aria-expanded={!covered} aria-controls={`${id}-${index}`} onClick={() => choose(index)}>
                 <strong>{plan.name}</strong><span>{plan.open ? cost(plan) : 'Segera'}</span>
               </button>
-              <div className="folder-body" id={`${id}-${index}`} inert={!shown}>
+              <div className="folder-body" id={`${id}-${index}`} inert={covered}>
                 <div className="folder-in">
                   <div className="folder-words">
-                    <p className="folder-price">{plan.from && <small>Mulai</small>}<strong>{cost(plan)}</strong><span>{`tayang ${plan.life}`}</span></p>
-                    <div className="folder-lists">
+                    <p className="folder-price">{plan.from && <small>Mulai</small>}<strong>{cost(plan)}</strong><span>{`tayang ${plan.life}`}</span>{!plan.open && <em>Segera</em>}</p>
+                    <div className={`folder-lists${has.length > 7 ? ' is-long' : ''}`}>
                       <div><h4>Yang didapat</h4><ul>{has.map(({ name, values, says }) => <li key={name}><Yes />{typeof values[index] === 'string' ? says(values[index]) : name}</li>)}</ul></div>
                       {lacks.length > 0 && <div className="is-lacking"><h4>Belum termasuk</h4><ul>{lacks.map(({ name }) => <li key={name}><No />{name}</li>)}</ul></div>}
                     </div>
@@ -62,7 +144,7 @@ export function Packs() {
                   <div className="folder-show" aria-hidden="true" inert>
                     {example ? <>
                       <span className="folder-phone is-behind"><img src={`/contoh/undangan/${example.beside}.webp`} alt="" width={540} height={960} loading="lazy" decoding="async" /></span>
-                      <span className="folder-phone"><img src={`/contoh/undangan/${example.show}.webp`} alt="" width={540} height={960} loading="lazy" decoding="async" />{shown && near && <Suspense><LivePhone key={example.show} model={example.show} /></Suspense>}</span>
+                      <span className="folder-phone"><img src={`/contoh/undangan/${example.show}.webp`} alt="" width={540} height={960} loading="lazy" decoding="async" />{live === index && near && <Suspense><LivePhone key={example.show} model={example.show} /></Suspense>}</span>
                     </> : plan.id === 'PREMIUM' ? <PremiumArt /> : plan.id === 'LUXURY' ? <LuxuryArt /> : <CustomArt />}
                   </div>
                 </div>

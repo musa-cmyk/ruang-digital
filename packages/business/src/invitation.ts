@@ -31,6 +31,19 @@ export const PLAN_FEATURES: Array<{ name: string; values: [string | boolean, str
 export const planOf = (id: string | null | undefined) => INVITATION_PLANS.find((plan) => plan.id === id);
 
 
+/** The kinds of occasion. `open` ones have designs that can be made now; the others are announced, with what their sample cards say. */
+export type InvitationKind = 'nikah' | 'ulang-tahun' | 'aqiqah' | 'khitanan' | 'wisuda' | 'syukuran' | 'pengajian' | 'lainnya';
+export const INVITATION_KINDS: Array<{ id: InvitationKind; name: string; title: string; open: boolean; line: string; sample: string }> = [
+  { id: 'nikah', name: 'Pernikahan', title: 'Undangan pernikahan', open: true, line: 'Kami akan menikah', sample: 'Ayu & Bima' },
+  { id: 'ulang-tahun', name: 'Ulang tahun', title: 'Undangan ulang tahun', open: false, line: 'Yuk, rayakan ulang tahun', sample: 'Dara' },
+  { id: 'aqiqah', name: 'Aqiqah', title: 'Undangan aqiqah', open: false, line: 'Syukuran kelahiran', sample: 'Hanif' },
+  { id: 'khitanan', name: 'Khitanan', title: 'Undangan khitanan', open: false, line: 'Tasyakuran khitanan', sample: 'Rafa' },
+  { id: 'wisuda', name: 'Wisuda', title: 'Undangan wisuda', open: false, line: 'Syukuran wisuda', sample: 'Nadia' },
+  { id: 'syukuran', name: 'Syukuran', title: 'Undangan syukuran', open: false, line: 'Syukuran rumah baru', sample: 'Keluarga Contoh' },
+  { id: 'pengajian', name: 'Pengajian', title: 'Undangan pengajian', open: false, line: 'Mari hadir di', sample: 'Pengajian Akbar' },
+  { id: 'lainnya', name: 'Acara lain', title: 'Undangan acara lain', open: false, line: 'Lamaran, tujuh bulanan, reuni', sample: 'Acaramu' },
+];
+
 /** Every level has designs with photos, with drawn figures, and with names only. */
 export type InvitationStyle = 'foto' | 'kartun' | 'polos';
 export const INVITATION_STYLES: Record<InvitationStyle, string> = { foto: 'Foto', kartun: 'Ilustrasi', polos: 'Nama saja' };

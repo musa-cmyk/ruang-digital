@@ -8,7 +8,7 @@ export interface Rack { id: string; name: string; picture: ReactNode; soon?: boo
 export function Racks({ racks }: { racks: Rack[] }) {
   const [open, setOpen] = useState(racks[0]!.id);
   useEffect(() => {
-    const read = () => { const id = window.location.hash.slice(1); if (racks.some((rack) => rack.id === id)) setOpen(id); };
+    const read = () => { const id = window.location.hash.slice(1).split('-')[0]!; if (racks.some((rack) => rack.id === id)) setOpen(id); };
     read();
     window.addEventListener('hashchange', read);
     return () => window.removeEventListener('hashchange', read);
