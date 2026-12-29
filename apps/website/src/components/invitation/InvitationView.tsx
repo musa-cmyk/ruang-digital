@@ -24,7 +24,7 @@ function Name({ children, from }: { children: string; from: number }) {
 }
 
 /** The invitation itself: the same component on the real page and in the small phone beside the form. */
-export function InvitationView({ data, model, marked, photos = {}, preview = false }: { data: InvitationData; model: InvitationModel; marked: boolean; photos?: Photos; preview?: boolean }) {
+export function InvitationView({ data, model, marked, photos = {}, preview = false, play = false }: { data: InvitationData; model: InvitationModel; marked: boolean; photos?: Photos; preview?: boolean; /** Opens by itself, for a picture that moves. */ play?: boolean }) {
   const [open, setOpen] = useState(false);
   const [covered, setCovered] = useState(true);
   const [guest, setGuest] = useState('');
@@ -67,9 +67,15 @@ export function InvitationView({ data, model, marked, photos = {}, preview = fal
     if (!preview) window.scrollTo({ top: 0, behavior: 'instant' });
     root.current?.scrollTo(0, 0);
     setOpen(true);
-    inside.current?.focus({ preventScroll: true });
+    if (!play) inside.current?.focus({ preventScroll: true });
     setTimeout(() => setCovered(false), 2200);
   };
+  useEffect(() => {
+    if (!play) return;
+    const timer = setTimeout(lift, 1500);
+    return () => clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- once for each design
+  }, [play, model]);
   /** In Benang the thread itself is the "and" between the names. */
   const names = (Tag: 'h1' | 'p', tied = true) => <Tag className="inv-names"><Name from={0}>{data.nick1}</Name>{model === 'benang' ? <i><em className="sr-only">&amp;</em><span dangerouslySetInnerHTML={{ __html: tied ? pita : hati }} /></i> : <i>&amp;</i>}<Name from={data.nick1.length + 1}>{data.nick2}</Name></Tag>;
   const guestName = guest || (preview && !marked ? 'Nama tamu' : '');

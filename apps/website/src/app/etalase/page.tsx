@@ -1,11 +1,12 @@
 import type { Metadata } from 'next';
 import { Page } from '@/components/motion/Page';
 import Link from 'next/link';
-import { findModel, INVITATION_MODELS, INVITATION_PLANS, INVITATION_STYLES, planOf, rupiah, TEMPLATE_CODES, TEMPLATE_PRICES } from '@ruang-digital/business';
+import { findModel, INVITATION_MODELS, INVITATION_STYLES, planOf, rupiah, TEMPLATE_CODES, TEMPLATE_PRICES } from '@ruang-digital/business';
 import { Closing } from '@/components/layout/Closing';
 import { Hint } from '@/components/layout/Hint';
 import { ModelCard } from '@/components/model/ModelCard';
 import { Racks, type Rack } from '@/components/store/Racks';
+import { Packs } from '@/components/invitation/Packs';
 import { Shelf } from '@/components/store/Shelf';
 import { getWorks } from '@/lib/portfolio';
 import { whatsappLink } from '@/lib/site';
@@ -51,13 +52,7 @@ export default async function StorePage() {
             <p className="rack-sums"><Link href="/undangan/buat" className="button water button-dark">Buat undangan</Link></p>
           </div>
           <ul className="invites">{INVITATION_MODELS.map((model) => <li key={model.id}><Link href={`/undangan/contoh/${model.id}`} prefetch={false}><img src={`/contoh/undangan/${model.id}.webp`} alt="" width={540} height={960} loading="lazy" decoding="async" /><strong>{model.name}</strong><span>{model.free ? 'Gratis' : rupiah(planOf('BASIC')!.price)}</span><small>{INVITATION_STYLES[model.style]}</small></Link></li>)}</ul>
-          <h3 className="tiers-title">Paket undangan</h3>
-          <ul className="tiers">{INVITATION_PLANS.map((plan) => (
-            <li key={plan.id} className={plan.open ? 'is-open' : undefined}>
-              <p><strong>{plan.name}</strong>{!plan.open && <em>Segera</em>}</p>
-              <p className="tier-price">{plan.from && <small>Mulai</small>}{plan.price ? rupiah(plan.price) : 'Rp0'}</p>
-              <ul><li>{`Tayang ${plan.life}`}</li>{plan.gets.map((line) => <li key={line}>{line}</li>)}</ul>
-            </li>))}</ul>
+          <Packs />
           <p className="tiers-next">Ulang tahun, aqiqah, dan khitanan menyusul.</p>
         </section>
       ) },
