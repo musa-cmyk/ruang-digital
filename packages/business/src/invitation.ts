@@ -93,7 +93,7 @@ export const PHOTO_BYTES = 230_000;
 export const LOOKS = { hijab: 'Berhijab', jawa: 'Adat Jawa', modern: 'Modern' } as const;
 export type Look = keyof typeof LOOKS;
 /** The dress a cartoon design starts with. */
-export const modelLook = (model: InvitationModel): Look => (model === 'joglo' ? 'jawa' : model === 'lampion' ? 'modern' : 'hijab');
+export const modelLook = (model: InvitationModel): Look => (model === 'lampion' ? 'modern' : 'hijab');
 
 export const ZONES = { WIB: '+07:00', WITA: '+08:00', WIT: '+09:00' } as const;
 export type InvitationZone = keyof typeof ZONES;

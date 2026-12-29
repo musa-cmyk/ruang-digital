@@ -52,6 +52,7 @@
 .maker-looks label>span{display:grid;gap:8px;padding:10px 10px 12px;border:2px solid #C3CAD5;border-radius:18px;font-weight:650;text-align:center;line-height:1.3}
 .maker-looks i{display:grid;grid-template-columns:1fr 1fr;overflow:hidden;border-radius:10px;background:#d5eee9;--bunga:#f8b7a6;--aksen:#e8705c}
 .maker-looks svg{display:block;width:100%}
+.maker-looks .pk-wajah{width:100%;margin:0;border-radius:0;background:none;box-shadow:none}
 .maker-looks :checked+span{border-color:var(--navy);background:var(--lime)}
 .maker-looks :focus-visible+span{outline:3px solid var(--navy);outline-offset:3px}
 .maker-words{display:flex;flex-wrap:wrap;gap:8px}
