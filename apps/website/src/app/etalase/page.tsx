@@ -41,7 +41,7 @@ function InviteShelf({ kind }: { kind: MadeKind }) {
         <div className="hinted"><h2 id={`rak-${kind}`}>{title}</h2><Hint>Buka salah satu untuk melihat geraknya. Kalau cocok, kamu isi sendiri namanya, lalu tautannya dibagikan lewat WhatsApp.</Hint></div>
         <p className="rack-sums"><Link href={kind === 'nikah' ? '/undangan/buat' : `/undangan/buat?acara=${kind}`} className="button water button-dark">Buat undangan</Link></p>
       </div>
-      <ul className="invites">{models.map((model) => <li key={model.id}><Link href={`/undangan/contoh/${model.id}`} prefetch={false}><img src={`/kecil/contoh/undangan/${model.id}.webp`} alt="" width={440} height={782} loading="lazy" decoding="async" /><strong>{model.name}</strong><span>{model.free ? 'Gratis' : rupiah(planOf('BASIC')!.price)}</span><small>{INVITATION_STYLES[model.style]}</small></Link></li>)}{models.length % 4 === 3 && <KindAsk title={title} />}</ul>
+      <ul className="invites">{models.map((model) => <li key={model.id}><Link href={`/undangan/contoh/${model.id}`} prefetch={false}><img src={`/kecil/contoh/undangan/${model.id}.webp`} alt="" width={440} height={782} loading="lazy" decoding="async" /><strong>{model.name}</strong><span>{model.free ? 'Gratis' : rupiah(planOf('BASIC')!.price)}</span><small>{INVITATION_STYLES[model.style]}</small></Link></li>)}{models.length % 4 > 1 && <KindAsk title={title} />}</ul>
     </>
   );
 }
@@ -67,7 +67,7 @@ export default async function StorePage() {
     { id: 'undangan', name: 'Undangan digital', picture: <span className="rack-pic is-invite"><img src="/kecil/contoh/undangan/mawar.webp" alt="" loading="lazy" decoding="async" /><img src="/kecil/contoh/undangan/payung.webp" alt="" loading="lazy" decoding="async" /><img src="/kecil/contoh/undangan/lampion.webp" alt="" loading="lazy" decoding="async" /></span>,
       content: (
         <section className="wrap" aria-label="Undangan digital">
-          <Kinds shelves={{ nikah: <InviteShelf kind="nikah" />, 'ulang-tahun': <InviteShelf kind="ulang-tahun" />, aqiqah: <InviteShelf kind="aqiqah" />, khitanan: <InviteShelf kind="khitanan" /> }} />
+          <Kinds shelves={{ nikah: <InviteShelf kind="nikah" />, 'ulang-tahun': <InviteShelf kind="ulang-tahun" />, aqiqah: <InviteShelf kind="aqiqah" />, khitanan: <InviteShelf kind="khitanan" />, wisuda: <InviteShelf kind="wisuda" />, syukuran: <InviteShelf kind="syukuran" />, pengajian: <InviteShelf kind="pengajian" /> }} />
           <Packs />
         </section>
       ) },

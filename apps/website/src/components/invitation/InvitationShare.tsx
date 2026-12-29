@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { guestLink, KIND_WORDS, type MadeKind } from '@ruang-digital/business';
+import { guestLink, occasionOf, type MadeKind } from '@ruang-digital/business';
 import { rememberInvitation } from './saved';
 
 function Copy({ text, label }: { text: string; label: string }) {
@@ -20,7 +20,7 @@ export function InvitationShare({ token, title, address, couple, kind, live, per
   useEffect(() => { rememberInvitation(token, title); setOrigin(window.location.origin); try { setGuests(localStorage.getItem(key) ?? ''); } catch { /* starts empty */ } setReady(true); }, [token, title, key]);
   useEffect(() => { if (ready) try { localStorage.setItem(key, guests); } catch { /* the list on screen still works */ } }, [ready, key, guests]);
   const link = `${origin || 'https://ruangdigital-id.pages.dev'}${address}`;
-  const words = (guest: string, url: string) => kind === 'aqiqah' || kind === 'khitanan' ? `${guest ? `Kepada Yth. ${guest}\n\n` : ''}Dengan hormat, kami mengundang Bapak/Ibu/Saudara ke acara ${KIND_WORDS[kind].noun} ${couple}. Undangannya bisa dibuka di sini:\n${url}` : kind === 'ulang-tahun' ? `${guest ? `Untuk ${guest}\n\n` : ''}Kami mengundangmu ke ulang tahun ${couple}. Undangannya bisa dibuka di sini:\n${url}` : `${guest ? `Kepada Yth. ${guest}\n\n` : ''}Dengan hormat, kami mengundang Bapak/Ibu/Saudara ke pernikahan ${couple}. Undangannya bisa dibuka di sini:\n${url}`;
+  const words = (guest: string, url: string) => kind !== 'nikah' && kind !== 'ulang-tahun' ? `${guest ? `Kepada Yth. ${guest}\n\n` : ''}Dengan hormat, kami mengundang Bapak/Ibu/Saudara ke acara ${occasionOf({ nick1: couple, nick2: '' }, kind)}. Undangannya bisa dibuka di sini:\n${url}` : kind === 'ulang-tahun' ? `${guest ? `Untuk ${guest}\n\n` : ''}Kami mengundangmu ke ulang tahun ${couple}. Undangannya bisa dibuka di sini:\n${url}` : `${guest ? `Kepada Yth. ${guest}\n\n` : ''}Dengan hormat, kami mengundang Bapak/Ibu/Saudara ke pernikahan ${couple}. Undangannya bisa dibuka di sini:\n${url}`;
   const names = [...new Set(guests.split('\n').map((name) => name.trim().replace(/\s+/g, ' ')).filter(Boolean))].slice(0, 500);
   return (
     <>

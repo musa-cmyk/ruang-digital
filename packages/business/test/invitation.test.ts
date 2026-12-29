@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { modelsOf, sampleOf, honored, freeModel, rsvpLink, calendarLink, emptyInvitation, firstEvent, guestFrom, guestLink, hours, INVITATION_MODELS, INVITATION_PLANS, PLAN_FEATURES, invitationSlug, mapLink, readInvitation, rsvpNumber, safeMap, SAMPLE_INVITATION, shownModel, startsAt } from '../src/invitation.ts';
+import { occasionOf, modelsOf, sampleOf, honored, freeModel, rsvpLink, calendarLink, emptyInvitation, firstEvent, guestFrom, guestLink, hours, INVITATION_MODELS, INVITATION_PLANS, PLAN_FEATURES, invitationSlug, mapLink, readInvitation, rsvpNumber, safeMap, SAMPLE_INVITATION, shownModel, startsAt } from '../src/invitation.ts';
 
 const sample = () => structuredClone(SAMPLE_INVITATION);
 test('a complete invitation passes, an empty one names the first field', () => {
@@ -91,4 +91,14 @@ test('aqiqah and khitanan need a name only, and keep a day of birth where it bel
     const nameless = readInvitation({ ...sampleOf(modelsOf(kind)[0]!.id), nick1: '' }, kind); assert.ok(!nameless.valid && nameless.field === 'nick1');
   }
   const wrong = readInvitation({ ...sampleOf('bulan'), born: '2027-02-30' }, 'aqiqah'); assert.ok(!wrong.valid && wrong.field === 'born');
+});
+
+test('graduations, thanksgivings and gatherings: three free and three paid designs each, with samples that pass the form', () => {
+  for (const kind of ['wisuda', 'syukuran', 'pengajian'] as const) {
+    const models = modelsOf(kind);
+    for (const free of [true, false]) assert.deepEqual(models.filter((model) => model.free === free).map((model) => model.style).sort(), ['foto', 'kartun', 'polos']);
+    for (const model of models) assert.equal(readInvitation(sampleOf(model.id), kind).valid, true, model.id);
+  }
+  assert.equal(occasionOf({ nick1: 'Kajian Subuh', nick2: '' }, 'pengajian'), 'Kajian Subuh');
+  assert.equal(occasionOf({ nick1: 'Remaja Masjid', nick2: '' }, 'pengajian'), 'pengajian Remaja Masjid');
 });

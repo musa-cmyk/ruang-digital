@@ -203,6 +203,15 @@ export function InvitationMaker({ editing }: { editing?: Editing }) {
           <div className="field-pair">{line('nick1', 'Nama panggilan', L.nick, 'Dara')}{line('age', 'Usia (angka)', 3, '6')}</div>
           {line('full1', 'Nama lengkap (boleh kosong)', L.full, 'Dara Anindita')}
           {line('parents1', 'Orang tua (boleh kosong)', L.parents, 'Putri Bapak ... dan Ibu ...')}
+        </fieldset> : kind === 'wisuda' ? <fieldset className="maker-part"><legend>Yang diwisuda</legend>
+          <div className="field-pair">{line('nick1', 'Nama panggilan', L.nick, 'Nadia')}{line('full1', 'Nama lengkap dan gelar (boleh kosong)', L.full, 'Nadia Putri, S.Pd.')}</div>
+          {line('parents1', 'Program studi dan kampus (boleh kosong)', L.parents, 'Pendidikan Bahasa, Universitas ...')}
+        </fieldset> : kind === 'syukuran' ? <fieldset className="maker-part"><legend>Yang mengundang</legend>
+          <div className="field-pair">{line('nick1', 'Nama di sampul', L.nick, 'Keluarga Hasan')}{line('full1', 'Nama lengkap (boleh kosong)', L.full, 'Keluarga Bapak Hasan')}</div>
+          {line('parents1', 'Keterangan (boleh kosong)', L.parents, 'Syukuran menempati rumah baru')}
+        </fieldset> : kind === 'pengajian' ? <fieldset className="maker-part"><legend>Pengajian</legend>
+          <div className="field-pair">{line('nick1', 'Nama pengajian', L.nick, 'Pengajian Akbar')}{line('full1', 'Pembicara (boleh kosong)', L.full, 'Ustaz ...')}</div>
+          {line('parents1', 'Tema (boleh kosong)', L.parents, 'Merawat rukun antar tetangga')}
         </fieldset> : kind !== 'nikah' ? <fieldset className="maker-part"><legend>{kind === 'aqiqah' ? 'Anak yang diaqiqahi' : 'Anak yang dikhitan'}</legend>
           <div className="field-pair">{line('nick1', 'Nama panggilan', L.nick, kind === 'aqiqah' ? 'Aisyah' : 'Fathan')}{line('full1', 'Nama lengkap (boleh kosong)', L.full, kind === 'aqiqah' ? 'Aisyah Humaira' : 'Fathan Akbar')}</div>
           <div className={kind === 'aqiqah' ? 'field-pair' : undefined}>{line('parents1', 'Orang tua (boleh kosong)', L.parents, kind === 'aqiqah' ? 'Putri Bapak ... dan Ibu ...' : 'Putra Bapak ... dan Ibu ...')}

@@ -8,20 +8,19 @@
 /* The folders pile up by themselves while scrolling: every one sticks a little lower than the one before.
    A tab and its sheet are one piece, so they always move together. */
 .folders{--s:clamp(13px,2.7svh,30px);--tab:46px;--top:76px;--sheet:clamp(392px,calc(100svh - var(--top) - 4*var(--s) - var(--tab) - 12px),500px);margin-top:22px;isolation:isolate}
-.folders::after{content:'';display:block;height:36svh}
-.folder{position:sticky;top:calc(var(--top) + var(--i)*var(--s));z-index:var(--at);height:calc((4 - var(--i))*var(--s) + var(--tab) + var(--sheet));transform:translateY(calc((var(--at) - var(--i))*var(--s)));transition:translate .25s cubic-bezier(.23,1,.32,1);will-change:transform;pointer-events:none}
+.folder{scale:calc(1 - var(--over,0)*.06);transform-origin:50% 0;position:sticky;top:calc(var(--top) + var(--i)*var(--s));z-index:var(--at);height:calc((4 - var(--i))*var(--s) + var(--tab) + var(--sheet));transform:translateY(calc((var(--at) - var(--i))*var(--s)));transition:translate .25s cubic-bezier(.23,1,.32,1);will-change:transform;pointer-events:none}
 .folder+.folder{margin-top:56px}
 .folder>*{pointer-events:auto}
 .folder-tab{position:absolute;z-index:1;left:calc(var(--i)*(100% + 14px)/5);top:0;display:flex;align-items:center;justify-content:space-between;gap:10px;width:calc((100% - 56px)/5);height:calc(var(--tab) + 1px);padding:0 20px;border:0;border-radius:18px 18px 0 0;background:var(--fold);color:var(--on);text-align:left;cursor:pointer}
 .folder-tab::before,.folder-tab::after{content:'';position:absolute;bottom:1px;width:14px;height:14px}
 .folder-tab::before{right:100%;background:radial-gradient(circle at 0 0,#0000 13.5px,var(--fold) 14px)}
 .folder-tab::after{left:100%;background:radial-gradient(circle at 100% 0,#0000 13.5px,var(--fold) 14px)}
-.folder:first-child .folder-tab::before,.folder:last-child .folder-tab::after{display:none}
+.folder:first-child .folder-tab::before,.folder:nth-child(5) .folder-tab::after{display:none}
 .folder-tab strong{font-size:1.12rem;font-weight:800;letter-spacing:-.025em}
 .folder-tab span{font-size:.92rem;font-weight:650;white-space:nowrap}
 .folder-body{position:absolute;inset:var(--tab) 0 auto;height:var(--sheet);overflow:hidden;border-radius:26px;background:var(--fold);color:var(--on);box-shadow:0 -10px 26px -16px #0b122059}
 .folder:first-child .folder-body{border-top-left-radius:0}
-.folder:last-child .folder-body{border-top-right-radius:0}
+.folder:nth-child(5) .folder-body{border-top-right-radius:0}
 @media (hover:hover){.folder:not(.is-open):has(>.folder-tab:hover){translate:0 -8px}}
 .folder :focus-visible{outline-color:var(--on);outline-offset:-5px}
 .folder .button:focus-visible{outline-offset:3px}
@@ -77,9 +76,8 @@
 @media (max-width:520px) and (max-height:660px){.folder-in{padding-top:13px}.folder-lists{margin-top:8px}.folder-lists ul{gap:2px 12px}.folder-lists li{font-size:.8rem;line-height:1.26}.is-long li{margin-bottom:2px}.folder .actions{padding-top:9px}}
 /* Too little height for a pile: the folders simply follow each other. */
 @media (max-height:499px),(max-width:520px) and (max-height:579px),(max-width:350px) and (max-height:680px){
-.folders::after{display:none}
 .folder{position:relative;top:auto;height:auto;padding-top:var(--tab);transform:none}
-.folder+.folder{margin-top:18px}
+.folder+.folder{margin-top:18px}.compare{margin-top:40px}
 .folder-body{position:relative;inset:auto;height:auto;min-height:0}.folder-in{height:auto}
 .folder-show{flex:none;height:230px}
 }
@@ -112,11 +110,11 @@
 .art-custom .ink path:nth-child(3){stroke:#c2392c}
 .art-custom .pencil{transform:translate(300px,250px)}
 
-.compare-button{margin-top:28px}
-.compare{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .5s cubic-bezier(.3,.9,.25,1),visibility 0s .5s}
-.compare.is-open{grid-template-rows:1fr;visibility:visible;transition-delay:0s}
-.compare>div{overflow:hidden;min-height:0}
-.compare table{width:100%;margin-top:18px;border-collapse:separate;border-spacing:6px 0;table-layout:fixed;font-size:.97rem}
+/* The last sheet: it slides over the whole pile, compares the levels, and carries on into the rest of the page. */
+.compare{position:relative;z-index:9;margin:46svh calc(50% - 50vw) 0;padding:clamp(34px,5vw,64px) 0 clamp(40px,6vw,84px);border-radius:clamp(28px,4vw,56px) clamp(28px,4vw,56px) 0 0;background:var(--white);box-shadow:0 -26px 60px -18px #0b12204d}
+.compare::before{content:'';position:absolute;left:50%;top:14px;width:58px;height:6px;border-radius:9px;background:#C3CAD5;translate:-50% 0}
+.compare h3{font-size:clamp(1.7rem,3.2vw,2.7rem);letter-spacing:-.04em;line-height:1.12;text-align:center}
+.compare table{width:100%;margin-top:clamp(8px,1.5vw,20px);border-collapse:separate;border-spacing:6px 0;table-layout:fixed;font-size:.97rem}
 .compare thead td{width:26%}
 .compare thead th{height:176px;padding:0;vertical-align:bottom}
 .compare thead span{display:grid;align-content:start;height:calc(76px + var(--i)*24px);padding:12px 10px;border-radius:18px 18px 0 0;background:var(--fold);color:var(--on);line-height:1.25}
@@ -130,4 +128,4 @@
 .compare .no{display:block;margin:auto;color:#6B7688}
 @media (max-width:700px){.compare table{border-spacing:3px 0;font-size:.76rem}.compare thead i:first-child{display:none}.compare thead td{width:27%}.compare thead th{height:132px}.compare thead span{height:calc(60px + var(--i)*17px);padding:8px 3px;border-radius:12px 12px 0 0}.compare thead strong{font-size:.7rem;letter-spacing:-.03em}.compare thead b{font-size:1rem}.compare tbody :is(th,td){padding-inline:0}.compare tbody td{font-size:.72rem;letter-spacing:-.02em}}
 @media (max-width:380px){.compare table{border-spacing:2px 0;font-size:.7rem}.compare thead strong{font-size:.62rem}.compare thead b{font-size:.88rem}.compare tbody td{font-size:.65rem}}
-@media (prefers-reduced-motion:reduce){.folder,.compare{transition:none}}
+@media (prefers-reduced-motion:reduce){.folder{transition:none;scale:none}}
