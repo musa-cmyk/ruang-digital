@@ -27,7 +27,7 @@ export function ModelCard({ model, heading: Heading = 'h2' }: { model: Model; he
         <img className={tall ? 'is-tall' : undefined} src={tall ? `/contoh/panjang-${code}.webp` : `/kecil/contoh/model-${code}.webp`} alt="" width={640} height={400} loading="lazy" decoding="async" />
         {run && <iframe src={`/contoh/template/${model.page}.html#jalan`} title="" sandbox="allow-scripts" tabIndex={-1} aria-hidden="true" className={ready ? 'is-ready' : undefined} style={{ transform: `scale(${scale})` }} onLoad={() => setReady(true)} />}
       </span>
-      <span className="model-code">{model.code}</span><Heading>{model.name}</Heading><p>{model.for}</p>
+      <span className="model-name"><Heading>{model.name}</Heading><span className="model-code">{model.code}</span></span>
     </Link>
   );
 }

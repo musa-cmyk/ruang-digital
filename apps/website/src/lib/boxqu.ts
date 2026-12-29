@@ -7,7 +7,7 @@ import { getProducts } from './store';
 
 export type BoxKind = 'TEMPLATE' | 'UNDANGAN' | 'JURNAL' | 'APLIKASI' | 'LAINNYA';
 /** One card in the store room. `price` null means free. */
-export interface BoxCard { id: string; kind: BoxKind; title: string; note: string; picture: string | null; tall: boolean; href: string | null; price: number | null; /** Can be downloaded without a key. */ free?: boolean }
+export interface BoxCard { id: string; kind: BoxKind; title: string; note: string; /** What the owner wrote about it, shown under the name. */ own?: string | null; picture: string | null; tall: boolean; href: string | null; price: number | null; /** Can be downloaded without a key. */ free?: boolean }
 export interface BoxPage { total: number; items: BoxCard[] }
 export const BOX_PAGE = 12;
 interface Row { code: string; kind: BoxKind; title: string; summary: string | null; picture: string | null; link: string | null; price?: number | null; ready?: boolean }
@@ -42,7 +42,7 @@ export async function searchBox(kind: BoxKind | null, query: string, start: numb
   const rest = all.filter((card) => (!kind || card.kind === kind) && (!words || `${card.id} ${card.title} ${card.note}`.toLowerCase().includes(words)));
   const from = Math.max(0, start - found.total);
   return { total: found.total + rest.length, items: [
-    ...found.items.map((row): BoxCard => ({ id: row.code, kind: row.kind, title: row.title, note: row.summary ?? row.code, picture: boxPicture(row), tall: row.kind === 'UNDANGAN' || row.kind === 'JURNAL', href: row.link, price: row.price ?? null, free: Boolean(row.ready) && !row.price })),
+    ...found.items.map((row): BoxCard => ({ id: row.code, kind: row.kind, title: row.title, note: row.summary ?? row.code, own: row.summary, picture: boxPicture(row), tall: row.kind === 'UNDANGAN' || row.kind === 'JURNAL', href: row.link, price: row.price ?? null, free: Boolean(row.ready) && !row.price })),
     ...rest.slice(from, from + size - found.items.length),
   ] };
 }

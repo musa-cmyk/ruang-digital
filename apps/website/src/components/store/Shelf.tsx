@@ -28,7 +28,6 @@ export function Shelf({ products }: { products: Product[] }) {
             <Link href={`/etalase/${product.slug}`} className="shelf-book" aria-label={product.name}><ProductCover name={product.name} art={product.cover_art} color={product.cover_color} picture={product.cover && small(product.cover)} lazy /></Link>
             <div className="shelf-price"><Price product={product} /></div>
             <h3><Link href={`/etalase/${product.slug}`}>{product.name}</Link></h3>
-            <p className="shelf-about">{product.tagline}</p>
             <p className="shelf-more"><Link href={`/etalase/${product.slug}`} className="button water button-dark">{product.buy_url ? 'Lihat dan beli' : 'Lihat isinya'}</Link>{!product.buy_url && <span>Segera dijual</span>}</p>
           </li>
         ))}

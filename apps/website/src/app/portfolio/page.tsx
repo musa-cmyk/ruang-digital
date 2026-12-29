@@ -17,14 +17,13 @@ export default async function PortfolioPage() {
   const works = await getWorks();
   return (
     <Page name="karya">
-      <section className="wrap page-head is-split">
+      <section className="wrap page-head">
         <h1>Aplikasi dan situs buatan kami</h1>
-        <p className="lead">Ada situs usaha, aplikasi kasir, aplikasi sekolah, dan aplikasi Android. Banyak yang bisa langsung kamu buka.</p>
       </section>
       {works.length > 0 && (
         <section className="wrap works-section" aria-label="Daftar karya">
           <ul className="works">{works.map((work) => <li key={work.id}><WorkCard work={work} /></li>)}
-            {works.length % 2 === 1 && <li className="works-yours"><Link href="/request"><strong>Berikutnya bisa punyamu</strong><span>Ceritakan aplikasi atau situs yang kamu butuhkan.</span></Link></li>}
+            {works.length % 2 === 1 && <li className="works-yours"><Link href="/request"><strong>Berikutnya bisa punyamu</strong></Link></li>}
           </ul>
         </section>
       )}

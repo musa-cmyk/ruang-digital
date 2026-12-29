@@ -23,13 +23,13 @@ export function Stars({ work }: { work: Work }) {
 }
 
 /** Likes carry their number. Dislikes do not: only the owner sees those. */
-export function Thumbs({ work }: { work: Work }) {
+export function Thumbs({ work, brief = false }: { work: Work; brief?: boolean }) {
   const { mine, score, change, problem } = useOpinion(work);
   return (
     <>
       <div className="thumbs">
         <button type="button" className="icon-button" aria-pressed={mine.vote === 1} onClick={() => change({ vote: mine.vote === 1 ? null : 1 })}><Icon name="like" />{score.likes > 0 && <b>{score.likes}</b>}<span className="tip">Suka</span></button>
-        <button type="button" className="icon-button is-down" aria-pressed={mine.vote === -1} onClick={() => change({ vote: mine.vote === -1 ? null : -1 })}><Icon name="like" /><span className="tip">Tidak suka</span></button>
+        {!brief && <button type="button" className="icon-button is-down" aria-pressed={mine.vote === -1} onClick={() => change({ vote: mine.vote === -1 ? null : -1 })}><Icon name="like" /><span className="tip">Tidak suka</span></button>}
       </div>
       {problem && <p className="work-problem" role="alert">{problem}</p>}
     </>

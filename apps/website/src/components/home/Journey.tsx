@@ -3,9 +3,9 @@
 import { useEffect, useRef } from 'react';
 
 const SCENES = [
-  { photo: 'warung', title: 'Catatan warung rapi tanpa buku tulis', text: 'Stok, bon, dan penjualan ada di HP.' },
-  { photo: 'sd', title: 'Rekap kelas jadi tanpa menghitung ulang', text: 'Absensi dan nilai langsung terjumlah.' },
-  { photo: 'batik', title: 'Hasil karyamu dilihat orang di mana saja', text: 'Etalase dengan foto, harga, dan tombol WhatsApp.' },
+  { photo: 'warung', title: 'Catatan warung rapi tanpa buku tulis' },
+  { photo: 'sd', title: 'Rekap kelas jadi tanpa menghitung ulang' },
+  { photo: 'batik', title: 'Hasil karyamu dilihat orang di mana saja' },
 ];
 
 /** A door that grows to the whole screen while scrolling, then leads through three workplaces. The position is one number, --p from 0 to 1. */
@@ -34,7 +34,7 @@ export function Journey() {
         {SCENES.map((scene, index) => (
           <figure key={scene.photo} className={`scene scene-${index + 1}`}>
             <img src={`/foto/${scene.photo}.webp`} alt="" width={1521} height={792} loading="lazy" decoding="async" />
-            <figcaption><h2>{scene.title}</h2><p>{scene.text}</p></figcaption>
+            <figcaption><h2>{scene.title}</h2></figcaption>
           </figure>
         ))}
       </div>
