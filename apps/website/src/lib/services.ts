@@ -1,13 +1,12 @@
 import type { WebsiteServiceId } from '@ruang-digital/business';
+import type { SignName } from '@/components/layout/Sign';
 
 export interface Service {
   id: WebsiteServiceId;
   title: string;
   /** A photograph in public/foto. */
   photo: string;
-  summary: string;
-  fits: string;
-  includes: string[];
+  includes: Array<{ icon: SignName; text: string }>;
 }
 
 export const SERVICES: Service[] = [
@@ -15,32 +14,24 @@ export const SERVICES: Service[] = [
     id: 'website',
     title: 'Pembuatan website',
     photo: 'laptop',
-    summary: 'Website yang menjelaskan usahamu dengan jelas dan memudahkan orang menghubungimu.',
-    fits: 'Usaha, sekolah, komunitas, dan profil pribadi.',
-    includes: ['Halaman profil, produk, atau layanan', 'Tampilan yang pas di HP dan laptop', 'Tombol WhatsApp dan form kontak', 'Pengaturan domain dan hosting'],
+    includes: [{ icon: 'page', text: 'Profil dan produk' }, { icon: 'phone', text: 'Pas di HP' }, { icon: 'chat', text: 'Tombol WhatsApp' }, { icon: 'globe', text: 'Domain dan hosting' }],
   },
   {
     id: 'kasir',
     title: 'Aplikasi kasir dan web toko',
     photo: 'baut',
-    summary: 'Catat penjualan, stok, dan harga di satu tempat, tanpa menyalin dari buku ke buku.',
-    fits: 'Toko bangunan, kelontong, dan usaha dengan banyak barang.',
-    includes: ['Transaksi kasir dan struk', 'Daftar barang, stok, dan harga', 'Katalog yang bisa dibuka pembeli', 'Ringkasan penjualan'],
+    includes: [{ icon: 'receipt', text: 'Kasir dan struk' }, { icon: 'stock', text: 'Stok dan harga' }, { icon: 'bag', text: 'Katalog pembeli' }, { icon: 'chart', text: 'Laporan penjualan' }],
   },
   {
     id: 'sekolah',
     title: 'Aplikasi sekolah dan Apps Script',
     photo: 'sma',
-    summary: 'Absensi, nilai, dan administrasi kelas yang jalan di Google Sheets atau aplikasi web.',
-    fits: 'Guru, wali kelas, dan tata usaha sekolah.',
-    includes: ['Absensi dan rekap otomatis', 'Pengolahan nilai', 'Kas dan tabungan kelas', 'Otomasi Google Sheets dan Forms'],
+    includes: [{ icon: 'attendance', text: 'Absensi' }, { icon: 'grades', text: 'Olah nilai' }, { icon: 'wallet', text: 'Kas dan tabungan' }, { icon: 'sheet', text: 'Google Sheets' }],
   },
   {
     id: 'template',
     title: 'Template dan produk digital',
     photo: 'toko-anyam',
-    summary: 'Mulai dari template, lalu ganti nama, warna, foto, dan isinya sesuai kebutuhanmu.',
-    fits: 'Yang ingin mulai dengan kebutuhan sederhana.',
-    includes: ['Template website', 'Template spreadsheet', 'Panduan pemakaian', 'Penyesuaian isi bila diperlukan'],
+    includes: [{ icon: 'layout', text: 'Template website' }, { icon: 'sheet', text: 'Spreadsheet' }, { icon: 'book', text: 'Buku dan jurnal' }, { icon: 'adjust', text: 'Bisa disesuaikan' }],
   },
 ];

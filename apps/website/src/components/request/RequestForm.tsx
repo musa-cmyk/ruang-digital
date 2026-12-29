@@ -14,9 +14,9 @@ type Status = { kind: 'idle' | 'sending' } | { kind: 'sent'; track: string | nul
 type Door = 'ask' | 'sure';
 /** The database needs a sentence; the real story comes in the complete form. */
 const SURE = 'Sudah yakin mau pesan. Formulir lengkapnya menyusul.';
-const DOORS: Array<{ id: Door; title: string; text: string }> = [
-  { id: 'ask', title: 'Masih tanya-tanya', text: 'Selesai dalam semenit.' },
-  { id: 'sure', title: 'Sudah yakin mau pesan', text: 'Langsung isi formulirnya.' },
+const DOORS: Array<{ id: Door; title: string }> = [
+  { id: 'ask', title: 'Masih tanya-tanya' },
+  { id: 'sure', title: 'Sudah yakin mau pesan' },
 ];
 
 export function RequestForm({ works }: { works: Array<{ slug: string; title: string }> }) {
@@ -88,7 +88,7 @@ export function RequestForm({ works }: { works: Array<{ slug: string; title: str
     <form className="form" onSubmit={submit} noValidate>
       <fieldset className="doors">
         <legend>Kamu sudah sampai mana?</legend>
-        {DOORS.map((item) => <label key={item.id}><input type="radio" name="pintu" value={item.id} checked={door === item.id} onChange={() => { setDoor(item.id); setErrors({}); }} /><span><img src={`/foto/${item.id === 'ask' ? 'diskusi' : 'tulis'}.webp`} alt="" width={1000} height={521} decoding="async" /><strong>{item.title}</strong>{item.text}</span></label>)}
+        {DOORS.map((item) => <label key={item.id}><input type="radio" name="pintu" value={item.id} checked={door === item.id} onChange={() => { setDoor(item.id); setErrors({}); }} /><span><img src={`/foto/${item.id === 'ask' ? 'diskusi' : 'tulis'}.webp`} alt="" width={1000} height={521} decoding="async" /><strong>{item.title}</strong></span></label>)}
       </fieldset>
       {door === 'sure' ? (
         <fieldset className="service-picks has-art">

@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { PublicHeader } from './PublicHeader';
 import { PublicFooter } from './PublicFooter';
+import { TouchWater } from '@/components/motion/TouchWater';
 import { Way } from '@/components/motion/Way';
 import { VisitCounter } from './VisitCounter';
 
@@ -16,6 +17,7 @@ export function PublicShell({ children }: PublicShellProps) {
       <main id="isi">{children}</main>
       <PublicFooter />
       <Way />
+      <TouchWater />
       <VisitCounter />
     </>
   );

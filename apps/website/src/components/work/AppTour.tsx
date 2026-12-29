@@ -3,11 +3,11 @@
 import { useState } from 'react';
 
 const STEPS = [
-  { id: 'permintaan', title: 'Permintaan masuk', text: 'Form di situs ini langsung masuk ke aplikasi, tanpa disalin ulang.', alt: 'Halaman Inbox berisi pesan calon klien dari situs' },
-  { id: 'penawaran', title: 'Penawaran dibuat', text: 'Isi pekerjaan dan harganya tertulis, lalu mendapat nomor resmi.', alt: 'Halaman penawaran dengan rincian pekerjaan dan total harga' },
-  { id: 'proyek', title: 'Pekerjaan dipantau', text: 'Kemajuan dihitung dari tugas yang selesai, bukan dikira-kira.', alt: 'Halaman proyek dengan tahap, tugas, dan persentase kemajuan' },
-  { id: 'invoice', title: 'Klien membayar', text: 'Klien membuka satu tautan untuk melihat tagihan dan cara bayarnya.', alt: 'Halaman invoice untuk klien dengan jumlah tagihan' },
-  { id: 'dashboard', title: 'Semua terlihat', text: 'Setiap pagi cukup buka satu halaman untuk tahu apa yang harus dikerjakan.', alt: 'Dashboard berisi ringkasan uang, daftar yang perlu ditangani, dan grafik' },
+  { id: 'permintaan', title: 'Permintaan masuk', alt: 'Halaman Inbox berisi pesan calon klien dari situs' },
+  { id: 'penawaran', title: 'Penawaran dibuat', alt: 'Halaman penawaran dengan rincian pekerjaan dan total harga' },
+  { id: 'proyek', title: 'Pekerjaan dipantau', alt: 'Halaman proyek dengan tahap, tugas, dan persentase kemajuan' },
+  { id: 'invoice', title: 'Klien membayar', alt: 'Halaman invoice untuk klien dengan jumlah tagihan' },
+  { id: 'dashboard', title: 'Semua terlihat', alt: 'Dashboard berisi ringkasan uang, daftar yang perlu ditangani, dan grafik' },
 ];
 
 /** Ruang Digital's own control app, walking through one job from request to payment. */
@@ -18,7 +18,7 @@ export function AppTour() {
       <ol className="tour-steps">
         {STEPS.map((step, index) => (
           <li key={step.id}><button type="button" aria-current={index === current ? 'step' : undefined} onClick={() => setCurrent(index)}>
-            <strong>{step.title}</strong><span>{step.text}</span>
+            <strong>{step.title}</strong>
           </button></li>
         ))}
       </ol>
@@ -29,9 +29,6 @@ export function AppTour() {
             <img src={`/karya/${step.id}.webp`} width={1800} height={1170} alt={step.alt} loading="lazy" decoding="async" />
           </picture>
         ))}
-      </div>
-      <div className="tour-foot">
-        <p>Aplikasi sungguhan, diisi data contoh.</p>
       </div>
     </div>
   );
