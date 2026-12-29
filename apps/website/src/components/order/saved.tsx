@@ -5,17 +5,17 @@ import { useEffect, useState } from 'react';
 
 /** Links this browser has seen, so a client who loses the message still finds the order. Nothing is sent anywhere. */
 const KEY = 'rd-pesanan';
-interface Saved { token: string; title: string }
+interface Saved { token: string; title: string; /** A purchase has a page of its own. */ buy?: boolean }
 function read(): Saved[] { try { const list = JSON.parse(localStorage.getItem(KEY) ?? '[]') as unknown; return Array.isArray(list) ? list.filter((item): item is Saved => /^[0-9a-f]{64}$/.test(item?.token) && typeof item?.title === 'string') : []; } catch { return []; } }
-export function rememberOrder(token: string, title: string) { try { localStorage.setItem(KEY, JSON.stringify([{ token, title }, ...read().filter((item) => item.token !== token)].slice(0, 10))); } catch { /* the link in the message still works */ } }
+export function rememberOrder(token: string, title: string, buy = false) { try { localStorage.setItem(KEY, JSON.stringify([{ token, title, ...(buy && { buy }) }, ...read().filter((item) => item.token !== token)].slice(0, 10))); } catch { /* the link in the message still works */ } }
 
-export function RememberOrder({ token, title }: Saved) { useEffect(() => rememberOrder(token, title), [token, title]); return null; }
+export function RememberOrder({ token, title, buy }: Saved) { useEffect(() => rememberOrder(token, title, buy), [token, title, buy]); return null; }
 
 export function SavedOrders({ children }: { children: React.ReactNode }) {
   const [orders, setOrders] = useState<Saved[]>([]);
   useEffect(() => setOrders(read()), []);
   if (orders.length === 0) return children;
-  return <ul className="saved-orders">{orders.map((item) => <li key={item.token}><Link href={`/pesanan/${item.token}`} prefetch={false}><strong>{item.title}</strong><span>Lihat progresnya</span></Link></li>)}</ul>;
+  return <ul className="saved-orders">{orders.map((item) => <li key={item.token}><Link href={`/${item.buy ? 'beli' : 'pesanan'}/${item.token}`} prefetch={false}><strong>{item.title}</strong><span>{item.buy ? 'Buka pembeliannya' : 'Lihat progresnya'}</span></Link></li>)}</ul>;
 }
 
 export function CopyLink({ path }: { path: string }) {

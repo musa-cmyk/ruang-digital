@@ -15,7 +15,7 @@ export type BoxKind = (typeof BOX_KINDS)[number]['id'];
 export const BOX_FILE_BYTES = 50 * 1024 * 1024;
 export const BOX_CODE = /^[A-Z]{1,4}-[0-9]{1,5}$/;
 
-/** "W-5 Rumah Makan.zip" is template W-5. A file without a code gets the next free one of its kind. */
+/** "W-5 Rumah Makan.zip" is template W-5, and "X-1 Komponen.zip" is never a template. A file without a code gets the next free one of its kind. */
 export function readBoxFile(fileName: string, kind: BoxKind, taken: string[]): { code: string; title: string; kind: BoxKind; extension: string } | null {
   const parts = /^(.+)\.([A-Za-z0-9]{1,8})$/.exec(fileName.trim());
   if (!parts) return null;
@@ -23,7 +23,7 @@ export function readBoxFile(fileName: string, kind: BoxKind, taken: string[]): {
   const code = coded?.[1]!.toUpperCase() ?? nextBoxCode(kind, taken);
   const model = TEMPLATE_CODES.includes(code) ? findModel(code) : undefined;
   const title = (model?.name ?? (coded ? coded[2] ?? '' : parts[1]!)).replace(/[_\s]+/g, ' ').trim().slice(0, 80);
-  return { code, title: title.length >= 2 ? title : code, kind: model ? 'TEMPLATE' : kind, extension: parts[2]!.toLowerCase() };
+  return { code, title: title.length >= 2 ? title : code, kind: model ? 'TEMPLATE' : (coded && BOX_KINDS.find((item) => item.id !== 'TEMPLATE' && item.letter === code.split('-')[0])?.id) || kind, extension: parts[2]!.toLowerCase() };
 }
 
 export function nextBoxCode(kind: BoxKind, taken: string[]): string {

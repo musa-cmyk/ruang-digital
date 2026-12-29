@@ -3,13 +3,15 @@
 import { useEffect, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 
-/** Checks again every 5 seconds for up to two minutes while a payment is being confirmed. */
-export function AutoRefresh() {
+/** Looks again every few seconds while a payment is being confirmed, but not in a tab nobody sees. */
+export function AutoRefresh({ every = 5, times = 24 }: { every?: number; times?: number }) {
   const router = useRouter();
   const count = useRef(0);
   useEffect(() => {
-    const timer = setInterval(() => { if (++count.current > 24) clearInterval(timer); else router.refresh(); }, 5000);
-    return () => clearInterval(timer);
-  }, [router]);
+    const look = () => { if (document.hidden) return; if (++count.current > times) clearInterval(timer); else router.refresh(); };
+    const timer = setInterval(look, every * 1000);
+    document.addEventListener('visibilitychange', look);
+    return () => { clearInterval(timer); document.removeEventListener('visibilitychange', look); };
+  }, [router, every, times]);
   return null;
 }

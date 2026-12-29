@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { Page } from '@/components/motion/Page';
 import Link from 'next/link';
-import { cheapestTemplate, findModel, INVITATION_KINDS, modelsOf, priceBook, rupiah, TEMPLATE_CODES, type MadeKind, type Price } from '@ruang-digital/business';
+import { cheapestTemplate, COMPONENT_PACKS, findModel, HALF_COUNT, INVITATION_KINDS, modelsOf, priceBook, rupiah, TEMPLATE_CODES, type MadeKind, type Price } from '@ruang-digital/business';
 import { Closing } from '@/components/layout/Closing';
 import { Few } from '@/components/layout/Few';
 import { Hint } from '@/components/layout/Hint';
@@ -11,11 +11,11 @@ import { PromoNote, Was } from '@/components/price/Was';
 import { Racks, type Rack } from '@/components/store/Racks';
 import { KindAsk, Kinds } from '@/components/invitation/Kinds';
 import { Packs } from '@/components/invitation/Packs';
+import { Support } from '@/components/store/Support';
 import { Shelf } from '@/components/store/Shelf';
 import { getPrices } from '@/lib/prices';
 import { getWorks } from '@/lib/portfolio';
 import { small } from '@/lib/small';
-import { whatsappLink } from '@/lib/site';
 import { getProducts } from '@/lib/store';
 
 export const revalidate = 300;
@@ -32,9 +32,6 @@ const BUYING = [
 ] as const;
 
 const SHOWN = ['capy-journal', 'bedugin', 'jaitke', 'lakubun'];
-
-/** Half of the shelf, whichever the buyer likes. */
-const HALF = Math.floor(TEMPLATE_CODES.length / 2);
 
 /** The designs of one occasion. A short shelf ends with a card that asks for examples. */
 function InviteShelf({ kind, basic }: { kind: MadeKind; basic: Price }) {
@@ -64,8 +61,8 @@ export default async function StorePage() {
       content: (
         <section className="wrap" aria-labelledby="rak-template">
           <div className="shelf-head">
-            <div className="hinted"><h2 id="rak-template">Template website</h2><Hint>Buka salah satu untuk mencobanya. Setiap template punya kode, sebutkan kodenya waktu membeli beberapa sekaligus. Berkasnya dikirim setelah lunas, lalu kamu ganti sendiri nama, tulisan, dan fotonya.</Hint></div>
-            <div className="rack-sums"><PromoNote prices={[single, half, all]} /><span>{single.from ? 'Mulai' : 'Satu'} <Was price={single} /><strong>{rupiah(single.price)}</strong></span><a className="rack-pack" href={whatsappLink(`Halo Ruang Digital, saya mau membeli ${HALF} template website (${rupiah(half.price)}). Kode yang saya pilih: `)}><span>{`Pilih ${HALF}`}</span><Was price={half} /><strong>{rupiah(half.price)}</strong></a><a className="rack-pack is-full" href={whatsappLink(`Halo Ruang Digital, saya mau membeli semua template website (${rupiah(all.price)}).`)}><span>{`Semua ${TEMPLATE_CODES.length}`}</span><Was price={all} /><strong>{rupiah(all.price)}</strong></a></div>
+            <div className="hinted"><h2 id="rak-template">Template website</h2><Hint>Buka salah satu untuk mencobanya. Berkasnya bisa diunduh setelah lunas, lalu kamu ganti sendiri nama, tulisan, dan fotonya. Komponen adalah potongan siap salin, seperti tombol, menu, dan kartu.</Hint></div>
+            <div className="rack-sums"><PromoNote prices={[single, half, all]} /><span>{single.from ? 'Mulai' : 'Satu'} <Was price={single} /><strong>{rupiah(single.price)}</strong></span><Link className="rack-pack" href="/beli?paket=pilihan"><span>{`Pilih ${HALF_COUNT} + ${COMPONENT_PACKS.HALF.count} komponen`}</span><Was price={half} /><strong>{rupiah(half.price)}</strong></Link><Link className="rack-pack is-full" href="/beli?paket=semua"><span>{`Semua ${TEMPLATE_CODES.length} + ${COMPONENT_PACKS.ALL.count} komponen`}</span><Was price={all} /><strong>{rupiah(all.price)}</strong></Link></div>
           </div>
           <Few className="model-list" count={TEMPLATE_CODES.length}>{TEMPLATE_CODES.map((code) => <li key={code}><ModelCard model={findModel(code)!} heading="h3" price={<><Was price={priceOf(code)} />{rupiah(priceOf(code).price)}</>} /></li>)}</Few>
         </section>
@@ -90,10 +87,13 @@ export default async function StorePage() {
       ) }] : []),
   ];
   return (
+    <>
     <Page name="etalase">
       <section className="wrap page-head store-head"><h1>Etalase</h1><Link href="/boxqu" className="box-door"><svg viewBox="0 0 44 40" aria-hidden="true"><path fill="#B98750" d="M22 16 40 10v20L22 38z" /><path fill="#D3A26A" d="M22 16 4 10v20l18 8z" /><path fill="#8A6033" d="M4 10 22 4l18 6-18 6z" /><path fill="#E0B27B" d="M4 10 22 16l-5 6L0 15.500zM40 10 22 16l5 6 17-6.500z" /><path fill="#A3FF3F" d="m16 3 8-2 4 8-8 3z" /></svg>Buka BoxQu</Link></section>
       <Racks racks={racks} />
       <Closing title="Belum ada yang pas? Kami buatkan." />
     </Page>
+    <Support />
+    </>
   );
 }

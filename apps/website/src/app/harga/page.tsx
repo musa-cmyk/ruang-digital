@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
-import { cheapestTemplate, FIXED_PRICES, priceBook, rupiah, STARTING_PRICES, TEMPLATE_CODES, TERMS, type Price, type PriceLine } from '@ruang-digital/business';
+import { cheapestTemplate, COMPONENT_PACKS, FIXED_PRICES, HALF_COUNT, priceBook, rupiah, STARTING_PRICES, TEMPLATE_CODES, TERMS, type Price, type PriceLine } from '@ruang-digital/business';
 import { Hint } from '@/components/layout/Hint';
 import { Page } from '@/components/motion/Page';
 import { TERM_DRAWINGS } from '@/components/price/art';
@@ -39,8 +39,8 @@ export default async function PricePage() {
         <ul className="packs">
           <Pack name="Template saja" about="Berkasnya kamu terima setelah lunas, lalu kamu ganti sendiri nama, tulisan, dan fotonya." count={1}
             scene={<div className="pack-scene is-fan">{shot('w-14')}{shot('w-12')}{shot('w-8')}{shot('w-7')}{shot('w-10')}</div>}
-            sums={<><Sum name="Satu template" price={single} from={single.from} /><Sum name={`Pilih ${Math.floor(TEMPLATE_CODES.length / 2)} template`} price={half} /><Sum name={`Semua, ${TEMPLATE_CODES.length} template`} price={all} /></>}>
-            <Link href="/etalase#template" className="button water button-line">Pilih template</Link>
+            sums={<><Sum name="Satu template" price={single} from={single.from} /><Sum name={`Pilih ${HALF_COUNT} template`} about={`Ditambah ${COMPONENT_PACKS.HALF.count} komponen siap salin.`} price={half} /><Sum name={`Semua, ${TEMPLATE_CODES.length} template`} about={`Ditambah ${COMPONENT_PACKS.ALL.count} komponen siap salin.`} price={all} /></>}>
+            <Link href="/beli" className="button water button-line">Pilih template</Link>
           </Pack>
           <Pack name="Tampilan jadi" about="Website yang sudah berisi dan bisa dibuka orang. Pesanan pengunjung masuk lewat WhatsApp, belum ada login." look="is-lime" count={2}
             scene={<div className="pack-scene is-site"><div className="pack-site">{shot('w-5')}</div><div className="pack-phone"><img src="/contoh/hp-w-5.webp" alt="" width={320} height={692} decoding="async" /></div></div>}

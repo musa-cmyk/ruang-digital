@@ -1,0 +1,28 @@
+import type { NextRequest } from 'next/server';
+import { normalizePhone, priceBook, rupiah, templateOrder, type PurchaseTier } from '@ruang-digital/business';
+import { getPrices } from '@/lib/prices';
+import { startPurchase } from '@/lib/purchase';
+import { UUID, anonymous, readOwnJson, reply } from '@/lib/visitor';
+
+export const runtime = 'nodejs';
+export const maxDuration = 15;
+
+/** Starts a purchase. The price is worked out here again; the one the visitor saw is only compared with it. Sending twice makes only one. */
+export async function POST(request: NextRequest) {
+  const key = process.env.SUPABASE_SECRET_KEY;
+  const input = await readOwnJson(request, 4000);
+  if (!input || !UUID.test(String(input.submission)) || !Array.isArray(input.kode)) return reply(400, { message: 'Pesanannya tidak terbaca. Muat ulang halaman.' });
+  const name = typeof input.nama === 'string' ? input.nama.replace(/\s+/g, ' ').trim() : '', phone = typeof input.wa === 'string' ? normalizePhone(input.wa) : null;
+  if (name.length < 2 || name.length > 80) return reply(422, { field: 'nama', message: 'Tulis namamu, 2 sampai 80 huruf.' });
+  if (!phone) return reply(422, { field: 'wa', message: 'Tulis nomor WhatsApp yang aktif, misalnya 0812 3456 7890.' });
+  const pack: PurchaseTier = input.paket === 'ALL' || input.paket === 'HALF' ? input.paket : 'ONE';
+  try {
+    if (!key) throw new Error('database_not_configured');
+    const order = templateOrder(input.kode.filter((code) => typeof code === 'string').slice(0, 200) as string[], pack, priceBook(await getPrices()));
+    if (!order) return reply(422, { message: 'Pilih templatenya dulu.' });
+    if (order.price !== input.harga) return reply(409, { message: `Harganya baru berubah menjadi ${rupiah(order.price)}. Muat ulang halaman, lalu pesan lagi.` });
+    const made = await startPurchase({ submission: String(input.submission), name, phone, title: order.title, codes: order.codes, all: order.all, price: order.price, ip: anonymous(request, key).ip });
+    if (made.status !== 'OK') return reply(429, { message: 'Hari ini sudah banyak pesanan dari jaringanmu. Coba lagi besok, atau hubungi kami lewat WhatsApp.' });
+    return reply(200, { token: made.token });
+  } catch (error) { console.error('purchase_failed', error instanceof Error ? error.message : 'unknown'); return reply(503, { message: 'Pesanannya belum tersimpan. Coba lagi sebentar.' }); }
+}
