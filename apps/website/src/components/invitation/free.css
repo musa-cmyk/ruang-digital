@@ -167,14 +167,14 @@
 .is-benang :is(.inv-cover,.inv-hero) .inv-names{width:100cqw;margin-inline:-7cqw;gap:0}
 .is-benang .inv-names i{position:relative;display:block;width:100%;height:min(34cqw,calc(var(--tall)*.2));font-size:1rem;line-height:1}
 /* The ring sits at 49.3% by 50.4% of the picture, and that point is what gets centred. */
-.b-pita{position:absolute;left:50%;top:50%;width:min(150cqw,calc(var(--tall)*.86));aspect-ratio:1407/778;transform:translate(-49.3%,-50.4%)}
+.b-pita{position:absolute;left:50%;top:50%;width:min(168cqw,calc(var(--tall)*.98));aspect-ratio:1587/778;transform:translate(-49.3%,-50.4%)}
 .b-pita img{display:block;width:100%;height:100%}
 .is-benang :is(.inv-cover,.inv-hero) .inv-name{position:relative;z-index:1;text-shadow:0 1px 0 #ffffffa6,0 -1px 1px #0b2c3633}
 .is-benang .inv-cover .b-pita img{transform-origin:49.3% 50.4%;animation:kendur 5.5s ease-in-out infinite alternate}
 @keyframes kendur{from{transform:rotate(-1.2deg)}to{transform:rotate(1.4deg) translateY(1%)}}
 .is-benang.is-open .inv-cover .b-pita img{animation-play-state:paused}
 .is-benang .inv-cover .b-pita{transition:transform .95s cubic-bezier(.6,-.12,.5,1)}
-.is-benang.is-open .inv-cover .b-pita{transform:translate(calc(-49.3% + 150cqw),calc(-50.4% - 34cqw)) rotate(-7deg)}
+.is-benang.is-open .inv-cover .b-pita{transform:translate(calc(-49.3% + 165cqw),calc(-50.4% - 34cqw)) rotate(-7deg)}
 .is-benang .inv-cover .inv-words{gap:16px}
 .is-benang .inv-cover .inv-words>:not(.inv-names),.is-benang .inv-cover .inv-name{transition:opacity .32s .05s}
 .is-benang.is-open .inv-cover .inv-words>:not(.inv-names),.is-benang.is-open .inv-cover .inv-name{opacity:0}
@@ -228,6 +228,6 @@
 .inv.is-jendela .inv-cover .inv-names{font-size:min(4rem,calc(var(--tall)*.085))}.inv.is-jendela .inv-hero .inv-names{font-size:min(4.4rem,calc(84cqw/var(--both)))}
 .inv.is-payung .inv-cover .inv-names{font-size:min(4.4rem,calc(var(--tall)*.095),calc(var(--tall)*.62/var(--long)))}.inv.is-payung .inv-cover .inv-words{padding-inline:0}
 .is-payung .inv-hero{--r:max(62cqw,calc(var(--tall)*.72));--geser:23.256cqw;--kecil:.3;--cw:calc(var(--tall)*.48);--naik:calc(var(--tall)*-.05);overflow:visible;z-index:2}.p-badan{perspective:4200px}.is-payung .inv-hero .inv-scene{clip-path:none}.is-payung .p-bunga{left:0;right:0;width:auto;margin:0;height:calc(var(--tall)*.26);aspect-ratio:auto;background-size:auto 100%;background-repeat:repeat-x}.is-payung .p-bunga-depan{left:0;right:0;bottom:0;height:calc(var(--tall)*.12);background-size:100% 200%}.is-payung:not(.is-open) :is(.p-bunga,.p-bunga-depan){visibility:hidden}.p-surya{width:46cqw}.inv.is-payung .inv-hero .inv-names{font-size:min(3.8rem,calc(var(--tall)*.08),calc(84cqw/var(--both)))}
-.inv.is-benang .inv-cover .inv-names{font-size:min(6.4rem,calc(var(--tall)*.14))}.inv.is-benang .inv-hero .inv-names{font-size:min(6rem,calc(var(--tall)*.14),calc(84cqw/var(--long)))}.is-benang .inv-hero::after{display:none}.is-benang .inv-hero::before{inset:26px;border-radius:999px}.is-benang .inv-hero .b-pita{width:min(62cqw,calc(var(--tall)*.86))}.is-benang .inv-hero{overflow:hidden}.is-benang .inv-quote p{font-size:1.6rem}.is-benang .inv-date strong{font-size:6rem}
+.inv.is-benang .inv-cover .inv-names{font-size:min(6.4rem,calc(var(--tall)*.14))}.inv.is-benang .inv-hero .inv-names{font-size:min(6rem,calc(var(--tall)*.14),calc(84cqw/var(--long)))}.is-benang .inv-hero::after{display:none}.is-benang .inv-hero::before{inset:26px;border-radius:999px}.is-benang .inv-hero .b-pita{width:min(66cqw,calc(var(--tall)*.98))}.is-benang .inv-hero{overflow:hidden}.is-benang .inv-quote p{font-size:1.6rem}.is-benang .inv-date strong{font-size:6rem}
 .is-payung .inv-quote blockquote,.is-jendela .inv-quote blockquote{padding-inline:44px}}
 @media (max-height:500px) and (min-width:540px){.inv:not(.is-preview) :is(.jendela,.ranting,.bayang),.inv:not(.is-preview) .rambat,.inv:not(.is-preview) .p-tiga{display:none}.inv:not(.is-preview).is-benang .inv-names i{display:inline-block!important;width:auto}.inv:not(.is-preview).is-benang .b-pita{display:none}}

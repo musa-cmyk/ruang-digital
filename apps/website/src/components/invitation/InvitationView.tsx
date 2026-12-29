@@ -4,6 +4,7 @@ import { memo, useEffect, useMemo, useRef, useState, type CSSProperties } from '
 import { calendarLink, firstEvent, guestFrom, honored, hours, invitationTitle, kindOfModel, longDate, mapLink, modelOf, rsvpLink, startsAt, type InvitationData, type InvitationModel, type PhotoPlace } from '@ruang-digital/business';
 import { whatsappLink } from '@/lib/site';
 import { PartyCover, PartyHero, PartyPerson, type PartyModel } from './Birthday';
+import { ChildCover, ChildHero, ChildPerson } from './Child';
 import { portrait } from './figures';
 import { PaperCover, WindowCover } from './FreeCovers';
 import { facelessPortrait } from './faceless';
@@ -12,11 +13,12 @@ import { coverArt, scene, venueArt } from './scenes';
 import './invitation.css';
 import './free.css';
 import './birthday.css';
+import './child.css';
 
 const format = (date: string, options: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat('id-ID', { ...options, timeZone: 'UTC' }).format(new Date(`${date}T00:00:00Z`));
 const shortDate = (date: string) => format(date, { day: 'numeric', month: 'long', year: 'numeric' });
 /** What drifts through the air. The numbers follow from the index, so the server and the browser draw the same. */
-const FALLING: Record<InvitationModel, number> = { jendela: 7, payung: 7, benang: 0, mawar: 16, ladang: 14, joglo: 14, lampion: 12, kawung: 18, angka: 12, lilin: 14, karcis: 14 };
+const FALLING: Record<InvitationModel, number> = { jendela: 7, payung: 7, benang: 0, mawar: 16, ladang: 14, joglo: 14, lampion: 12, kawung: 18, angka: 12, lilin: 14, karcis: 14, selimut: 0, bulan: 0, gantung: 9, ubin: 0, arakan: 12, sarung: 10 };
 export type Photos = Partial<Record<PhotoPlace, string>>;
 
 const Drawing = memo(function Drawing({ html, className }: { html: string; className: string }) { return <div className={className} dangerouslySetInnerHTML={{ __html: html }} />; });
@@ -40,6 +42,8 @@ export function InvitationView({ data, model, marked, photos = {}, preview = fal
   const { style } = modelOf(model);
   const kind = kindOfModel(model);
   const party = kind === 'ulang-tahun' ? (model as PartyModel) : null;
+  const child = kind === 'aqiqah' || kind === 'khitanan' ? (model as Parameters<typeof ChildCover>[0]['model']) : null;
+  const solo = party ?? child;
   const couple = honored(data);
   const stage = useMemo(() => (model === 'payung' ? payungScene(data.look) : scene(model, data.look)), [model, data.look]);
   const cover = useMemo(() => (model === 'payung' ? payungMedali : coverArt(model)), [model]);
@@ -84,7 +88,7 @@ export function InvitationView({ data, model, marked, photos = {}, preview = fal
     // eslint-disable-next-line react-hooks/exhaustive-deps -- once for each design
   }, [play, model]);
   /** In Benang a ribbon with a ring on it is the "and" between the names. */
-  const names = (Tag: 'h1' | 'p') => party ? <Tag className="inv-names"><Name from={0}>{data.nick1}</Name></Tag> : <Tag className="inv-names"><Name from={0}>{data.nick1}</Name>{model === 'benang' ? <i><em className="sr-only">&amp;</em><span className="b-pita" aria-hidden="true"><img src="/contoh/undangan/benang-pita.webp" alt="" /></span></i> : <i>&amp;</i>}<Name from={data.nick1.length + 1}>{data.nick2}</Name></Tag>;
+  const names = (Tag: 'h1' | 'p') => solo ? <Tag className="inv-names"><Name from={0}>{data.nick1}</Name></Tag> : <Tag className="inv-names"><Name from={0}>{data.nick1}</Name>{model === 'benang' ? <i><em className="sr-only">&amp;</em><span className="b-pita" aria-hidden="true"><img src="/contoh/undangan/benang-pita.webp" alt="" /></span></i> : <i>&amp;</i>}<Name from={data.nick1.length + 1}>{data.nick2}</Name></Tag>;
   const guestName = guest || (preview && !marked ? 'Nama tamu' : '');
   const lines = (text: string) => text.split('\n').map((line) => line.trim()).filter(Boolean);
   const person = (place: 'one' | 'two', name: string, parents: string) => (
@@ -95,10 +99,10 @@ export function InvitationView({ data, model, marked, photos = {}, preview = fal
   );
 
   return (
-    <div ref={root} className={`inv is-${model} is-${style} ${marked ? 'is-ringan' : 'is-kaya'}${open ? ' is-open' : ''}${preview ? ' is-preview' : ''}${party && /\s/.test(data.nick1.trim()) && wide(data.nick1) > 8 ? ' is-dua' : ''}${!party && data.nick1.length + data.nick2.length > 17 ? ' is-panjang' : ''}`} translate="no" style={{ '--long': party ? Math.max(3.2, ...data.nick1.split(' ').map(wide)).toFixed(2) : Math.max(data.nick1.length, data.nick2.length, 4), '--both': data.nick1.length + data.nick2.length + 3 } as CSSProperties}>
+    <div ref={root} className={`inv is-${model} is-${style} ${marked ? 'is-ringan' : 'is-kaya'}${open ? ' is-open' : ''}${preview ? ' is-preview' : ''}${child ? ' is-anak' : ''}${solo && /\s/.test(data.nick1.trim()) && wide(data.nick1) > 8 ? ' is-dua' : ''}${!solo && data.nick1.length + data.nick2.length > 17 ? ' is-panjang' : ''}`} translate="no" style={{ '--long': solo ? Math.max(3.2, ...data.nick1.split(' ').map(wide)).toFixed(2) : Math.max(data.nick1.length, data.nick2.length, 4), '--both': data.nick1.length + data.nick2.length + 3 } as CSSProperties}>
       {covered && (
         <div className="inv-cover" inert={open}>
-          {party ? <PartyCover model={party} data={data} photos={photos} names={names('p')} date={shortDate} guest={guestName} onOpen={lift} /> : <>
+          {party ? <PartyCover model={party} data={data} photos={photos} names={names('p')} date={shortDate} guest={guestName} onOpen={lift} /> : child ? <ChildCover model={child} data={data} photos={photos} names={names('p')} date={shortDate} guest={guestName} onOpen={lift} /> : <>
           {model === 'jendela' ? <WindowCover photo={photos.pair} /> : model === 'benang' ? <PaperCover /> : <Drawing className="inv-art" html={cover} />}
           <div className="inv-words">
             <p>Undangan pernikahan</p>
@@ -113,7 +117,7 @@ export function InvitationView({ data, model, marked, photos = {}, preview = fal
       {open && FALLING[model] > 0 && <div className="inv-fall" aria-hidden="true">{Array.from({ length: marked ? Math.min(7, FALLING[model]) : FALLING[model] }, (_, i) => <i key={i} style={{ '--x': (i * 37 + 11) % 100, '--s': 0.6 + ((i * 7) % 10) / 12, '--t': `${9 + ((i * 5) % 9)}s`, '--d': `${-((i * 31) % 18)}s`, '--g': ((i * 13) % 7) - 3 } as CSSProperties} />)}</div>}
 
       <div className="inv-inside" ref={inside} tabIndex={-1} inert={!open}>
-        {party ? <PartyHero model={party} data={data} photos={photos} names={names('h1')} date={longDate} /> : <header className="inv-hero">
+        {party ? <PartyHero model={party} data={data} photos={photos} names={names('h1')} date={longDate} /> : child ? <ChildHero model={child} data={data} photos={photos} names={names('h1')} date={longDate} /> : <header className="inv-hero">
           {style === 'foto' ? <div className={`inv-scene${photos.pair ? ' has-photo' : ''}`}><div className="inv-frame">{photos.pair && <img src={photos.pair} alt={couple} decoding="async" />}</div>{model === 'jendela' && <div className="rambat" aria-hidden="true"><img src="/contoh/undangan/jendela-bugenvil.webp" alt="" /></div>}</div>
             : model === 'benang' ? null : style === 'kartun' ? <Drawing className="inv-scene" html={stage} />
               : <div className="inv-scene" aria-hidden="true"><b>{data.nick1.slice(0, 1)}</b><b>{data.nick2.slice(0, 1)}</b></div>}
@@ -122,7 +126,7 @@ export function InvitationView({ data, model, marked, photos = {}, preview = fal
 
         <div className="inv-rest">
           {data.opening && <section className="inv-greet"><p data-in>{data.opening}</p></section>}
-          {party ? <PartyPerson model={party} data={data} photos={photos} marked={marked} /> : <section className="inv-couple">
+          {party ? <PartyPerson model={party} data={data} photos={photos} marked={marked} /> : child ? <ChildPerson model={child} data={data} photos={photos} marked={marked} date={longDate} /> : <section className="inv-couple">
             {person('one', data.full1 || data.nick1, data.parents1)}
             <i aria-hidden="true" data-in>&amp;</i>
             {person('two', data.full2 || data.nick2, data.parents2)}
@@ -133,7 +137,7 @@ export function InvitationView({ data, model, marked, photos = {}, preview = fal
             {style === 'foto' && photos.venue && <img className="inv-venue" data-in src={photos.venue} alt={`Foto ${data.events[0]?.place ?? 'lokasi'}`} loading="lazy" decoding="async" />}
             {data.events.map((event, index) => (
               <article key={index} data-in>
-                {style === 'kartun' && !party && <Drawing className="inv-place-art" html={venueArt(event.place)} />}
+                {style === 'kartun' && !solo && <Drawing className="inv-place-art" html={venueArt(event.place)} />}
                 <h2>{event.name}</h2>
                 {event.date && <p className="inv-date"><span>{format(event.date, { weekday: 'long' })}</span><strong>{Number(event.date.slice(8))}</strong><span>{format(event.date, { month: 'long', year: 'numeric' })}</span></p>}
                 <p>{hours(event, data.zone)}</p>
@@ -146,7 +150,7 @@ export function InvitationView({ data, model, marked, photos = {}, preview = fal
           {data.rsvp && <section className="inv-rsvp"><div data-in><h2>Bisa hadir?</h2><p>Kabari kami lewat WhatsApp.</p><p className="inv-links"><a href={rsvpLink(data, true, guest, kind)} target="_blank" rel="noopener noreferrer nofollow">Saya hadir</a><a href={rsvpLink(data, false, guest, kind)} target="_blank" rel="noopener noreferrer nofollow">Saya berhalangan</a></p></div></section>}
           {lines(data.also).length > 0 && <section className="inv-also"><div data-in><h2>Turut mengundang</h2><ul>{lines(data.also).map((line, index) => <li key={index}>{line}</li>)}</ul></div></section>}
           <section className="inv-end">{data.closing && <p data-in>{data.closing}</p>}<div data-in>{names('p')}</div></section>
-          {marked && <footer className="inv-mark"><a href={party ? '/undangan/buat?acara=ulang-tahun' : '/undangan/buat'} target={preview ? '_blank' : undefined}>Dibuat gratis di <strong>Ruang Digital</strong></a>{!preview && <a href={whatsappLink(`Halo Ruang Digital, saya mau melaporkan ${invitationTitle(data, kind).toLowerCase().replace(couple.toLowerCase(), couple)}.`)} rel="nofollow">Laporkan undangan ini</a>}</footer>}
+          {marked && <footer className="inv-mark"><a href={kind === 'nikah' ? '/undangan/buat' : `/undangan/buat?acara=${kind}`} target={preview ? '_blank' : undefined}>Dibuat gratis di <strong>Ruang Digital</strong></a>{!preview && <a href={whatsappLink(`Halo Ruang Digital, saya mau melaporkan ${invitationTitle(data, kind).toLowerCase().replace(couple.toLowerCase(), couple)}.`)} rel="nofollow">Laporkan undangan ini</a>}</footer>}
         </div>
       </div>
     </div>
