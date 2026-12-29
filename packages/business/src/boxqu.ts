@@ -38,3 +38,25 @@ export function boxKeyPrice(templates: number): number {
   const half = Math.floor(TEMPLATE_CODES.length / 2);
   return templates <= 0 ? 0 : templates > half ? TEMPLATE_PRICES.all : Math.min(templates * TEMPLATE_PRICES.one, TEMPLATE_PRICES.half);
 }
+
+/** A zip that only wraps other zips is a parcel: give back the zips inside. Any other file comes back as it is. */
+export async function openParcel(file: File): Promise<File[]> {
+  if (!/\.zip$/i.test(file.name)) return [file];
+  const bytes = new Uint8Array(await file.arrayBuffer()), view = new DataView(bytes.buffer);
+  let end = bytes.length - 22;
+  while (end >= 0 && view.getUint32(end, true) !== 0x06054b50) end -= 1;
+  if (end < 0) return [file];
+  const inside: { name: string; packed: boolean; from: number; size: number }[] = [];
+  let at = view.getUint32(end + 16, true);
+  for (let left = view.getUint16(end + 10, true); left > 0; left -= 1) {
+    if (at + 46 > bytes.length || view.getUint32(at, true) !== 0x02014b50) return [file];
+    const nameSize = view.getUint16(at + 28, true), name = new TextDecoder().decode(bytes.subarray(at + 46, at + 46 + nameSize)), head = view.getUint32(at + 42, true);
+    if (/\.zip$/i.test(name) && !name.startsWith('__MACOSX')) inside.push({ name: name.split(/[\\/]/).pop()!, packed: view.getUint16(at + 10, true) === 8, from: head + 30 + view.getUint16(head + 26, true) + view.getUint16(head + 28, true), size: view.getUint32(at + 20, true) });
+    at += 46 + nameSize + view.getUint16(at + 30, true) + view.getUint16(at + 32, true);
+  }
+  if (inside.length === 0) return [file];
+  return Promise.all(inside.map(async ({ name, packed, from, size }) => {
+    const part = new Blob([bytes.slice(from, from + size)]);
+    return new File([packed ? await new Response(part.stream().pipeThrough(new DecompressionStream('deflate-raw'))).blob() : part], name, { type: 'application/zip' });
+  }));
+}

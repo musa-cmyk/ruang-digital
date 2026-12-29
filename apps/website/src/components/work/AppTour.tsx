@@ -1,9 +1,7 @@
 'use client';
 
-import { useEffect, useState } from 'react';
-import { useAutoplay } from './useAutoplay';
+import { useState } from 'react';
 
-const SECONDS = 6;
 const STEPS = [
   { id: 'permintaan', title: 'Permintaan masuk', text: 'Form di situs ini langsung masuk ke aplikasi, tanpa disalin ulang.', alt: 'Halaman Inbox berisi pesan calon klien dari situs' },
   { id: 'penawaran', title: 'Penawaran dibuat', text: 'Isi pekerjaan dan harganya tertulis, lalu mendapat nomor resmi.', alt: 'Halaman penawaran dengan rincian pekerjaan dan total harga' },
@@ -14,20 +12,13 @@ const STEPS = [
 
 /** Ruang Digital's own control app, walking through one job from request to payment. */
 export function AppTour() {
-  const { ref, playing } = useAutoplay<HTMLDivElement>();
   const [current, setCurrent] = useState(0);
-  useEffect(() => {
-    if (!playing) return;
-    const timer = setTimeout(() => setCurrent((current + 1) % STEPS.length), SECONDS * 1000);
-    return () => clearTimeout(timer);
-  }, [playing, current]);
   return (
-    <div ref={ref} className="tour">
+    <div className="tour">
       <ol className="tour-steps">
         {STEPS.map((step, index) => (
           <li key={step.id}><button type="button" aria-current={index === current ? 'step' : undefined} onClick={() => setCurrent(index)}>
             <strong>{step.title}</strong><span>{step.text}</span>
-            {index === current && <i key={String(playing)} className={playing ? 'tour-time is-running' : 'tour-time'} style={{ animationDuration: `${SECONDS}s` }} aria-hidden="true" />}
           </button></li>
         ))}
       </ol>

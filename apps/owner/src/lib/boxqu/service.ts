@@ -3,7 +3,7 @@
  * @description BoxQu, the store room of the website: its contents and the keys of buyers.
  */
 
-import { BOX_CODE, BOX_FILE_BYTES, BOX_KINDS } from '@ruang-digital/business';
+import { BOX_CODE, BOX_FILE_BYTES, BOX_KINDS, TEMPLATE_CODES } from '@ruang-digital/business';
 import type { BoxItemRead, BoxKeyRead, CrmResult } from '@ruang-digital/types';
 import { getAuthorizedWorkspace } from '../crm/auth';
 import { createClient } from '../supabase/server';
@@ -38,6 +38,7 @@ export async function getBox(): Promise<CrmResult<{ items: BoxItem[]; keys: BoxK
 }
 
 /** Puts an uploaded file with the item of its code, or makes that item. Gives back the file it replaced. */
+// The site lists its own templates, so a template row never shows as a card of its own.
 export async function putFile(input: BoxFileInput): Promise<CrmResult<{ replaced: string | null }>> {
   const kind = readKind(input.kind), title = clean(input.title, 80), name = clean(input.name, 120);
   if (!kind || !BOX_CODE.test(input.code) || title.length < 2 || name.length < 3 || !FILE.test(input.path)) return invalid('Nama berkasnya tidak terbaca. Contoh yang benar: W-5 Rumah Makan.zip');
@@ -47,7 +48,7 @@ export async function putFile(input: BoxFileInput): Promise<CrmResult<{ replaced
   const file = { file_path: input.path, file_name: name, file_size: input.size };
   const { data: known, error } = await supabase.from('box_items').select('id, file_path').eq('workspace_id', owner.data.workspaceId).eq('code', input.code).maybeSingle();
   if (error) return failed(AGAIN);
-  const saved = known ? await supabase.from('box_items').update({ ...file, updated_at: new Date().toISOString() }).eq('id', known.id) : await supabase.from('box_items').insert({ workspace_id: owner.data.workspaceId, code: input.code, kind, title, ...file });
+  const saved = known ? await supabase.from('box_items').update({ ...file, ...(TEMPLATE_CODES.includes(input.code) ? { kind, title, price: null, is_published: false } : {}), updated_at: new Date().toISOString() }).eq('id', known.id) : await supabase.from('box_items').insert({ workspace_id: owner.data.workspaceId, code: input.code, kind, title, ...file });
   return saved.error ? failed(AGAIN) : { success: true, data: { replaced: known?.file_path ?? null } };
 }
 

@@ -1,0 +1,1269 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><!-- Rancangan: Akhmad Sugiannoor, komunitas Codecuy. Dipakai dengan izin, nama usahanya diganti. --><meta name="robots" content="noindex"><script>
+/* Contoh di Ruang Digital: tombol yang keluar halaman hanya memberi tahu, tidak mengirim apa pun. */
+(function(){
+for(const n of['localStorage','sessionStorage']){try{window[n].getItem('x')}catch(e){const m=new Map();Object.defineProperty(window,n,{value:{getItem:k=>m.has(String(k))?m.get(String(k)):null,setItem:(k,v)=>{m.set(String(k),String(v))},removeItem:k=>{m.delete(String(k))},clear:()=>m.clear(),key:i=>[...m.keys()][i]??null,get length(){return m.size}}})}}
+let kotak,jam;const en=()=>/^en/.test(document.documentElement.lang);
+const kata=u=>{u=String(u||'');const t=/wa\.me|whatsapp/.test(u)?'WhatsApp':/instagram/.test(u)?'Instagram':/tiktok/.test(u)?'TikTok':/youtube/.test(u)?'YouTube':/maps/.test(u)?'Google Maps':/^mailto/.test(u)?'email':/^tel/.test(u)?(en()?'the phone':'telepon'):(en()?'another page':'halaman lain');return en()?'On the finished site this opens '+t+'.':'Di website jadi, tombol ini membuka '+t+'.'};
+const bilang=u=>{if(!kotak){kotak=document.createElement('div');kotak.setAttribute('role','status');kotak.style.cssText='position:fixed;left:50%;bottom:24px;translate:-50% 0;z-index:2147483647;width:max-content;box-sizing:border-box;max-width:min(88vw,420px);margin:0;padding:12px 20px;border:0;border-radius:22px;background:#0b1220;color:#fff;font:600 15px/1.4 system-ui,sans-serif;text-align:center;box-shadow:0 8px 30px #0006'}
+(document.querySelector('dialog[open]')||document.body).append(kotak);if(kotak.showPopover){kotak.popover='manual';kotak.style.inset='auto auto 24px 50%';try{kotak.hidePopover()}catch(e){}try{kotak.showPopover()}catch(e){}}kotak.textContent=kata(u);clearTimeout(jam);jam=setTimeout(()=>kotak.remove(),3800)};
+const luar=u=>/^(https?:|mailto:|tel:)/.test(u||'')&&!String(u).startsWith(location.origin+'/contoh');
+window.open=u=>{bilang(u);return null};
+addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(a&&luar(a.getAttribute('href'))){e.preventDefault();bilang(a.getAttribute('href'))}},true);
+const klik=HTMLAnchorElement.prototype.click;HTMLAnchorElement.prototype.click=function(){luar(this.getAttribute('href'))?bilang(this.getAttribute('href')):klik.call(this)};
+addEventListener('submit',e=>{const f=e.target;if(!e.defaultPrevented&&f.method!=='dialog'){e.preventDefault();bilang(f.getAttribute('action'))}});
+/* On a card the page scrolls by itself. */
+if(location.hash==='#jalan')addEventListener('load',()=>setTimeout(()=>{let t=performance.now();const r=n=>{scrollBy({top:Math.min(n-t,50)*.32,behavior:'instant'});t=n;requestAnimationFrame(r)};requestAnimationFrame(r)},1800));
+HTMLFormElement.prototype.submit=function(){bilang(this.getAttribute('action'))};
+})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lereng Fajar — Cerita peternakan &amp; kebun keluarga (contoh)</title>
+<meta name="description" content="Lereng Fajar: peternakan dan kebun keluarga di lereng Gunung Wangi. Cerita harian sapi perah, ayam kampung, dan kebun sayur serta buah.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Google+Sans:wght@400..700&display=swap">
+<script>
+/* theme before paint, motion gate (falls back to static page if GSAP never arrives) */
+(function(){var d=document.documentElement,t=null;try{t=localStorage.getItem('tm-theme')}catch(e){}if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.dataset.theme=t;if(!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('motion');setTimeout(function(){if(!window.gsap)d.classList.remove('motion')},2500)}})();
+</script>
+<style>
+:root{
+  --bg:#fff7e8;--surface:#fffdf8;--soft:#f7ecd6;--ink:#1c1a14;--muted:#5a5548;--line:rgba(28,26,20,.14);
+  --panel:#1d4a37;--on-panel:#fdf6e6;--panel-muted:#c2d8c9;--panel-line:rgba(253,246,230,.16);
+  --on:#1c1a14;
+  --tomat:#ff6b3d;--kuning:#ffcb3d;--daun:#82d46c;--langit:#86cdf5;--ungu:#c4a8ff;--pink:#ff9fc6;
+  --display:'Bricolage Grotesque','Google Sans',system-ui,sans-serif;--text:'Google Sans',system-ui,sans-serif;
+  --pad:clamp(16px,5vw,80px);--maxw:1320px;--r:clamp(14px,1.6vw,24px);--r-xl:clamp(20px,2.4vw,34px);--gap:clamp(8px,1.2vw,18px);
+  --sec:clamp(88px,10vw,150px);--hdr:72px;--ease:cubic-bezier(.7,0,.2,1);--ease-out:cubic-bezier(.2,.75,.15,1);
+  color-scheme:light;
+}
+[data-theme="dark"]{
+  --bg:#12150f;--surface:#1b2017;--soft:#1c2219;--ink:#f7f1e3;--muted:#bcb6a6;--line:rgba(247,241,227,.15);
+  --panel:#21452f;--panel-muted:#c2d8c9;color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:var(--hdr)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--text);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:none;border:0;padding:0;cursor:pointer}
+h1,h2,h3,h4,p,figure,blockquote,ul,ol,dl,dd{margin:0;padding:0}
+ul,ol{list-style:none}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;overflow-wrap:break-word}
+:focus-visible{outline:3px solid var(--tomat);outline-offset:3px}
+main>section{position:relative;overflow-x:clip}
+.wrap{width:min(100% - 2*var(--pad),var(--maxw));margin-inline:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.h2{font-size:clamp(36px,4.6vw,70px);line-height:1;letter-spacing:-.04em;font-weight:700}
+.lead{font-size:clamp(16px,1.2vw,19px);line-height:1.55;color:var(--muted);max-width:34em}
+.tag{display:inline-flex;align-items:center;gap:.5em;height:32px;padding:0 14px;border-radius:99px;background:var(--t,var(--kuning));color:var(--on);font-size:13px;font-weight:600;letter-spacing:.02em}
+.tag::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.mark{color:var(--on);padding:0 .12em;border-radius:.18em;background:linear-gradient(var(--t,var(--kuning)),var(--t,var(--kuning))) no-repeat 0 50%/100% 100%;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.sec-head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px clamp(24px,5vw,80px);align-items:end;margin-bottom:clamp(40px,5vw,72px)}
+.sec-head__side{display:grid;gap:20px;justify-items:start}
+.sec-head h2{margin-top:18px}
+@media (max-width:760px){.sec-head{grid-template-columns:minmax(0,1fr)}}
+
+/* buttons: dark pill, a sun dot that floods it on hover (+ ring so it never melts into a yellow backdrop) */
+.btn{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;height:52px;padding:0 52px 0 24px;border-radius:99px;background:var(--ink);color:var(--bg);font-weight:600;font-size:15px;white-space:nowrap;max-width:100%;transition:color .45s var(--ease),box-shadow .45s var(--ease),background-color .3s var(--ease) .2s}
+/* stack inside the button: background -> yellow hover bubble (::after, z-2) -> hatching (::before, z-1) -> text */
+.btn{--edge:color-mix(in oklab,var(--ink) 55%,#000);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 0 0 1.5px rgba(28,26,20,.28),0 3px 0 var(--edge);transition:color .45s var(--ease),box-shadow .25s var(--ease),background-color .3s var(--ease) .2s,transform .25s var(--ease)}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:repeating-linear-gradient(-45deg,transparent 0 4px,color-mix(in oklab,var(--bg) 16%,transparent) 4px 5px);pointer-events:none}
+.btn::after{content:"";position:absolute;z-index:-2;right:22px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:var(--hov,var(--kuning));transition:transform .6s var(--ease)}
+.btn--light{background:var(--on-panel);color:#1c1a14}
+.btn--line{--edge:currentColor;background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor,0 3px 0 color-mix(in oklab,currentColor 45%,transparent)}
+.btn--line::before{background:repeating-linear-gradient(-45deg,transparent 0 4px,color-mix(in oklab,currentColor 10%,transparent) 4px 5px)}
+.btn--sm{height:42px;padding:0 40px 0 18px;font-size:14px}.btn--sm::after{right:17px}
+@media (hover:hover){.btn:hover{color:#1c1a14;background-color:var(--hov,var(--kuning));transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 0 0 1.5px rgba(28,26,20,.45),0 5px 0 #1c1a14}.btn:hover::after{transform:scale(120)}}
+.btn:active{transform:translateY(2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.2),inset 0 0 0 1.5px rgba(28,26,20,.45),0 1px 0 #1c1a14;transition-duration:.08s}
+.ibtn{position:relative;isolation:isolate;flex:none;display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;box-shadow:inset 0 0 0 1.5px currentColor;transition:color .4s var(--ease)}
+.ibtn::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:50%;background:var(--ink);clip-path:circle(0% at 50% 50%);transition:clip-path .45s var(--ease)}
+.ibtn svg{width:16px;height:16px;transition:transform .5s var(--ease)}
+.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (hover:hover){.ibtn:hover{color:var(--bg)}.ibtn:hover::before{clip-path:circle(50% at 50% 50%)}.ibtn:hover svg{transform:rotate(90deg)}}
+
+/* header */
+.hdr{position:fixed;inset:0 0 auto;z-index:60;height:var(--hdr);background:color-mix(in oklab,var(--bg) 92%,transparent);backdrop-filter:blur(10px);transition:transform .5s var(--ease-out),box-shadow .3s}
+.hdr.is-hidden{transform:translateY(-100%)}
+.hdr.is-solid{box-shadow:0 1px 0 var(--line)}
+.hdr__in{height:100%;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-size:23px;letter-spacing:-.05em;white-space:nowrap}
+.logo__sun{width:26px;height:26px;border-radius:50%;background:conic-gradient(var(--tomat) 0 25%,var(--kuning) 0 50%,var(--daun) 0 75%,var(--langit) 0);box-shadow:inset 0 0 0 5px var(--bg)}
+.nav{display:flex;gap:clamp(14px,2.2vw,34px);font-size:15px;font-weight:500}
+.nav a{white-space:nowrap;background:linear-gradient(var(--kuning),var(--kuning)) no-repeat 0 92%/0% 40%;transition:background-size .4s var(--ease)}
+.nav a.nav__cta{display:none}
+@media (hover:hover){.nav a:hover{background-size:100% 40%;color:inherit}[data-theme="dark"] .nav a:hover{color:var(--ink);background-image:linear-gradient(var(--panel),var(--panel))}}
+.hdr__tools{display:flex;align-items:center;gap:8px}
+/* header: flat controls, no tactile treatment */
+.hdr .btn{box-shadow:none}
+.hdr .btn::before{display:none}
+.hdr .btn:hover,.hdr .btn:active{transform:none;box-shadow:none}
+.theme{display:flex;gap:2px;padding:3px;border-radius:99px;box-shadow:inset 0 0 0 1.5px var(--line)}
+.theme button{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;font-size:17px;transition:background .3s,color .3s}
+.theme button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+@media (hover:hover){.theme button[aria-pressed="false"]:hover{background:var(--kuning);color:#1c1a14}}
+.menu-btn{display:none;width:44px;height:44px;border-radius:50%;place-items:center}
+.menu-lines{position:relative;width:24px;height:8px}
+.menu-lines::before,.menu-lines::after{content:"";position:absolute;left:0;right:0;height:2px;background:currentColor;transition:transform .4s var(--ease)}
+.menu-lines::before{top:0}.menu-lines::after{bottom:0}
+.is-open .menu-lines::before{transform:translateY(3px) rotate(45deg)}.is-open .menu-lines::after{transform:translateY(-3px) rotate(-45deg)}
+.is-resizing .nav,.is-resizing .filters,.is-resizing .sheet-scrim{transition:none!important}
+@media (max-width:1060px){
+  .menu-btn{display:grid}
+  .hdr__tools>.btn{display:none}
+  .nav{position:fixed;top:calc(var(--hdr) + 4px);left:10px;right:10px;flex-direction:column;gap:4px;padding:18px 24px 26px;border-radius:var(--r-xl);background:var(--panel);color:var(--on-panel);font-family:var(--display);font-size:30px;font-weight:700;letter-spacing:-.04em;opacity:0;visibility:hidden;transform:translateY(-10px);transition:opacity .4s var(--ease),transform .4s var(--ease),visibility 0s .4s}
+  .nav a.nav__cta{display:inline-flex;align-self:flex-start;margin-top:14px;background:var(--on-panel);color:#1c1a14;font-family:var(--text);font-size:15px;letter-spacing:0}
+  .hdr.is-open .nav{opacity:1;visibility:visible;transform:none;transition:opacity .4s var(--ease),transform .4s var(--ease)}
+  [data-theme] .nav a:not(.nav__cta):hover{color:var(--on-panel)}
+}
+@media (max-width:420px){.logo span:last-child{font-size:20px}.hdr__tools{gap:4px}.theme button{width:32px;height:32px}}
+
+/* hero: floating crate collage whose centre photo floods the screen on scroll */
+.hero{position:relative;container-type:inline-size;padding-top:var(--hdr)}
+.hero__stage{position:relative;--wr:min(100cqi - 2*var(--pad),var(--maxw));--col:min((var(--wr) - 4*var(--gap))/5,(100svh - 440px)/2.09);--h1:clamp(40px,6vw,96px)}
+.hero__head{position:relative;padding-top:clamp(28px,4.4vw,64px)}
+.hero__lockup{position:relative}
+/* leave room on both sides for the ring and the 04.30 note */
+.hero__title{max-width:min(11.5em,calc(100% - 2*clamp(120px,15vw,230px)));margin-inline:auto;text-align:center;font-size:var(--h1);line-height:1;letter-spacing:-.045em;font-weight:800}
+.hero__title em{font-style:normal;color:var(--on);padding:0 .1em;border-radius:.16em;background:var(--t);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.ring{position:absolute;left:clamp(0px,3vw,48px);top:50%;translate:0 -50%;width:clamp(78px,7vw,104px);aspect-ratio:1;display:grid;place-items:center;color:var(--ink)}
+.ring svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ring text{font-family:var(--text);font-size:8.4px;font-weight:700;letter-spacing:.08em;fill:currentColor}
+.ring__core{width:34%;height:34%;border-radius:50%;background:var(--tomat)}
+.motion .ring svg{animation:spin 26s linear infinite}
+.hero__note{position:absolute;right:clamp(0px,2vw,30px);top:50%;translate:0 -50%;max-width:13em;font-size:14px;font-weight:500;color:var(--muted);text-align:right}
+/* first call to action, centred under the title */
+.hero__cta{display:flex;justify-content:center;margin-top:clamp(16px,2vw,26px)}
+.btn--hero{height:58px;padding:0 66px 0 30px;font-size:17px}
+.btn--hero .btn__ic{width:44px;height:44px;right:7px;font-size:19px}
+.hero__note b{display:block;font-family:var(--display);font-size:34px;line-height:1;color:var(--ink);letter-spacing:-.04em}
+@media (max-width:1100px){.hero__note{max-width:8.5em;font-size:12px}.hero__note b{font-size:26px}}
+.collage{position:relative;display:flex;justify-content:center;gap:var(--gap);margin-top:calc(var(--h1)*-.1);padding-bottom:clamp(24px,3vw,40px)}
+.collage__col{flex:none;width:var(--col);display:flex;flex-direction:column;gap:calc(var(--col)*.1)}
+.col-b,.col-d{padding-top:calc(var(--col)*.3)}
+.col-c{padding-top:calc(var(--col)*.5)}
+.look{position:relative;margin:0;overflow:hidden;border-radius:calc(var(--col)*.1);background:var(--t,var(--soft))}
+.look img{width:100%;height:100%;object-fit:cover}
+/* collage card variants, matching the cards further down */
+.look__chip{position:absolute;left:10px;top:10px;z-index:2;display:inline-flex;align-items:center;gap:5px;max-width:calc(100% - 20px);padding:2px 9px 2px 2px;border-radius:99px;background:#fffdf8;color:#1c1a14;font-size:11px;font-weight:700;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.look--plate .look__chip{left:16px;top:16px;max-width:calc(100% - 32px)}
+.look__ic{flex:none;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--t);box-shadow:inset 0 0 0 1px rgba(28,26,20,.2)}
+.look__ic .ico{width:15px;height:15px}
+.look__cap{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:7px 10px 8px;background:repeating-linear-gradient(-45deg,transparent 0 5px,rgba(28,26,20,.09) 5px 6px),var(--t);color:#1c1a14;font-family:var(--display);font-size:clamp(13px,1.15vw,16px);font-weight:800;letter-spacing:-.02em;line-height:1.05}
+.look__cap small{display:block;margin-top:2px;font-family:var(--text);font-size:11px;font-weight:600;letter-spacing:0}
+.look__badge{position:absolute;right:16px;bottom:16px;z-index:2;display:grid;place-items:center;width:clamp(50px,4.6vw,64px);aspect-ratio:1;border-radius:50%;background:#1c1a14;color:#fffdf8;text-align:center;font-size:9px;font-weight:600;line-height:1.15;rotate:-10deg}
+.look__badge b{display:block;font-family:var(--display);font-size:clamp(13px,1.3vw,17px)}
+/* hover: a small tilt (scale/rotate compose with the floating transform animation) */
+.look{transition:scale .45s var(--ease-out),rotate .45s var(--ease-out)}
+@media (hover:hover){.collage .look:hover{scale:1.04;rotate:-1.5deg}.collage__col:nth-child(even) .look:hover{rotate:1.5deg}}
+.look--xl{aspect-ratio:176/239}.look--sm{aspect-ratio:176/111}.look--xxl{aspect-ratio:176/300}.look--md{aspect-ratio:176/209}
+.look--plate{padding:9px;background:var(--frame,color-mix(in oklab,var(--t) 35%,var(--soft)))}.look--plate img{border-radius:calc(var(--col)*.07)}
+.sun{position:absolute;z-index:1;left:50%;top:calc(var(--col)*.5 - var(--col)*.25);width:calc(var(--col)*.22);height:calc(var(--col)*.22);margin-left:calc(var(--col)*-.11);color:var(--kuning)}
+@keyframes floaty{from{transform:translateY(calc(var(--fa,5px)*-1))}to{transform:translateY(var(--fa,5px))}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.motion .look{animation:floaty var(--fd,3.6s) ease-in-out var(--fdl,0s) infinite alternate}
+.motion .sun{animation:spin 20s linear infinite}
+.motion .hero.is-still .look,.motion .hero.is-still .sun,.motion .hero.is-still .ring svg{animation-play-state:paused}
+.flood{position:relative;width:min(100% - 2*var(--pad),var(--maxw));margin:clamp(100px,10vw,150px) auto 0;border-radius:var(--r-xl);overflow:hidden;aspect-ratio:16/9;background:#14301f;color:#fdf6e6}
+.flood__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.flood::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(10,26,16,.86),rgba(10,26,16,.2) 70%)}
+.grain{position:absolute;inset:-50%;z-index:1;pointer-events:none;opacity:.16;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.motion .grain{animation:grain 1.2s steps(1) infinite}
+@keyframes grain{0%{transform:translate(0,0)}17%{transform:translate(-6%,4%)}33%{transform:translate(5%,-7%)}50%{transform:translate(-3%,8%)}67%{transform:translate(7%,2%)}83%{transform:translate(-8%,-4%)}}
+.flood__text{position:absolute;z-index:2;left:0;right:0;bottom:clamp(28px,5vw,72px);display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px clamp(24px,5vw,80px);align-items:end}
+.flood__title{font-size:clamp(34px,4.8vw,76px);line-height:.98;letter-spacing:-.045em;font-weight:800}
+.flood__side{display:grid;gap:22px;justify-items:start}
+.flood__lead{font-size:clamp(16px,1.2vw,19px);line-height:1.5;color:#efe8d8;max-width:30em}
+.motion .hero{height:calc(100svh + 140vh);padding-top:0}
+.motion .hero__stage{position:sticky;top:0;height:100svh;overflow:hidden;padding-top:var(--hdr)}
+.motion .flood{position:absolute;inset:0;width:auto;margin:0;border-radius:0;aspect-ratio:auto;clip-path:inset(50%);visibility:hidden;z-index:5}
+.motion .flood__text{left:var(--pad);right:var(--pad)}
+/* all sizes: the collage takes the rest of the 100svh stage, whatever the title/CTA height; photos share each column's height by their original ratios */
+@media all{
+  .hero__stage{display:flex;flex-direction:column;min-height:100svh}
+  .collage{flex:1;min-height:0;align-items:stretch}
+  .collage__col{min-height:0}
+  .look{aspect-ratio:auto;min-height:0}
+  .look--xl{flex:239 1 0}.look--sm{flex:111 1 0}.look--xxl{flex:300 1 0}.look--md{flex:209 1 0}
+}
+@media (max-width:760px){
+  .hero__stage{--col:min(46cqi,(100svh - 440px)/2.09);--h1:clamp(38px,11cqi,54px)}
+  .hero__head{padding-top:22px}
+  .ring,.hero__note{display:none}
+  .hero__title{max-width:11.5em}
+  .col-c{padding-top:calc(var(--col)*.6)}
+  .collage{margin-top:24px;padding-bottom:24px}
+  .flood{aspect-ratio:4/5}.flood__text{grid-template-columns:minmax(0,1fr);padding:0 20px}.motion .flood__text{padding:0}
+}
+
+/* ticker */
+.ticker{background:var(--kuning);color:#1c1a14;padding:18px 0;overflow:hidden;transform:rotate(-1.2deg);margin:clamp(30px,4vw,60px) -10px 0}
+.ticker--alt{background:var(--daun);transform:rotate(1deg);margin-top:-8px}
+.ticker__track{display:flex;width:max-content;gap:28px;font-family:var(--display);font-size:clamp(24px,3vw,44px);font-weight:800;letter-spacing:-.03em;white-space:nowrap}
+.ticker__track li{display:flex;align-items:center;gap:28px}
+.ticker__track li::after{content:"";width:.5em;height:.5em;border-radius:50%;background:var(--tomat);box-shadow:inset 0 0 0 .12em #1c1a14}
+.ticker--alt .ticker__track li::after{background:var(--pink)}
+
+/* tentang */
+.about{padding:var(--sec) 0}
+.about__grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(28px,5vw,88px);align-items:start}
+.about__photo{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:3/4;background:var(--soft)}
+.about__photo img{width:100%;height:100%;object-fit:cover}
+.about__sticker{position:absolute;left:14px;bottom:14px;padding:10px 14px;border-radius:14px;background:var(--surface);color:var(--ink);font-size:14px;font-weight:600;line-height:1.3}
+.about__sticker span{display:block;font-weight:400;color:var(--muted)}
+.about__text{margin-top:22px;font-family:var(--display);font-size:clamp(28px,3.4vw,52px);line-height:1.1;letter-spacing:-.04em;font-weight:600}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:clamp(36px,5vw,64px)}
+.fig{padding:20px 18px;border-radius:var(--r);background:var(--t);color:var(--on)}
+.fig b{display:block;font-family:var(--display);font-size:clamp(40px,4.4vw,68px);line-height:.9;letter-spacing:-.06em;font-weight:700}
+.fig span{display:block;margin-top:10px;font-size:14px;font-weight:500}
+@media (max-width:900px){.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.about__grid{grid-template-columns:minmax(0,1fr)}.about__photo{width:70%;aspect-ratio:4/5}}
+
+/* katalog: sticky folders */
+.catalog{padding:calc(var(--sec)*.5) 0 calc(var(--sec)*.45)}
+.folders{--tab-h:clamp(44px,3.7vw,54px);--fr:clamp(18px,2vw,30px);--tr:14px;display:grid;gap:clamp(40px,6vw,90px)}
+.folder{position:sticky;top:calc(var(--hdr) + 8px + var(--i,0)*var(--tab-h));--on:#1c1a14}
+.tone-1{--t:var(--tomat)}.tone-2{--t:var(--langit)}.tone-3{--t:var(--daun)}.tone-4{--t:var(--kuning)}.tone-5{--t:var(--ungu)}.tone-6{--t:var(--pink)}
+.tone-4{--hov:#fffdf8}
+.folder__in{transform-origin:50% 0}
+.folder__tab{position:relative;left:calc(var(--fr) + var(--tr) + var(--p,0)*(100% - 2*var(--fr) - 2*var(--tr)));transform:translateX(calc(var(--p,0)*-100%));display:flex;align-items:center;gap:10px;width:max-content;height:var(--tab-h);padding:0 1.4em;border-radius:var(--tr) var(--tr) 0 0;background:var(--t);color:var(--on);font-family:var(--display);font-size:clamp(16px,1.3vw,20px);font-weight:700;letter-spacing:-.02em;white-space:nowrap}
+.folder__tab small{font-family:var(--text);font-size:13px;font-weight:500}
+.folder__tab::before,.folder__tab::after{content:"";position:absolute;bottom:0;width:var(--tr);height:var(--tr)}
+.folder__tab::before{right:100%;background:radial-gradient(circle at 0 0,transparent calc(var(--tr) - .5px),var(--t) var(--tr))}
+.folder__tab::after{left:100%;background:radial-gradient(circle at 100% 0,transparent calc(var(--tr) - .5px),var(--t) var(--tr))}
+.folder__body{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,3vw,48px);align-items:start;padding:clamp(16px,2vw,28px);border-radius:var(--fr);background:var(--t);color:var(--on)}
+.folder__body::after{content:"";position:absolute;inset:0;border-radius:inherit;background:#0b0f08;opacity:var(--dim,0);pointer-events:none}
+.folder__text{display:flex;flex-direction:column;gap:16px;padding:clamp(4px,1vw,12px)}
+.folder__lead{font-family:var(--display);font-size:clamp(24px,2.4vw,38px);line-height:1.06;letter-spacing:-.035em;font-weight:700;max-width:16em}
+.items{display:grid;border-top:1.5px solid rgba(28,26,20,.3)}
+.item{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1.5px solid rgba(28,26,20,.3)}
+.item__name{flex:1;min-width:0;font-weight:600;line-height:1.25}
+.item__name span{display:block;font-size:13px;font-weight:500;opacity:.8}
+.item__val{font-family:var(--display);font-size:clamp(20px,1.7vw,26px);font-weight:700;letter-spacing:-.03em;white-space:nowrap}
+.folder__photo{position:relative;overflow:hidden;border-radius:calc(var(--fr)*.7);align-self:stretch;min-height:240px}
+.folder__photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.folder__badge{position:absolute;right:14px;top:14px;z-index:1;display:grid;place-items:center;width:86px;height:86px;border-radius:50%;background:var(--surface);color:var(--ink);font-size:12px;font-weight:600;text-align:center;line-height:1.2;rotate:-10deg}
+.folder__badge b{display:block;font-family:var(--display);font-size:20px}
+@media (max-width:860px){.folder{position:relative;top:auto}.folder__body{grid-template-columns:minmax(0,1fr);min-height:0}.folder__photo{order:-1;min-height:0;aspect-ratio:16/10}}
+
+/* musim: arched plates */
+.season{padding:calc(var(--sec)*.6) 0 calc(var(--sec)*.35)}
+.plates{display:flex;gap:var(--gap);align-items:flex-start}
+.plate{flex:1 1 0;min-width:0;margin-top:calc(var(--arch,0)*clamp(24px,7vw,120px))}
+.plate__card{position:relative;margin:0;overflow:hidden;aspect-ratio:3/5;border-radius:var(--r);background:var(--t)}
+.plate__card img{width:100%;height:100%;object-fit:cover}
+.plate__wash{position:absolute;inset:0;background:repeating-linear-gradient(-45deg,transparent 0 5px,rgba(28,26,20,.09) 5px 6px),var(--t);clip-path:inset(100% 0 0 0)}
+.motion .plate__wash{clip-path:inset(0)}
+/* textured caption: same hatching as the filter checkboxes */
+.plate__cap{position:absolute;left:0;right:0;bottom:0;z-index:1;overflow:hidden;isolation:isolate;padding:14px clamp(12px,1.3vw,18px) 16px;background:repeating-linear-gradient(-45deg,transparent 0 5px,rgba(28,26,20,.09) 5px 6px),var(--t);color:#1c1a14}
+.plate__name{font-family:var(--display);font-size:clamp(22px,2vw,32px);line-height:1;letter-spacing:-.04em;font-weight:800}
+.plate__count{margin-top:6px;font-size:13px;font-weight:600}
+@media (max-width:760px){.plates{display:grid;grid-template-columns:1fr 1fr}.plate{margin-top:0}.plate:last-child:nth-child(odd){grid-column:1/-1}.plate:last-child:nth-child(odd) .plate__card{aspect-ratio:16/10}}
+
+/* janji: dot that floods into a dark panel */
+.promise{padding-top:0}
+.pr-stage{position:relative;margin-inline:10px;border-radius:var(--r-xl) var(--r-xl) 0 0;background:var(--panel);color:var(--on-panel)}
+.pr-layer{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:clamp(22px,3vw,36px);padding:clamp(28px,4vw,56px) clamp(20px,3.4vw,52px) clamp(28px,4vw,56px)}
+.pr-title{font-size:clamp(52px,9.4vw,150px);line-height:.9;letter-spacing:-.055em;font-weight:800;max-width:10em}
+.stop{display:inline-block;width:.17em;height:.17em;border-radius:50%;background:var(--tomat);margin-left:.04em}
+.pr-lede{max-width:34ch;font-size:clamp(18px,1.6vw,23px);line-height:1.3;font-weight:500;color:var(--panel-muted)}
+.pr-dark{display:none}
+.motion .pr-stage{background:transparent;color:var(--ink)}
+.motion .pr-light .pr-lede{color:var(--muted)}
+.motion .pr-dark{display:flex;position:absolute;inset:0;border-radius:inherit;background:var(--panel);color:var(--on-panel);clip-path:circle(0px at 50% 50%)}
+.motion .pr-dark .stop{background:var(--kuning)}
+.pr-body{margin-inline:10px;padding:0 clamp(20px,3.4vw,52px) clamp(36px,5vw,72px);border-radius:0 0 var(--r-xl) var(--r-xl);background:var(--panel);color:var(--on-panel);position:relative;overflow:hidden}
+.acc-item{border-top:1px solid var(--panel-line)}
+.acc-btn{width:100%;display:flex;align-items:center;gap:20px;padding:clamp(18px,2.2vw,28px) 0;text-align:left}
+.acc-num{font-size:14px;font-weight:600;color:var(--panel-muted);width:3ch}
+.acc-name{flex:1;min-width:0;font-family:var(--display);font-size:clamp(26px,3.4vw,52px);font-weight:700;letter-spacing:-.045em;line-height:1;transition:color .4s var(--ease)}
+.acc-btn .ibtn{color:var(--on-panel);--ink:var(--kuning);--bg:#1c1a14}
+.acc-btn .ibtn .v{transform-box:fill-box;transform-origin:center;transition:transform .5s var(--ease)}
+.is-open>.acc-btn .ibtn .v{transform:scaleY(0)}
+@media (hover:hover){.acc-btn:hover .acc-name{color:var(--kuning)}.acc-btn:hover .ibtn{color:#1c1a14}.acc-btn:hover .ibtn::before{clip-path:circle(50% at 50% 50%)}}
+.acc-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s var(--ease)}
+.is-open>.acc-panel{grid-template-rows:1fr}
+.acc-in{min-height:0;overflow:hidden}
+.acc-grid{display:grid;grid-template-columns:3ch minmax(0,1fr) minmax(0,260px);gap:20px;padding-bottom:30px;padding-left:20px}
+.acc-grid p{grid-column:2;max-width:46ch;color:var(--panel-muted);font-size:17px}
+.acc-grid img{grid-column:3;border-radius:16px;aspect-ratio:4/3;object-fit:cover;width:100%}
+@media (max-width:760px){.acc-grid{grid-template-columns:minmax(0,1fr);padding-left:0}.acc-grid p,.acc-grid img{grid-column:1}}
+
+/* proses */
+.process{padding:var(--sec) 0}
+.process__head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:36px clamp(24px,5vw,80px);align-items:center;margin-bottom:clamp(56px,7vw,100px)}
+.process__copy{display:grid;gap:22px;justify-items:start}
+.process__photo{position:relative;margin:0;overflow:hidden;aspect-ratio:4/3;border-radius:var(--r);background:var(--soft)}
+.process__photo img{width:100%;height:100%;object-fit:cover}
+.steps{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:40px clamp(18px,2.6vw,40px);padding-top:52px}
+.steps::before,.steps::after{content:"";position:absolute;left:0;right:0;top:12px;height:3px;border-radius:3px;background:var(--line)}
+.steps::after{background:var(--ink);transform-origin:0 50%;transform:scaleX(var(--prog,1))}
+.step__dot{position:absolute;top:-52px;left:0;width:27px;height:27px;border-radius:50%;background:var(--t);box-shadow:inset 0 0 0 2.5px var(--ink),0 0 0 6px var(--bg);transition:background .45s var(--ease),transform .45s var(--ease)}
+.step{position:relative}
+.motion .step:not(.is-on) .step__dot{background:var(--bg);transform:scale(.7)}
+.step__time{display:inline-block;padding:2px 10px;border-radius:99px;background:var(--t);color:#1c1a14;font-size:13px;font-weight:600}
+.step__title{margin:10px 0 8px;font-size:clamp(20px,1.7vw,25px);line-height:1.15;letter-spacing:-.03em;font-weight:700}
+.step__text{font-size:15px;color:var(--muted)}
+@media (max-width:860px){.process__head{grid-template-columns:minmax(0,1fr)}.steps{grid-auto-flow:row;grid-template-columns:minmax(0,1fr);gap:34px;padding:0 0 0 48px}.steps::before,.steps::after{left:12px;right:auto;top:0;bottom:0;width:3px;height:auto}.steps::after{transform:scaleY(var(--prog,1));transform-origin:50% 0}.step__dot{top:0;left:-48px}}
+
+/* kalender musim */
+.pricing{padding:var(--sec) 0;background:var(--soft)}
+.toggle{display:inline-flex;gap:4px;padding:4px;border-radius:99px;box-shadow:inset 0 0 0 1.5px var(--line)}
+.toggle button{height:42px;padding:0 1.3em;border-radius:99px;font-size:14px;font-weight:600;white-space:nowrap;transition:background .35s var(--ease),color .35s var(--ease)}
+.toggle button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.toggle button small{font-weight:600;padding:2px 7px;border-radius:99px;background:var(--daun);color:#1c1a14;margin-left:6px}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);align-items:end}
+.plan{position:relative;display:flex;flex-direction:column;gap:20px;align-items:flex-start;padding:clamp(24px,2.6vw,36px);border-radius:var(--r);background:var(--t);color:#1c1a14}
+.plan__name{font-family:var(--display);font-size:clamp(22px,1.8vw,28px);font-weight:700;letter-spacing:-.03em}
+.plan__head{display:flex;flex-wrap:wrap;align-items:flex-end;gap:4px 10px}
+.plan__num{font-family:var(--display);font-size:clamp(46px,4.4vw,72px);line-height:.85;letter-spacing:-.06em;font-weight:700}
+.plan__per{font-size:14px;font-weight:600;padding-bottom:4px}
+.plan__text{font-size:15px;max-width:24em}
+.plan__list{display:grid;gap:9px;width:100%;padding-top:18px;border-top:1.5px solid rgba(28,26,20,.28);font-size:15px;font-weight:500}
+.plan__list li{display:flex;gap:10px}
+.plan__list li::before{content:"";flex:none;width:9px;height:9px;margin-top:.5em;border-radius:50%;background:#1c1a14}
+.plan .btn{margin-top:auto;--ink:#1c1a14;--bg:#fffdf8}
+.plan--main{background:var(--panel);color:var(--on-panel);border-top-left-radius:0;padding-top:clamp(34px,3.4vw,48px);margin-top:40px}
+.plan--main .plan__list{border-color:var(--panel-line)}
+.plan--main .plan__list li::before{background:var(--kuning)}
+.plan--main .btn{--ink:var(--kuning);--bg:#1c1a14;--hov:#fffdf8}
+.plan__tab{position:absolute;left:0;bottom:100%;display:flex;align-items:center;height:40px;padding:0 1.3em;border-radius:14px 14px 0 0;background:var(--panel);color:var(--kuning);font-size:14px;font-weight:700;white-space:nowrap}
+.plan__tab::after{content:"";position:absolute;left:100%;bottom:0;width:14px;height:14px;background:radial-gradient(circle at 100% 0,transparent 13.5px,var(--panel) 14px)}
+@media (max-width:900px){.plans{grid-template-columns:minmax(0,1fr);max-width:520px}}
+
+/* testimoni */
+.voices{padding:var(--sec) 0}
+.voices__lead{display:grid;justify-items:start;gap:26px;margin-bottom:clamp(56px,7vw,110px)}
+.voices__quote{font-family:var(--display);font-size:clamp(30px,3.8vw,58px);line-height:1.08;letter-spacing:-.04em;font-weight:700;max-width:20em}
+.voices__who{display:flex;align-items:center;gap:12px;font-size:15px;color:var(--muted)}
+.voices__who img{width:48px;height:48px;border-radius:50%;object-fit:cover}
+.voices__who b{color:var(--ink)}
+.voices__row{overflow:hidden}
+.voices__track{display:flex;flex-wrap:wrap;gap:var(--gap);width:min(100% - 2*var(--pad),var(--maxw));margin-inline:auto}
+.review{position:relative;isolation:isolate;overflow:hidden;flex:1 1 280px;display:flex;flex-direction:column;justify-content:space-between;gap:24px;padding:clamp(20px,2vw,28px);border-radius:var(--r);background:var(--t);color:#1c1a14}
+/* texture: fine hatching fading in from bottom-left */
+.review::after{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background:repeating-linear-gradient(-45deg,rgba(28,26,20,.07) 0 1px,transparent 1px 7px);-webkit-mask:linear-gradient(35deg,#000,transparent 45%);mask:linear-gradient(35deg,#000,transparent 45%)}
+/* custom flat star (yellow fill + dark outline) so it reads on every card colour */
+.review__stars{display:flex;gap:1px}
+.review__stars svg{width:19px;height:19px}
+.review p{font-size:16px;line-height:1.5;font-weight:500}
+.review__who{display:flex;align-items:center;gap:12px;font-size:13px;font-weight:500}
+.review__who img{width:40px;height:40px;border-radius:50%;object-fit:cover}
+.review__who b{display:block;font-size:15px}
+.motion .voices__track.is-running{flex-wrap:nowrap;width:max-content;padding-right:var(--gap)}
+.motion .voices__track.is-running .review{flex:0 0 clamp(270px,26vw,360px)}
+
+/* faq */
+.faq{padding:var(--sec) 0}
+.faq__in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);gap:40px clamp(32px,6vw,110px);align-items:start}
+.faq__head{display:grid;gap:22px;justify-items:start;position:sticky;top:calc(var(--hdr) + 30px)}
+.qa{position:relative;border-bottom:1.5px solid var(--line)}
+.qa::before{content:"";position:absolute;left:0;right:0;top:0;height:1.5px;background:var(--ink);transform-origin:0 50%;transform:scaleX(var(--rule,1))}
+.qa summary{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:24px 0;cursor:pointer;list-style:none;font-family:var(--display);font-size:clamp(19px,1.6vw,24px);font-weight:700;letter-spacing:-.025em;line-height:1.2}
+.qa summary::-webkit-details-marker{display:none}
+.qa[open] summary .ibtn svg{transform:rotate(45deg)}
+.qa__a{padding:0 64px 26px 0;color:var(--muted);max-width:40em}
+@media (hover:hover){.qa summary:hover .ibtn{color:var(--bg)}.qa summary:hover .ibtn::before{clip-path:circle(50% at 50% 50%)}}
+@media (max-width:860px){.faq__in{grid-template-columns:minmax(0,1fr)}.faq__head{position:static}.qa__a{padding-right:0}}
+
+/* sapa */
+.sapa{padding:var(--sec) 0}
+.sapa__in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:48px clamp(32px,5vw,90px);align-items:start}
+.sapa__copy{display:grid;gap:clamp(24px,3vw,40px);justify-items:start}
+.sapa__title{font-size:clamp(42px,5.6vw,88px);line-height:.95;letter-spacing:-.05em;font-weight:800}
+.sapa__list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 30px;width:100%}
+.sapa__list dt{font-size:13px;color:var(--muted);margin-bottom:4px}
+.sapa__list dd{font-weight:600}
+.sapa__photo{width:100%;aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;background:var(--soft)}
+.sapa__photo img{width:100%;height:100%;object-fit:cover}
+.field{display:grid;gap:6px;font-size:14px;font-weight:600}
+.field input,.field select,.field textarea{width:100%;min-height:50px;padding:12px 16px;border:1.5px solid #1c1a14;border-radius:14px;background:#fffdf8;color:#1c1a14;font-size:16px;font-weight:400}
+.field textarea{min-height:90px;resize:vertical}
+.field input:focus-visible,.field select:focus-visible,.field textarea:focus-visible{outline:3px solid #1c1a14;outline-offset:1px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:860px){.sapa__in{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:480px){.row2,.sapa__list{grid-template-columns:minmax(0,1fr)}}
+
+/* footer */
+.foot{margin:0 10px 10px;border-radius:var(--r-xl);background:var(--panel);color:var(--on-panel);padding:clamp(64px,8vw,110px) 0 26px;container-type:inline-size;overflow:hidden;position:relative}
+.foot__top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:48px clamp(32px,6vw,100px)}
+.foot__title{font-size:clamp(30px,3.2vw,50px);line-height:1.02;letter-spacing:-.04em;font-weight:800;max-width:12em;margin-bottom:26px}
+.foot .btn{--ink:var(--kuning);--bg:#1c1a14;--hov:#fffdf8}
+.foot .btn__ic{background:#1c1a14;color:var(--kuning)}
+.foot__cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 24px}
+.foot__cols h3{font-family:var(--text);font-size:13px;font-weight:600;color:var(--panel-muted);margin-bottom:12px}
+.foot__cols li+li{margin-top:8px}
+.foot__cols a{background:linear-gradient(var(--kuning),var(--kuning)) no-repeat 0 100%/0% 2px;transition:background-size .4s var(--ease)}
+@media (hover:hover){.foot__cols a:hover{background-size:100% 2px}}
+.wordmark{display:block;margin-top:clamp(56px,7vw,100px);font-family:var(--display);font-size:calc(min(100cqi - 2*var(--pad),var(--maxw))/13*2.3);line-height:.82;letter-spacing:-.06em;font-weight:800;white-space:nowrap;overflow:hidden;padding-bottom:.06em}
+.wordmark .ch{display:inline-block}
+.wordmark .ch:nth-child(4n+1){color:var(--kuning)}.wordmark .ch:nth-child(4n+2){color:var(--pink)}.wordmark .ch:nth-child(4n+3){color:var(--daun)}.wordmark .ch:nth-child(4n){color:var(--langit)}
+.foot__base{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;margin-top:22px;padding-top:18px;border-top:1px solid var(--panel-line);font-size:13px;color:var(--panel-muted)}
+@media (max-width:760px){.foot__top,.foot__cols{grid-template-columns:minmax(0,1fr)}.foot__cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+
+/* toko: product list + filters (data rendered from JS) */
+html{scrollbar-gutter:stable}
+.shop{padding:calc(var(--sec)*.55) 0 var(--sec)}
+.shop__in{display:grid;grid-template-columns:260px minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start}
+.filter-toggle{display:none}
+/* small icon-disc button: the disc replaces the plain yellow dot */
+.btn--sm.btn--ic{padding-right:46px}
+.btn--sm .btn__ic{right:6px;width:30px;height:30px;font-size:15px}
+/* active-filter count: keyword + every category + every label */
+.fcount{display:inline-grid;place-items:center;min-width:22px;height:22px;margin-left:8px;padding:0 6px;border-radius:99px;background:#d93b2b;color:#fff;font-size:12px;font-weight:800;line-height:1}
+.fcount.pop{animation:fpop .45s var(--ease-out)}
+@keyframes fpop{40%{transform:scale(1.35)}}
+/* desktop: sticky sidebar that never grows past the viewport, so filters and cards share one screen */
+.filters{position:sticky;top:calc(var(--hdr) + 16px);display:grid;align-content:start;gap:20px;max-height:calc(100svh - var(--hdr) - 32px);overflow-y:auto;overscroll-behavior:contain;padding:22px;border-radius:var(--r);background:var(--soft);scrollbar-width:thin}
+.filters__grab,.sheet-scrim{display:none}
+/* small red reset chip (drawer heading + result bar), hatched like the round reset */
+.shop__actions{display:flex;align-items:center;gap:8px}
+.reset-chip{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 18px 0 7px;border-radius:99px;background:repeating-linear-gradient(-45deg,transparent 0 4px,rgba(255,255,255,.18) 4px 5px),#d93b2b;box-shadow:inset 0 0 0 1.5px rgba(28,26,20,.35);color:#fff;font-size:14px;font-weight:600;white-space:nowrap;animation:pop-in .3s var(--ease-out)}
+.reset-chip .ico{width:30px;height:30px;flex:none;transition:transform .4s var(--ease)}
+.reset-chip:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media (hover:hover){.reset-chip:hover{background-color:#b82c1e}.reset-chip:hover .ico{animation:wiggle .5s var(--ease)}}
+/* icon-only red reset beside the search field, hatched like the checkboxes; dimmed while nothing is filtered */
+.search-row{display:flex;align-items:center;gap:8px}
+.search-row .search{flex:1;min-width:0}
+.reset-ic{position:relative;flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:repeating-linear-gradient(-45deg,transparent 0 4px,rgba(255,255,255,.18) 4px 5px),#d93b2b;box-shadow:inset 0 0 0 1.5px rgba(28,26,20,.35);transition:background .25s,opacity .25s,box-shadow .25s}
+.reset-ic .ico{width:27px;height:27px;transition:transform .4s var(--ease)}
+@keyframes wiggle{25%{transform:rotate(-12deg)}75%{transform:rotate(10deg)}}
+/* count badge on the round reset (hidden while nothing is filtered) */
+.reset-ic__n{position:absolute;top:-5px;right:-5px;display:grid;place-items:center;min-width:19px;height:19px;padding:0 5px;border-radius:99px;background:#fffdf8;color:#c2321f;box-shadow:0 0 0 2px var(--soft);font-size:11px;font-weight:800;line-height:1}
+.reset-ic:disabled .reset-ic__n{display:none}
+/* desktop: the sidebar is always visible, so the Reset filter button in the result bar is enough */
+@media (min-width:901px){.reset-ic{display:none}}
+.reset-ic:disabled{opacity:.45;filter:grayscale(1);cursor:default}
+.reset-ic:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+@media (hover:hover){.reset-ic:not(:disabled):hover{background-color:#b82c1e}.reset-ic:not(:disabled):hover .ico{animation:wiggle .5s var(--ease)}}
+.filters__h{display:block;margin-bottom:12px;padding:0;font-family:var(--display);font-size:19px;font-weight:700;letter-spacing:-.03em;line-height:1.1;color:var(--ink)}
+.search{position:relative}
+.search .i{position:absolute;left:13px;top:50%;translate:0 -50%;font-size:15px;color:var(--muted);pointer-events:none}
+/* same height as the category chips; smaller text so long queries stay readable */
+.search input{width:100%;height:40px;padding:0 14px 0 36px;border:1.5px solid var(--line);border-radius:99px;background:var(--surface);font-size:14px;font-weight:500}
+.search input::placeholder{font-size:13px;color:var(--muted);opacity:1}
+.search input:focus-visible,.sort select:focus-visible{outline:3px solid var(--tomat);outline-offset:1px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 14px;border-radius:99px;box-shadow:inset 0 0 0 1.5px var(--line);font-size:14px;font-weight:600;transition:background .3s,color .3s,box-shadow .3s}
+.chip small{font-size:12px;opacity:.8}
+.chip__ic{display:grid;place-items:center;width:30px;height:30px;margin-left:-10px;border-radius:50%;background:var(--t,var(--kuning));box-shadow:inset 0 0 0 1px rgba(28,26,20,.18)}
+.chip__ic .ico{width:23px;height:23px}
+.chip[aria-pressed="true"] .chip__ic{background:#fffdf8}
+.chip--all[aria-pressed="true"] .chip__ic{background:var(--kuning)}
+.chip[aria-pressed="true"]{background:var(--t,var(--ink));color:#1c1a14;box-shadow:inset 0 0 0 1.5px #1c1a14}
+.chip--all[aria-pressed="true"]{background:var(--ink);color:var(--bg);box-shadow:none}
+@media (hover:hover){.chip[aria-pressed="false"]:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}}
+/* custom checkbox: rounded, hatched; fills with the label's colour when checked */
+.checks{display:grid;gap:8px;margin:0;padding:0;border:0;font-size:15px}
+.checks label{display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:14px;background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--line);font-weight:600;cursor:pointer;transition:box-shadow .25s}
+.checks label:has(input:checked){box-shadow:inset 0 0 0 2px var(--ink)}
+@media (hover:hover){.checks label:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}}
+.checks input{-webkit-appearance:none;appearance:none;flex:none;display:grid;place-items:center;width:24px;height:24px;margin:0;border:1.5px solid var(--ink);border-radius:8px;background:repeating-linear-gradient(-45deg,transparent 0 3px,color-mix(in oklab,var(--ink) 16%,transparent) 3px 4px),var(--surface);cursor:pointer;transition:background-color .25s}
+.checks input::after{content:"";width:14px;height:14px;background:#1c1a14;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7'/%3E%3C/svg%3E") center/contain no-repeat;transform:scale(0);transition:transform .3s var(--ease-out)}
+.checks input:checked{border-color:#1c1a14;background:repeating-linear-gradient(-45deg,transparent 0 3px,rgba(28,26,20,.16) 3px 4px),var(--t,var(--kuning))}
+.checks input:checked::after{transform:scale(1)}
+.checks input:focus-visible{outline:3px solid var(--tomat);outline-offset:2px}
+.filters .btn{justify-self:start}
+.shop__bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;margin-bottom:18px}
+.shop__count{font-weight:600}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:var(--gap)}
+.pcard{display:flex;flex-direction:column;border-radius:var(--r);background:var(--surface);box-shadow:inset 0 0 0 1.5px var(--line);overflow:hidden;transition:box-shadow .3s}
+.pcard__media{position:relative;aspect-ratio:4/3;padding:8px;background:var(--t)}
+.pcard__media img{position:absolute;inset:8px;width:calc(100% - 16px);height:calc(100% - 16px);object-fit:cover;border-radius:calc(var(--r) - 6px)}
+.pcard__tags{position:absolute;left:16px;top:16px;display:flex;flex-wrap:wrap;gap:6px}
+.ptag{display:inline-flex;align-items:center;gap:6px;padding:3px 10px 3px 3px;border-radius:99px;background:#fffdf8;color:#1c1a14;font-size:12px;font-weight:700;box-shadow:0 2px 6px rgba(0,0,0,.12)}
+.ptag__ic{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--t);box-shadow:inset 0 0 0 1px rgba(28,26,20,.2)}
+.ptag__ic .ico{width:17px;height:17px}
+.pcard__body{flex:1;display:flex;flex-direction:column;gap:4px;padding:14px 16px 16px}
+.pcard__cat{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.pcard__name{font-size:19px;line-height:1.15;letter-spacing:-.025em;font-weight:700}
+.pcard__unit{font-size:14px;color:var(--muted)}
+.pcard__meta{display:inline-flex;align-items:center;gap:7px;margin-top:auto;padding-top:12px;font-size:13px;font-weight:700}
+.pcard__meta .i{font-size:16px;color:var(--ink)}
+.pcard__foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:14px}
+@media (hover:hover){.pcard:hover{box-shadow:inset 0 0 0 3px var(--t)}}
+.shop__empty[hidden]{display:none}
+.shop__empty-t{font-family:var(--display);font-size:clamp(19px,1.8vw,24px);font-weight:700;letter-spacing:-.025em}
+.shop__empty-d{max-width:40ch;margin-top:-6px;font-size:15px;font-weight:500;line-height:1.5;color:var(--muted)}
+.shop__empty-d b{color:var(--ink)}
+.shop__empty{display:grid;gap:14px;justify-items:center;align-content:center;text-align:center;padding:40px 24px;border-radius:var(--r);background:var(--soft);font-weight:600}
+/* tablet/mobile: sticky result bar + filters in a bottom sheet */
+@media (max-width:900px){
+  .shop__in{grid-template-columns:minmax(0,1fr)}
+  .shop__bar{position:sticky;top:calc(var(--hdr) + 6px);z-index:6;margin-inline:-8px;padding:8px 8px 8px 16px;border-radius:99px;background:color-mix(in oklab,var(--bg) 88%,transparent);backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1.5px var(--line);transition:top .5s var(--ease-out)}
+  .hdr.is-hidden ~ main .shop__bar{top:8px}
+  .filter-toggle{display:inline-flex}
+  .filters{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:85;max-height:86svh;padding:10px 20px calc(20px + env(safe-area-inset-bottom));border-radius:26px 26px 0 0;box-shadow:0 -20px 60px rgba(0,0,0,.3);transform:translateY(105%);visibility:hidden;transition:transform .45s var(--ease),visibility 0s .45s}
+  .filters.is-open{transform:none;visibility:visible;transition:transform .45s var(--ease)}
+  .filters__grab{display:block;justify-self:center;width:72px;height:22px;margin-top:-6px;border-radius:99px}
+  .filters__grab::before{content:"";display:block;width:46px;height:5px;margin:auto;border-radius:99px;background:var(--line)}
+  .sheet-scrim{display:block;position:fixed;inset:0;z-index:84;background:rgba(8,10,6,.5);opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
+  .sheet-scrim.is-open{opacity:1;visibility:visible;transition:opacity .35s}
+  html.sheet-open{overflow:hidden}
+}
+@media (max-width:520px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pcard__body{padding:12px}.pcard__name{font-size:16px}.pcard__tags{left:12px;top:12px}}
+
+/* custom select (enhances a hidden native <select>) */
+.cs{position:relative}
+.cs__btn{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-height:50px;padding:0 8px 0 16px;border:1.5px solid #1c1a14;border-radius:14px;background:#fffdf8;color:#1c1a14;font-size:16px;font-weight:500;text-align:left;cursor:pointer}
+.cs__val{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cs__val.is-ph{color:#5a5548}
+.cs__chev{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--kuning);color:#1c1a14;font-size:16px;transition:transform .35s var(--ease)}
+.cs.is-open .cs__chev{transform:rotate(180deg)}
+.cs__btn:focus-visible{outline:3px solid var(--tomat);outline-offset:2px}
+.cs.is-invalid .cs__btn{border-color:#c2410c;box-shadow:0 0 0 3px rgba(255,107,61,.35)}
+.cs__list{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:20;max-height:260px;overflow:auto;padding:6px;border-radius:16px;background:var(--surface);color:var(--ink);box-shadow:0 18px 40px rgba(0,0,0,.2),inset 0 0 0 1.5px var(--line);animation:pop-in .25s var(--ease-out)}
+.cs__opt{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:10px;font-size:15px;font-weight:600;cursor:pointer}
+.cs__opt[aria-selected="true"]::after{content:"";flex:none;width:16px;height:16px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7'/%3E%3C/svg%3E") center/contain no-repeat}
+.cs__opt.is-active,.cs__opt:hover{background:var(--kuning);color:#1c1a14}
+
+@keyframes pop-in{from{opacity:0;transform:translateY(-6px) scale(.97)}}
+.btn--block{justify-content:center;width:100%;padding:0 52px}
+/* button with a yellow icon disc on the right (or left with --ic-l); the hover bubble grows from behind the disc */
+.btn--ic{padding-right:58px}
+.btn--ic-l{padding:0 24px 0 58px}
+.btn--ic::after{right:26px}
+.btn--ic-l::after{right:auto;left:26px}
+.btn__ic{position:absolute;right:8px;top:0;bottom:0;margin:auto 0;display:flex;justify-content:center;align-items:center;width:36px;height:36px;border-radius:50%;background:var(--kuning);color:#1c1a14;font-size:17px;transition:background .45s var(--ease),color .45s var(--ease)}
+.btn--ic-l .btn__ic{right:auto;left:8px}
+.btn__ic .i{display:block;flex:none;transition:transform .5s var(--ease)}
+@media (hover:hover){.btn--ic:hover .btn__ic{background:#1c1a14;color:var(--kuning)}.btn--ic:hover .btn__ic .i{transform:translateX(2px)}.btn--ic-l:hover .btn__ic .i{transform:translateX(-2px)}}
+.empty-art{display:block;width:280px;max-width:100%;height:auto;margin-bottom:6px;overflow:visible}
+.empty-art text{font-family:var(--display);font-weight:800;letter-spacing:-.04em}
+.motion .empty-art{animation:art-in .7s var(--ease-out)}
+@keyframes art-in{from{opacity:0;transform:translateY(14px) scale(.96)}}
+/* sapa: greeting form card */
+.sapa-card{display:grid;gap:16px;padding:clamp(22px,3vw,40px);border-radius:var(--r-xl);background:var(--langit);color:#1c1a14}
+.sapa-card h3{font-size:clamp(24px,2.2vw,34px);letter-spacing:-.035em;line-height:1}
+.sapa-card .btn{justify-self:start;--ink:#1c1a14;--bg:#fffdf8}
+.form-status{min-height:1.5em;font-weight:600}
+
+/* reveals */
+.motion.rv [data-reveal]:not([data-reveal="stagger"]),.motion.rv [data-reveal="stagger"]>*{transition:opacity 1s var(--ease-out) calc(var(--d,0)*90ms),transform 1s var(--ease-out) calc(var(--d,0)*90ms)}
+.motion.rv [data-reveal]:not([data-reveal="stagger"]):not(.is-in),.motion.rv [data-reveal="stagger"]:not(.is-in)>*{opacity:0;transform:translateY(36px)}
+
+/* theme switch: the new view grows out of the clicked button */
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-new(root){z-index:2}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="c-all" viewBox="0 0 24 24"><path d="M7 11c0-3.5 2.2-6 5-6s5 2.5 5 6" fill="none" stroke="#1c1a14" stroke-width="1.3"/><circle cx="8.6" cy="10" r="2.7" fill="#ff6b3d" stroke="#1c1a14" stroke-width=".9" stroke-linejoin="round"/><ellipse cx="12.6" cy="9" rx="2" ry="2.6" fill="#fffdf8" stroke="#1c1a14" stroke-width=".9" stroke-linejoin="round"/><path d="M15 10.4c0-2.4 1.6-4 4-4 0 2.4-1.6 4-4 4z" fill="#82d46c" stroke="#1c1a14" stroke-width=".9" stroke-linejoin="round"/><path d="M3.4 11.2h17.2l-1.7 8.1a2 2 0 0 1-2 1.6H7.1a2 2 0 0 1-2-1.6z" fill="#e9a76a" stroke="#1c1a14" stroke-width=".9" stroke-linejoin="round"/><path d="M6 14.3h12M6.7 17.5h10.6" stroke="#1c1a14" stroke-width=".8" opacity=".55"/></symbol>
+  <symbol id="c-milk" viewBox="0 0 24 24"><rect x="2.4" y="11" width="6" height="10.6" rx="1.5" fill="#fffdf8" stroke="#1c1a14" stroke-width=".9" stroke-linejoin="round"/><rect x="2.4" y="9.4" width="6" height="2.3" rx=".8" fill="#ff6b3d" stroke="#1c1a14" stroke-width=".9" stroke-linejoin="round"/><rect x="2.4" y="14.6" width="6" height="2.8" fill="#ffcb3d" stroke="#1c1a14" stroke-width=".9" stroke-linejoin="round"/><rect x="10.3" y="4.6" width="3.4" height="4.4" fill="#fffdf8" stroke="#1c1a14" stroke-width=".9" stroke-linejoin="round"/><rect x="10" y="2.8" width="4" height="2.2" rx=".8" fill="#82d46c" stroke="#1c1a14" stroke-width=".9" stroke-linejoin="round"/><rect x="8.8" y="8.2" width="6.4" height="13.4" rx="1.6" fill="#fffdf8" stroke="#1c1a14" stroke-width=".9" stroke-linejoin="round"/><rect x="8.8" y="12.8" width="6.4" height="3.6" fill="#ff6b3d" stroke="#1c1a14" stroke-width=".9" stroke-linejoin="round"/><rect x="15.9" y="12" width="5.7" height="9.6" rx="1.4" fill="#fffdf8" stroke="#1c1a14" stroke-width=".9" stroke-linejoin="round"/><rect x="15.9" y="10.4" width="5.7" height="2.1" rx=".8" fill="#c4a8ff" stroke="#1c1a14" stroke-width=".9" stroke-linejoin="round"/><rect x="15.9" y="15.2" width="5.7" height="2.6" fill="#82d46c" stroke="#1c1a14" stroke-width=".9" stroke-linejoin="round"/></symbol>
+  <symbol id="c-hen" viewBox="0 0 24 24"><path d="M4.9 13.4 2.3 10.2l3.6.9" fill="#ffcb3d" stroke="#1c1a14" stroke-width=".9" stroke-linejoin="round"/><path d="M8.6 20v2M12.6 20v2" stroke="#ffcb3d" stroke-width="1.4" stroke-linecap="round"/><ellipse cx="11" cy="14.8" rx="6.4" ry="5.4" fill="#fffdf8" stroke="#1c1a14" stroke-width=".9" stroke-linejoin="round"/><path d="M7.6 14.6c1.6 2.4 4.6 2.4 6.2 0" fill="none" stroke="#1c1a14" stroke-width=".9" stroke-linecap="round"/><path d="M14.4 6.2c.2-1.4 1.6-1.8 2.1-.7.7-1 2.1-.5 1.6 1" fill="#ff6b3d" stroke="#1c1a14" stroke-width=".9" stroke-linejoin="round"/><circle cx="16.2" cy="9" r="3.2" fill="#fffdf8" stroke="#1c1a14" stroke-width=".9" stroke-linejoin="round"/><path d="m19.2 8.6 2.3.8-2.3.9z" fill="#ffcb3d" stroke="#1c1a14" stroke-width=".9" stroke-linejoin="round"/><ellipse cx="18.5" cy="11.4" rx=".75" ry="1.05" fill="#ff6b3d"/><circle cx="17" cy="8.6" r=".65" fill="#1c1a14"/><ellipse cx="3.6" cy="19.6" rx="1.7" ry="2.2" fill="#e9a76a" stroke="#1c1a14" stroke-width=".9" stroke-linejoin="round"/></symbol>
+  <symbol id="c-egg" viewBox="0 0 24 24"><ellipse cx="7.8" cy="12.2" rx="3" ry="4" fill="#fffdf8" stroke="#1c1a14" stroke-width=".9" stroke-linejoin="round"/><ellipse cx="16.4" cy="12.4" rx="2.8" ry="3.8" fill="#fffdf8" stroke="#1c1a14" stroke-width=".9" stroke-linejoin="round"/><circle cx="15.6" cy="11" r=".45" fill="#b07a4a"/><circle cx="17.2" cy="12.4" r=".4" fill="#b07a4a"/><circle cx="15.9" cy="13.4" r=".35" fill="#b07a4a"/><ellipse cx="12.1" cy="10.6" rx="3.1" ry="4.3" fill="#e9a76a" stroke="#1c1a14" stroke-width=".9" stroke-linejoin="round"/><path d="M3 15h18l-1.6 4.6a2 2 0 0 1-1.9 1.4h-11a2 2 0 0 1-1.9-1.4z" fill="#c4a8ff" stroke="#1c1a14" stroke-width=".9" stroke-linejoin="round"/><path d="M6.4 18h11.2" stroke="#1c1a14" stroke-width=".8" opacity=".45"/></symbol>
+  <symbol id="c-veg" viewBox="0 0 24 24"><path d="M2.6 13.6c0-4.6 3.2-8 7.8-8 0 4.6-3.2 8-7.8 8z" fill="#2f8f4e" stroke="#1c1a14" stroke-width=".9" stroke-linejoin="round"/><path d="M3.6 12.6 8.4 7.8" stroke="#1c1a14" stroke-width=".8"/><path d="M15.6 7.4c.2-2 1.4-3.6 3-4.2M16.4 8.2c1.6-1.4 3.6-1.6 5-1" fill="none" stroke="#2f8f4e" stroke-width="1.6" stroke-linecap="round"/><path d="M6.2 20.4 14.4 9.6c1.3-1.4 3.6-.2 3.1 1.6L8.3 21.7c-.9.7-2.6.1-2.1-1.3z" fill="#ff6b3d" stroke="#1c1a14" stroke-width=".9" stroke-linejoin="round"/><path d="M10.6 15.2l1.4.9M12.8 12.4l1.4.9" stroke="#1c1a14" stroke-width=".8"/><circle cx="18" cy="17.6" r="3.3" fill="#e8413a" stroke="#1c1a14" stroke-width=".9" stroke-linejoin="round"/><path d="M16.6 14.6l1.4.9 1.4-.9" fill="none" stroke="#2f8f4e" stroke-width="1.2" stroke-linecap="round"/></symbol>
+  <symbol id="c-fruit" viewBox="0 0 24 24"><path d="M3.6 8.6c.9 6.2 5.9 10.4 13.2 9.4-1.2 1.7-3.7 3-6.8 2.6C5.3 20 2.5 15.2 3.6 8.6z" fill="#ffcb3d" stroke="#1c1a14" stroke-width=".9" stroke-linejoin="round"/><path d="M3.6 8.6 3 7.2" stroke="#1c1a14" stroke-width="1.2" stroke-linecap="round"/><path d="M16 8.6c-1.8-1.2-5.4-.6-5.4 3.6 0 3.2 2.2 5.8 3.7 5.8.8 0 1-.4 1.6-.4s.8.4 1.6.4c1.5 0 3.7-2.6 3.7-5.8 0-4.2-3.4-4.8-5.2-3.6z" fill="#e8413a" stroke="#1c1a14" stroke-width=".9" stroke-linejoin="round"/><path d="M16 8.6c0-1.6.7-2.7 2-3.2" fill="none" stroke="#1c1a14" stroke-width="1.1" stroke-linecap="round"/><path d="M16.6 6.6c.6-1.8 2.4-2.4 3.9-1.8-.6 1.6-2.3 2.4-3.9 1.8z" fill="#82d46c" stroke="#1c1a14" stroke-width=".9" stroke-linejoin="round"/><path d="M13 11.2c.3-.8.9-1.2 1.6-1.3" stroke="#fffdf8" stroke-width="1" stroke-linecap="round" opacity=".8"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="t-kunjung" viewBox="0 0 24 24"><path d="M2.5 12c2.4-4.2 5.7-6.3 9.5-6.3s7.1 2.1 9.5 6.3c-2.4 4.2-5.7 6.3-9.5 6.3S4.9 16.2 2.5 12z" fill="#fffdf8" stroke="#1c1a14" stroke-width=".9" stroke-linejoin="round"/><circle cx="12" cy="12" r="4" fill="#2f8f4e" stroke="#1c1a14" stroke-width=".9" stroke-linejoin="round"/><circle cx="12" cy="12" r="1.8" fill="#1c1a14"/><circle cx="13.3" cy="10.7" r=".8" fill="#fffdf8"/></symbol>
+  <symbol id="t-musim" viewBox="0 0 24 24"><path d="M12 2.4v2.7M12 18.9v2.7M2.4 12h2.7M18.9 12h2.7M5.2 5.2l1.9 1.9M16.9 16.9l1.9 1.9M5.2 18.8l1.9-1.9M16.9 7.1l1.9-1.9" stroke="#ff6b3d" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="12" r="4.8" fill="#ffcb3d" stroke="#1c1a14" stroke-width=".9" stroke-linejoin="round"/><path d="M10 13.2c1 1 3 1 4 0" fill="none" stroke="#1c1a14" stroke-width=".9" stroke-linecap="round"/></symbol>
+  <symbol id="t-organik" viewBox="0 0 24 24"><path d="M3.5 18.6c2.2-1.7 5.3-2.6 8.5-2.6s6.3.9 8.5 2.6v1.3a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1z" fill="#b07a4a" stroke="#1c1a14" stroke-width=".9" stroke-linejoin="round"/><path d="M12 16.4V9.6" stroke="#1c1a14" stroke-width="1.2" stroke-linecap="round"/><path d="M12 12c0-3.6-2.5-5.8-6.4-5.8 0 3.6 2.5 5.8 6.4 5.8z" fill="#2f8f4e" stroke="#1c1a14" stroke-width=".9" stroke-linejoin="round"/><path d="M12 10.2c0-3.1 2.2-5 5.6-5 0 3.1-2.2 5-5.6 5z" fill="#2f8f4e" stroke="#1c1a14" stroke-width=".9" stroke-linejoin="round"/><circle cx="17.6" cy="12.6" r="2.3" fill="#e8413a" stroke="#1c1a14" stroke-width=".9" stroke-linejoin="round"/><path d="M17.6 10.3v4.6" stroke="#1c1a14" stroke-width=".7"/><circle cx="16.7" cy="12" r=".45" fill="#1c1a14"/><circle cx="18.5" cy="13.3" r=".45" fill="#1c1a14"/></symbol>
+  <symbol id="c-filter-x" viewBox="0 0 24 24"><path d="M2.9 3.6h14.2a1 1 0 0 1 .78 1.63L12.3 11.9v6.3a1 1 0 0 1-.55.9l-2.3 1.15a.8.8 0 0 1-1.15-.72V11.9L2.12 5.23A1 1 0 0 1 2.9 3.6z" fill="#fffdf8" stroke="#1c1a14" stroke-width=".95" stroke-linejoin="round"/><path d="M4.7 5.9h10.6" stroke="#1c1a14" stroke-width=".8" opacity=".35" stroke-linecap="round"/><circle cx="17.4" cy="17.2" r="5.6" fill="#fffdf8" stroke="#1c1a14" stroke-width=".95" stroke-linejoin="round"/><path d="m15 14.8 4.8 4.8m0-4.8L15 19.6" stroke="#d93b2b" stroke-width="2.3" stroke-linecap="round"/></symbol>
+  <symbol id="i-funnel" viewBox="0 0 24 24"><path d="M4.5 5h15l-5.8 6.8v5.4L10.3 19v-7.2z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M5 4.75h14a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5h-7.5L7 19.25v-3.5H5a1.5 1.5 0 0 1-1.5-1.5v-8A1.5 1.5 0 0 1 5 4.75z"/><path d="M8 9.25h8M8 12.25h5"/></symbol>
+  <symbol id="i-burst" viewBox="0 0 40 40"><path d="M20 0l3.6 8.3L32 4.3l-1.7 8.9 9 1.7-7.4 5.1 7.4 5.1-9 1.7 1.7 8.9-8.4-4-3.6 8.3-3.6-8.3-8.4 4 1.7-8.9-9-1.7 7.4-5.1L.7 14.9l9-1.7L8 4.3l8.4 4z"/></symbol>
+  <symbol id="c-star" viewBox="0 0 24 24"><path d="M12 2.8l2.75 5.57 6.15.9-4.45 4.34 1.05 6.12L12 16.84l-5.5 2.89 1.05-6.12L3.1 9.27l6.15-.9z" fill="#ffcb3d" stroke="#1c1a14" stroke-width="1.1" stroke-linejoin="round"/><path d="M8.9 9.9l2.2-.3.9-1.8" fill="none" stroke="#fffdf8" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6.5 9.5 5.5 5.5 5.5-5.5"/></symbol>
+</svg>
+
+<header class="hdr" data-hdr>
+  <div class="wrap hdr__in">
+    <a href="#top" class="logo" aria-label="Lereng Fajar, ke atas"><span class="logo__sun" aria-hidden="true"></span><span>lereng fajar</span></a>
+    <nav class="nav" id="nav" aria-label="Utama">
+      <a href="#tentang">Cerita</a>
+      <a href="#ternak">Ternak</a>
+      <a href="#koleksi">Koleksi</a>
+      <a href="#proses">Keseharian</a>
+      <a href="#kalender">Kalender</a>
+      <a href="#faq">FAQ</a>
+      <a href="#sapa" class="btn btn--light btn--ic nav__cta">Sapa kami<span class="btn__ic" aria-hidden="true"><svg class="i"><use href="#i-chat"/></svg></span></a>
+    </nav>
+    <div class="hdr__tools">
+      <div class="theme" role="group" aria-label="Mode tampilan">
+        <button id="btn-theme-light" type="button" data-set-theme="light" aria-pressed="true" title="Mode terang"><svg class="i"><use href="#i-sun"/></svg><span class="sr">Mode terang</span></button>
+        <button id="btn-theme-dark" type="button" data-set-theme="dark" aria-pressed="false" title="Mode gelap"><svg class="i"><use href="#i-moon"/></svg><span class="sr">Mode gelap</span></button>
+      </div>
+      <a href="#sapa" class="btn btn--sm btn--ic">Sapa kami<span class="btn__ic" aria-hidden="true"><svg class="i"><use href="#i-chat"/></svg></span></a>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Buka menu"><span class="menu-lines"></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero__stage">
+      <div class="hero__head wrap">
+        <div class="hero__lockup">
+        <h1 class="hero__title">Cerita dari <em style="--t:var(--daun)">kandang</em> &amp; <em style="--t:var(--kuning)">kebun</em>, setiap pagi di lereng.</h1>
+        <a class="ring" href="#ternak" aria-label="Kenali ternak kami">
+          <svg viewBox="0 0 100 100" aria-hidden="true"><defs><path id="ringpath" d="M50,50 m-40,0 a40,40 0 1,1 80,0 a40,40 0 1,1 -80,0"/></defs><text><textPath href="#ringpath">SAPI • AYAM • TELUR • SAYUR • BUAH • PAGI DI LERENG •</textPath></text></svg>
+          <span class="ring__core"></span>
+        </a>
+        <p class="hero__note"><b>04.30</b>sapi mulai diperah, ayam jago sudah berkokok duluan</p>
+        </div>
+        <div class="hero__cta"><a href="#tentang" class="btn btn--ic btn--hero">Ikuti cerita kami<span class="btn__ic" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></a></div>
+      </div>
+      <div class="collage wrap" aria-hidden="true">
+        <div class="collage__col col-a">
+          <figure class="look look--xl look--plate" style="--t:var(--langit)"><img crossorigin="anonymous" src="https://images.unsplash.com/photo-1570042225831-d98fa7577f1e?auto=format&fit=crop&w=420&q=70" alt=""><figcaption class="look__chip"><span class="look__ic" style="--t:var(--langit)"><svg class="ico"><use href="#c-milk"/></svg></span>Sapi FH</figcaption><span class="look__badge"><span><b>2×</b>sehari diperah</span></span></figure>
+          <figure class="look look--sm" style="--t:var(--pink)"><img src="https://images.unsplash.com/photo-1601004890684-d8cbf643f5f2?auto=format&fit=crop&w=420&q=70" alt=""><figcaption class="look__cap">Stroberi<small>Lagi musim</small></figcaption></figure>
+        </div>
+        <div class="collage__col col-b">
+          <figure class="look look--sm look--plate" style="--t:var(--pink)"><img crossorigin="anonymous" src="https://images.unsplash.com/photo-1587486913049-53fc88980cfc?auto=format&fit=crop&w=420&q=70" alt=""><figcaption class="look__chip"><span class="look__ic" style="--t:var(--kuning)"><svg class="ico"><use href="#c-egg"/></svg></span>Telur</figcaption></figure>
+          <figure class="look look--md" style="--t:var(--kuning)"><img src="https://images.unsplash.com/photo-1527153857715-3908f2bae5e8?auto=format&fit=crop&w=420&q=70" alt=""><figcaption class="look__cap">Sapi Jersey<small>Suka merumput</small></figcaption></figure>
+        </div>
+        <div class="collage__col col-c">
+          <span class="sun"><svg viewBox="0 0 40 40" fill="currentColor"><use href="#i-burst"/></svg></span>
+          <figure class="look look--xxl" data-flood-from style="--t:var(--daun)"><img src="https://images.unsplash.com/photo-1574943320219-553eb213f72d?auto=format&fit=crop&w=520&q=70" alt=""></figure>
+        </div>
+        <div class="collage__col col-d">
+          <figure class="look look--md look--plate" style="--t:var(--tomat)"><img crossorigin="anonymous" src="https://images.unsplash.com/photo-1597362925123-77861d3fbac7?auto=format&fit=crop&w=420&q=70" alt=""><figcaption class="look__chip"><span class="look__ic" style="--t:var(--daun)"><svg class="ico"><use href="#c-veg"/></svg></span>Sayur</figcaption></figure>
+          <figure class="look look--sm" style="--t:var(--kuning)"><img src="https://images.unsplash.com/photo-1553279768-865429fa0078?auto=format&fit=crop&w=420&q=70" alt=""><figcaption class="look__cap">Mangga<small>Sep – Nov</small></figcaption></figure>
+        </div>
+        <div class="collage__col col-e">
+          <figure class="look look--xl look--plate" style="--t:var(--ungu)"><img crossorigin="anonymous" src="https://images.unsplash.com/photo-1612170153139-6f881ff067e0?auto=format&fit=crop&w=420&q=70" alt=""><figcaption class="look__chip"><span class="look__ic" style="--t:var(--tomat)"><svg class="ico"><use href="#c-hen"/></svg></span>Jago</figcaption><span class="look__badge"><span><b>04.00</b>berkokok</span></span></figure>
+          <figure class="look look--sm" style="--t:var(--daun)"><img src="https://images.unsplash.com/photo-1594282486552-05b4d80fbb9f?auto=format&fit=crop&w=420&q=70" alt=""><figcaption class="look__cap">Kubis<small>Tanpa pestisida</small></figcaption></figure>
+        </div>
+      </div>
+      <div class="flood" data-flood>
+        <img class="flood__img" src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1800&q=70" alt="Matahari terbit di atas ladang Lereng Fajar">
+        <span class="grain" aria-hidden="true"></span>
+        <div class="flood__text wrap">
+          <h2 class="flood__title">Hidup kami ikut jam matahari.</h2>
+          <div class="flood__side">
+            <p class="flood__lead">Sapi diperah pukul 04.30, telur dipungut pukul 06.00, kebun disiram sebelum embun kering. Begitu setiap hari, di lereng yang sama, oleh keluarga yang sama.</p>
+            <a href="#ternak" class="btn btn--light btn--ic">Kenali ternak kami<span class="btn__ic" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker" data-marquee aria-hidden="true"><ul class="ticker__track"><li>Sapi perah</li><li>Ayam kampung</li><li>Telur pungut pagi</li><li>Sayur tanpa pestisida</li><li>Buah musiman</li></ul></div>
+  <div class="ticker ticker--alt" data-marquee data-reverse aria-hidden="true"><ul class="ticker__track"><li>Pupuk dari kandang sendiri</li><li>Panen ikut musim</li><li>Kunjungan kebun tiap Sabtu</li><li>Dari lereng Gunung Wangi</li></ul></div>
+
+  <!-- TENTANG -->
+  <section class="about" id="tentang">
+    <div class="wrap about__grid">
+      <figure class="about__photo" data-mask>
+        <img src="https://images.unsplash.com/photo-1589923188900-85dae523342b?auto=format&fit=crop&w=800&q=70" alt="Petani merawat bedengan sayur" loading="lazy">
+        <figcaption class="about__sticker">Bu Ratna &amp; Pak Dimas<span>pemilik, generasi ketiga</span></figcaption>
+      </figure>
+      <div>
+        <span class="tag" style="--t:var(--daun)">Tentang kami</span>
+        <p class="about__text" data-ink>Kami keluarga peternak kecil di lereng Gunung Wangi. Dua belas sapi perah, tiga ratus ayam kampung, dan dua hektar kebun yang kami rawat <span class="mark" data-mark>tanpa pestisida kimia</span>. Kami ingin lereng ini tetap hidup, dan siapa pun bisa belajar dari caranya.</p>
+        <ul class="figs" data-reveal="stagger">
+          <li class="fig tone-2"><b data-count="12">12</b><span>sapi perah yang punya nama</span></li>
+          <li class="fig tone-4"><b data-count="300">300</b><span>ayam kampung umbaran</span></li>
+          <li class="fig tone-3"><b>2 ha</b><span>kebun sayur &amp; buah</span></li>
+          <li class="fig tone-6"><b data-count="35">35</b><span>tahun merawat lereng</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- TERNAK -->
+  <section class="catalog" id="ternak">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="tag" style="--t:var(--tomat)">Kenali ternak &amp; kebun</span>
+          <h2 class="h2" data-split>Lima sudut, satu lingkaran.</h2>
+        </div>
+        <div class="sec-head__side">
+          <p class="lead">Dari kandang sapi sampai pohon mangga, ini yang kami rawat setiap hari, lengkap dengan catatan kecil dari buku harian kandang.</p>
+        </div>
+      </div>
+      <div class="folders" data-folders>
+        <article class="folder tone-2">
+          <div class="folder__in">
+            <div class="folder__tab">Sapi perah <small>3 catatan</small></div>
+            <div class="folder__body">
+              <div class="folder__text">
+                <p class="folder__lead">Dua belas sapi, masing-masing punya nama. Mereka diperah dengan tangan yang sama setiap pagi dan sore.</p>
+                <ul class="items">
+                  <li class="item"><p class="item__name">Jadwal perah<span>pagi dan sore</span></p><span class="item__val">2× sehari</span></li>
+                  <li class="item"><p class="item__name">Pakan harian<span>rumput gajah &amp; ampas tahu</span></p><span class="item__val">40 kg</span></li>
+                  <li class="item"><p class="item__name">Waktu merumput<span>padang lereng, sebelum terik</span></p><span class="item__val">3 jam</span></li>
+                </ul>
+              </div>
+              <figure class="folder__photo"><img src="https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=900&q=70" alt="Susu segar dituang ke gelas" loading="lazy"><span class="folder__badge"><span><b>04.30</b>diperah</span></span></figure>
+            </div>
+          </div>
+        </article>
+        <article class="folder tone-1">
+          <div class="folder__in">
+            <div class="folder__tab">Ayam kampung <small>3 catatan</small></div>
+            <div class="folder__body">
+              <div class="folder__text">
+                <p class="folder__lead">Dilepas di kebun, makan jagung dan sisa sayur. Sambil mengais, mereka ikut membersihkan hama.</p>
+                <ul class="items">
+                  <li class="item"><p class="item__name">Waktu tumbuh<span>tanpa dipacu</span></p><span class="item__val">70 hari</span></li>
+                  <li class="item"><p class="item__name">Lahan umbaran<span>kebun &amp; halaman</span></p><span class="item__val">½ ha</span></li>
+                  <li class="item"><p class="item__name">Jenis pakan<span>jagung, dedak, sisa sayur</span></p><span class="item__val">3 jenis</span></li>
+                </ul>
+              </div>
+              <figure class="folder__photo"><img src="https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?auto=format&fit=crop&w=900&q=70" alt="Ayam kampung di halaman peternakan" loading="lazy"><span class="folder__badge"><span><b>100%</b>umbaran</span></span></figure>
+            </div>
+          </div>
+        </article>
+        <article class="folder tone-4">
+          <div class="folder__in">
+            <div class="folder__tab">Telur <small>3 catatan</small></div>
+            <div class="folder__body">
+              <div class="folder__text">
+                <p class="folder__lead">Dipungut dari sarang jerami tiap pagi. Warna cangkangnya beda-beda, tergantung induknya.</p>
+                <ul class="items">
+                  <li class="item"><p class="item__name">Telur per hari<span>dari 300 induk</span></p><span class="item__val">± 180</span></li>
+                  <li class="item"><p class="item__name">Warna cangkang<span>krem sampai cokelat</span></p><span class="item__val">3 rona</span></li>
+                  <li class="item"><p class="item__name">Kotak sarang<span>beralas jerami kering</span></p><span class="item__val">60</span></li>
+                </ul>
+              </div>
+              <figure class="folder__photo"><img src="https://images.unsplash.com/photo-1582722872445-44dc5f7e3c8f?auto=format&fit=crop&w=900&q=70" alt="Telur ayam kampung dalam mangkuk" loading="lazy"><span class="folder__badge"><span><b>06.00</b>dipungut</span></span></figure>
+            </div>
+          </div>
+        </article>
+        <article class="folder tone-3">
+          <div class="folder__in">
+            <div class="folder__tab">Sayur <small>3 catatan</small></div>
+            <div class="folder__body">
+              <div class="folder__text">
+                <p class="folder__lead">Ditanam dengan pupuk kandang sendiri, dipetik setelah embun kering. Jenisnya bergiliran tiap musim.</p>
+                <ul class="items">
+                  <li class="item"><p class="item__name">Jenis tanaman<span>bergiliran tiap musim</span></p><span class="item__val">24</span></li>
+                  <li class="item"><p class="item__name">Pupuk<span>kompos dari kandang</span></p><span class="item__val">100%</span></li>
+                  <li class="item"><p class="item__name">Penyiraman<span>air tadah hujan</span></p><span class="item__val">pagi</span></li>
+                </ul>
+              </div>
+              <figure class="folder__photo"><img src="https://images.unsplash.com/photo-1566385101042-1a0aa0c1268c?auto=format&fit=crop&w=900&q=70" alt="Sayuran segar beraneka warna" loading="lazy"><span class="folder__badge"><span><b>0</b>pestisida kimia</span></span></figure>
+            </div>
+          </div>
+        </article>
+        <article class="folder tone-5">
+          <div class="folder__in">
+            <div class="folder__tab">Buah <small>3 catatan</small></div>
+            <div class="folder__body">
+              <div class="folder__text">
+                <p class="folder__lead">Dipetik matang di pohon. Setiap musim punya bintangnya sendiri, dari stroberi sampai mangga.</p>
+                <ul class="items">
+                  <li class="item"><p class="item__name">Pohon mangga<span>harum manis &amp; gedong</span></p><span class="item__val">42</span></li>
+                  <li class="item"><p class="item__name">Stroberi<span>di bedeng lereng</span></p><span class="item__val">600 rumpun</span></li>
+                  <li class="item"><p class="item__name">Pisang<span>raja &amp; kepok</span></p><span class="item__val">2 jenis</span></li>
+                </ul>
+              </div>
+              <figure class="folder__photo"><img src="https://images.unsplash.com/photo-1619566636858-adf3ef46400b?auto=format&fit=crop&w=900&q=70" alt="Aneka buah segar" loading="lazy"><span class="folder__badge"><span><b>matang</b>di pohon</span></span></figure>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- KOLEKSI -->
+  <section class="shop" id="koleksi">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="tag" style="--t:var(--daun)">Koleksi lereng</span>
+          <h2 class="h2" data-split>Siapa saja penghuni Lereng Fajar?</h2>
+        </div>
+        <div class="sec-head__side"><p class="lead">Kenalan dengan ternak dan tanaman kami satu per satu. Cari namanya atau saring per kategori.</p></div>
+      </div>
+      <div class="shop__in">
+        <aside class="filters" id="filters" aria-label="Filter koleksi" data-lenis-prevent>
+          <button class="filters__grab" type="button" aria-label="Tutup filter" data-sheet-close></button>
+          <div><label class="filters__h" for="f-q">Cari</label><div class="search-row"><div class="search"><svg class="i"><use href="#i-search"/></svg><input id="f-q" type="search" placeholder="Sapi, ayam, mangga…" autocomplete="off" data-f-q></div><button class="reset-ic" type="button" data-f-reset data-f-reset-ic aria-label="Reset filter" title="Reset filter"><svg class="ico"><use href="#c-filter-x"/></svg><b class="reset-ic__n" data-reset-n aria-hidden="true">0</b></button></div></div>
+          <div><p class="filters__h">Kategori</p><div class="chips" data-f-cats></div></div>
+          <fieldset class="checks"><legend class="filters__h">Label</legend>
+            <label style="--t:var(--pink)"><input type="checkbox" value="musim" data-f-tag> Lagi musim</label>
+            <label style="--t:var(--daun)"><input type="checkbox" value="organik" data-f-tag> Tanpa pestisida</label>
+            <label style="--t:var(--langit)"><input type="checkbox" value="kunjung" data-f-tag> Bisa dilihat saat berkunjung</label>
+          </fieldset>
+        </aside>
+        <div class="sheet-scrim" data-sheet-scrim></div>
+        <div>
+          <div class="shop__bar"><p class="shop__count" aria-live="polite" data-count-label>Memuat koleksi…</p><div class="shop__actions"><button class="reset-chip" type="button" data-f-reset data-f-reset-chip hidden><svg class="ico" aria-hidden="true"><use href="#c-filter-x"/></svg>Reset filter</button><button class="btn btn--line btn--sm btn--ic filter-toggle" type="button" aria-expanded="false" aria-controls="filters" data-filter-toggle>Filter<b class="fcount" data-filter-count hidden>0</b><span class="btn__ic" aria-hidden="true"><svg class="i"><use href="#i-funnel"/></svg></span></button></div></div>
+          <ul class="pgrid" data-grid></ul>
+          <div class="shop__empty" data-empty hidden><p class="shop__empty-t">Belum ada yang cocok dengan filter ini.</p><p class="shop__empty-d">Coba kurangi kategori atau label yang dipilih, atau ganti kata kuncinya. Tombol <b>Reset filter</b> di atas akan menampilkan lagi semua penghuni.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MUSIM -->
+  <section class="season" id="musim">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="tag" style="--t:var(--pink)">Lagi musim</span>
+          <h2 class="h2" data-split>Yang sedang ranum bulan ini.</h2>
+        </div>
+        <div class="sec-head__side"><p class="lead">Kebun kami ikut kalender alam. Lima tanaman ini sedang di puncaknya, warnanya paling cerah dan rasanya paling manis.</p></div>
+      </div>
+      <ul class="plates" data-plates>
+        <li class="plate tone-4"><figure class="plate__card"><img src="https://images.unsplash.com/photo-1553279768-865429fa0078?auto=format&fit=crop&w=500&q=70" alt="Mangga" loading="lazy"><span class="plate__wash"></span><figcaption class="plate__cap"><p class="plate__name">Mangga</p><p class="plate__count">Berbuah Sep – Nov</p></figcaption></figure></li>
+        <li class="plate tone-6"><figure class="plate__card"><img src="https://images.unsplash.com/photo-1601004890684-d8cbf643f5f2?auto=format&fit=crop&w=500&q=70" alt="Stroberi" loading="lazy"><span class="plate__wash"></span><figcaption class="plate__cap"><p class="plate__name">Stroberi</p><p class="plate__count">Dipetik saat embun pagi</p></figcaption></figure></li>
+        <li class="plate tone-3"><figure class="plate__card"><img src="https://images.unsplash.com/photo-1595855759920-86582396756a?auto=format&fit=crop&w=500&q=70" alt="Asparagus" loading="lazy"><span class="plate__wash"></span><figcaption class="plate__cap"><p class="plate__name">Asparagus</p><p class="plate__count">Muda &amp; renyah</p></figcaption></figure></li>
+        <li class="plate tone-2"><figure class="plate__card"><img src="https://images.unsplash.com/photo-1594282486552-05b4d80fbb9f?auto=format&fit=crop&w=500&q=70" alt="Kubis" loading="lazy"><span class="plate__wash"></span><figcaption class="plate__cap"><p class="plate__name">Kubis</p><p class="plate__count">Suka udara dingin lereng</p></figcaption></figure></li>
+        <li class="plate tone-1"><figure class="plate__card"><img src="https://images.unsplash.com/photo-1518977676601-b53f82aba655?auto=format&fit=crop&w=500&q=70" alt="Kentang" loading="lazy"><span class="plate__wash"></span><figcaption class="plate__cap"><p class="plate__name">Kentang</p><p class="plate__count">Digali 100 hari setelah tanam</p></figcaption></figure></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- JANJI -->
+  <section class="promise" id="janji">
+    <div class="pr-track">
+      <div class="pr-stage" data-pr>
+        <div class="pr-layer pr-light">
+          <span class="tag" style="--t:var(--kuning)">Cara kami bertani</span>
+          <h2 class="pr-title">Segar itu jadwal, bukan janji<span class="stop" aria-hidden="true"></span></h2>
+          <p class="pr-lede">Empat aturan kecil yang kami pegang sejak generasi pertama merawat lereng ini.</p>
+        </div>
+        <div class="pr-layer pr-dark" aria-hidden="true"></div>
+      </div>
+    </div>
+    <div class="pr-body" data-accordion>
+      <span class="grain" aria-hidden="true" style="opacity:.06"></span>
+      <div class="acc-item is-open">
+        <button class="acc-btn" type="button" aria-expanded="true"><span class="acc-num">01</span><span class="acc-name">Tanpa pengawet &amp; hormon</span><span class="ibtn"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14"/><path class="v" d="M12 5v14"/></svg></span></button>
+        <div class="acc-panel"><div class="acc-in"><div class="acc-grid"><p>Susu tidak kami tambah apa pun, hanya didinginkan. Ayam tumbuh dengan waktunya sendiri, sekitar 70 hari, bukan dipacu suntikan.</p><img src="https://images.unsplash.com/photo-1506976785307-8732e854ad03?auto=format&fit=crop&w=600&q=70" alt="Telur ayam kampung tersusun di tray" loading="lazy"></div></div></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn" type="button" aria-expanded="false"><span class="acc-num">02</span><span class="acc-name">Sapi &amp; ayam dilepas di padang</span><span class="ibtn"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14"/><path class="v" d="M12 5v14"/></svg></span></button>
+        <div class="acc-panel"><div class="acc-in"><div class="acc-grid"><p>Sapi merumput di padang rumput lereng tiap pagi. Ayam bebas mengais di kebun, sekalian membersihkan hama.</p><img src="https://images.unsplash.com/photo-1500595046743-cd271d694d30?auto=format&fit=crop&w=600&q=70" alt="Sapi di padang rumput" loading="lazy"></div></div></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn" type="button" aria-expanded="false"><span class="acc-num">03</span><span class="acc-name">Pupuk dari kandang sendiri</span><span class="ibtn"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14"/><path class="v" d="M12 5v14"/></svg></span></button>
+        <div class="acc-panel"><div class="acc-in"><div class="acc-grid"><p>Kotoran sapi dan ayam kami olah jadi kompos. Kebun memberi makan ternak, ternak memberi makan kebun. Lingkarannya tertutup.</p><img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=600&q=70" alt="Sekop berisi kompos dari kandang" loading="lazy"></div></div></div>
+      </div>
+      <div class="acc-item">
+        <button class="acc-btn" type="button" aria-expanded="false"><span class="acc-num">04</span><span class="acc-name">Air hujan untuk kebun</span><span class="ibtn"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14"/><path class="v" d="M12 5v14"/></svg></span></button>
+        <div class="acc-panel"><div class="acc-in"><div class="acc-grid"><p>Atap kandang menampung air hujan ke tiga tandon besar. Airnya cukup untuk menyiram kebun sepanjang kemarau.</p><img src="https://images.unsplash.com/photo-1628088062854-d1870b4553da?auto=format&fit=crop&w=600&q=70" alt="Sarapan dengan susu, roti, dan telur" loading="lazy"></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROSES -->
+  <section class="process" id="proses">
+    <div class="wrap">
+      <div class="process__head">
+        <div class="process__copy">
+          <span class="tag" style="--t:var(--langit)">Sehari di lereng</span>
+          <h2 class="h2" data-split>Satu hari di Lereng Fajar.</h2>
+          <p class="lead">Ritme kami ikut matahari. Begini kira-kira satu hari berjalan di kandang dan kebun, dari sebelum subuh sampai sapi pulang ke kandang.</p>
+        </div>
+        <figure class="process__photo" data-mask><img src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?auto=format&fit=crop&w=1000&q=70" alt="Barisan tanaman jagung di kebun" loading="lazy"></figure>
+      </div>
+      <ol class="steps" data-steps>
+        <li class="step tone-2"><span class="step__dot"></span><span class="step__time">04.30</span><h3 class="step__title">Memerah</h3><p class="step__text">Sapi diperah satu per satu, susunya disaring lalu langsung didinginkan.</p></li>
+        <li class="step tone-4"><span class="step__dot"></span><span class="step__time">06.00</span><h3 class="step__title">Memungut telur</h3><p class="step__text">Telur diambil dari sarang jerami, sarang yang kotor diganti baru.</p></li>
+        <li class="step tone-3"><span class="step__dot"></span><span class="step__time">06.30</span><h3 class="step__title">Merawat kebun</h3><p class="step__text">Menyiram, menyiangi, dan memetik yang sudah matang. Sisanya jadi kompos.</p></li>
+        <li class="step tone-6"><span class="step__dot"></span><span class="step__time">10.00</span><h3 class="step__title">Membersihkan kandang</h3><p class="step__text">Lantai kandang disapu, jerami diganti, kotoran diangkut ke rumah kompos.</p></li>
+        <li class="step tone-1"><span class="step__dot"></span><span class="step__time">16.00</span><h3 class="step__title">Menggiring pulang</h3><p class="step__text">Sapi dan ayam kembali ke kandang sebelum gelap, lalu perahan sore dimulai.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- KALENDER -->
+  <section class="pricing" id="kalender">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="tag" style="--t:var(--ungu)">Kalender musim</span>
+          <h2 class="h2" data-split>Apa yang sedang terjadi di lereng?</h2>
+        </div>
+        <div class="sec-head__side">
+          <p class="lead">Setiap musim punya kesibukannya sendiri. Pilih kebun atau kandang untuk melihat kegiatannya.</p>
+          <div class="toggle" data-toggle role="group" aria-label="Tampilkan kegiatan">
+            <button type="button" data-period="kebun" aria-pressed="true">Kebun</button>
+            <button type="button" data-period="kandang" aria-pressed="false">Kandang</button>
+          </div>
+        </div>
+      </div>
+      <div class="plans" data-fan>
+        <article class="plan tone-3">
+          <h3 class="plan__name">Pancaroba</h3>
+          <div class="plan__head"><span class="plan__num">Apr–Mei</span></div>
+          <p class="plan__text" data-kebun="Hujan mulai jarang, kebun sibuk menyambut panen pertama." data-kandang="Ternak menyesuaikan diri dengan cuaca yang berubah-ubah.">Hujan mulai jarang, kebun sibuk menyambut panen pertama.</p>
+          <ul class="plan__list"><li data-kebun="Panen stroberi" data-kandang="Vaksin rutin ayam">Panen stroberi</li><li data-kebun="Asparagus muda muncul" data-kandang="Memangkas kuku sapi">Asparagus muda muncul</li><li data-kebun="Membalik tumpukan kompos" data-kandang="Membersihkan selokan kandang">Membalik tumpukan kompos</li></ul>
+        </article>
+        <article class="plan plan--main">
+          <span class="plan__tab">Sedang berlangsung</span>
+          <h3 class="plan__name">Musim hujan</h3>
+          <div class="plan__head"><span class="plan__num">Nov–Mar</span></div>
+          <p class="plan__text" data-kebun="Tanah basah dan subur, waktunya menanam dan menjaga bedengan." data-kandang="Rumput melimpah, kandang harus tetap kering dan hangat.">Tanah basah dan subur, waktunya menanam dan menjaga bedengan.</p>
+          <ul class="plan__list"><li data-kebun="Sayur daun tumbuh subur" data-kandang="Rumput gajah melimpah">Sayur daun tumbuh subur</li><li data-kebun="Stroberi mulai berbunga" data-kandang="Kandang dijaga tetap kering">Stroberi mulai berbunga</li><li data-kebun="Menanam bibit wortel" data-kandang="Ayam lebih lama di dalam">Menanam bibit wortel</li><li data-kebun="Menampung air hujan" data-kandang="Musim pedet lahir">Menampung air hujan</li></ul>
+        </article>
+        <article class="plan tone-1">
+          <h3 class="plan__name">Kemarau</h3>
+          <div class="plan__head"><span class="plan__num">Jun–Okt</span></div>
+          <p class="plan__text" data-kebun="Matahari terik, pohon buah berbunga dan berbuah lebat." data-kandang="Ternak keluar lebih pagi, stok jerami disiapkan.">Matahari terik, pohon buah berbunga dan berbuah lebat.</p>
+          <ul class="plan__list"><li data-kebun="Panen mangga harum manis" data-kandang="Sapi digembalakan lebih pagi">Panen mangga harum manis</li><li data-kebun="Panen kubis &amp; kentang" data-kandang="Menyimpan jerami kering">Panen kubis &amp; kentang</li><li data-kebun="Menyiram pagi dan sore" data-kandang="Ayam mandi debu di halaman">Menyiram pagi dan sore</li></ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERITA -->
+  <section class="voices" id="cerita">
+    <div class="wrap voices__lead">
+      <span class="tag" style="--t:var(--daun)">Cerita pengunjung</span>
+      <blockquote class="voices__quote" data-ink>“Anak-anak saya pertama kali melihat sapi diperah di sini. Sepanjang jalan pulang mereka tidak berhenti bercerita soal ayam jago yang berkokok di atas pagar.”</blockquote>
+      <p class="voices__who"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=120&h=120&q=70" alt="" loading="lazy"><span><b>Nadia Puspita</b> · berkunjung bersama keluarga</span></p>
+    </div>
+    <div class="voices__row" data-marquee>
+      <ul class="voices__track">
+        <li class="review tone-4"><span class="review__stars" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#c-star"/></svg><svg viewBox="0 0 24 24"><use href="#c-star"/></svg><svg viewBox="0 0 24 24"><use href="#c-star"/></svg></span><p>Ikut kelas kompos hari Sabtu. Ternyata kotoran sapi bisa jadi pupuk yang wanginya seperti tanah hutan.</p><div class="review__who"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=100&h=100&q=70" alt="" loading="lazy"><span><b>Raka Wiratama</b>Peserta kelas kebun</span></div></li>
+        <li class="review tone-2"><span class="review__stars" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#c-star"/></svg><svg viewBox="0 0 24 24"><use href="#c-star"/></svg><svg viewBox="0 0 24 24"><use href="#c-star"/></svg></span><p>Tiap pagi dengar ayam jago dari sini, rasanya seperti jam weker satu kampung. Kami bertetangga sudah dua puluh tahun.</p><div class="review__who"><img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=100&h=100&q=70" alt="" loading="lazy"><span><b>Sari Anjani</b>Tetangga sebelah</span></div></li>
+        <li class="review tone-6"><span class="review__stars" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#c-star"/></svg><svg viewBox="0 0 24 24"><use href="#c-star"/></svg><svg viewBox="0 0 24 24"><use href="#c-star"/></svg></span><p>Murid-murid saya belajar menanam bibit di bedeng. Mereka pulang dengan tangan kotor dan wajah senang.</p><div class="review__who"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=100&h=100&q=70" alt="" loading="lazy"><span><b>Bima Prakoso</b>Guru sekolah dasar</span></div></li>
+        <li class="review tone-3"><span class="review__stars" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#c-star"/></svg><svg viewBox="0 0 24 24"><use href="#c-star"/></svg><svg viewBox="0 0 24 24"><use href="#c-star"/></svg></span><p>Pemandangan lerengnya saat matahari terbit tidak terlupakan. Kabutnya turun pelan di atas kebun stroberi.</p><div class="review__who"><img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=100&h=100&q=70" alt="" loading="lazy"><span><b>Laras Kinanti</b>Fotografer</span></div></li>
+        <li class="review tone-5"><span class="review__stars" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#c-star"/></svg><svg viewBox="0 0 24 24"><use href="#c-star"/></svg><svg viewBox="0 0 24 24"><use href="#c-star"/></svg></span><p>Pak Dimas sabar menjelaskan cara merawat ayam kampung. Ilmunya langsung saya pakai di halaman rumah.</p><div class="review__who"><img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=100&h=100&q=70" alt="" loading="lazy"><span><b>Dimas Aditya</b>Peternak pemula</span></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq" id="faq">
+    <div class="wrap faq__in">
+      <div class="faq__head">
+        <span class="tag" style="--t:var(--tomat)">Tanya jawab</span>
+        <h2 class="h2" data-split>Yang sering ditanyakan.</h2>
+        <p class="lead">Belum ketemu jawabannya? Tulis saja di formulir sapa di bawah, kami balas secepatnya.</p>
+      </div>
+      <div data-rules>
+        <details class="qa"><summary>Kapan kebun bisa dikunjungi?<span class="ibtn"><svg class="i"><use href="#i-plus"/></svg></span></summary><p class="qa__a">Setiap Sabtu pukul 07.00 sampai 11.00. Datang pagi supaya sempat melihat sapi diperah dan telur dipungut.</p></details>
+        <details class="qa"><summary>Berapa kali sapi diperah dalam sehari?<span class="ibtn"><svg class="i"><use href="#i-plus"/></svg></span></summary><p class="qa__a">Dua kali, pagi pukul 04.30 dan sore pukul 16.30. Jarak yang teratur membuat sapi tetap tenang dan sehat.</p></details>
+        <details class="qa"><summary>Bagaimana cara merawat ayam kampung?<span class="ibtn"><svg class="i"><use href="#i-plus"/></svg></span></summary><p class="qa__a">Beri ruang umbaran yang cukup, pakan campuran jagung dan dedak, air bersih, serta kandang yang kering. Vaksin rutin setiap pancaroba.</p></details>
+        <details class="qa"><summary>Kenapa kebun tidak memakai pestisida kimia?<span class="ibtn"><svg class="i"><use href="#i-plus"/></svg></span></summary><p class="qa__a">Ayam yang mengais di kebun membantu memakan hama, dan tanaman pengusir hama seperti serai ditanam di sela bedengan.</p></details>
+        <details class="qa"><summary>Bolehkah anak-anak ikut memberi makan ternak?<span class="ibtn"><svg class="i"><use href="#i-plus"/></svg></span></summary><p class="qa__a">Boleh, dengan didampingi orang tua dan tim kami. Kami sediakan pakan yang aman dan sarung tangan kecil.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- SAPA -->
+  <section class="sapa" id="sapa">
+    <div class="wrap sapa__in">
+      <div class="sapa__copy">
+        <span class="tag" style="--t:var(--kuning)">Sapa kami</span>
+        <h2 class="sapa__title" data-split>Mampir, atau sekadar menyapa.</h2>
+        <p class="lead">Kebun terbuka untuk kunjungan keluarga, sekolah, dan komunitas. Punya pertanyaan soal ternak atau kebun? Tulis saja di sini.</p>
+        <dl class="sapa__list">
+          <div><dt>Kebun &amp; kandang</dt><dd>Jl. Lereng Wangi No. 7, Desa Sukamentari</dd></div>
+          <div><dt>Kunjungan</dt><dd>Sabtu, 07.00 – 11.00</dd></div>
+          <div><dt>Email</dt><dd>halo@contoh.id</dd></div>
+          <div><dt>Kelas kebun</dt><dd>Sabtu terakhir tiap bulan</dd></div>
+        </dl>
+        <figure class="sapa__photo" data-mask><img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=1000&q=70" alt="Mangkuk penuh sayur dari kebun" loading="lazy"></figure>
+      </div>
+      <form class="sapa-card" data-sapa novalidate>
+        <h3>Tulis sapaanmu</h3>
+        <label class="field">Nama<input name="nama" required autocomplete="name"></label>
+        <label class="field">Email<input name="email" type="email" required autocomplete="email"></label>
+        <label class="field">Topik<select name="topik" required><option value="">Pilih topik</option><option>Kunjungan kebun</option><option>Belajar beternak</option><option>Tanya soal kebun</option><option>Sekadar menyapa</option></select></label>
+        <label class="field">Cerita atau pertanyaanmu<textarea name="isi" rows="3" required></textarea></label>
+        <button class="btn btn--ic" type="submit">Kirim sapaan<span class="btn__ic" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></button>
+        <p class="form-status" role="status" data-status></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <span class="grain" aria-hidden="true" style="opacity:.07"></span>
+  <div class="wrap" style="position:relative;z-index:2">
+    <div class="foot__top">
+      <div>
+        <p class="foot__title">Cerita jujur dari lereng, setiap pagi.</p>
+        <a href="#tentang" class="btn btn--ic">Ikuti cerita kami<span class="btn__ic" aria-hidden="true"><svg class="i"><use href="#i-arrow"/></svg></span></a>
+      </div>
+      <div class="foot__cols">
+        <div><h3>Jelajahi</h3><ul><li><a href="#ternak">Ternak kami</a></li><li><a href="#koleksi">Koleksi lereng</a></li><li><a href="#musim">Lagi musim</a></li><li><a href="#kalender">Kalender musim</a></li></ul></div>
+        <div><h3>Kenali kami</h3><ul><li><a href="#tentang">Cerita kebun</a></li><li><a href="#janji">Cara bertani</a></li><li><a href="#proses">Sehari di lereng</a></li><li><a href="#cerita">Cerita pengunjung</a></li></ul></div>
+        <div><h3>Bantuan</h3><ul><li><a href="#faq">FAQ</a></li><li><a href="#sapa">Kunjungan</a></li><li><a href="#sapa">Sapa kami</a></li></ul></div>
+      </div>
+    </div>
+    <p class="wordmark" data-wordmark aria-label="lereng fajar">lereng fajar</p>
+    <div class="foot__base"><span>© 2026 Lereng Fajar. Peternakan &amp; kebun keluarga (brand fiktif).</span><a href="#top">Kembali ke atas ↑</a></div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
+<script>
+(()=>{
+const root=document.documentElement,$=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelectorAll(s)];
+let lenis=null;
+
+/* ---------- theme (View Transition circle from the clicked button) ---------- */
+const themeBtns=$$('[data-set-theme]');
+const paintTheme=t=>{root.dataset.theme=t;themeBtns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.setTheme===t));try{localStorage.setItem('tm-theme',t)}catch(e){}};
+paintTheme(root.dataset.theme);
+themeBtns.forEach(b=>b.addEventListener('click',()=>{
+  const t=b.dataset.setTheme;if(t===root.dataset.theme)return;
+  if(!document.startViewTransition||!root.classList.contains('motion')){paintTheme(t);return}
+  const r=b.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,rad=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+  document.startViewTransition(()=>paintTheme(t)).ready.then(()=>root.animate({clipPath:[`circle(0px at ${x}px ${y}px)`,`circle(${rad}px at ${x}px ${y}px)`]},{duration:750,easing:'cubic-bezier(.7,0,.2,1)',pseudoElement:'::view-transition-new(root)'}));
+}));
+
+/* ---------- header ---------- */
+const hdr=$('[data-hdr]'),menu=$('.menu-btn');
+const setMenu=o=>{hdr.classList.toggle('is-open',o);menu.setAttribute('aria-expanded',o);menu.setAttribute('aria-label',o?'Tutup menu':'Buka menu')};
+// a breakpoint change must not carry the open state over, and hidden panels must not animate (flash open) while the window is being resized
+matchMedia('(max-width: 1060px)').addEventListener('change',()=>setMenu(false));
+let rzT;addEventListener('resize',()=>{root.classList.add('is-resizing');void root.offsetWidth;clearTimeout(rzT);rzT=setTimeout(()=>root.classList.remove('is-resizing'),150)},{passive:true});
+menu.addEventListener('click',()=>setMenu(!hdr.classList.contains('is-open')));
+$$('#nav a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
+let lastY=scrollY,tick=false;
+addEventListener('scroll',()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{tick=false;const y=scrollY;hdr.classList.toggle('is-solid',y>10);if(y<90||hdr.classList.contains('is-open'))hdr.classList.remove('is-hidden');else if(y>lastY+2)hdr.classList.add('is-hidden');else if(y<lastY-2)hdr.classList.remove('is-hidden');lastY=y})},{passive:true});
+
+/* ---------- accordion (janji) ---------- */
+$$('[data-accordion]').forEach(acc=>acc.addEventListener('click',e=>{
+  const btn=e.target.closest('.acc-btn');if(!btn)return;const item=btn.parentElement,open=!item.classList.contains('is-open');
+  $$('.acc-item.is-open',acc).forEach(o=>{if(o!==item){o.classList.remove('is-open');$('.acc-btn',o).setAttribute('aria-expanded','false')}});
+  item.classList.toggle('is-open',open);btn.setAttribute('aria-expanded',open);
+  if(window.ScrollTrigger)setTimeout(()=>ScrollTrigger.refresh(),650);
+}));
+
+/* ---------- calendar toggle (kebun / kandang) ---------- */
+$$('[data-toggle]').forEach(g=>{const sec=g.closest('section'),btns=$$('[data-period]',g);btns.forEach(b=>b.addEventListener('click',()=>{
+  const p=b.dataset.period;btns.forEach(x=>x.setAttribute('aria-pressed',x===b));
+  const els=$$('[data-'+p+']',sec);els.forEach(el=>el.textContent=el.dataset[p]);
+  if(window.gsap&&root.classList.contains('motion'))gsap.fromTo(els,{yPercent:50,opacity:0},{yPercent:0,opacity:1,duration:.55,ease:'power3.out',stagger:.03});
+}))});
+
+/* ---------- koleksi: ternak & tanaman (static list; swap COLLECTION for another source later) ---------- */
+const CAT_IC={sapi:'c-milk',ayam:'c-hen',telur:'c-egg',sayur:'c-veg',buah:'c-fruit'};
+const chipIc=n=>`<span class="chip__ic" aria-hidden="true"><svg class="ico"><use href="#${n}"/></svg></span>`;
+const CATS={sapi:['Sapi perah','var(--langit)'],ayam:['Ayam kampung','var(--tomat)'],telur:['Telur','var(--kuning)'],sayur:['Sayur','var(--daun)'],buah:['Buah','var(--pink)']};
+const TAGS={musim:['Lagi musim','var(--pink)'],organik:['Tanpa pestisida','var(--daun)'],kunjung:['Bisa dilihat','var(--langit)']};
+const tagHTML=t=>`<span class="ptag"><span class="ptag__ic" style="--t:${TAGS[t][1]}" aria-hidden="true"><svg class="ico"><use href="#t-${t}"/></svg></span>${TAGS[t][0]}</span>`;
+const COLLECTION=[
+{"id":"sapi-fh","name":"Sapi Friesian Holstein","cat":"sapi","img":"1570042225831-d98fa7577f1e","fact":"Belang hitam-putih, sapi perah paling rajin di kandang kami.","meta":"Diperah 2× sehari","tags":["kunjung"]},
+{"id":"sapi-jersey","name":"Sapi Jersey","cat":"sapi","img":"1527153857715-3908f2bae5e8","fact":"Lebih mungil dan jinak, susunya kental kekuningan.","meta":"Suka merumput pagi","tags":["kunjung"]},
+{"id":"pedet","name":"Pedet","cat":"sapi","img":"1546445317-29f4545e9d53","fact":"Anak sapi yang lahir di kandang, ikut induknya tiga bulan pertama.","meta":"Lahir ± 4 ekor setahun","tags":["kunjung"]},
+{"id":"padang","name":"Padang rumput lereng","cat":"sapi","img":"1500595046743-cd271d694d30","fact":"Tempat sapi digembalakan tiap pagi sebelum matahari terik.","meta":"Luas ± 1 ha","tags":["kunjung"]},
+{"id":"ayam","name":"Ayam kampung","cat":"ayam","img":"1548550023-2bdb3c5beed7","fact":"Dilepas bebas di kebun, ikut membersihkan hama sambil mengais.","meta":"Tumbuh ± 70 hari","tags":["kunjung"]},
+{"id":"jago","name":"Jago kebun","cat":"ayam","img":"1612170153139-6f881ff067e0","fact":"Alarm alami lereng, berkokok jauh sebelum subuh.","meta":"Bangun pukul 04.00","tags":["kunjung"]},
+{"id":"telur","name":"Telur ayam kampung","cat":"telur","img":"1582722872445-44dc5f7e3c8f","fact":"Dipungut dari sarang jerami setiap pagi.","meta":"± 180 butir sehari","tags":["kunjung"]},
+{"id":"sarang","name":"Rak sarang","cat":"telur","img":"1506976785307-8732e854ad03","fact":"Enam puluh kotak sarang beralas jerami kering.","meta":"Dicek 2× sehari","tags":[]},
+{"id":"rona","name":"Telur aneka rona","cat":"telur","img":"1587486913049-53fc88980cfc","fact":"Cangkang krem sampai cokelat, tergantung induknya.","meta":"3 rona cangkang","tags":[]},
+{"id":"bedeng","name":"Bedengan sayur","cat":"sayur","img":"1566385101042-1a0aa0c1268c","fact":"Dua puluh empat jenis sayur ditanam bergiliran.","meta":"Dipupuk kompos kandang","tags":["organik","kunjung"]},
+{"id":"kubis","name":"Kubis","cat":"sayur","img":"1594282486552-05b4d80fbb9f","fact":"Suka udara dingin lereng, daunnya padat dan renyah.","meta":"Dipanen ± 90 hari","tags":["musim","organik"]},
+{"id":"selada","name":"Selada & sawi","cat":"sayur","img":"1540420773420-3366772f4999","fact":"Tumbuh cepat di musim hujan, dipetik daun demi daun.","meta":"Siap petik 40 hari","tags":["organik"]},
+{"id":"umbi","name":"Wortel & kentang","cat":"sayur","img":"1518977676601-b53f82aba655","fact":"Umbi yang paling ditunggu anak-anak saat kelas kebun.","meta":"Digali 100 hari","tags":["kunjung"]},
+{"id":"asparagus","name":"Asparagus muda","cat":"sayur","img":"1595855759920-86582396756a","fact":"Tunasnya muncul dari tanah tiap pancaroba.","meta":"Dipetik saat 20 cm","tags":["musim","organik"]},
+{"id":"mangga","name":"Mangga harum manis","cat":"buah","img":"1553279768-865429fa0078","fact":"Empat puluh dua pohon di sisi timur kebun.","meta":"Berbuah Sep – Nov","tags":["musim"]},
+{"id":"stroberi","name":"Stroberi lereng","cat":"buah","img":"1601004890684-d8cbf643f5f2","fact":"Enam ratus rumpun di bedeng paling atas.","meta":"Dipetik saat embun","tags":["musim","organik","kunjung"]},
+{"id":"pisang","name":"Pisang raja","cat":"buah","img":"1528825871115-3581a5387919","fact":"Ditanam di batas kebun sebagai penahan angin.","meta":"Berbuah sepanjang tahun","tags":[]},
+{"id":"buah","name":"Aneka buah musim","cat":"buah","img":"1619566636858-adf3ef46400b","fact":"Jambu, jeruk, dan markisa yang bergantian berbuah.","meta":"Berganti tiap musim","tags":["musim"]}
+];
+const imgUrl=(id,w=480)=>`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=70`;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const EMPTY_ART=`<svg class="empty-art" viewBox="-24 -34 288 260" aria-hidden="true">
+<g fill="none" stroke="var(--ink)" stroke-width="1.5"><circle cx="120" cy="96" r="122" stroke-opacity=".14"/><circle cx="120" cy="96" r="98" stroke-opacity=".2"/><circle cx="120" cy="96" r="74" fill="var(--kuning)" fill-opacity=".28" stroke-opacity=".26"/></g>
+<g class="ea-cards" transform="translate(120 96) scale(.76) translate(-121.4 -88.5)">
+<rect x="34" y="44" width="106" height="118" rx="14" fill="var(--daun)" transform="rotate(-9 87 103)"/>
+<rect x="102" y="40" width="106" height="118" rx="14" fill="var(--tomat)" transform="rotate(10 155 99)"/>
+<g transform="translate(64 18) rotate(3 56 80)">
+ <rect x="0" y="-11" width="58" height="26" rx="8" fill="var(--panel)"/>
+ <text x="9" y="5" font-size="11.5" fill="var(--kuning)">Kosong</text>
+ <rect x="0" y="12" width="112" height="140" rx="14" fill="var(--panel)"/>
+ <rect x="12" y="28" width="58" height="7" rx="3.5" fill="var(--on-panel)" fill-opacity=".55"/>
+ <text x="11" y="67" font-size="30" fill="var(--on-panel)">0</text>
+ <rect x="74" y="59" width="26" height="5" rx="2.5" fill="var(--on-panel)" fill-opacity=".4"/>
+ <path d="M12 80h88" stroke="var(--on-panel)" stroke-opacity=".18"/>
+ <g fill="var(--kuning)"><circle cx="16" cy="92" r="3"/><circle cx="16" cy="104" r="3"/><circle cx="16" cy="116" r="3"/></g>
+ <g fill="var(--on-panel)" fill-opacity=".35"><rect x="24" y="89.5" width="52" height="5" rx="2.5"/><rect x="24" y="101.5" width="40" height="5" rx="2.5"/><rect x="24" y="113.5" width="46" height="5" rx="2.5"/></g>
+ <rect x="12" y="128" width="60" height="16" rx="8" fill="var(--kuning)"/><circle cx="63" cy="136" r="2.5" fill="#1c1a14"/>
+</g></g></svg>`;
+const stRefresh=(()=>{let t;return()=>{clearTimeout(t);t=setTimeout(()=>{if(window.ScrollTrigger&&root.classList.contains('motion'))ScrollTrigger.refresh()},200)}})();
+
+/* ---------- filters ---------- */
+const F0=()=>({q:'',cats:new Set(),tags:new Set()});
+let F=F0();
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const applyFilters=(list,f)=>{const q=norm(f.q.trim());
+  return list.filter(p=>(!q||norm(p.name+' '+p.fact+' '+CATS[p.cat][0]).includes(q))&&(!f.cats.size||f.cats.has(p.cat))&&[...f.tags].every(t=>p.tags.includes(t)))};
+console.assert(applyFilters(COLLECTION,{...F0(),q:'SAPI'}).some(p=>p.cat==='sapi')&&applyFilters(COLLECTION,{...F0(),q:'zzz'}).length===0,'filter self-check');
+const grid=$('[data-grid]');
+const cardHTML=p=>`<li class="pcard" style="--t:${CATS[p.cat][1]}"><div class="pcard__media"><img src="${imgUrl(p.img)}" alt="${esc(p.name)}" loading="lazy" width="480" height="360"><div class="pcard__tags">${p.tags.map(tagHTML).join('')}</div></div><div class="pcard__body"><p class="pcard__cat">${CATS[p.cat][0]}</p><h3 class="pcard__name">${esc(p.name)}</h3><p class="pcard__unit">${esc(p.fact)}</p><p class="pcard__meta"><svg class="i"><use href="#i-clock"/></svg>${esc(p.meta)}</p></div></li>`;
+const renderGrid=()=>{const list=applyFilters(COLLECTION,F),has=list.length>0;
+  // exactly one of the two shows: the card grid when something matches, the empty state when nothing does
+  grid.innerHTML=has?list.map(cardHTML).join(''):'';grid.hidden=!has;$('[data-empty]').hidden=has;
+  $('[data-count-label]').textContent=`${list.length} dari ${COLLECTION.length} penghuni`;
+  const active=F.cats.size+F.tags.size+(F.q.trim()?1:0);$('[data-f-reset-ic]').disabled=!active;$$('[data-f-reset-chip]').forEach(c=>c.hidden=!active);$$('[data-reset-n]').forEach(n=>n.textContent=active);$('[data-f-reset-ic]').setAttribute('aria-label',active?`Reset ${active} filter`:'Reset filter');const fc=$('[data-filter-count]');if(fc.textContent!==String(active)){fc.textContent=active;fc.classList.remove('pop');void fc.offsetWidth;fc.classList.add('pop')}fc.hidden=!active;$('[data-filter-toggle]').setAttribute('aria-label',active?`Filter, ${active} aktif`:'Filter');
+  if(window.gsap&&root.classList.contains('motion')&&has)gsap.from(grid.children,{opacity:0,y:16,duration:.4,stagger:.03,ease:'power2.out',clearProps:'opacity,transform'});
+  stRefresh()};
+/* custom select: keeps the native <select> (hidden) as the value + validation source */
+const enhanceSelect=sel=>{if(sel.dataset.cs)return;sel.dataset.cs='1';sel.classList.add('sr');sel.tabIndex=-1;
+  const wrap=document.createElement('div'),btn=document.createElement('button'),list=document.createElement('ul'),id='cs-'+(sel.name||'sort')+'-'+Math.random().toString(36).slice(2,6);
+  wrap.className='cs';sel.after(wrap);btn.type='button';btn.className='cs__btn';btn.setAttribute('aria-haspopup','listbox');btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-controls',id);
+  list.className='cs__list';list.id=id;list.setAttribute('role','listbox');list.hidden=true;wrap.append(btn,sel,list);
+  let act=-1;
+  const paint=()=>{const o=sel.options[sel.selectedIndex];btn.innerHTML='<span class="cs__val'+(o&&o.value?'':' is-ph')+'">'+esc(o?o.text:'')+'</span><span class="cs__chev" aria-hidden="true"><svg class="i"><use href="#i-chev"/></svg></span>';
+    list.innerHTML=[...sel.options].map((o,i)=>'<li role="option" id="'+id+'-'+i+'" class="cs__opt'+(i===act?' is-active':'')+'" data-i="'+i+'" aria-selected="'+(i===sel.selectedIndex)+'">'+esc(o.text)+'</li>').join('');
+    if(act>=0)btn.setAttribute('aria-activedescendant',id+'-'+act);else btn.removeAttribute('aria-activedescendant')};
+  const open=o=>{list.hidden=!o;wrap.classList.toggle('is-open',o);btn.setAttribute('aria-expanded',o);act=o?Math.max(0,sel.selectedIndex):-1;paint();if(o&&list.children[act])list.children[act].scrollIntoView({block:'nearest'})};
+  const choose=i=>{sel.selectedIndex=i;wrap.classList.remove('is-invalid');sel.dispatchEvent(new Event('change',{bubbles:true}));open(false);btn.focus()};
+  btn.addEventListener('click',()=>open(list.hidden));
+  list.addEventListener('mousedown',e=>e.preventDefault());
+  list.addEventListener('click',e=>{e.preventDefault();const li=e.target.closest('[data-i]');if(li)choose(+li.dataset.i)}); // preventDefault: the wrapping <label> would otherwise re-click the button
+  btn.addEventListener('keydown',e=>{const n=sel.options.length;
+    if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();if(list.hidden)return open(true);act=(act+(e.key==='ArrowDown'?1:-1)+n)%n;paint();list.children[act].scrollIntoView({block:'nearest'})}
+    else if((e.key==='Enter'||e.key===' ')&&!list.hidden){e.preventDefault();choose(act)}
+    else if(e.key==='Escape'&&!list.hidden){e.preventDefault();e.stopPropagation();open(false)}});
+  btn.addEventListener('blur',()=>setTimeout(()=>{if(!wrap.contains(document.activeElement))open(false)},120));
+  sel.addEventListener('invalid',()=>wrap.classList.add('is-invalid'));
+  sel._paint=paint;paint()};
+const syncFilterUI=()=>{$$('[data-cat]').forEach(c=>c.setAttribute('aria-pressed',c.dataset.cat?F.cats.has(c.dataset.cat):!F.cats.size));
+  $$('[data-f-tag]').forEach(c=>c.checked=F.tags.has(c.value));$('[data-f-q]').value=F.q};
+let qT;$('[data-f-q]').addEventListener('input',e=>{clearTimeout(qT);qT=setTimeout(()=>{F.q=e.target.value;renderGrid()},150)});
+$('[data-f-cats]').addEventListener('click',e=>{const c=e.target.closest('[data-cat]');if(!c)return;const k=c.dataset.cat;if(!k)F.cats.clear();else F.cats.has(k)?F.cats.delete(k):F.cats.add(k);syncFilterUI();renderGrid()});
+$$('[data-f-tag]').forEach(c=>c.addEventListener('change',()=>{c.checked?F.tags.add(c.value):F.tags.delete(c.value);renderGrid()}));
+$$('[data-f-reset]').forEach(b=>b.addEventListener('click',()=>{F=F0();syncFilterUI();renderGrid();if(b.disabled||b.hidden)$('[data-f-q]').focus({preventScroll:true})}));
+/* filters: sidebar on desktop, bottom sheet on tablet/mobile */
+const fToggle=$('[data-filter-toggle]'),fPanel=$('#filters'),fScrim=$('[data-sheet-scrim]'),sheetMQ=matchMedia('(max-width: 900px)');
+const setSheet=o=>{const sheet=o&&sheetMQ.matches;fPanel.classList.toggle('is-open',o);fScrim.classList.toggle('is-open',o);fToggle.setAttribute('aria-expanded',o);root.classList.toggle('sheet-open',sheet);
+  if(lenis)sheet?lenis.stop():lenis.start();
+  if(o)setTimeout(()=>{const c=$('[data-cat]',fPanel);if(c)c.focus({preventScroll:true})},80);else if(fPanel.contains(document.activeElement))fToggle.focus({preventScroll:true})};
+fToggle.addEventListener('click',()=>setSheet(!fPanel.classList.contains('is-open')));
+fScrim.addEventListener('click',()=>setSheet(false));
+$('[data-sheet-close]').addEventListener('click',()=>setSheet(false));
+fPanel.addEventListener('keydown',e=>{if(e.key==='Escape')setSheet(false)});
+sheetMQ.addEventListener('change',()=>setSheet(false));
+$('[data-empty]').insertAdjacentHTML('afterbegin',EMPTY_ART);
+const counts={};COLLECTION.forEach(p=>counts[p.cat]=(counts[p.cat]||0)+1);
+$('[data-f-cats]').innerHTML=`<button type="button" class="chip chip--all" data-cat="">${chipIc('c-all')}Semua <small>${COLLECTION.length}</small></button>`+Object.keys(counts).map(c=>`<button type="button" class="chip" data-cat="${c}" style="--t:${CATS[c][1]}">${chipIc(CAT_IC[c])}${CATS[c][0]} <small>${counts[c]}</small></button>`).join('');
+syncFilterUI();renderGrid();
+
+/* ---------- sapa form (static: nothing is sent anywhere) ---------- */
+const sapa=$('[data-sapa]');$$('select',sapa).forEach(enhanceSelect);
+sapa.addEventListener('submit',e=>{e.preventDefault();const st=$('[data-status]',sapa);if(!sapa.checkValidity()){sapa.reportValidity();return}
+  st.textContent=`Terima kasih, ${sapa.nama.value.trim().split(' ')[0]}! Sapaanmu sudah sampai, kami balas lewat email dalam 1–2 hari.`;
+  sapa.reset();$$('select',sapa).forEach(s=>s._paint&&s._paint())});
+
+/* ---------- layout helpers that work without motion ---------- */
+$$('.collage .look--plate img').forEach(img=>{const tint=()=>{try{const c=document.createElement('canvas');c.width=c.height=8;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(img,0,0,8,8);const d=x.getImageData(0,0,8,8).data;let r=0,g=0,b=0;for(let i=0;i<d.length;i+=4){r+=d[i];g+=d[i+1];b+=d[i+2]}const k=d.length/4;img.parentElement.style.setProperty('--frame',`color-mix(in oklab,rgb(${Math.round(r/k)},${Math.round(g/k)},${Math.round(b/k)}) 80%,var(--bg))`)}catch(e){/* canvas unreadable: keep the muted fallback */}};img.complete&&img.naturalWidth?tint():img.addEventListener('load',tint,{once:true})});
+$$('[data-folders]').forEach(b=>{const f=$$('.folder',b),n=f.length;f.forEach((x,i)=>{x.style.setProperty('--i',i);x.style.setProperty('--p',n>1?(i/(n-1)).toFixed(3):0)})});
+$$('.collage .look').forEach((c,i)=>{c.style.setProperty('--fd',(3.2+i%3*.7).toFixed(1)+'s');c.style.setProperty('--fdl',(-i*.6).toFixed(1)+'s');c.style.setProperty('--fa',(i%2?5:-5)+'px')});
+$$('[data-plates]').forEach(l=>{const it=[...l.children],c=(it.length-1)/2;it.forEach((li,i)=>li.style.setProperty('--arch',c?(1-Math.abs(i-c)/c).toFixed(3):0))});
+
+/* ---------- motion ---------- */
+if(!root.classList.contains('motion')||!window.gsap||!window.ScrollTrigger)return;
+gsap.registerPlugin(ScrollTrigger);if(window.SplitText)gsap.registerPlugin(SplitText);
+if(window.Lenis){lenis=new Lenis({lerp:.1});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0)}
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||!lenis)return;const id=a.getAttribute('href');const t=id==='#top'?0:document.getElementById(id.slice(1));if(t==null)return;e.preventDefault();lenis.scrollTo(t,{offset:id==='#top'?0:-hdrH(),duration:1.4})});
+const hdrH=()=>hdr.offsetHeight,fontsReady=document.fonts?document.fonts.ready:Promise.resolve();
+const safe=fn=>(...a)=>{try{fn(...a)}catch(err){console.error(err)}};
+const onEnter=(els,fn,margin='0px 0px -8% 0px')=>{if(!els.length)return;const io=new IntersectionObserver(en=>en.forEach(x=>{if(!x.isIntersecting)return;io.unobserve(x.target);safe(fn)(x.target)}),{rootMargin:margin});els.forEach(el=>io.observe(el))};
+
+// reveals
+const reveals=$$('[data-reveal]');reveals.forEach(el=>{if(el.dataset.reveal==='stagger')[...el.children].forEach((k,i)=>k.style.setProperty('--d',i))});
+root.classList.add('rv');onEnter(reveals,el=>el.classList.add('is-in'));
+
+// count-up figures
+onEnter($$('[data-count]'),el=>{const n=+el.dataset.count,o={v:0};gsap.to(o,{v:n,duration:1.6,ease:'power3.out',onUpdate:()=>el.textContent=Math.round(o.v).toLocaleString('id-ID')})});
+
+// headings rise line by line
+if(window.SplitText){const sp=$$('[data-split]');gsap.set(sp,{opacity:0});fontsReady.then(()=>onEnter(sp,el=>SplitText.create(el,{type:'lines',mask:'lines',autoSplit:true,onSplit:s=>{gsap.set(el,{opacity:1});return gsap.from(s.lines,{yPercent:110,duration:1.1,ease:'power4.out',stagger:.09})}})))}
+
+// marker swipe
+const marks=$$('[data-mark]');gsap.set(marks,{backgroundSize:'0% 100%'});onEnter(marks,el=>gsap.to(el,{backgroundSize:'100% 100%',duration:.9,delay:.3,ease:'power2.inOut'}),'0px 0px -20% 0px');
+
+// words light up as you read
+if(window.SplitText)fontsReady.then(()=>$$('[data-ink]').forEach(el=>{const s=SplitText.create(el,{type:'words'});gsap.fromTo(s.words,{opacity:.18},{opacity:1,ease:'none',stagger:.1,scrollTrigger:{trigger:el,start:'top 80%',end:'bottom 50%',scrub:true}})}));
+
+// image mask open
+$$('[data-mask]').forEach(safe(el=>{const img=$('img',el);const tl=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:el,start:'top bottom',end:'bottom 35%',scrub:true}});tl.fromTo(el,{clipPath:'inset(12% 8% 12% 8% round 24px)'},{clipPath:'inset(0% 0% 0% 0% round 24px)',duration:.55},0);if(img)tl.fromTo(img,{scale:1.25},{scale:1,duration:1},0)}));
+
+// hero: collage drifts apart while the centre crate floods the screen
+$$('.hero').forEach(safe(hero=>{
+  new IntersectionObserver(([en])=>hero.classList.toggle('is-still',!en.isIntersecting)).observe(hero);
+  const stage=$('.hero__stage',hero),flood=$('[data-flood]',hero),from=$('[data-flood-from]',hero),img=$('img',flood),text=$('.flood__text',flood),head=$('.hero__head',hero);
+  const startClip=()=>{const s=stage.getBoundingClientRect(),f=from.getBoundingClientRect(),r=parseFloat(getComputedStyle(from).borderTopLeftRadius)||16;return`inset(${(f.top-s.top).toFixed(1)}px ${(s.right-f.right).toFixed(1)}px ${(s.bottom-f.bottom).toFixed(1)}px ${(f.left-s.left).toFixed(1)}px round ${r}px)`};
+  const drift=el=>{const s=stage.getBoundingClientRect(),f=el.getBoundingClientRect();return(f.left+f.width/2-(s.left+s.width/2))/s.width};
+  const tl=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:hero,start:'top top',end:'bottom bottom',scrub:.6,invalidateOnRefresh:true}});
+  tl.fromTo(flood,{clipPath:startClip},{clipPath:'inset(0px 0px 0px 0px round 0px)',duration:.55,ease:'power2.inOut'},0).fromTo(flood,{autoAlpha:0},{autoAlpha:1,duration:.06},0);
+  tl.fromTo(img,{scale:1.35},{scale:1,duration:.7,ease:'power1.out'},0);
+  tl.to(head,{yPercent:-40,opacity:0,duration:.35},0);
+  $$('.collage__col',hero).forEach(col=>{if(col.contains(from))return;tl.to(col,{x:()=>drift(col)*innerWidth*.5,y:()=>-Math.abs(drift(col))*innerHeight*.6,rotation:()=>drift(col)*14,duration:.55,ease:'power1.in'},0)});
+  [...text.children].forEach((el,i)=>tl.fromTo(el,{y:70,opacity:0},{y:0,opacity:1,duration:.22,ease:'power2.out'},.5+i*.06));
+  tl.to({},{duration:.2});
+}));
+
+// marquees (tickers + reviews)
+$$('[data-marquee]').forEach(safe(row=>{const track=row.firstElementChild;[...track.children].forEach(li=>{const c=li.cloneNode(true);c.setAttribute('aria-hidden','true');track.appendChild(c)});track.classList.add('is-running');
+  const rev=row.hasAttribute('data-reverse');const tw=gsap.fromTo(track,{xPercent:rev?-50:0},{xPercent:rev?0:-50,ease:'none',repeat:-1,duration:Math.max(18,track.scrollWidth/2/45),paused:true});
+  let over=false,seen=false;const sync=()=>seen&&!over?tw.resume():tw.pause();
+  row.addEventListener('mouseenter',()=>{over=true;sync()});row.addEventListener('mouseleave',()=>{over=false;sync()});
+  ScrollTrigger.create({trigger:row,start:'top bottom',end:'bottom top',onToggle:s=>{seen=s.isActive;sync()}});
+  if(row.classList.contains('ticker'))gsap.to(track,{x:rev?120:-120,ease:'none',scrollTrigger:{trigger:row,start:'top bottom',end:'bottom top',scrub:true}});
+}));
+
+// folders: earlier folders sink & dim as the next one slides over
+gsap.matchMedia().add('(min-width: 861px)',()=>{$$('[data-folders]').forEach(box=>{const it=$$('.folder',box);it.forEach((f,i)=>{const next=it[i+1];if(!next)return;
+  const tl=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:next,start:'top bottom',end:()=>'top '+(parseFloat(getComputedStyle(next).top)||0)+'px',scrub:true,invalidateOnRefresh:true}});
+  tl.to($('.folder__in',f),{scale:.95},0).to($('.folder__body',f),{'--dim':.35},0)})})});
+
+// plates: colour wash drops to reveal photo
+$$('[data-plates]').forEach(safe(list=>{const it=[...list.children],c=(it.length-1)/2;
+  const addTo=(li,tl,at)=>{const card=$('.plate__card',li),wash=$('.plate__wash',li),cap=$('.plate__cap',li),img=$('img',card);
+    tl.fromTo(wash,{clipPath:'inset(0% 0% 0% 0%)'},{clipPath:()=>'inset('+(cap.offsetTop/card.offsetHeight*100).toFixed(2)+'% 0% 0% 0%)',duration:1,ease:'power2.inOut'},at);
+    tl.fromTo(img,{scale:1.2},{scale:1,duration:1.2,ease:'power1.out'},at)};
+  gsap.matchMedia().add({wide:'(min-width: 761px)',narrow:'(max-width: 760px)'},ctx=>{
+    if(ctx.conditions.wide){const tl=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:list,start:'top 82%',end:'bottom 45%',scrub:.5,invalidateOnRefresh:true}});it.forEach((li,i)=>addTo(li,tl,c?(1-Math.abs(i-c)/c)*.7:0))}
+    else it.forEach(li=>addTo(li,gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:li,start:'top 90%',end:'top 35%',scrub:.5,invalidateOnRefresh:true}}),0));
+  });
+}));
+
+// janji: the full stop grows into the dark green panel
+$$('[data-pr]').forEach(safe(stage=>{const light=$('.pr-light',stage),dark=$('.pr-dark',stage);[...light.children].forEach(c=>dark.appendChild(c.cloneNode(true)));
+  const dot=$('.stop',light);const rel=(el,anc)=>{let x=0,y=0;for(let n=el;n&&n!==anc;n=n.offsetParent){x+=n.offsetLeft;y+=n.offsetTop}return{x,y}};
+  const geo=()=>{const w=stage.offsetWidth,h=stage.offsetHeight,p=rel(dot,stage),x=p.x+dot.offsetWidth/2,y=p.y+dot.offsetHeight/2;return{x,y,r0:dot.offsetWidth/2,r1:Math.max(Math.hypot(x,y),Math.hypot(w-x,y),Math.hypot(x,h-y),Math.hypot(w-x,h-y))+2}};
+  const circ=k=>()=>{const g=geo();return`circle(${(k?g.r1:g.r0).toFixed(1)}px at ${g.x.toFixed(1)}px ${g.y.toFixed(1)}px)`};
+  gsap.timeline({scrollTrigger:{trigger:stage.parentElement,start:'top 85%',end:'top 30%',scrub:true,invalidateOnRefresh:true}}).fromTo(dark,{clipPath:circ(0)},{clipPath:circ(1),ease:'power2.in',duration:1}).to({},{duration:.25});
+}));
+
+// steps: progress line lights the dots
+$$('[data-steps]').forEach(safe(list=>{const steps=$$('.step',list);let marks=[];
+  gsap.matchMedia().add({wide:'(min-width: 861px)',narrow:'(max-width: 860px)'},ctx=>{const down=ctx.conditions.narrow;
+    const measure=()=>{const r=list.getBoundingClientRect();marks=steps.map(s=>{const b=s.getBoundingClientRect();return down?(b.top-r.top)/r.height:(b.left-r.left)/r.width})};
+    gsap.fromTo(list,{'--prog':0},{'--prog':1,ease:'none',scrollTrigger:{trigger:list,start:down?'top 75%':'top 80%',end:down?'bottom 60%':'top 35%',scrub:.4,onRefresh:measure,onUpdate:s=>steps.forEach((st,i)=>st.classList.toggle('is-on',s.progress>=(marks[i]||0)-.001))}});
+    return()=>steps.forEach(s=>s.classList.remove('is-on'));
+  })}));
+
+// calendar cards fan out from a stacked deck
+$$('[data-fan]').forEach(safe(list=>{gsap.matchMedia().add('(min-width: 901px)',()=>{const cards=[...list.children];
+  const dx=el=>list.clientWidth/2-(el.offsetLeft+el.offsetWidth/2);
+  gsap.fromTo(cards,{x:el=>dx(el)*.9,y:60,rotation:(i,el)=>{const d=dx(el);return d===0?0:(d>0?-4:8)}},{x:0,y:0,rotation:0,ease:'power2.out',scrollTrigger:{trigger:list,start:'top 90%',end:'top 35%',scrub:.6,invalidateOnRefresh:true}})})}));
+
+// faq rules draw in
+$$('[data-rules]').forEach(safe(list=>{const rows=$$('.qa',list);gsap.fromTo(rows,{'--rule':0},{'--rule':1,ease:'none',stagger:.15,scrollTrigger:{trigger:list,start:'top 85%',end:'bottom 70%',scrub:.5}});
+  rows.forEach(r=>r.addEventListener('toggle',()=>{const a=$('.qa__a',r);if(r.open)gsap.fromTo(a,{opacity:0,y:-8},{opacity:1,y:0,duration:.5,ease:'power2.out',clearProps:'all'})}))}));
+
+// footer wordmark letters pop up
+$$('[data-wordmark]').forEach(safe(m=>{const txt=m.textContent;m.textContent='';[...txt].forEach(c=>{const s=document.createElement('span');s.className='ch';s.setAttribute('aria-hidden','true');s.textContent=c===' '?'\u00a0':c;m.appendChild(s)});
+  gsap.from(m.children,{yPercent:110,ease:'back.out(1.6)',stagger:.05,scrollTrigger:{trigger:m,start:'top bottom',end:'bottom 90%',scrub:true}})}));
+
+let loaded=document.readyState==='complete';addEventListener('load',()=>{loaded=true;ScrollTrigger.refresh()});fontsReady.then(()=>{if(loaded)ScrollTrigger.refresh()});
+})();
+</script>
+</body>
+</html>

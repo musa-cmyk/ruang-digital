@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><!-- Rancangan: Akhmad Sugiannoor, komunitas Codecuy. Dipakai dengan izin, nama usahanya diganti. --><meta name="robots" content="noindex"><script>
+/* Contoh di Ruang Digital: tombol yang keluar halaman hanya memberi tahu, tidak mengirim apa pun. */
+(function(){
+for(const n of['localStorage','sessionStorage']){try{window[n].getItem('x')}catch(e){const m=new Map();Object.defineProperty(window,n,{value:{getItem:k=>m.has(String(k))?m.get(String(k)):null,setItem:(k,v)=>{m.set(String(k),String(v))},removeItem:k=>{m.delete(String(k))},clear:()=>m.clear(),key:i=>[...m.keys()][i]??null,get length(){return m.size}}})}}
+let kotak,jam;const en=()=>/^en/.test(document.documentElement.lang);
+const kata=u=>{u=String(u||'');const t=/wa\.me|whatsapp/.test(u)?'WhatsApp':/instagram/.test(u)?'Instagram':/tiktok/.test(u)?'TikTok':/youtube/.test(u)?'YouTube':/maps/.test(u)?'Google Maps':/^mailto/.test(u)?'email':/^tel/.test(u)?(en()?'the phone':'telepon'):(en()?'another page':'halaman lain');return en()?'On the finished site this opens '+t+'.':'Di website jadi, tombol ini membuka '+t+'.'};
+const bilang=u=>{if(!kotak){kotak=document.createElement('div');kotak.setAttribute('role','status');kotak.style.cssText='position:fixed;left:50%;bottom:24px;translate:-50% 0;z-index:2147483647;width:max-content;box-sizing:border-box;max-width:min(88vw,420px);margin:0;padding:12px 20px;border:0;border-radius:22px;background:#0b1220;color:#fff;font:600 15px/1.4 system-ui,sans-serif;text-align:center;box-shadow:0 8px 30px #0006'}
+(document.querySelector('dialog[open]')||document.body).append(kotak);if(kotak.showPopover){kotak.popover='manual';kotak.style.inset='auto auto 24px 50%';try{kotak.hidePopover()}catch(e){}try{kotak.showPopover()}catch(e){}}kotak.textContent=kata(u);clearTimeout(jam);jam=setTimeout(()=>kotak.remove(),3800)};
+const luar=u=>/^(https?:|mailto:|tel:)/.test(u||'')&&!String(u).startsWith(location.origin+'/contoh');
+window.open=u=>{bilang(u);return null};
+addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(a&&luar(a.getAttribute('href'))){e.preventDefault();bilang(a.getAttribute('href'))}},true);
+const klik=HTMLAnchorElement.prototype.click;HTMLAnchorElement.prototype.click=function(){luar(this.getAttribute('href'))?bilang(this.getAttribute('href')):klik.call(this)};
+addEventListener('submit',e=>{const f=e.target;if(!e.defaultPrevented&&f.method!=='dialog'){e.preventDefault();bilang(f.getAttribute('action'))}});
+/* On a card the page scrolls by itself. */
+if(location.hash==='#jalan')addEventListener('load',()=>setTimeout(()=>{let t=performance.now();const r=n=>{scrollBy({top:Math.min(n-t,50)*.32,behavior:'instant'});t=n;requestAnimationFrame(r)};requestAnimationFrame(r)},1800));
+HTMLFormElement.prototype.submit=function(){bilang(this.getAttribute('action'))};
+})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saturday Striders — free hill &amp; trail running club (contoh)</title>
+<meta name="description" content="Saturday Striders is a free hill and trail running club on Kestrel Common. Every Saturday at 07:00, every pace welcome.">
+<script>(function(){var d=document.documentElement;if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('motion');setTimeout(function(){if(!window.gsap)d.classList.remove('motion')},2500)}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Hubot+Sans:wdth,wght@75,900&family=TikTok+Sans:wdth,wght@75..115,380..900&display=swap" rel="stylesheet">
+<style>:root{--acid:#fdfe02;--ink:#1a0e07;--paper:#efece3;--sky:#3f5c7a;--tan:#e98a4f;--f-display:'Hubot Sans', 'Arial Narrow', sans-serif;--f-text:'TikTok Sans', system-ui, sans-serif;--pad:clamp(16px, 4vw, 64px);--edge:clamp(8px, 1.2vw, 18px);--gap:clamp(14px, 1.8vw, 28px);--hh:60px;--radius:0px;--k:.47;--cap:.73;--r:.225;--fs-body:clamp(16px, .45vw + 12px, 19px);--fs-lead:clamp(25px, 3.1vw, 52px);--fs-h2:clamp(54px, 8.4vw, 140px);--fs-tick:clamp(14px, 1.75vw, 27px);--ease:cubic-bezier(.2,.75,.1,1);}@media (max-width:767px){:root{--r:.46;--hh:56px;}}*,*::before,*::after{box-sizing:border-box}*{margin:0}html{background:var(--ink);-webkit-text-size-adjust:100%}body{font-family:var(--f-text);font-size:var(--fs-body);line-height:1.5;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}main > *{position:relative;overflow-x:clip}img{display:block;max-width:100%;height:auto;background:color-mix(in oklab, var(--sky) 55%, var(--paper))}a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}ul,ol{list-style:none;padding:0}:focus-visible{outline:3px solid var(--tan);outline-offset:3px}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.fills{container-type:inline-size}.row{display:flex;align-items:center;justify-content:center;height:calc(var(--r) * 100cqw)}.fill{display:block;font-family:var(--f-display);font-weight:900;font-stretch:75%;text-transform:uppercase;white-space:nowrap;letter-spacing:-.02em;line-height:1;text-box:trim-both cap alphabetic;font-size:calc(100cqw / (var(--len) * var(--k)));transform:scaleY(calc(var(--r) * var(--len) * var(--k) / var(--cap)))}.h2{font-family:var(--f-display);font-weight:900;font-stretch:75%;text-transform:uppercase;font-size:var(--fs-h2);line-height:.84;letter-spacing:-.015em;text-wrap:balance}.h3{font-family:var(--f-display);font-weight:900;font-stretch:75%;text-transform:uppercase;font-size:clamp(30px, 3vw, 48px);line-height:.9;letter-spacing:-.01em}h1,h2,h3,.h2,.h3{overflow-wrap:break-word}.lead{font-size:var(--fs-lead);line-height:1.08;font-weight:500;letter-spacing:-.018em}.ticker{overflow:hidden;white-space:nowrap;font-family:var(--f-text);font-stretch:115%;font-weight:380;text-transform:uppercase;font-size:var(--fs-tick);line-height:1;padding:.42em 0;letter-spacing:.01em}.ticker__track{display:inline-flex;will-change:transform}.ticker__track > span,.meta > span{display:inline-flex;align-items:center}.ticker__track > span::after,.meta > span:not(:last-child)::after{content:'';width:.5em;height:.5em;background:currentColor;transform:rotate(45deg) scale(.86);margin:0 .95em;flex:none}.btn{--fill:var(--acid);--on:var(--ink);position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:.7em;padding:1em 1.55em;background:var(--ink);color:var(--acid);font-family:var(--f-text);font-weight:620;font-stretch:112%;font-size:15px;line-height:1;text-transform:uppercase;letter-spacing:.03em;text-decoration:none;white-space:nowrap;border-radius:var(--radius);transition:color .35s var(--ease)}.btn::before{content:'';position:absolute;left:50%;top:50%;width:170%;aspect-ratio:1;background:var(--fill);z-index:-1;transform:translate(-50%,-50%) rotate(45deg) scale(0);transition:transform .55s var(--ease)}.btn--acid{background:var(--acid);color:var(--ink);--fill:var(--ink);--on:var(--acid)}.btn--line{background:transparent;color:currentColor;box-shadow:inset 0 0 0 2px currentColor}.btn svg{width:1em;height:1em;flex:none}@media (hover:hover){.btn:hover{color:var(--on)}.btn:hover::before{transform:translate(-50%,-50%) rotate(45deg) scale(1)}}.link{--hl:var(--ink);--hl-on:var(--acid);position:relative;isolation:isolate;text-decoration:none;white-space:nowrap;padding:0 .08em;transition:color .3s var(--ease)}.link::after{content:'';position:absolute;left:0;right:0;bottom:-.06em;height:calc(100% + .12em);background:var(--hl);z-index:-1;transform:scaleY(.1);transform-origin:50% 100%;transition:transform .4s var(--ease)}.on-dark .link,.link--dark{--hl:var(--acid);--hl-on:var(--ink)}@media (hover:hover){.link:hover{color:var(--hl-on)}.link:hover::after{transform:scaleY(1)}}.site-header{position:fixed;inset:0 0 auto;z-index:60;height:var(--hh);display:flex;align-items:center;gap:clamp(14px, 2vw, 34px);padding:0 var(--pad);background:var(--acid);color:var(--ink);transition:transform .5s var(--ease)}.site-header.is-hidden{transform:translateY(-101%)}.brand{font-family:var(--f-display);font-weight:900;font-stretch:75%;text-transform:uppercase;font-size:clamp(20px, 1.9vw, 26px);letter-spacing:-.01em;line-height:1;text-decoration:none;white-space:nowrap}.nav{display:flex;gap:clamp(14px, 1.9vw, 30px);margin-left:auto;font-size:15px;font-weight:560;font-stretch:108%;text-transform:uppercase;letter-spacing:.02em}.site-header > .btn{padding:.85em 1.3em;font-size:14px}.menu-btn{display:none;margin-left:auto;align-items:center;gap:.6em;font-weight:620;font-stretch:112%;font-size:15px;text-transform:uppercase;letter-spacing:.03em;padding:.7em 0;white-space:nowrap}.menu-btn::before{content:'';width:.62em;height:.62em;background:currentColor;transform:rotate(45deg);transition:transform .4s var(--ease)}.is-open .menu-btn::before{transform:rotate(135deg) scale(.7)}.menu{position:fixed;inset:var(--hh) 0 0;z-index:59;background:var(--acid);color:var(--ink);padding:24px var(--pad) 32px;display:flex;flex-direction:column;justify-content:space-between;overflow:auto}.menu[hidden]{display:none}.menu nav{display:flex;flex-direction:column}.menu nav a{font-family:var(--f-display);font-weight:900;font-stretch:75%;text-transform:uppercase;font-size:clamp(48px, 15vw, 96px);line-height:.95;text-decoration:none;border-bottom:2px solid var(--ink);padding:.08em 0}@media (max-width:959px){.nav,.site-header > .btn{display:none}.menu-btn{display:inline-flex}}.hero{height:100vh;height:100svh;background:var(--sky);color:var(--acid)}.hero__stage{position:absolute;inset:0;overflow:hidden}.hero__photo,.hero__window{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 38%;transform:scale(1.08);will-change:transform}.hero__photo{filter:saturate(1.12) contrast(1.04)}.hero__window{--dd:24vmin;z-index:2;filter:saturate(1.12) contrast(1.04);background:none;clip-path:polygon(50% calc(50% - var(--dd)), calc(50% + var(--dd)) 50%, 50% calc(50% + var(--dd)), calc(50% - var(--dd)) 50%)}.hero__shade{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg, color-mix(in oklab, var(--ink) 26%, transparent), transparent 40%, color-mix(in oklab, var(--ink) 18%, transparent))}.hero__type{position:absolute;inset:0;z-index:1;padding-top:var(--hh)}.hero__stack{padding:0 var(--edge)}.hero__title{font-weight:inherit}.hero .ticker{margin:0 calc(-1 * var(--edge))}.hero__stage::after{content:'';position:absolute;inset:0;z-index:3;pointer-events:none;opacity:.2;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.1 -.3'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E") 0 0 / 180px}.about{background:var(--acid);color:var(--ink);padding-bottom:clamp(80px, 11vw, 170px)}.about > .ticker{border-bottom:2px solid var(--ink)}.about__grid{display:grid;grid-template-columns:repeat(12, minmax(0, 1fr));column-gap:var(--gap);padding:clamp(56px, 8vw, 128px) var(--pad) 0}.about__lead{grid-column:1 / 9;grid-row:1}.about__photo{grid-column:9 / 13;grid-row:1 / 3;position:relative;overflow:hidden;aspect-ratio:3 / 4;align-self:start;margin-top:.4em}.about__photo img{position:absolute;inset:-9% 0;width:100%;height:118%;object-fit:cover}.about__foot{grid-column:1 / 9;grid-row:2;align-self:end;display:flex;flex-direction:column;gap:clamp(28px, 3.5vw, 48px);margin-top:clamp(48px, 6vw, 96px)}.facts{display:grid;grid-template-columns:repeat(auto-fit, minmax(170px, 1fr));gap:var(--gap)}.facts li{border-top:3px solid var(--ink);padding-top:clamp(14px, 1.4vw, 20px);container-type:inline-size}.figure{font-family:var(--f-text);font-weight:900;font-stretch:75%;text-transform:uppercase;line-height:.86;letter-spacing:-.025em;font-variant-numeric:lining-nums}.facts strong{--kf:.58;display:block;font-size:min(clamp(52px, 6.4vw, 104px), calc(100cqw / (var(--len, 4) * var(--kf))));margin-bottom:.16em;white-space:nowrap}.facts span{display:block;max-width:22ch;font-size:16px;line-height:1.35}.about__foot .btn{align-self:flex-start}@media (max-width:767px){.about__lead,.about__photo,.about__foot{grid-column:1 / -1;grid-row:auto}.about__photo{margin-top:40px;aspect-ratio:4 / 5}}.runs{background:var(--ink);color:var(--paper)}.runs__pin{height:100vh;height:100svh;display:flex;align-items:center;overflow:hidden;padding-top:var(--hh)}.runs__track{display:flex;align-items:stretch;gap:var(--gap);padding:0 var(--pad);width:max-content}.runs__head{flex:0 0 min(36vw, 520px);display:flex;flex-direction:column;justify-content:space-between;gap:28px;padding:8px clamp(8px, 3vw, 48px) 8px 0}.runs__head .h2{color:var(--acid)}.runs__head p{max-width:34ch;color:color-mix(in oklab, var(--paper) 78%, var(--ink))}.runs__head .link{font-weight:600;align-self:flex-start}.poster{--r:.3;position:relative;flex:0 0 clamp(290px, 33vw, 520px);height:min(74svh, 780px);min-height:440px;overflow:clip;display:flex;flex-direction:column;background:var(--sky);color:var(--acid)}.poster__photo{position:absolute;top:0;left:-12%;width:124%;max-width:none;height:100%;object-fit:cover}.poster::before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(180deg, color-mix(in oklab, var(--ink) 30%, transparent) 0%, transparent 38%, transparent 50%, color-mix(in oklab, var(--ink) 88%, transparent) 100%)}.poster > :not(img){position:relative;z-index:2}.poster__type{padding:clamp(8px, 1vw, 14px) clamp(8px, 1vw, 14px) 0}.meta{display:flex;flex-wrap:wrap;align-items:center;row-gap:.3em;font-stretch:115%;font-weight:420;text-transform:uppercase;font-size:clamp(13px, 1vw, 16px);letter-spacing:.02em;line-height:1.2}.poster .meta{padding:.8em clamp(12px, 1.4vw, 20px);border-top:2px solid var(--acid);border-bottom:2px solid var(--acid);margin-top:8px}.poster__text{margin-top:auto;padding:0 clamp(14px, 1.6vw, 24px) clamp(18px, 2vw, 28px);color:var(--paper);max-width:40ch;font-size:clamp(15px, 1.05vw, 17px);line-height:1.42}@media (max-width:767px){.runs__head{flex-basis:82vw;padding-right:12px}.poster{flex-basis:80vw;height:70svh;min-height:420px}}html:not(.motion) .runs__pin{height:auto;overflow-x:auto;padding:calc(var(--hh) + 48px) 0 64px}.values{background:var(--sky);color:var(--acid);padding:clamp(88px, 11vw, 176px) 0 clamp(64px, 8vw, 128px)}.head{display:grid;grid-template-columns:repeat(12, minmax(0, 1fr));column-gap:var(--gap);row-gap:20px;align-items:end;padding:0 var(--pad);margin-bottom:clamp(40px, 6vw, 96px)}.head .h2{grid-column:1 / 8}.head > p{grid-column:9 / 13;max-width:36ch}.values .head > p{color:var(--paper)}.values__list{--r:.2;padding:0 var(--edge)}.value{border-top:2px solid color-mix(in oklab, var(--acid) 50%, var(--sky));padding:clamp(16px, 1.8vw, 26px) 0 clamp(26px, 3vw, 44px)}.value__text{color:var(--paper);width:min(100%, 36ch);margin:clamp(14px, 1.6vw, 22px) var(--pad) 0 auto;font-size:clamp(16px, 1.2vw, 20px);line-height:1.4}@media (max-width:767px){.head .h2,.head > p{grid-column:1 / -1}.values__list{--r:.34}.value__text{margin-left:calc(var(--pad) - var(--edge))}}.week{background:var(--paper);color:var(--ink);padding:clamp(88px, 11vw, 176px) 0}.week .head > p{color:color-mix(in oklab, var(--ink) 80%, var(--paper))}.week__list{margin:0 var(--pad);border-top:3px solid var(--ink)}.slot{--day:.17;container-type:inline-size;position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0, 2.1fr) minmax(0, 4fr) minmax(0, 1.3fr) minmax(0, 2fr) minmax(0, 1.3fr);gap:var(--gap);align-items:center;padding:clamp(16px, 1.7vw, 24px) 0;border-bottom:2px solid var(--ink)}.slot::before{content:'';position:absolute;top:0;bottom:0;left:calc(-1 * var(--pad));right:calc(-1 * var(--pad));background:var(--acid);z-index:-1;transform:scaleX(0);transform-origin:0 50%;transition:transform .5s var(--ease)}.slot__day{font-family:var(--f-display);font-weight:900;font-stretch:75%;text-transform:uppercase;white-space:nowrap;font-size:min(clamp(58px, 7.4vw, 124px), calc(var(--day) * 100cqw / (var(--len) * var(--k))));line-height:.8;letter-spacing:-.02em}.slot__main p{margin-top:6px;max-width:40ch;font-size:16px;line-height:1.42;color:color-mix(in oklab, var(--ink) 80%, var(--paper))}.slot__when{--kf:.52;font-size:min(clamp(30px, 2.8vw, 46px), calc((100cqw - 4 * var(--gap)) * 1.3 / 10.7 / (var(--len, 5) * var(--kf))))}.slot__where,.slot__km{font-stretch:112%;text-transform:uppercase;font-size:14px;font-weight:520;letter-spacing:.02em;line-height:1.3}.slot__km{text-align:right}@media (hover:hover){.slot:hover::before{transform:scaleX(1)}}@keyframes sweep{0%{transform:scaleX(0);transform-origin:0 50%}45%{transform:scaleX(1);transform-origin:0 50%}55%{transform:scaleX(1);transform-origin:100% 50%}100%{transform:scaleX(0);transform-origin:100% 50%}}.motion .slot > *{opacity:0}.motion .slot.is-in > *{opacity:1;transition:opacity .2s linear calc(var(--delay, 0s) + .45s)}.motion .slot.is-in::before{animation:sweep 1.1s cubic-bezier(.7,0,.2,1) var(--delay, 0s) backwards}@media (max-width:767px){.slot{--day:.26;grid-template-columns:auto minmax(0, 1fr);column-gap:18px;row-gap:8px;align-items:start}.slot__day{grid-row:1 / span 3}.slot__main,.slot__when,.slot__where,.slot__km{grid-column:2}.slot__when{font-size:min(clamp(30px, 2.8vw, 46px), calc((100cqw * (1 - var(--day)) - 18px) / (var(--len, 5) * var(--kf))))}.slot__km{text-align:left}}.crew{background:var(--ink);color:var(--paper);padding:clamp(88px, 11vw, 176px) 0}.crew .h2{color:var(--acid)}.crew .head > p{color:color-mix(in oklab, var(--paper) 78%, var(--ink))}.crew__grid{display:grid;grid-template-columns:repeat(auto-fit, minmax(min(100%, 230px), 1fr));gap:clamp(36px, 4vw, 56px) var(--gap);padding:0 var(--pad)}.person__photo{position:relative;aspect-ratio:3 / 4;overflow:hidden}.person__photo img{width:100%;height:100%;object-fit:cover}.person__photo::after{content:'';position:absolute;inset:auto 0 0;height:42%;background:linear-gradient(180deg, transparent, color-mix(in oklab, var(--ink) 78%, transparent));pointer-events:none}.person__name{position:relative;z-index:1;margin-top:-.52em;padding:0 .12em;font-family:var(--f-display);font-weight:900;font-stretch:75%;text-transform:uppercase;color:var(--acid);font-size:clamp(34px, 3.3vw, 54px);line-height:.86;letter-spacing:-.01em}.person__role{margin-top:12px;font-stretch:112%;text-transform:uppercase;font-size:13px;letter-spacing:.03em;font-weight:520;color:var(--acid)}.person__line{margin-top:8px;color:color-mix(in oklab, var(--paper) 78%, var(--ink));font-size:16px;line-height:1.42;max-width:32ch}@media (max-width:767px){.crew__grid{grid-template-columns:repeat(2, minmax(0, 1fr));column-gap:14px}.person__name{font-size:30px}}.motion [data-diamond]{clip-path:polygon(50% 50%, 50% 50%, 50% 50%, 50% 50%)}.voices{background:var(--acid);color:var(--ink);padding:clamp(88px, 11vw, 176px) 0 clamp(72px, 9vw, 140px)}.voices__feature{display:grid;grid-template-columns:repeat(12, minmax(0, 1fr));column-gap:var(--gap);padding:0 var(--pad);margin-bottom:clamp(56px, 7vw, 112px)}.voices__feature blockquote{grid-column:1 / 11;font-size:clamp(30px, 4.3vw, 72px);line-height:1.02;font-weight:560;letter-spacing:-.025em;text-wrap:balance}.voices__feature figcaption{grid-column:1 / 11;margin-top:clamp(20px, 2.4vw, 36px);display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;font-stretch:112%;text-transform:uppercase;font-size:14px;font-weight:520;letter-spacing:.03em}.voices__feature figcaption strong{font-family:var(--f-display);font-stretch:75%;font-weight:900;font-size:clamp(26px, 2.2vw, 36px);letter-spacing:0}.voices__row{overflow:hidden;padding:4px 0}.voices__row .ticker__track{display:flex;gap:var(--gap);width:max-content}.quote{flex:none;width:clamp(270px, 28vw, 400px);display:flex;flex-direction:column;justify-content:space-between;gap:28px;padding:clamp(22px, 2.2vw, 32px);background:var(--ink);color:var(--paper);border-radius:var(--radius)}.quote p{font-size:clamp(17px, 1.35vw, 21px);line-height:1.38}.quote footer{font-stretch:112%;text-transform:uppercase;font-size:13px;font-weight:520;letter-spacing:.03em;color:color-mix(in oklab, var(--paper) 70%, var(--ink))}.quote footer strong{display:block;margin-bottom:4px;font-family:var(--f-display);font-stretch:75%;font-weight:900;font-size:24px;letter-spacing:0;color:var(--acid)}html:not(.motion) .voices__row{overflow-x:auto}@media (max-width:767px){.voices__feature blockquote,.voices__feature figcaption{grid-column:1 / -1}}.steps{background:var(--paper);color:var(--ink);padding:clamp(88px, 11vw, 176px) 0 clamp(96px, 12vw, 190px)}.steps__wrap{position:relative;padding:0 var(--pad)}.steps__line{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;color:var(--ink)}.steps__list{--rise:clamp(36px, 5.5vw, 100px);position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0, 1fr);gap:var(--gap);align-items:start}.step{margin-top:calc((var(--n, 1) - 1 - var(--i, 0)) * var(--rise))}.step__mark{display:block;width:22px;height:22px;margin:0 0 22px 2px;background:var(--acid);box-shadow:0 0 0 3px var(--ink);transform:rotate(45deg)}.step h3{font-size:clamp(34px, 3.4vw, 56px)}.step p{margin-top:12px;max-width:28ch;color:color-mix(in oklab, var(--ink) 80%, var(--paper))}@media (max-width:767px){.steps__list{grid-auto-flow:row;grid-auto-columns:auto;row-gap:44px}.step{margin-top:0;padding-left:44px;position:relative}.step__mark{position:absolute;left:2px;top:4px;margin:0}}.gallery{background:var(--ink);color:var(--ink);padding:clamp(72px, 9vw, 140px) var(--pad)}.gallery__grid{display:grid;grid-template-columns:repeat(12, minmax(0, 1fr));grid-auto-rows:clamp(92px, 9.4vw, 160px);gap:clamp(8px, .9vw, 14px);padding:clamp(8px, .9vw, 14px);background:var(--acid);perspective:1400px}.gallery__cap{grid-column:1 / 5;grid-row:1 / 3;display:flex;flex-direction:column;justify-content:space-between;gap:16px;padding:clamp(6px, .8vw, 12px)}.gallery__cap .h2{font-size:clamp(46px, 6vw, 104px)}.gallery__cap p{max-width:30ch;font-size:16px;line-height:1.4}.shot{position:relative;overflow:hidden;margin:0}.shot img{width:100%;height:100%;object-fit:cover}.shot--a{grid-column:5 / 10;grid-row:1 / 4}.shot--b{grid-column:10 / 13;grid-row:1 / 3}.shot--c{grid-column:1 / 5;grid-row:3 / 6}.shot--d{grid-column:10 / 13;grid-row:3 / 6}.shot--e{grid-column:5 / 8;grid-row:4 / 6}.shot--f{grid-column:8 / 10;grid-row:4 / 6}@media (max-width:767px){.gallery__grid{grid-template-columns:repeat(2, minmax(0, 1fr));grid-auto-rows:150px}.gallery__cap{grid-column:1 / -1;grid-row:auto}.shot--a{grid-column:1 / -1;grid-row:auto / span 2}.shot--b,.shot--e{grid-column:1;grid-row:auto / span 2}.shot--c,.shot--d{grid-column:2;grid-row:auto / span 1}.shot--f{grid-column:2;grid-row:auto / span 2}}.season{background:var(--sky);color:var(--paper);padding:clamp(88px, 11vw, 176px) 0}.season .h2{color:var(--acid)}.season__body{display:grid;grid-template-columns:repeat(12, minmax(0, 1fr));column-gap:var(--gap);row-gap:56px;padding:0 var(--pad);align-items:end}.stats{grid-column:1 / 5;display:flex;flex-direction:column;gap:clamp(22px, 2.6vw, 36px)}.stats li{border-top:2px solid color-mix(in oklab, var(--acid) 55%, var(--sky));padding-top:12px;container-type:inline-size}.stats strong{--kf:.5;display:block;color:var(--acid);font-size:min(clamp(54px, 6.6vw, 112px), calc(100cqw / (var(--len, 4) * var(--kf))));white-space:nowrap}.stats span{display:block;margin-top:6px;font-size:16px;max-width:26ch}.chart{grid-column:6 / 13}.chart__title{font-stretch:112%;text-transform:uppercase;font-size:14px;font-weight:520;letter-spacing:.03em;margin-bottom:22px}.chart__bars{display:flex;align-items:stretch;gap:clamp(6px, 1vw, 14px);height:clamp(260px, 30vw, 440px);border-bottom:2px solid var(--acid)}.bar{flex:1 1 0;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch;text-align:center}.bar__val{order:1;font-size:clamp(10px, .9vw, 13px);font-weight:520;margin-bottom:6px;white-space:nowrap}.bar__fill{order:2;display:block;height:calc(var(--h, .5) * (100% - 3.2em));background:var(--acid);transform-origin:50% 100%}.bar__mon{order:3;margin-top:10px;font-stretch:112%;text-transform:uppercase;font-size:clamp(10px, .9vw, 13px);font-weight:520;letter-spacing:.02em}@media (max-width:767px){.stats,.chart{grid-column:1 / -1}.chart__bars{height:280px}.bar__val{writing-mode:vertical-rl;transform:rotate(180deg);margin:0 auto 6px}}.membership{background:var(--paper);color:var(--ink);padding:clamp(88px, 11vw, 176px) 0}.membership .head > p{color:color-mix(in oklab, var(--ink) 80%, var(--paper))}.plans{display:grid;grid-template-columns:repeat(auto-fit, minmax(min(100%, 280px), 1fr));gap:var(--gap);padding:0 var(--pad);align-items:start}.plan{display:flex;flex-direction:column;gap:22px;padding:clamp(22px, 2.4vw, 36px);border:3px solid var(--ink);background:var(--paper);border-radius:var(--radius)}.plan--main{background:var(--acid)}.plan h3{font-size:clamp(36px, 3.6vw, 60px)}.plan__price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.plan__price strong{font-size:clamp(72px, 7.4vw, 124px)}.plan__price span{font-stretch:112%;text-transform:uppercase;font-size:14px;font-weight:520;letter-spacing:.03em}.plan__note{font-size:16px;line-height:1.42;color:color-mix(in oklab, var(--ink) 80%, var(--paper))}.plan--main .plan__note{color:var(--ink)}.plan ul{display:flex;flex-direction:column;gap:10px;border-top:2px solid var(--ink);padding-top:18px}.plan li{display:flex;gap:12px;align-items:baseline;font-size:16px;line-height:1.35}.plan li::before{content:'';flex:none;width:.5em;height:.5em;background:currentColor;transform:rotate(45deg) translateY(-.1em)}.plan .btn{align-self:flex-start;margin-top:6px}.faq{background:var(--acid);color:var(--ink);padding:clamp(88px, 11vw, 176px) var(--pad)}.faq__grid{display:grid;grid-template-columns:repeat(12, minmax(0, 1fr));column-gap:var(--gap);row-gap:40px}.faq__side{grid-column:1 / 5;align-self:start;position:sticky;top:calc(var(--hh) + 32px)}.faq__side .h2{font-size:clamp(52px, 6.2vw, 100px)}.faq__side p{margin-top:22px;max-width:30ch}.faq__list{grid-column:5 / 13;border-bottom:2px solid var(--ink)}.qa{position:relative}.qa::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--ink);transform-origin:0 50%}.qa__q{width:100%;display:flex;flex-direction:row-reverse;align-items:center;justify-content:space-between;gap:24px;padding:clamp(18px, 2vw, 28px) 0;text-align:left;font-family:var(--f-display);font-weight:900;font-stretch:75%;text-transform:uppercase;font-size:clamp(26px, 2.6vw, 42px);line-height:.95;letter-spacing:-.005em}.qa__icon{position:relative;flex:none;width:30px;height:30px;margin-right:6px;border:2px solid currentColor;transform:rotate(45deg);transition:transform .45s var(--ease), background-color .3s}.qa__icon::before,.qa__icon::after{content:'';position:absolute;left:50%;top:50%;width:12px;height:2px;background:currentColor;transform:translate(-50%, -50%) rotate(-45deg)}.qa__icon::after{transform:translate(-50%, -50%) rotate(45deg)}.qa__q[aria-expanded="true"] .qa__icon{transform:rotate(0deg);background:var(--ink);color:var(--acid)}.qa__a{padding:0 clamp(40px, 6vw, 96px) clamp(22px, 2.4vw, 32px) 0;max-width:62ch;font-size:clamp(16px, 1.15vw, 19px)}@media (hover:hover){.qa__q:hover .qa__icon{background:var(--ink);color:var(--acid)}}.motion .qa::before{transform:scaleX(0);transition:transform 1.1s var(--ease) var(--delay, 0s)}.motion .qa.is-in::before{transform:scaleX(1)}@media (max-width:767px){.faq__side,.faq__list{grid-column:1 / -1}.faq__side{position:static}}.contact{min-height:100vh;min-height:100svh;overflow:clip;display:flex;flex-direction:column;justify-content:space-between;background:var(--sky);color:var(--paper)}.contact__photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.contact::before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(180deg, color-mix(in oklab, var(--ink) 55%, transparent), color-mix(in oklab, var(--ink) 10%, transparent) 55%, color-mix(in oklab, var(--ink) 30%, transparent))}.contact > :not(img){position:relative;z-index:2}.contact__body{display:grid;grid-template-columns:repeat(12, minmax(0, 1fr));column-gap:var(--gap);row-gap:32px;padding:calc(var(--hh) + clamp(56px, 7vw, 110px)) var(--pad) clamp(40px, 5vw, 72px)}.contact__body .h2{grid-column:1 / 8;color:var(--acid)}.contact__card{grid-column:8 / 13;grid-row:1 / 3;align-self:start;display:flex;flex-direction:column;gap:22px;padding:clamp(22px, 2.4vw, 34px);background:var(--ink);color:var(--paper)}.contact__card dl{display:grid;gap:16px}.contact__card dt{font-stretch:112%;text-transform:uppercase;font-size:13px;font-weight:520;letter-spacing:.03em;color:var(--acid)}.contact__card dd{margin:2px 0 0;font-size:clamp(17px, 1.3vw, 20px);line-height:1.35;overflow-wrap:anywhere}.contact__card dd a{text-decoration:none}.contact__btns{display:flex;flex-wrap:wrap;gap:12px}.contact__lead{grid-column:1 / 7;font-size:clamp(18px, 1.5vw, 23px);line-height:1.4;max-width:34ch}.contact__type{color:var(--acid)}.contact__type .ticker{border-top:2px solid var(--acid)}.contact__type .fills{--r:.19;padding:0 var(--edge);margin-bottom:-1.6vw}@media (max-width:767px){.contact__body .h2,.contact__card,.contact__lead{grid-column:1 / -1;grid-row:auto}.contact__type .fills{--r:.34}}.site-footer{background:var(--ink);color:var(--paper);overflow-x:clip}.site-footer > .ticker{color:var(--acid);border-bottom:2px solid color-mix(in oklab, var(--acid) 60%, var(--ink))}.footer__grid{display:grid;grid-template-columns:repeat(12, minmax(0, 1fr));gap:32px var(--gap);padding:clamp(48px, 6vw, 88px) var(--pad) 28px}.footer__grid .brand{grid-column:1 / 5;color:var(--acid);font-size:clamp(28px, 3vw, 44px);white-space:normal;overflow-wrap:break-word}.footer__about{grid-column:5 / 9;max-width:36ch;color:color-mix(in oklab, var(--paper) 78%, var(--ink))}.footer__nav{grid-column:9 / 13;display:flex;flex-wrap:wrap;gap:10px 22px;align-content:start;text-transform:uppercase;font-weight:560;font-stretch:108%;font-size:15px;letter-spacing:.02em}.footer__small{grid-column:1 / -1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding-top:22px;border-top:1px solid color-mix(in oklab, var(--paper) 22%, var(--ink));font-size:14px;color:color-mix(in oklab, var(--paper) 62%, var(--ink))}@media (max-width:767px){.footer__grid .brand,.footer__about,.footer__nav{grid-column:1 / -1}}.motion [data-reveal],.motion [data-tilt]{opacity:0}@media (prefers-reduced-motion:reduce){*{transition:none !important}}</style>
+</head>
+<body>
+
+<header class="site-header">
+  <a class="brand" href="#top">Saturday Striders</a>
+  <nav class="nav" aria-label="Main">
+    <a class="link" href="#runs">Runs</a>
+    <a class="link" href="#week">The week</a>
+    <a class="link" href="#crew">Crew</a>
+    <a class="link" href="#membership">Membership</a>
+    <a class="link" href="#faq">FAQ</a>
+  </nav>
+  <a class="btn" href="#contact">Join a run</a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" data-open="Menu" data-close="Close">Menu</button>
+  <div class="menu" id="menu" hidden>
+    <nav aria-label="Mobile">
+      <a href="#runs">Runs</a>
+      <a href="#week">The week</a>
+      <a href="#crew">Crew</a>
+      <a href="#membership">Membership</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn" href="#contact">Join a run</a>
+  </div>
+</header>
+
+<main>
+
+<section id="top" class="hero" data-kind="hero">
+  <div class="hero__stage">
+    <img class="hero__photo" src="https://images.unsplash.com/photo-1718248028293-934f04a578db?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MXx8dHJhaWwlMjBydW5uaW5nfGVufDF8MHx8fDE3OTA1MzQzMzJ8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=1800&q=75" alt="Trail runner leaping mid-stride against a clear blue sky, seen from below" width="1800" height="1523" fetchpriority="high">
+    <div class="hero__shade"></div>
+    <div class="hero__type">
+      <div class="hero__stack fills">
+        <div class="ticker" data-ticker>
+          <p class="ticker__track"><span>Free hill &amp; trail running club</span><span>Every Saturday 07:00</span><span>Kestrel Common, north gate</span><span>Every pace welcome</span></p>
+        </div>
+        <h1 class="hero__title"><span class="row"><span class="fill" style="--len:8">Saturday</span></span> <span class="row"><span class="fill" style="--len:8">Striders</span></span></h1>
+        <div class="ticker" data-ticker data-dir="rev">
+          <p class="ticker__track"><span>Hills on purpose</span><span>Nobody finishes alone</span><span>Coffee at the top</span><span>Rain or shine</span></p>
+        </div>
+        <p class="row" aria-hidden="true"><span class="fill" style="--len:8">Saturday</span></p>
+        <p class="row" aria-hidden="true"><span class="fill" style="--len:8">Striders</span></p>
+      </div>
+    </div>
+    <img class="hero__window" src="https://images.unsplash.com/photo-1718248028293-934f04a578db?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MXx8dHJhaWwlMjBydW5uaW5nfGVufDF8MHx8fDE3OTA1MzQzMzJ8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=1800&q=75" alt="" aria-hidden="true" width="1800" height="1523">
+  </div>
+</section>
+
+<section id="about" class="about" data-kind="intro">
+  <div class="ticker" data-ticker>
+    <p class="ticker__track"><span>Hills</span><span>Trails</span><span>Night loops</span><span>Long Sundays</span><span>First 5K</span><span>Coffee after</span><span>Hills</span><span>Trails</span><span>Night loops</span></p>
+  </div>
+  <div class="about__grid">
+    <p class="about__lead lead" data-lines>Saturday Striders is a free running club for anyone with legs and a sense of humour. We meet at the north gate of Kestrel Common, split into pace groups and run the hills until somebody mentions coffee.</p>
+    <figure class="about__photo">
+      <img data-parallax="8" src="https://images.unsplash.com/photo-1781945911057-b6d8314e8b69?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8OHx8cnVubmVycyUyMG1lYWRvd3xlbnwxfDB8fHwxNzkwNTM0MzM1fDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=1000&q=75" alt="Two people running through a field of wildflowers" width="1000" height="665" loading="lazy">
+    </figure>
+    <div class="about__foot">
+      <ul class="facts">
+        <li data-reveal><strong class="figure" style="--len:5">07:00</strong><span>Every Saturday, all year round</span></li>
+        <li data-reveal><strong class="figure" style="--len:4">Free</strong><span>No sign-up and no kit rules</span></li>
+        <li data-reveal><strong class="figure" style="--len:4">5–21</strong><span>Kilometres, in four pace groups with a sweeper at the back</span></li>
+      </ul>
+      <a class="btn" href="#runs">See the runs</a>
+    </div>
+  </div>
+</section>
+
+<section id="runs" class="runs" data-kind="programmes">
+  <div class="runs__pin">
+    <div class="runs__track">
+      <div class="runs__head">
+        <h2 class="h2">Pick your hill</h2>
+        <div>
+          <p>Five runs a week, from a gentle first 5K to a long Sunday on the ridge. Come to one, come to all of them.</p>
+          <p style="margin-top:18px"><a class="link link--dark" href="#week">See the whole week</a></p>
+        </div>
+      </div>
+      <article class="poster">
+        <img class="poster__photo" src="https://images.unsplash.com/photo-1489244094604-1758de9a6728?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8M3x8aGlsbCUyMHJ1bm5pbmclMjBncm91cHxlbnwxfDB8fHwxNzkwNTM0MzMzfDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=1100&q=75" alt="Three people running downhill in golden evening light" width="1100" height="737" loading="lazy">
+        <div class="poster__type fills"><h3 class="row"><span class="fill" style="--len:8">Hill run</span></h3></div>
+        <p class="meta"><span>Saturday 07:00</span><span>5–21 km</span><span>All paces</span></p>
+        <p class="poster__text">Our flagship. Four pace groups, three climbs and a very loud finish on top of Kestrel Beacon.</p>
+      </article>
+      <article class="poster">
+        <img class="poster__photo" src="https://images.unsplash.com/photo-1530143311094-34d807799e8f?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Mnx8dHJhaWwlMjBydW5uaW5nfGVufDF8MHx8fDE3OTA1MzQzMzJ8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=1100&q=75" alt="A man running up a mountain slope under a pale sky" width="1100" height="734" loading="lazy">
+        <div class="poster__type fills"><h3 class="row"><span class="fill" style="--len:7">Repeats</span></h3></div>
+        <p class="meta"><span>Tuesday 18:30</span><span>8 km</span><span>Steady and up</span></p>
+        <p class="poster__text">One hill, eight times. Short, sharp and oddly addictive. The coach sets the effort, you set the pace.</p>
+      </article>
+      <article class="poster">
+        <img class="poster__photo" src="https://images.unsplash.com/photo-1552674605-db6ffd4facb5?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MXx8bmlnaHQlMjBydW5uaW5nfGVufDF8MHx8fDE3OTA1MzQzMzR8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=1100&q=75" alt="Silhouettes of three women running on a road at dusk" width="1100" height="733" loading="lazy">
+        <div class="poster__type fills"><h3 class="row"><span class="fill" style="--len:10">Night loop</span></h3></div>
+        <p class="meta"><span>Thursday 19:30</span><span>10 km</span><span>Head torch</span></p>
+        <p class="poster__text">Head torches on, city lights below. A steady lap of the common that ends at the pub on Mill Lane.</p>
+      </article>
+      <article class="poster">
+        <img class="poster__photo" src="https://images.unsplash.com/photo-1594882645126-14020914d58d?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8M3x8dHJhaWwlMjBydW5uaW5nfGVufDF8MHx8fDE3OTA1MzQzMzJ8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=1100&q=75" alt="A woman in silhouette running on a rocky trail against a low sun" width="1100" height="721" loading="lazy">
+        <div class="poster__type fills"><h3 class="row"><span class="fill" style="--len:11">Long Sunday</span></h3></div>
+        <p class="meta"><span>Sunday 08:00</span><span>18–30 km</span><span>Experienced</span></p>
+        <p class="poster__text">The big one: the ridge trail out to Hollow Lane and back, with flapjack at the halfway gate.</p>
+      </article>
+      <article class="poster">
+        <img class="poster__photo" src="https://images.unsplash.com/photo-1683194613814-6929a919c1fb?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8N3x8cnVubmVycyUyMHN0cmV0Y2hpbmd8ZW58MXwwfHx8MTc5MDUzNDMzN3ww&ixlib=rb-4.1.0&auto=format&fit=crop&w=1100&q=75" alt="Three people out for an easy run together" width="1100" height="733" loading="lazy">
+        <div class="poster__type fills"><h3 class="row"><span class="fill" style="--len:8">First 5K</span></h3></div>
+        <p class="meta"><span>Saturday 07:15</span><span>5 km</span><span>Beginners</span></p>
+        <p class="poster__text">Never run before? Perfect. Walk breaks built in, a coach at the back and no pressure to talk.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="values" class="values" data-kind="manifesto">
+  <div class="head">
+    <h2 class="h2">How we run</h2>
+    <p>Four rules, written on the back of a flapjack wrapper in 2016 and never changed since.</p>
+  </div>
+  <ol class="values__list fills">
+    <li class="value">
+      <p class="row"><span class="fill" style="--len:6" data-rubber>Uphill</span></p>
+      <p class="value__text">We run the hills on purpose. Flat ground is for recovery days and car parks.</p>
+    </li>
+    <li class="value">
+      <p class="row"><span class="fill" style="--len:11" data-rubber>Nobody last</span></p>
+      <p class="value__text">A sweeper runs at the back of every group, so nobody ever finishes alone.</p>
+    </li>
+    <li class="value">
+      <p class="row"><span class="fill" style="--len:11" data-rubber>Any weather</span></p>
+      <p class="value__text">Rain, wind, fog or snow. The hill never cancels, so neither do we.</p>
+    </li>
+    <li class="value">
+      <p class="row"><span class="fill" style="--len:12" data-rubber>Loud summits</span></p>
+      <p class="value__text">Cheer, shout and sing badly at every summit. The hill can take it.</p>
+    </li>
+  </ol>
+</section>
+
+<section id="week" class="week" data-kind="schedule">
+  <div class="head">
+    <h2 class="h2">The week</h2>
+    <p>No booking. Turn up five minutes early, find someone in yellow and tell them which group you fancy.</p>
+  </div>
+  <ul class="week__list">
+    <li class="slot">
+      <p class="slot__day" style="--len:3">Tue</p>
+      <div class="slot__main"><h3 class="h3">Repeats</h3><p>Eight climbs of Signal Hill. The coach holds the stopwatch, you hold your nerve.</p></div>
+      <p class="slot__when figure" style="--len:5">18:30</p>
+      <p class="slot__where">Signal Hill car park</p>
+      <p class="slot__km">8 km</p>
+    </li>
+    <li class="slot">
+      <p class="slot__day" style="--len:3">Thu</p>
+      <div class="slot__main"><h3 class="h3">Night loop</h3><p>A steady lap of the common by head torch, finishing at the Mill Lane pub.</p></div>
+      <p class="slot__when figure" style="--len:5">19:30</p>
+      <p class="slot__where">North gate</p>
+      <p class="slot__km">10 km</p>
+    </li>
+    <li class="slot">
+      <p class="slot__day" style="--len:3">Sat</p>
+      <div class="slot__main"><h3 class="h3">Hill run</h3><p>The main event. Four pace groups, three climbs, one very loud summit.</p></div>
+      <p class="slot__when figure" style="--len:5">07:00</p>
+      <p class="slot__where">North gate</p>
+      <p class="slot__km">5–21 km</p>
+    </li>
+    <li class="slot">
+      <p class="slot__day" style="--len:3">Sat</p>
+      <div class="slot__main"><h3 class="h3">First 5K</h3><p>The beginners' group, with walk breaks and a coach who never leaves the back.</p></div>
+      <p class="slot__when figure" style="--len:5">07:15</p>
+      <p class="slot__where">North gate</p>
+      <p class="slot__km">5 km</p>
+    </li>
+    <li class="slot">
+      <p class="slot__day" style="--len:3">Sun</p>
+      <div class="slot__main"><h3 class="h3">Long Sunday</h3><p>The ridge trail to Hollow Lane and back. Bring water and something to eat.</p></div>
+      <p class="slot__when figure" style="--len:5">08:00</p>
+      <p class="slot__where">Hollow Lane gate</p>
+      <p class="slot__km">18–30 km</p>
+    </li>
+  </ul>
+</section>
+
+<section id="crew" class="crew" data-kind="team">
+  <div class="head">
+    <h2 class="h2">The crew</h2>
+    <p>Volunteers who set the routes, carry the first-aid kit and bake the flapjack. Say hi: they're the ones in yellow.</p>
+  </div>
+  <ul class="crew__grid">
+    <li class="person">
+      <figure class="person__photo" data-diamond><img src="https://images.unsplash.com/photo-1548213238-0da7521bd6e0?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MXx8aGlrZXIlMjBwb3J0cmFpdCUyMHNtaWxpbmd8ZW58MXwxfHx8MTc5MDUzNDM4Mnww&ixlib=rb-4.1.0&auto=format&fit=crop&w=700&q=75" alt="Smiling man with a green mountaineering backpack outdoors" width="700" height="964" loading="lazy"></figure>
+      <h3 class="person__name">Tomás Reyes</h3>
+      <p class="person__role">Head coach · Hill run</p>
+      <p class="person__line">Ran up every hill in the county in one summer and still brings it up at parties.</p>
+    </li>
+    <li class="person">
+      <figure class="person__photo" data-diamond><img src="https://images.unsplash.com/photo-1769867628239-32f07b0679ec?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NHx8d29tYW4lMjBydW5uZXIlMjBzbWlsaW5nfGVufDF8MXx8fDE3OTA1MzU4Nzl8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=700&q=75" alt="Smiling woman in a yellow running shirt wearing a finisher medal" width="700" height="933" loading="lazy"></figure>
+      <h3 class="person__name">Priya Anand</h3>
+      <p class="person__role">Leader · Night loop</p>
+      <p class="person__line">Knows every root on the common by feel. Carries spare head torch batteries for everyone.</p>
+    </li>
+    <li class="person">
+      <figure class="person__photo" data-diamond><img src="https://images.unsplash.com/photo-1699811250970-94f18adff3db?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MXx8bWFuJTIwc21pbGluZyUyMG91dGRvb3JzfGVufDF8MXx8fDE3OTA1MzU4Nzl8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=700&q=75" alt="Young man standing in a forest with autumn leaves on the ground" width="700" height="1048" loading="lazy"></figure>
+      <h3 class="person__name">Ollie Brandt</h3>
+      <p class="person__role">Sweeper · First 5K</p>
+      <p class="person__line">Has finished last every Saturday for six years, on purpose, with a huge grin.</p>
+    </li>
+    <li class="person">
+      <figure class="person__photo" data-diamond><img src="https://images.unsplash.com/photo-1558838032-0bef879a94f8?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8M3x8aGlrZXIlMjBwb3J0cmFpdCUyMHNtaWxpbmd8ZW58MXwxfHx8MTc5MDUzNDM4Mnww&ixlib=rb-4.1.0&auto=format&fit=crop&w=700&q=75" alt="Woman standing by a rock in a green field under a blue sky" width="700" height="1050" loading="lazy"></figure>
+      <h3 class="person__name">Maren Holt</h3>
+      <p class="person__role">Route setter · Long Sunday</p>
+      <p class="person__line">Draws every new route on a paper map first. Has never once been lost, allegedly.</p>
+    </li>
+  </ul>
+</section>
+
+<section id="voices" class="voices" data-kind="reviews">
+  <figure class="voices__feature">
+    <blockquote data-words>I came along for one Saturday in 2019. Now my whole calendar is shaped like a hill and my best friends all own head torches.</blockquote>
+    <figcaption><strong>Dan Okafor</strong><span>Member since 2019 · Hill run</span></figcaption>
+  </figure>
+  <div class="voices__row" data-ticker data-speed="28" data-pause>
+    <ul class="ticker__track">
+      <li class="quote"><p>The First 5K group got me from the sofa to the summit in ten weeks. Nobody ever made me feel slow.</p><footer><strong>Hannah Lee</strong>First 5K graduate</footer></li>
+      <li class="quote"><p>A frosty Thursday, city lights below and forty head torches bobbing up the hill. Nothing beats it.</p><footer><strong>Marcus Webb</strong>Night loop regular</footer></li>
+      <li class="quote"><p>I'm the slowest in my group and the sweeper still high-fives me at the top every single week.</p><footer><strong>Sofia Ruiz</strong>Hill run</footer></li>
+      <li class="quote"><p>The best free thing in this town. The flapjack alone is worth getting up at six for.</p><footer><strong>Jonas Pike</strong>Member since 2021</footer></li>
+      <li class="quote"><p>I ran my first ultra with three people I met at the north gate. We still train together every week.</p><footer><strong>Aisha Karim</strong>Long Sunday</footer></li>
+      <li class="quote"><p>My kids think I'm in a band, because I come home every Tuesday shouting about summits.</p><footer><strong>Ben Hartley</strong>Repeats</footer></li>
+    </ul>
+  </div>
+</section>
+
+<section id="steps" class="steps" data-kind="steps">
+  <div class="head">
+    <h2 class="h2">Your first Saturday</h2>
+    <p>No forms, no fees, no fitness test. Here is everything that happens, in order.</p>
+  </div>
+  <div class="steps__wrap">
+    <svg class="steps__line" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" d=""/></svg>
+    <ol class="steps__list">
+      <li class="step"><span class="step__mark" aria-hidden="true"></span><h3 class="h3">Turn up</h3><p>North gate of Kestrel Common at 06:50. Look for the yellow flag.</p></li>
+      <li class="step"><span class="step__mark" aria-hidden="true"></span><h3 class="h3">Say hi</h3><p>Tell anyone in a yellow top it's your first time. That is the whole sign-up.</p></li>
+      <li class="step"><span class="step__mark" aria-hidden="true"></span><h3 class="h3">Pick a group</h3><p>Four pace groups from walk-run to quick. Swapping groups halfway is allowed.</p></li>
+      <li class="step"><span class="step__mark" aria-hidden="true"></span><h3 class="h3">Climb and cheer</h3><p>Three hills, one summit shout, then coffee at the gate café.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section id="gallery" class="gallery" data-kind="gallery">
+  <div class="gallery__grid" data-fixed="6">
+    <div class="gallery__cap">
+      <h2 class="h2">Seen on the hill</h2>
+      <p>Photos from our Saturdays, Sundays and one very foggy Thursday.</p>
+    </div>
+    <figure class="shot shot--a" data-tilt><img src="https://images.unsplash.com/photo-1519309621146-2a47d1f7103a?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MXx8c3VtbWl0JTIwaGlrZXJzfGVufDF8MHx8fDE3OTA1MzQzMzd8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=1200&q=75" alt="A group with backpacks climbing a grassy hill in silhouette" width="1200" height="797" loading="lazy"></figure>
+    <figure class="shot shot--b" data-tilt><img src="https://images.unsplash.com/photo-1769867626528-8f2729b5e25e?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Nnx8d29tYW4lMjBydW5uZXIlMjBzbWlsaW5nfGVufDF8MXx8fDE3OTA1MzU4Nzl8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=700&q=75" alt="A woman running and making peace signs" width="700" height="933" loading="lazy"></figure>
+    <figure class="shot shot--c" data-tilt><img src="https://images.unsplash.com/photo-1762871478123-ba6139c4d1f7?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NHx8aGlsbHMlMjBzdW5yaXNlJTIwcGF0aHxlbnwxfDB8fHwxNzkwNTM0MzM2fDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=900&q=75" alt="Golden sunrise over rolling hills and fields" width="900" height="600" loading="lazy"></figure>
+    <figure class="shot shot--d" data-tilt><img src="https://images.unsplash.com/photo-1775663061746-c86fcc8611c2?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8N3x8bXVkZHklMjB0cmFpbCUyMHNob2VzfGVufDF8MHx8fDE3OTA1MzQzMzV8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=800&q=75" alt="Muddy hiking boots resting on wet ground" width="800" height="533" loading="lazy"></figure>
+    <figure class="shot shot--e" data-tilt><img src="https://images.unsplash.com/photo-1476988489203-c666163148b2?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8N3x8cnVubmVyJTIwYmx1ZSUyMHNreXxlbnwxfDB8fHwxNzkwNTM0MzMxfDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=800&q=75" alt="A person leaping over a grassy slope under a cloudy sky" width="800" height="533" loading="lazy"></figure>
+    <figure class="shot shot--f" data-tilt><img src="https://images.unsplash.com/photo-1569937684497-59e117f65b43?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Nnx8dHJhaWwlMjBydW5uZXJzJTIwbGF1Z2hpbmd8ZW58MXwwfHx8MTc5MDUzNDM4NXww&ixlib=rb-4.1.0&auto=format&fit=crop&w=700&q=75" alt="Two friends clinking drinks outdoors after a run" width="700" height="467" loading="lazy"></figure>
+  </div>
+</section>
+
+<section id="season" class="season" data-kind="stats">
+  <div class="head">
+    <h2 class="h2">The season so far</h2>
+    <p>Counted by the volunteers with the clipboard, January to September.</p>
+  </div>
+  <div class="season__body">
+    <ul class="stats">
+      <li data-reveal><strong class="figure" style="--len:8">38,400 m</strong><span>climbed together, about four Everests</span></li>
+      <li data-reveal><strong class="figure" style="--len:3">212</strong><span>regular runners, from 16 to 79 years old</span></li>
+      <li data-reveal><strong class="figure" style="--len:8">39 of 39</strong><span>Saturdays run, in every kind of weather</span></li>
+    </ul>
+    <figure class="chart" data-chart>
+      <figcaption class="chart__title">Metres climbed, month by month</figcaption>
+      <ol class="chart__bars">
+        <li class="bar"><span class="bar__fill"></span><span class="bar__val">2,900</span><span class="bar__mon">Jan</span></li>
+        <li class="bar"><span class="bar__fill"></span><span class="bar__val">3,100</span><span class="bar__mon">Feb</span></li>
+        <li class="bar"><span class="bar__fill"></span><span class="bar__val">3,800</span><span class="bar__mon">Mar</span></li>
+        <li class="bar"><span class="bar__fill"></span><span class="bar__val">4,300</span><span class="bar__mon">Apr</span></li>
+        <li class="bar"><span class="bar__fill"></span><span class="bar__val">4,900</span><span class="bar__mon">May</span></li>
+        <li class="bar"><span class="bar__fill"></span><span class="bar__val">5,200</span><span class="bar__mon">Jun</span></li>
+        <li class="bar"><span class="bar__fill"></span><span class="bar__val">4,700</span><span class="bar__mon">Jul</span></li>
+        <li class="bar"><span class="bar__fill"></span><span class="bar__val">4,600</span><span class="bar__mon">Aug</span></li>
+        <li class="bar"><span class="bar__fill"></span><span class="bar__val">4,900</span><span class="bar__mon">Sep</span></li>
+      </ol>
+    </figure>
+  </div>
+</section>
+
+<section id="membership" class="membership" data-kind="pricing">
+  <div class="head">
+    <h2 class="h2">Membership</h2>
+    <p>Saturdays are free for everyone, forever. Membership pays for the coaches, first-aid training and the Sunday minibus, and gets you a few extras.</p>
+  </div>
+  <div class="plans">
+    <article class="plan" data-rise>
+      <h3 class="h3">Drop in</h3>
+      <p class="plan__price"><strong class="figure">£0</strong><span>forever</span></p>
+      <p class="plan__note">For anyone who wants to try us, or just likes Saturdays.</p>
+      <ul><li>Saturday Hill run and First 5K</li><li>All four pace groups</li><li>Coffee at cost price after</li></ul>
+      <a class="btn btn--line" href="#steps">Just turn up</a>
+    </article>
+    <article class="plan plan--main" data-rise>
+      <h3 class="h3">Club</h3>
+      <p class="plan__price"><strong class="figure">£6</strong><span>a month</span></p>
+      <p class="plan__note">For regulars who want the weeknight sessions and a coach.</p>
+      <ul><li>Everything in Drop in</li><li>Tuesday Repeats with a coach</li><li>Thursday Night loop</li><li>A yellow club vest</li></ul>
+      <a class="btn" href="#contact">Join the club</a>
+    </article>
+    <article class="plan" data-rise>
+      <h3 class="h3">Crew</h3>
+      <p class="plan__price"><strong class="figure">£15</strong><span>a month</span></p>
+      <p class="plan__note">For the ones training for something big and a bit silly.</p>
+      <ul><li>Everything in Club</li><li>Long Sunday with the minibus back</li><li>Monthly strength session</li><li>Two race entries a year, paid</li></ul>
+      <a class="btn btn--line" href="#contact">Join the crew</a>
+    </article>
+  </div>
+</section>
+
+<section id="faq" class="faq" data-kind="faq">
+  <div class="faq__grid">
+    <div class="faq__side">
+      <h2 class="h2">Questions</h2>
+      <p>Anything else, ask the person in the yellow top on Saturday, or email the crew.</p>
+    </div>
+    <div class="faq__list">
+      <div class="qa">
+        <button class="qa__q" type="button" aria-expanded="false" aria-controls="qa-1" id="qa-1-q"><i class="qa__icon" aria-hidden="true"></i><span>Do I need to be fit already?</span></button>
+        <div class="qa__a" id="qa-1" role="region" aria-labelledby="qa-1-q" hidden><p>No. The First 5K group walks the steep bits and the sweeper stays at the back. Fitness is what you leave with, not what you bring.</p></div>
+      </div>
+      <div class="qa">
+        <button class="qa__q" type="button" aria-expanded="false" aria-controls="qa-2" id="qa-2-q"><i class="qa__icon" aria-hidden="true"></i><span>What should I wear?</span></button>
+        <div class="qa__a" id="qa-2" role="region" aria-labelledby="qa-2-q" hidden><p>Trainers with some grip, layers you can tie round your waist, and a head torch on Thursday nights. Anything yellow is a bonus.</p></div>
+      </div>
+      <div class="qa">
+        <button class="qa__q" type="button" aria-expanded="false" aria-controls="qa-3" id="qa-3-q"><i class="qa__icon" aria-hidden="true"></i><span>Is it really free?</span></button>
+        <div class="qa__a" id="qa-3" role="region" aria-labelledby="qa-3-q" hidden><p>Saturdays are free for everyone, always. Membership is optional and pays for coaches, first-aid training and the minibus.</p></div>
+      </div>
+      <div class="qa">
+        <button class="qa__q" type="button" aria-expanded="false" aria-controls="qa-4" id="qa-4-q"><i class="qa__icon" aria-hidden="true"></i><span>Can I bring my dog?</span></button>
+        <div class="qa__a" id="qa-4" role="region" aria-labelledby="qa-4-q" hidden><p>Yes, on a short lead in the First 5K and at the back of the Hill run. Dogs cheer the loudest at the summit.</p></div>
+      </div>
+      <div class="qa">
+        <button class="qa__q" type="button" aria-expanded="false" aria-controls="qa-5" id="qa-5-q"><i class="qa__icon" aria-hidden="true"></i><span>What happens if it rains?</span></button>
+        <div class="qa__a" id="qa-5" role="region" aria-labelledby="qa-5-q" hidden><p>We run. We only cancel for thunder, ice on the steep paths or a named storm, and we post it on Instagram by 06:00.</p></div>
+      </div>
+      <div class="qa">
+        <button class="qa__q" type="button" aria-expanded="false" aria-controls="qa-6" id="qa-6-q"><i class="qa__icon" aria-hidden="true"></i><span>Is there parking?</span></button>
+        <div class="qa__a" id="qa-6" role="region" aria-labelledby="qa-6-q" hidden><p>The north gate car park is free before 09:00 on Saturdays, and the number 42 bus stops at the gate at 06:47.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact" data-kind="contact">
+  <img class="contact__photo" src="https://images.unsplash.com/photo-1787304508145-0cbd8ca0737c?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8M3x8aGlsbHMlMjBzdW5yaXNlJTIwcGF0aHxlbnwxfDB8fHwxNzkwNTM0MzM2fDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=1800&q=75" alt="A dirt path winding through a grassy meadow under a warm golden sky" width="1800" height="1113" loading="lazy">
+  <div class="contact__body">
+    <h2 class="h2">Come run with us</h2>
+    <p class="contact__lead">Saturday, 07:00, north gate. Bring trainers, bring a friend, bring your loudest voice for the top.</p>
+    <div class="contact__card">
+      <dl>
+        <div><dt>Meeting point</dt><dd>North gate, Kestrel Common, Harrow Road, KS4 2QD</dd></div>
+        <div><dt>Email</dt><dd><a class="link link--dark" href="mailto:halo@contoh.id">halo@contoh.id</a></dd></div>
+        <div><dt>Phone</dt><dd><a class="link link--dark" href="tel:0000">01632 960 482</a></dd></div>
+        <div><dt>Instagram</dt><dd>@saturdaystriders</dd></div>
+      </dl>
+      <div class="contact__btns">
+        <a class="btn btn--acid" href="mailto:halo@contoh.id">Email the crew</a>
+        <a class="btn btn--line" href="tel:0000">Call us</a>
+      </div>
+    </div>
+  </div>
+  <div class="contact__type">
+    <div class="ticker" data-ticker data-dir="rev">
+      <p class="ticker__track"><span>Saturday 07:00</span><span>North gate</span><span>Kestrel Common</span><span>Free for everyone</span><span>Every pace</span></p>
+    </div>
+    <div class="fills"><p class="row"><span class="fill" style="--len:14">See you uphill</span></p></div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="ticker" data-ticker data-dir="rev">
+    <p class="ticker__track"><span>Saturday Striders</span><span>Free hill &amp; trail running</span><span>Kestrel Common</span><span>Since 2016</span><span>See you uphill</span></p>
+  </div>
+  <div class="footer__grid">
+    <a class="brand" href="#top">Saturday Striders</a>
+    <p class="footer__about">A free running club on Kestrel Common since 2016. Run by volunteers, powered by flapjack and bad singing.</p>
+    <nav class="footer__nav" aria-label="Footer">
+      <a class="link link--dark" href="#runs">Runs</a>
+      <a class="link link--dark" href="#week">The week</a>
+      <a class="link link--dark" href="#crew">Crew</a>
+      <a class="link link--dark" href="#membership">Membership</a>
+      <a class="link link--dark" href="#faq">FAQ</a>
+      <a class="link link--dark" href="#contact">Contact</a>
+    </nav>
+    <p class="footer__small"><span>© 2026 Saturday Striders running club</span></p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
+<script>(()=>{const root=document.documentElement;const init=(sel,fn)=>document.querySelectorAll(sel).forEach(el=>{try{fn(el)}catch(e){console.error(e)}});init('.site-header',h=>{const btn=h.querySelector('.menu-btn'),menu=h.querySelector('.menu');if(!btn||!menu)return;const set=open=>{menu.hidden=!open;btn.setAttribute('aria-expanded',String(open));h.classList.toggle('is-open',open);const label=btn.dataset[open?'close':'open'];if(label)btn.textContent=label;document.dispatchEvent(new CustomEvent(open?'menu:open':'menu:close'))};btn.addEventListener('click',()=>set(menu.hidden));menu.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden)set(false)})});init('.steps',sec=>{const wrap=sec.querySelector('.steps__wrap'),path=sec.querySelector('.steps__line path');const steps=[...sec.querySelectorAll('.step')];steps.forEach((s,i)=>{s.style.setProperty('--i',i);s.style.setProperty('--n',steps.length)});if(!wrap||!path||!steps.length)return;const build=()=>{const at=el=>{let x=el.offsetWidth/2,y=el.offsetHeight/2;for(let n=el;n&&n!==wrap;n=n.offsetParent){x+=n.offsetLeft;y+=n.offsetTop}return[x,y]};const box={width:wrap.clientWidth,height:wrap.clientHeight};const pts=steps.map(s=>at(s.querySelector('.step__mark')||s));const a=pts[0],z=pts[pts.length-1];const column=pts.length<2||Math.abs(z[0]-a[0])<8;const ends=column?[[a[0],a[1]-30],[z[0],box.height]]:[[0,a[1]+70],[box.width,z[1]-70]];path.setAttribute('d','M'+[ends[0],...pts,ends[1]].map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' L'))};build();addEventListener('resize',build);if(document.fonts)document.fonts.ready.then(build);if(window.ScrollTrigger)ScrollTrigger.addEventListener('refreshInit',build)});init('.faq',sec=>{const qs=[...sec.querySelectorAll('.qa__q')];qs.forEach(q=>q.addEventListener('click',()=>{const open=q.getAttribute('aria-expanded')!=='true';qs.forEach(o=>{const a=document.getElementById(o.getAttribute('aria-controls')||'');const on=o===q&&open;o.setAttribute('aria-expanded',String(on));if(a)a.hidden=!on;if(on&&a&&root.classList.contains('motion')&&window.gsap)gsap.fromTo(a,{opacity:0,y:-10},{opacity:1,y:0,duration:0.5,ease:'power3.out',clearProps:'transform'})});if(window.ScrollTrigger)ScrollTrigger.refresh()}))});init('[data-chart]',chart=>{const bars=[...chart.querySelectorAll('.bar')];const vals=bars.map(b=>parseFloat(((b.querySelector('.bar__val')||{}).textContent||'').replace(/[^\d.]/g,''))||0);const max=Math.max(...vals,1);bars.forEach((b,i)=>b.style.setProperty('--h',(vals[i]/max).toFixed(3)))});if(!root.classList.contains('motion')||!window.gsap||!window.ScrollTrigger)return;gsap.registerPlugin(ScrollTrigger);const hasSplit=!!window.SplitText;if(hasSplit)gsap.registerPlugin(SplitText);ScrollTrigger.config({ignoreMobileResize:true});const fontsReady=document.fonts?document.fonts.ready:Promise.resolve();const loaded=new Promise(r=>document.readyState==='complete'?r():addEventListener('load',r,{once:true}));let lenis=null;if(window.Lenis){lenis=new Lenis({lerp:0.11});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);document.addEventListener('menu:open',()=>lenis.stop());document.addEventListener('menu:close',()=>lenis.start())}init('a[href^="#"]',a=>a.addEventListener('click',e=>{const id=a.getAttribute('href');if(!id||id.length<2)return;const target=document.getElementById(id.slice(1));if(!target)return;e.preventDefault();if(lenis)lenis.scrollTo(target,{duration:1.4});else target.scrollIntoView({behavior:'smooth'})}));init('.site-header',h=>{ScrollTrigger.create({start:0,end:'max',onUpdate:s=>{if(h.classList.contains('is-open'))return;h.classList.toggle('is-hidden',s.direction>0&&s.scroll()>innerHeight*0.7)}})});init('.hero',sec=>{const stack=sec.querySelector('.hero__stack');if(!stack)return;const win=sec.querySelector('.hero__window'),photo=sec.querySelector('.hero__photo');const rows=stack.querySelectorAll('.row');const tl=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:sec,start:'top top',end:'+=110%',pin:true,scrub:0.6,invalidateOnRefresh:true}});if(win)tl.fromTo(win,{'--dd':()=>Math.min(innerWidth,innerHeight)*0.24+'px'},{'--dd':()=>Math.hypot(innerWidth,innerHeight)+'px',ease:'power2.in'},0);const photos=[photo,win].filter(Boolean);if(photos.length)tl.fromTo(photos,{scale:1.08},{scale:1},0);if(rows.length)tl.fromTo(rows,{scaleY:1},{scaleY:1.55,transformOrigin:'50% 0%',stagger:0.05,ease:'power1.in'},0);tl.to(stack,{yPercent:-14},0)});const effects=[];const on=(sel,fn)=>effects.push([sel,fn]);const watch=(els,fn,{once=true,margin='0px 0px -10% 0px'}={})=>{const io=new IntersectionObserver(entries=>{if(!once)return entries.forEach(e=>fn([e.target],e.isIntersecting));const hits=entries.filter(e=>e.isIntersecting).map(e=>e.target);if(!hits.length)return;hits.forEach(h=>io.unobserve(h));fn(hits,true)},{rootMargin:margin});[...els].forEach(el=>io.observe(el))};const whileVisible=(el,play,pause)=>watch([el],(_,v)=>v?play():pause(),{once:false,margin:'0px'});const tickers=[];on('[data-ticker]',t=>{const track=t.querySelector('.ticker__track');if(!track)return;const items=[...track.children];const w0=track.scrollWidth;if(!items.length||!w0)return;const gap=parseFloat(getComputedStyle(track).columnGap)||0;const period=w0+gap;const copies=Math.ceil(t.clientWidth/period)+1;const rev=t.dataset.dir==='rev';for(let c=0;c<copies;c++){const frag=document.createDocumentFragment();items.forEach(i=>{const n=i.cloneNode(true);n.setAttribute('aria-hidden','true');n.querySelectorAll('a, button').forEach(a=>{a.tabIndex=-1});frag.append(n)});rev?track.prepend(frag):track.append(frag)}const base=rev?-copies*period:0;const tw=gsap.fromTo(track,{x:base},{x:base+(rev?period:-period),duration:period/(parseFloat(t.dataset.speed)||55),ease:'none',repeat:-1,paused:true});let seen=false,held=false;const sync=()=>seen&&!held?tw.play():tw.pause();whileVisible(t,()=>{seen=true;sync()},()=>{seen=false;sync()});if(t.hasAttribute('data-pause')){const hold=v=>()=>{held=v;sync()};t.addEventListener('mouseenter',hold(true));t.addEventListener('mouseleave',hold(false));t.addEventListener('focusin',hold(true));t.addEventListener('focusout',hold(false))}else tickers.push(tw)});on('.hero',sec=>{if(!hasSplit)return;const chars=[];sec.querySelectorAll('.hero__stack .fill').forEach(f=>chars.push(...SplitText.create(f,{type:'chars'}).chars));if(!chars.length)return;gsap.set(chars,{willChange:'transform'});const wave=gsap.to(chars,{scaleY:0.84,transformOrigin:'50% 50%',duration:1.5,ease:'sine.inOut',stagger:{each:0.09,repeat:-1,yoyo:true},paused:true});whileVisible(sec,()=>wave.play(),()=>wave.pause())});on('[data-reveal]',el=>{gsap.set(el,{y:44});watch([el],()=>gsap.to(el,{y:0,opacity:1,duration:1.1,ease:'power3.out',clearProps:'transform'}))});on('[data-parallax]',img=>{const amt=parseFloat(img.dataset.parallax)||8;gsap.fromTo(img,{yPercent:-amt},{yPercent:amt,ease:'none',scrollTrigger:{trigger:img.parentElement,start:'top bottom',end:'bottom top',scrub:true}})});on('[data-lines]',el=>{if(!hasSplit)return;let shown=false,tw=null;SplitText.create(el,{type:'lines',mask:'lines',autoSplit:true,onSplit:self=>{tw=gsap.from(self.lines,{yPercent:110,duration:1.15,ease:'expo.out',stagger:0.07,paused:true});if(shown)tw.progress(1);return tw}});watch([el],()=>{shown=true;if(tw)tw.play()},{margin:'0px 0px -18% 0px'})});on('.runs',sec=>{const track=sec.querySelector('.runs__track');if(!track)return;const panels=[...sec.querySelectorAll('.poster')].map(el=>{const ph=el.querySelector('.poster__photo'),name=el.querySelector('.poster__type');return{el,left:0,w:1,ph:ph&&gsap.quickSetter(ph,'xPercent'),name:name&&gsap.quickSetter(name,'xPercent')}});let dist=0;const measure=()=>{dist=Math.max(0,track.scrollWidth-innerWidth);panels.forEach(p=>{p.left=p.el.offsetLeft;p.w=p.el.offsetWidth||1})};const place=x=>panels.forEach(p=>{const t=gsap.utils.clamp(-1,1,(p.left+p.w/2+x-innerWidth/2)/(innerWidth/2+p.w/2));if(p.ph)p.ph(-8*t);if(p.name)p.name(24*t)});measure();gsap.to(track,{x:()=>-dist,ease:'none',onUpdate:()=>place(gsap.getProperty(track,'x')),scrollTrigger:{trigger:sec,start:'top top',end:()=>'+='+dist,pin:true,scrub:0.8,invalidateOnRefresh:true,onRefreshInit:measure,onRefresh:()=>place(gsap.getProperty(track,'x'))}});place(0)});on('[data-rubber]',el=>{if(!hasSplit)return;const chars=SplitText.create(el,{type:'chars'}).chars;if(!chars.length)return;gsap.set(chars,{transformOrigin:'50% 100%',willChange:'transform'});gsap.timeline({scrollTrigger:{trigger:el.parentElement||el,start:'top bottom',end:'bottom top',scrub:0.4}}).fromTo(chars,{scaleY:0.05},{scaleY:1,ease:'back.out(2)',duration:1,stagger:0.07}).to(chars,{scaleY:1.45,ease:'power2.in',duration:1,stagger:0.04},'+=0.4')});on('[data-diamond]',el=>{const img=el.querySelector('img');const tl=gsap.timeline({paused:true});watch([el],()=>tl.play(),{margin:'0px 0px -14% 0px'});tl.fromTo(el,{clipPath:'polygon(50% 50%, 50% 50%, 50% 50%, 50% 50%)'},{clipPath:'polygon(50% -50%, 150% 50%, 50% 150%, -50% 50%)',duration:1.35,ease:'expo.inOut'});if(img)tl.fromTo(img,{scale:1.3},{scale:1,duration:1.7,ease:'expo.out'},0.15)});on('.week',sec=>{const slots=sec.querySelectorAll('.slot');if(slots.length)watch(slots,batch=>batch.forEach((el,i)=>{el.style.setProperty('--delay',i*0.12+'s');el.classList.add('is-in')}))});on('[data-words]',el=>{if(!hasSplit)return;SplitText.create(el,{type:'words',autoSplit:true,onSplit:self=>gsap.fromTo(self.words,{opacity:0.14},{opacity:1,ease:'none',stagger:0.1,scrollTrigger:{trigger:el,start:'top 82%',end:'bottom 48%',scrub:true}})})});on('.steps',sec=>{const wrap=sec.querySelector('.steps__wrap'),path=sec.querySelector('.steps__line path');const steps=[...sec.querySelectorAll('.step')];if(!wrap||!path||!steps.length)return;const len=()=>path.getTotalLength()||1;const tl=gsap.timeline({scrollTrigger:{trigger:wrap,start:'top 78%',end:'bottom 60%',scrub:0.6,invalidateOnRefresh:true}});tl.fromTo(path,{strokeDasharray:()=>len(),strokeDashoffset:()=>len()},{strokeDashoffset:0,ease:'none',duration:1},0);steps.forEach((s,i)=>tl.fromTo(s,{opacity:0,y:30},{opacity:1,y:0,duration:0.16,ease:'power2.out'},i/steps.length*0.9))});on('main > *',sec=>{const tilts=sec.querySelectorAll('[data-tilt]');if(tilts.length)watch(tilts,batch=>{gsap.fromTo(batch,{rotateX:34,y:80,opacity:0,transformOrigin:'50% 100%'},{rotateX:0,y:0,opacity:1,duration:1.4,ease:'expo.out',stagger:0.1,clearProps:'transform'});const imgs=batch.map(b=>b.querySelector('img')).filter(Boolean);if(imgs.length)gsap.fromTo(imgs,{scale:1.22},{scale:1,duration:1.9,ease:'expo.out',stagger:0.1})},{margin:'0px 0px -8% 0px'})});on('[data-chart]',chart=>{const fills=chart.querySelectorAll('.bar__fill'),vals=chart.querySelectorAll('.bar__val');if(!fills.length)return;const tl=gsap.timeline({paused:true});watch([chart],()=>tl.play(),{margin:'0px 0px -22% 0px'});tl.fromTo(fills,{scaleY:0},{scaleY:1,duration:1.3,ease:'expo.out',stagger:0.07});if(vals.length)tl.fromTo(vals,{opacity:0,y:10},{opacity:1,y:0,duration:0.5,stagger:0.07},0.35)});on('main > *',sec=>{const groups=new Set([...sec.querySelectorAll('[data-rise]')].map(el=>el.parentElement));groups.forEach(g=>{const cards=[...g.children].filter(c=>c.hasAttribute('data-rise'));const tl=gsap.timeline({scrollTrigger:{trigger:g,start:'top bottom',end:'top 35%',scrub:0.5}});cards.forEach((c,k)=>tl.fromTo(c,{y:70+k*55},{y:0,ease:'none',duration:1},0))})});on('.faq',sec=>{const rows=sec.querySelectorAll('.qa');if(rows.length)watch(rows,batch=>batch.forEach((el,i)=>{el.style.setProperty('--delay',i*0.09+'s');el.classList.add('is-in')}),{margin:'0px 0px -8% 0px'})});on('.contact',sec=>{const type=sec.querySelector('.contact__type .fills'),photo=sec.querySelector('.contact__photo');const st={trigger:sec,start:'top bottom',end:'top top',scrub:0.6};if(type)gsap.fromTo(type,{yPercent:65},{yPercent:0,ease:'none',scrollTrigger:st});if(photo)gsap.fromTo(photo,{scale:1.18},{scale:1,ease:'none',scrollTrigger:{...st,end:'bottom bottom'}})});const setup=block=>effects.forEach(([sel,fn])=>{const els=block.matches(sel)?[block]:[];els.push(...block.querySelectorAll(sel));els.forEach(el=>{try{fn(el)}catch(e){console.error(e)}})});Promise.all([loaded,fontsReady]).then(()=>{const blocks=[...document.querySelectorAll('main > *, body > footer')];const next=()=>{const block=blocks.shift();if(!block){if(tickers.length){let target=1,speed=1;ScrollTrigger.create({start:0,end:'max',onUpdate:s=>{target=1+Math.min(Math.abs(s.getVelocity())/260,7)}});gsap.ticker.add(()=>{target+=(1-target)*0.05;const v=speed+(target-speed)*0.1;if(Math.abs(v-speed)<0.001)return;speed=v;tickers.forEach(tw=>tw.timeScale(speed))})}return}setup(block);setTimeout(next,0)};setTimeout(next,0)})})();</script>
+</body>
+</html>
