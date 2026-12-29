@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><!-- Rancangan: Akhmad Sugiannoor, komunitas Codecuy. Dipakai dengan izin, nama usahanya diganti. --><meta name="robots" content="noindex"><script>
+/* Contoh di Ruang Digital: tombol yang keluar halaman hanya memberi tahu, tidak mengirim apa pun. */
+(function(){
+for(const n of['localStorage','sessionStorage']){try{window[n].getItem('x')}catch(e){const m=new Map();Object.defineProperty(window,n,{value:{getItem:k=>m.has(String(k))?m.get(String(k)):null,setItem:(k,v)=>{m.set(String(k),String(v))},removeItem:k=>{m.delete(String(k))},clear:()=>m.clear(),key:i=>[...m.keys()][i]??null,get length(){return m.size}}})}}
+let kotak,jam;const en=()=>/^en/.test(document.documentElement.lang);
+const kata=u=>{u=String(u||'');const t=/wa\.me|whatsapp/.test(u)?'WhatsApp':/instagram/.test(u)?'Instagram':/tiktok/.test(u)?'TikTok':/youtube/.test(u)?'YouTube':/maps/.test(u)?'Google Maps':/^mailto/.test(u)?'email':/^tel/.test(u)?(en()?'the phone':'telepon'):(en()?'another page':'halaman lain');return en()?'On the finished site this opens '+t+'.':'Di website jadi, tombol ini membuka '+t+'.'};
+const bilang=u=>{if(!kotak){kotak=document.createElement('div');kotak.setAttribute('role','status');kotak.style.cssText='position:fixed;left:50%;bottom:24px;translate:-50% 0;z-index:2147483647;width:max-content;box-sizing:border-box;max-width:min(88vw,420px);margin:0;padding:12px 20px;border:0;border-radius:22px;background:#0b1220;color:#fff;font:600 15px/1.4 system-ui,sans-serif;text-align:center;box-shadow:0 8px 30px #0006'}
+(document.querySelector('dialog[open]')||document.body).append(kotak);if(kotak.showPopover){kotak.popover='manual';kotak.style.inset='auto auto 24px 50%';try{kotak.hidePopover()}catch(e){}try{kotak.showPopover()}catch(e){}}kotak.textContent=kata(u);clearTimeout(jam);jam=setTimeout(()=>kotak.remove(),3800)};
+const luar=u=>/^(https?:|mailto:|tel:)/.test(u||'')&&!String(u).startsWith(location.origin+'/contoh');
+window.open=u=>{bilang(u);return null};
+addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(a&&luar(a.getAttribute('href'))){e.preventDefault();bilang(a.getAttribute('href'))}},true);
+const klik=HTMLAnchorElement.prototype.click;HTMLAnchorElement.prototype.click=function(){luar(this.getAttribute('href'))?bilang(this.getAttribute('href')):klik.call(this)};
+addEventListener('submit',e=>{const f=e.target;if(!e.defaultPrevented&&f.method!=='dialog'){e.preventDefault();bilang(f.getAttribute('action'))}});
+/* On a card the page scrolls by itself. */
+if(location.hash==='#jalan')addEventListener('load',()=>setTimeout(()=>{let t=performance.now();const r=n=>{scrollBy({top:Math.min(n-t,50)*.32,behavior:'instant'});t=n;requestAnimationFrame(r)};requestAnimationFrame(r)},1800));
+HTMLFormElement.prototype.submit=function(){bilang(this.getAttribute('action'))};
+})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sketsa® Studio — brands, websites and campaigns (contoh)</title>
+<meta name="description" content="sketsa® is a Rotterdam studio for brand identity, websites, campaigns and search. Clear ideas, fast pages, work that people remember.">
+<script>(function(){var d=document.documentElement;if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('motion');setTimeout(function(){if(!window.gsap||!window.ScrollTrigger)d.classList.remove('motion')},2500)}})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400..700&display=swap">
+<style>:root{--bg:#eeeeeb;--surface:#ffffff;--ink:#0e0e0e;--panel:#0f0f0f;--on-panel:#f2f2ef;--accent:#ff5a1f;--muted:color-mix(in oklab,var(--ink) 54%,var(--bg));--line:color-mix(in oklab,var(--ink) 13%,transparent);--panel-muted:color-mix(in oklab,var(--on-panel) 56%,var(--panel));--panel-line:color-mix(in oklab,var(--on-panel) 15%,transparent);--shade:color-mix(in oklab,var(--ink) 9%,var(--bg));--font-display:'Host Grotesk',system-ui,sans-serif;--font-text:'Host Grotesk',system-ui,sans-serif;--r-xl:30px;--r-lg:22px;--r-md:16px;--r-sm:10px;--r-pill:999px;--frame:10px;--gutter:clamp(16px,2.6vw,40px);--space:clamp(96px,11vw,176px);--header:64px;--t-giant:clamp(62px,11.2vw,168px);--t-h2:clamp(32px,4.2vw,62px);--ease:cubic-bezier(.7,0,.2,1);}*,*::before,*::after{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-padding-top:var(--header)}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-text);font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}img{display:block;max-width:100%}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}h1,h2,h3,h4,p,figure,ul,ol{margin:0}ul,ol{padding:0;list-style:none}input,textarea{font:inherit;color:inherit}:focus-visible{outline:2px solid var(--accent);outline-offset:3px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}main>section{position:relative;overflow-x:clip}.wrap{padding-inline:var(--gutter)}.title{font-family:var(--font-display);font-weight:600;font-size:var(--t-giant);line-height:.88;letter-spacing:-.058em;overflow-wrap:break-word}.h2{font-family:var(--font-display);font-weight:600;font-size:var(--t-h2);line-height:1;letter-spacing:-.05em;overflow-wrap:break-word}.reg{font-size:.36em;vertical-align:top;position:relative;top:.16em;margin-left:.08em;letter-spacing:0}.dot::after{content:"";display:inline-block;width:.16em;height:.16em;border-radius:50%;background:currentColor;margin-left:.035em;vertical-align:baseline}.dot.has-stop::after{content:none}.stop{display:inline-block;width:.16em;height:.16em;border-radius:50%;background:currentColor;margin-left:.035em;vertical-align:baseline}.muted{color:var(--muted)}.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:24px 48px;align-items:end;margin-bottom:clamp(40px,6vw,88px)}.sec-lede{color:var(--muted);max-width:36ch}.btn{position:relative;isolation:isolate;display:inline-flex;align-items:center;height:50px;padding:0 50px 0 22px;border-radius:var(--r-pill);background:var(--ink);color:var(--bg);font-weight:500;font-size:15px;line-height:1;white-space:nowrap;overflow:hidden;max-width:100%;transition:color .45s var(--ease)}.btn::after{content:"";position:absolute;z-index:-1;right:22px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:var(--accent);transition:transform .6s var(--ease)}.btn--light{background:var(--surface);color:var(--ink)}.btn--line{background:transparent;color:inherit;box-shadow:inset 0 0 0 1px currentColor}.btn--sm{height:40px;padding:0 38px 0 16px;font-size:14px}.btn--sm::after{right:16px}@media (hover:hover){.btn:hover{color:var(--ink)}.btn:hover::after{transform:scale(90)}}.link{position:relative;display:inline-block}.link::after{content:"";position:absolute;left:0;right:0;bottom:-.08em;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}.link--under::after{transform:scaleX(1);opacity:.35}@media (hover:hover){.link:hover::after{transform:scaleX(1);transform-origin:left;opacity:1}}.icon-btn{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--line);transition:background-color .4s var(--ease),color .4s var(--ease)}.icon-btn svg{width:14px;height:14px;transition:transform .5s var(--ease)}@media (hover:hover){.icon-btn:hover,[data-acc-btn]:hover .icon-btn{background:var(--ink);color:var(--bg)}.icon-btn:hover svg,[data-acc-btn]:hover .icon-btn svg{transform:rotate(90deg)}}.site-header{position:fixed;inset:0 0 auto;z-index:50;height:var(--header);display:flex;align-items:center;justify-content:space-between;gap:24px;padding-inline:calc(var(--gutter) + var(--frame));background:var(--bg)}.logo{font-family:var(--font-display);font-weight:600;font-size:23px;line-height:.9;letter-spacing:-.058em;white-space:nowrap}.nav{display:flex;gap:clamp(18px,2.6vw,40px);font-size:15px;font-weight:500}.nav a{white-space:nowrap}.header-end{display:flex;align-items:center;gap:10px}.menu-btn{display:none;width:44px;height:44px;border-radius:50%;place-items:center}.menu-lines{position:relative;width:26px;height:8px}.menu-lines::before,.menu-lines::after{content:"";position:absolute;left:0;right:0;height:2px;background:currentColor;transition:transform .45s var(--ease)}.menu-lines::before{top:0}.menu-lines::after{bottom:0}.is-open .menu-lines::before{transform:translateY(3px) rotate(45deg)}.is-open .menu-lines::after{transform:translateY(-3px) rotate(-45deg)}.motion:has([data-flight-from]) [data-flight-to]{opacity:0}@media (max-width:900px){.menu-btn{display:grid}.nav{position:fixed;top:var(--header);left:var(--frame);right:var(--frame);flex-direction:column;gap:6px;padding:20px 24px 28px;background:var(--panel);color:var(--on-panel);border-radius:var(--r-lg);font-size:30px;letter-spacing:-.04em;opacity:0;visibility:hidden;transform:translateY(-10px);transition:opacity .4s var(--ease),transform .4s var(--ease),visibility 0s .4s}.is-open .nav{opacity:1;visibility:visible;transform:none;transition:opacity .4s var(--ease),transform .4s var(--ease)}}@media (max-width:560px){.header-end .btn{display:none}}.hero{min-height:100svh;display:flex;flex-direction:column;padding:var(--header) var(--frame) var(--frame)}.hero-frame{position:absolute;inset:var(--header) var(--frame) var(--frame);border-radius:var(--r-xl);overflow:hidden;background:var(--panel)}.hero-photo{position:absolute;inset:0;transform:scale(1.12)}.hero-photo img{width:100%;height:100%;object-fit:cover;background:var(--panel)}.hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,color-mix(in oklab,var(--panel) 45%,transparent),color-mix(in oklab,var(--panel) 5%,transparent) 42%,color-mix(in oklab,var(--panel) 70%,transparent))}.grain{position:absolute;inset:-50%;pointer-events:none;opacity:.17;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}.motion .grain{animation:grain 1.2s steps(1) infinite}.motion .hero-photo img{animation:breathe 18s ease-in-out infinite alternate}.is-off .grain,.is-off .hero-photo img{animation-play-state:paused}@keyframes grain{0%{transform:translate(0,0)}17%{transform:translate(-6%,4%)}33%{transform:translate(5%,-7%)}50%{transform:translate(-3%,8%)}67%{transform:translate(7%,2%)}83%{transform:translate(-8%,-4%)}}@keyframes breathe{from{transform:scale(1)}to{transform:scale(1.08)}}.hero-inner{position:relative;flex:1;display:flex;flex-direction:column;padding:clamp(20px,2.6vw,36px);color:var(--on-panel)}.hero-top{container-type:inline-size;display:flex;flex-direction:column}.wordmark{position:relative;z-index:60;width:fit-content;font-family:var(--font-display);font-weight:600;font-size:min(calc(100cqw / var(--len) * 2.8),53vh);line-height:.9;letter-spacing:-.058em;white-space:nowrap;transform-origin:0 0;margin-left:-.04em}.hero-studio{align-self:flex-end;font-family:var(--font-display);font-weight:600;font-size:clamp(28px,3.6vw,52px);line-height:1;letter-spacing:-.05em;margin-top:.12em}.hero-marks{display:flex;justify-content:space-between;margin:auto 0 clamp(18px,3.6vh,40px);padding-top:18px;color:var(--panel-muted)}.hero-marks i{position:relative;width:15px;height:15px}.hero-marks i::before,.hero-marks i::after{content:"";position:absolute;background:currentColor}.hero-marks i::before{left:7px;top:0;width:1px;height:15px}.hero-marks i::after{top:7px;left:0;height:1px;width:15px}.hero-bottom{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.9fr) auto;gap:24px clamp(24px,3vw,56px);align-items:end}.hero-lede{font-family:var(--font-text);font-size:clamp(19px,1.6vw,23px);line-height:1.22;letter-spacing:-.025em;font-weight:500;max-width:30ch}.hero-lede span{color:var(--panel-muted)}.hero-list{font-size:15px;font-weight:500;line-height:1.5}.hero-list li{white-space:nowrap}.person{display:flex;gap:6px;width:min(100%,370px);padding:6px;border-radius:var(--r-lg);background:var(--surface);color:var(--ink)}.person-photo{width:118px;flex:none;aspect-ratio:4/5;height:auto;object-fit:cover;border-radius:calc(var(--r-lg) - 6px);background:var(--shade)}.person-body{display:flex;flex-direction:column;min-width:0;padding:10px 8px 6px 12px}.person-role{font-size:13px;line-height:1.3}.person-role span{display:block;color:var(--muted)}.person-name{font-family:var(--font-display);font-size:23px;font-weight:600;letter-spacing:-.045em;line-height:1.02;margin:8px 0 14px}.person .btn{margin-top:auto;align-self:flex-start}@media (max-width:560px){.person-photo{width:clamp(80px,27%,118px)}}@media (max-width:900px){.hero-bottom{grid-template-columns:1fr;gap:26px}.hero-list{order:-2;justify-self:end;text-align:right}.hero-bottom .person{order:-1}.hero-marks{margin-bottom:20px}}.work{padding-block:var(--space) calc(var(--space)*.8)}.work-grid{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,5vw,80px) clamp(16px,2vw,28px)}.project{display:block;min-width:0}.project--wide{grid-column:1/-1}.project-media{border-radius:var(--r-md);overflow:hidden;aspect-ratio:5/4;background:var(--shade)}.project--wide .project-media{aspect-ratio:21/9}.project-media img{width:100%;height:100%;object-fit:cover}.project-meta{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px;padding:16px 2px 0}.project-name{font-family:var(--font-display);font-size:clamp(24px,2.3vw,34px);font-weight:600;letter-spacing:-.045em;line-height:1.05;margin-right:auto;transition:color .4s var(--ease)}.project-name::after{content:"";display:inline-block;width:.17em;height:.17em;margin-left:.04em;border-radius:50%;background:currentColor;transition:background-color .4s var(--ease)}.project-kind,.project-year{color:var(--muted);font-size:15px}@media (hover:hover){.project:hover .project-name{color:var(--muted)}.project:hover .project-name::after{background:var(--accent)}}@media (max-width:760px){.work-grid{grid-template-columns:1fr}.project-media,.project--wide .project-media{aspect-ratio:4/5}.sec-head{grid-template-columns:1fr}}.about{padding-block:calc(var(--space)*.6) var(--space)}.about-grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(28px,5vw,88px);align-items:start}.about-photo{border-radius:var(--r-md);overflow:hidden;aspect-ratio:3/4;background:var(--shade)}.about-photo img{width:100%;height:100%;object-fit:cover}.about-text{font-family:var(--font-display);font-size:clamp(28px,3.5vw,52px);line-height:1.08;letter-spacing:-.045em;font-weight:500}.about-foot{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:24px 40px;margin-top:clamp(36px,5vw,72px);padding-top:24px;border-top:1px solid var(--line)}.about-sign{font-size:15px;line-height:1.35}.about-sign span{display:block;color:var(--muted)}@media (max-width:760px){.about-grid{grid-template-columns:1fr}.about-photo{width:62%;aspect-ratio:4/5}}.services{padding-top:calc(var(--space)*.35)}.svc-stage{position:relative;margin-inline:var(--frame);border-radius:var(--r-xl) var(--r-xl) 0 0;background:var(--panel);color:var(--on-panel)}.svc-layer{display:flex;flex-direction:column;justify-content:flex-end;gap:clamp(22px,3vw,36px);padding:clamp(40px,6vw,88px) clamp(20px,3.4vw,52px) clamp(28px,4vw,56px)}.svc-dark{display:none}.svc-lede{max-width:32ch;font-size:clamp(19px,1.7vw,24px);line-height:1.25;letter-spacing:-.025em;font-weight:500;color:var(--panel-muted)}.motion .svc-track{height:calc(100svh - var(--header) - var(--frame) + 110vh)}.motion .svc-stage{position:sticky;top:var(--header);background:transparent;color:var(--ink);min-height:calc(100svh - var(--header) - var(--frame))}.motion .svc-light{min-height:calc(100svh - var(--header) - var(--frame))}.motion .svc-light .stop{background:var(--panel)}.motion .svc-light .svc-lede{color:var(--muted)}.motion .svc-dark{display:flex;position:absolute;inset:0;border-radius:inherit;background:var(--panel);color:var(--on-panel);clip-path:circle(0px at 50% 50%)}.svc-body{margin-inline:var(--frame);padding:0 clamp(20px,3.4vw,52px) clamp(36px,5vw,72px);border-radius:0 0 var(--r-xl) var(--r-xl);background:var(--panel);color:var(--on-panel)}.svc-item{border-top:1px solid var(--panel-line)}.svc-btn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:clamp(18px,2.2vw,28px) 0;text-align:left}.svc-name{font-family:var(--font-display);font-size:clamp(28px,3.6vw,54px);font-weight:600;letter-spacing:-.05em;line-height:1;min-width:0;overflow-wrap:break-word;transition:color .4s var(--ease)}.svc-btn .icon-btn{box-shadow:inset 0 0 0 1px var(--panel-line)}@media (hover:hover){.svc-btn:hover .svc-name{color:var(--panel-muted)}.svc-btn:hover .icon-btn{background:var(--on-panel);color:var(--panel)}}.icon-btn .v{transform-box:fill-box;transform-origin:center;transition:transform .5s var(--ease)}.is-open>[data-acc-btn] .icon-btn .v{transform:scaleY(0)}[data-acc-panel]{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s var(--ease)}.is-open>[data-acc-panel]{grid-template-rows:1fr}.acc-in{min-height:0;overflow:hidden}.svc-grid{display:grid;grid-template-columns:200px minmax(0,1fr) minmax(0,1.1fr);gap:20px clamp(20px,3vw,48px);align-items:start;padding-bottom:clamp(24px,3vw,40px)}.svc-img{width:100%;aspect-ratio:4/3;height:auto;object-fit:cover;border-radius:var(--r-sm);background:color-mix(in oklab,var(--on-panel) 12%,var(--panel))}.svc-text{color:var(--panel-muted);max-width:40ch}.tags{display:flex;flex-wrap:wrap;gap:8px}.tags li{padding:6px 14px;border-radius:var(--r-pill);box-shadow:inset 0 0 0 1px var(--panel-line);font-size:14px;white-space:nowrap}.svc-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 32px;padding-top:clamp(24px,3vw,40px);border-top:1px solid var(--panel-line)}.svc-foot p{color:var(--panel-muted);max-width:44ch}@media (max-width:760px){.svc-grid{grid-template-columns:1fr}.svc-img{max-width:240px}}.process{padding-top:var(--space)}.split{text-align:center}.split-title{padding-inline:var(--gutter);font-size:clamp(46px,8.4vw,126px)}.split-photo{position:relative;margin:clamp(28px,4vw,56px) var(--frame) 0;border-radius:var(--r-xl);overflow:hidden;aspect-ratio:16/9;background:var(--panel)}.split-photo img{width:100%;height:100%;object-fit:cover}.split-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,color-mix(in oklab,var(--panel) 25%,transparent),transparent 40%,color-mix(in oklab,var(--panel) 70%,transparent));pointer-events:none}.split-cap{position:absolute;z-index:2;left:clamp(20px,3vw,44px);bottom:clamp(20px,3vw,40px);max-width:38ch;text-align:left;color:var(--on-panel);font-size:clamp(17px,1.5vw,21px);line-height:1.3;letter-spacing:-.02em;font-weight:500}.half{display:inline-block}.split-over{position:absolute;z-index:1;inset:0;display:grid;place-items:center;pointer-events:none}.split-over .split-title{color:var(--on-panel)}.motion .split-track{height:calc(100svh - var(--header) - var(--frame) + 120vh)}.motion .split{position:sticky;top:var(--header);display:grid;place-items:center;height:calc(100svh - var(--header) - var(--frame));margin-inline:var(--frame)}.motion .split-photo{position:absolute;inset:0;margin:0;aspect-ratio:auto;clip-path:inset(34% 49% 34% 49% round 14px)}@media (max-width:760px){.split-photo{aspect-ratio:4/5}}.steps{padding-block:clamp(72px,9vw,140px) var(--space)}.steps-track{position:relative}.steps-track::before,.steps-line{content:"";position:absolute;left:0;right:0;top:7px;height:1px;background:var(--line)}.steps-line{background:var(--ink);transform-origin:0 0}.step-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:36px clamp(16px,2vw,32px)}.step{position:relative;padding-top:44px;padding-right:12px}.step-node{position:absolute;left:0;top:0;width:15px;height:15px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 5px var(--bg);transition:background-color .35s var(--ease)}.motion .step:not(.is-on) .step-node{background:var(--bg);box-shadow:inset 0 0 0 1px var(--ink),0 0 0 5px var(--bg)}.step-when{font-size:14px;color:var(--muted)}.step-title{font-family:var(--font-display);font-size:clamp(26px,2.4vw,34px);font-weight:600;letter-spacing:-.045em;line-height:1.05;margin:6px 0 12px;overflow-wrap:break-word}.step-text{color:var(--muted);max-width:32ch}@media (max-width:760px){.steps-track::before,.steps-line{left:7px;right:auto;top:0;bottom:0;width:1px;height:auto}.step-list{grid-template-columns:1fr}.step{padding:0 0 0 44px}}.reviews{padding-block:calc(var(--space)*.4) var(--space)}.rev-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:32px 48px;align-items:end;margin-bottom:clamp(40px,5vw,72px)}.score{display:flex;align-items:baseline;font-family:var(--font-display);font-weight:600;letter-spacing:-.06em;line-height:.85}.score-num{font-size:clamp(72px,8vw,120px)}.score-of{font-size:clamp(26px,2.6vw,40px);color:var(--muted);margin-left:.08em}.score-text{color:var(--muted);margin:14px 0 12px;max-width:30ch}.marquee-track{display:flex;flex-wrap:wrap;gap:16px;padding-inline:var(--gutter)}.motion .marquee{overflow:hidden}.motion .marquee-track{flex-wrap:nowrap;width:max-content;gap:0;padding:0}.review{flex:0 0 auto;width:min(390px,82vw);min-height:270px;display:flex;flex-direction:column;justify-content:space-between;gap:28px;padding:clamp(22px,2.4vw,32px);border-radius:var(--r-lg);background:var(--surface)}.motion .review{margin-right:16px}.review-text{font-size:clamp(18px,1.5vw,21px);line-height:1.32;letter-spacing:-.02em;font-weight:500}.review-by{display:flex;align-items:center;gap:12px}.review-face{width:44px;height:44px;border-radius:50%;object-fit:cover;background:var(--shade);flex:none}.review-name{font-size:15px;font-weight:600;line-height:1.25}.review-name span{display:block;font-weight:400;color:var(--muted)}@media (max-width:760px){.rev-head{grid-template-columns:1fr}}.results{padding-bottom:var(--space)}.bento{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto;gap:clamp(10px,1.2vw,16px)}.tile{position:relative;border-radius:var(--r-lg);background:var(--surface);padding:clamp(22px,2.4vw,32px);min-width:0;overflow:hidden}.tile-case{grid-row:span 2;min-height:560px;display:flex;flex-direction:column;justify-content:flex-end;background:var(--panel);color:var(--on-panel)}.tile-photo{position:absolute;left:0;top:-8%;width:100%;height:116%;object-fit:cover;background:var(--panel)}.tile-case::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,color-mix(in oklab,var(--panel) 80%,transparent))}.tile-case-in{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;gap:10px}.tile-label{font-size:14px;color:var(--panel-muted)}.tile-brand{font-family:var(--font-display);font-size:clamp(40px,4.6vw,68px);font-weight:600;letter-spacing:-.055em;line-height:.9;overflow-wrap:break-word;max-width:100%}.tile-sub{color:var(--panel-muted);margin-bottom:10px}.tile-figs{grid-row:span 2;display:flex;flex-direction:column;gap:22px}.fig{padding-bottom:18px;border-bottom:1px solid var(--line)}.fig-num{font-family:var(--font-display);font-size:clamp(34px,3.4vw,50px);font-weight:600;letter-spacing:-.05em;line-height:1;overflow-wrap:break-word}.fig-label{color:var(--muted);font-size:15px;margin-top:6px}.tile-quote{margin:auto 0 0;font-size:16px;line-height:1.4}.tile-quote p{font-weight:500}.tile-quote footer{color:var(--muted);font-size:14px;margin-top:10px}.tile-ring{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px 20px;align-items:center}.ring-box{position:relative;width:clamp(96px,8vw,120px);aspect-ratio:1}.ring{width:100%;height:100%;transform:rotate(-90deg)}.ring circle{fill:none;stroke-width:8}.ring-bg{stroke:var(--line)}.ring-fg{stroke:var(--ink);stroke-linecap:round;stroke-dasharray:100 100}.ring-num{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--font-display);font-size:clamp(30px,2.6vw,38px);font-weight:600;letter-spacing:-.05em}.tile-title{font-weight:600;font-size:18px;letter-spacing:-.02em}.tile-text{color:var(--muted);font-size:15px;grid-column:1/-1}.tile-bars{display:flex;flex-direction:column;gap:18px}.bars{--plot:112px;display:flex;align-items:flex-end;gap:8px;height:calc(var(--plot) + 44px);margin-top:auto}.bars li{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px}.bar-val{font-size:12px;color:var(--muted);white-space:nowrap}.bar{width:100%;height:calc(var(--h,.5) * var(--plot));min-height:6px;border-radius:8px;background:var(--shade);transform-origin:50% 100%}.bars li:last-child .bar{background:var(--ink)}.bar-label{font-size:12px;color:var(--muted)}@media (max-width:980px){.bento{grid-template-columns:1fr 1fr}.tile-case{grid-column:1/-1;grid-row:auto;min-height:480px}.tile-figs{grid-row:span 2}}@media (max-width:620px){.bento{grid-template-columns:1fr}.tile-figs{grid-row:auto}}.studio{padding-block:calc(var(--space)*.5) var(--space)}.studio-inner{position:relative}.studio-copy-wrap{position:absolute;inset:0;z-index:2;pointer-events:none}.studio-copy{position:sticky;top:calc(50svh - 170px);margin:0 auto;width:min(600px,100% - 2*var(--gutter));padding:clamp(28px,3vw,44px) clamp(24px,3vw,48px);border-radius:var(--r-xl);background:var(--surface);text-align:center;display:flex;flex-direction:column;align-items:center;gap:20px;pointer-events:auto}.studio-copy p{color:var(--muted);max-width:40ch}.collage{position:relative;height:clamp(900px,98vw,1400px)}.shot{position:absolute;border-radius:var(--r-md);overflow:hidden;background:var(--shade)}.shot img{width:100%;height:100%;object-fit:cover}.shot-a{left:3%;top:2%;width:29%;aspect-ratio:4/5}.shot-b{right:4%;top:0;width:33%;aspect-ratio:4/3}.shot-c{left:8%;top:47%;width:23%;aspect-ratio:3/4}.shot-d{right:7%;top:38%;width:25%;aspect-ratio:4/5}.shot-e{left:40%;top:72%;width:31%;aspect-ratio:4/3}@media (max-width:760px){.studio-copy-wrap{position:static}.studio-copy{position:static;margin-bottom:40px;padding:0;background:none}.collage{height:auto;display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-inline:var(--gutter);align-items:start}.shot{position:relative;inset:auto;width:auto;aspect-ratio:4/5}.shot-b,.shot-d{margin-top:56px}.shot-e{grid-column:1/-1;aspect-ratio:16/10}}.pricing{padding-block:calc(var(--space)*.4) var(--space)}.price-side{display:flex;flex-direction:column;align-items:flex-start;gap:22px}.switch{display:inline-flex;padding:4px;border-radius:var(--r-pill);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}.switch-opt{height:40px;padding:0 18px;border-radius:var(--r-pill);font-size:14px;font-weight:500;white-space:nowrap;transition:background-color .4s var(--ease),color .4s var(--ease)}.switch-opt[aria-pressed="true"]{background:var(--ink);color:var(--bg)}@media (hover:hover){.switch-opt[aria-pressed="false"]:hover{color:var(--muted)}}.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:clamp(10px,1.2vw,16px);perspective:1400px}.plan{display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:clamp(24px,2.6vw,36px);border-radius:var(--r-lg);background:var(--surface);min-width:0}.plan--main{background:var(--panel);color:var(--on-panel)}.plan-name{font-family:var(--font-display);font-size:clamp(26px,2.4vw,34px);font-weight:600;letter-spacing:-.045em;line-height:1}.plan-for{color:var(--muted);max-width:32ch}.plan--main .plan-for,.plan--main .per{color:var(--panel-muted)}.plan-price{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:18px 0 6px;overflow:hidden}.price{display:inline-block;font-family:var(--font-display);font-size:clamp(44px,4.6vw,68px);font-weight:600;letter-spacing:-.055em;line-height:1}.per{display:inline-block;color:var(--muted);font-size:15px}.plan-list{width:100%;margin-bottom:22px}.plan-list li{display:flex;gap:12px;padding:11px 0;border-top:1px solid var(--line);font-size:16px}.plan--main .plan-list li{border-color:var(--panel-line)}.plan-list li::before{content:"";flex:none;width:7px;height:7px;margin-top:.62em;border-radius:50%;background:currentColor}.plan .btn{margin-top:auto}.price-note{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;margin-top:clamp(28px,3vw,44px)}.price-note p{max-width:52ch;color:var(--muted)}.price-face{width:48px;height:48px;border-radius:50%;object-fit:cover;background:var(--shade)}.team{padding-bottom:var(--space)}.people{position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:clamp(10px,1.2vw,16px)}.member{min-width:0}.member-photo{position:relative;aspect-ratio:3/4;border-radius:var(--r-lg);overflow:hidden;background:var(--shade)}.member-photo img{width:100%;height:100%;object-fit:cover}.member-name{font-family:var(--font-display);font-size:clamp(22px,1.9vw,27px);font-weight:600;letter-spacing:-.045em;line-height:1.1;margin-top:16px}.member-role{color:var(--muted);font-size:15px}@media (max-width:620px){.people{grid-template-columns:1fr 1fr}.member-name{font-size:20px}}.recognition{padding-bottom:var(--space)}.rec-grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:32px clamp(28px,5vw,88px)}.rec-head{display:flex;flex-direction:column;gap:18px}.rec-row{position:relative;display:grid;grid-template-columns:70px minmax(0,1.3fr) minmax(0,1fr) minmax(0,.8fr);gap:6px 20px;align-items:baseline;padding:20px 0}.rec-row::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:var(--ink);opacity:.2;transform:scaleX(var(--draw,1));transform-origin:0 0}.rec-list{border-bottom:1px solid var(--line)}.rec-year,.rec-by{color:var(--muted);font-size:15px}.rec-award{font-family:var(--font-display);font-size:clamp(20px,1.7vw,25px);font-weight:600;letter-spacing:-.035em;line-height:1.15}.rec-work{text-align:right;font-size:15px}@media (max-width:760px){.rec-grid{grid-template-columns:1fr}.rec-row{grid-template-columns:56px minmax(0,1fr)}.rec-by,.rec-work{grid-column:2;text-align:left}}.faq{padding-bottom:var(--space)}.faq-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px clamp(28px,5vw,88px);align-items:start}.faq-side{position:sticky;top:calc(var(--header) + 28px);display:flex;flex-direction:column;gap:22px}.faq-item{border-top:1px solid var(--line)}.faq-item:last-child{border-bottom:1px solid var(--line)}.faq-btn{width:100%;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 0;text-align:left;font-family:var(--font-display);font-size:clamp(19px,1.6vw,23px);font-weight:600;letter-spacing:-.03em;line-height:1.2}.faq-btn>span:first-child{min-width:0;transition:color .4s var(--ease)}@media (hover:hover){.faq-btn:hover>span:first-child{color:var(--muted)}}.faq-a{color:var(--muted);max-width:56ch;padding:0 60px 26px 0}@media (max-width:860px){.faq-grid{grid-template-columns:1fr}.faq-side{position:static}.faq-a{padding-right:0}}.journal{padding-bottom:var(--space)}.posts{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:36px clamp(10px,1.2vw,16px)}.post{display:flex;flex-direction:column;min-width:0}.post-photo{position:relative;aspect-ratio:4/3;border-radius:var(--r-md);overflow:hidden;background:var(--shade);margin-bottom:18px}.post-photo img{position:absolute;left:0;top:-10%;width:100%;height:120%;object-fit:cover}.post-date{font-size:14px;color:var(--muted)}.post-title{font-family:var(--font-display);font-size:clamp(22px,1.9vw,27px);font-weight:600;letter-spacing:-.04em;line-height:1.12;margin:8px 0 10px;transition:color .4s var(--ease);overflow-wrap:break-word}.post-text{color:var(--muted);font-size:16px}@media (hover:hover){.post:hover .post-title{color:var(--muted)}}.contact-panel{position:relative;margin-inline:var(--frame);border-radius:var(--r-xl);overflow:hidden;background:var(--panel);color:var(--on-panel)}.contact-bg{position:absolute;inset:0;overflow:hidden}.contact-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,color-mix(in oklab,var(--panel) 72%,transparent) 20%,color-mix(in oklab,var(--panel) 20%,transparent) 70%)}.contact-bg img{width:100%;height:100%;object-fit:cover;background:var(--panel);opacity:.62}.contact-in{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:48px clamp(28px,5vw,88px);align-items:start;padding:clamp(32px,4.6vw,68px) clamp(20px,3.4vw,52px) clamp(24px,3.4vw,52px)}.contact-copy{display:flex;flex-direction:column;gap:clamp(22px,2.6vw,34px);min-width:0}.contact-lede{font-size:clamp(19px,1.7vw,24px);line-height:1.25;letter-spacing:-.025em;font-weight:500;max-width:30ch}.contact-notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px 28px;color:var(--panel-muted);font-size:15px}.contact-notes li{padding-top:14px;border-top:1px solid var(--panel-line)}.contact-notes strong{display:block;color:var(--on-panel);font-weight:600;margin-bottom:4px}.form{display:flex;flex-direction:column;gap:14px;padding:clamp(22px,2.6vw,34px);border-radius:var(--r-lg);background:var(--surface);color:var(--ink)}.form-title{font-family:var(--font-display);font-size:clamp(24px,2.2vw,32px);font-weight:600;letter-spacing:-.045em;line-height:1.05;margin-bottom:6px}.field span{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}.field input,.field textarea{display:block;width:100%;border:0;border-radius:var(--r-sm);padding:14px 16px;font-size:16px;background:color-mix(in oklab,var(--ink) 5%,var(--surface));outline:none;resize:vertical}.field input:focus-visible,.field textarea:focus-visible{box-shadow:inset 0 0 0 1.5px var(--ink)}.field input::placeholder,.field textarea::placeholder{color:color-mix(in oklab,var(--ink) 40%,var(--surface))}.form .btn{align-self:stretch;justify-content:center;margin-top:6px}.form-status{font-weight:500;min-height:0}.form-status:empty{display:none}.form-small{font-size:13px;color:var(--muted)}@media (max-width:860px){.contact-in{grid-template-columns:1fr}}.site-footer{overflow-x:clip;padding-top:clamp(72px,9vw,128px)}.foot-top{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));gap:36px 32px}.foot-h{font-size:14px;color:var(--muted);margin-bottom:12px}.foot-col{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0}.foot-big{font-family:var(--font-display);font-size:clamp(24px,2.4vw,34px);font-weight:600;letter-spacing:-.045em;line-height:1.1;overflow-wrap:anywhere}.foot-mark-wrap{container-type:inline-size;clip-path:inset(-40% -6% 0 -6%);padding-inline:var(--gutter);margin-top:clamp(56px,8vw,120px)}.foot-mark{font-family:var(--font-display);font-size:calc(100cqw / var(--len) * 2.8);font-weight:600;line-height:.8;letter-spacing:-.058em;white-space:nowrap;margin-left:-.04em}.foot-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 28px;margin-top:clamp(18px,2vw,28px);padding-block:20px 26px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}@media (max-width:760px){.foot-top{grid-template-columns:1fr 1fr}.foot-top>:first-child{grid-column:1/-1}}.is-split .wd{display:inline-block;white-space:nowrap;clip-path:inset(-40% -12% -.12em -12%)}.is-split .ch{display:inline-block}@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}</style>
+</head>
+<body>
+<header class="site-header">
+  <a class="logo" href="#hero" data-flight-to>sketsa<span class="reg">®</span></a>
+  <nav class="nav" id="site-nav" aria-label="Main">
+    <a class="link" href="#work">Work</a>
+    <a class="link" href="#services">Services</a>
+    <a class="link" href="#studio">Studio</a>
+    <a class="link" href="#pricing">Pricing</a>
+    <a class="link" href="#journal">Journal</a>
+  </nav>
+  <div class="header-end">
+    <a class="btn btn--sm" href="#contact">Let’s talk</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav"><span class="menu-lines" aria-hidden="true"></span><span class="sr">Menu</span></button>
+  </div>
+</header>
+
+<main>
+<section id="hero" class="hero" data-kind="hero" data-loops>
+  <div class="hero-frame">
+    <div class="hero-photo"><img src="https://images.unsplash.com/photo-1613862071626-6219d5ddc144?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Nnx8YmxhY2slMjBzbW9rZXxlbnwxfDB8fHwxNzkwNTMzNTIxfDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=2000&q=75" alt="White smoke drifting across a black background" width="2000" height="1334" fetchpriority="high"></div>
+    <div class="hero-shade" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+  </div>
+  <div class="hero-inner">
+    <div class="hero-top">
+      <p class="wordmark" data-flight-from style="--len:7">sketsa<span class="reg">®</span></p>
+      <p class="hero-studio">Studio</p>
+    </div>
+    <div class="hero-marks" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="hero-bottom">
+      <h1 class="hero-lede">No template thinking. No borrowed promises. <span>Brands, websites and campaigns that people remember — and actually use.</span></h1>
+      <ul class="hero-list">
+        <li>Brand identity</li>
+        <li>Websites and products</li>
+        <li>Campaigns and social</li>
+        <li>Search and content</li>
+      </ul>
+      <div class="person">
+        <img class="person-photo" src="https://images.unsplash.com/photo-1517462964-21fdcec3f25b?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MXx8c3R1ZGlvJTIwcG9ydHJhaXQlMjBncmF5fGVufDF8MXx8fDE3OTA1MzM0NTN8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=300&q=75" alt="Portrait of a woman in a grey and brown coat" width="300" height="450">
+        <div class="person-body">
+          <p class="person-role">Studio lead <span>at sketsa®</span></p>
+          <p class="person-name">Maren Okafor</p>
+          <a class="btn btn--sm" href="#contact">Let’s talk</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="work" class="work" data-kind="projects">
+  <div class="sec-head wrap">
+    <h2 class="title dot">Work</h2>
+    <p class="sec-lede">Recent projects for companies that wanted to be noticed first — and trusted right after.</p>
+  </div>
+  <div class="work-grid wrap">
+    <a class="project project--wide" href="#contact">
+      <div class="project-media" data-mask><img src="https://images.unsplash.com/photo-1679669693872-12d991fc9d93?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Mnx8YWJzdHJhY3QlMjBnbGFzc3xlbnwxfDB8fHwxNzkwNTMzNTIzfDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=2000&q=75" alt="Black and white close-up of a smooth wavy surface" width="2000" height="1195" loading="lazy"></div>
+      <div class="project-meta"><h3 class="project-name">Halvard</h3><p class="project-kind">Identity and website</p><p class="project-year">2026</p></div>
+    </a>
+    <a class="project" href="#contact">
+      <div class="project-media" data-mask><img src="https://images.unsplash.com/photo-1577705998148-6da4f3963bc8?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NXx8cHJvZHVjdCUyMHBhY2thZ2luZ3xlbnwxfDF8fHwxNzkwNTMzNTMzfDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=1200&q=75" alt="Plain brown cardboard box in soft focus" width="1200" height="1800" loading="lazy"></div>
+      <div class="project-meta"><h3 class="project-name">Northwind</h3><p class="project-kind">Packaging</p><p class="project-year">2026</p></div>
+    </a>
+    <a class="project" href="#contact">
+      <div class="project-media" data-mask><img src="https://images.unsplash.com/photo-1565768502473-c5dc73b7eb33?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Nnx8Y29uY3JldGUlMjBhcmNoaXRlY3R1cmV8ZW58MXwwfHx8MTc5MDUzMzUyM3ww&ixlib=rb-4.1.0&auto=format&fit=crop&w=1200&q=75" alt="Black and white photo of a curved concrete structure" width="1200" height="800" loading="lazy"></div>
+      <div class="project-meta"><h3 class="project-name">Oda Clinic</h3><p class="project-kind">Website and booking</p><p class="project-year">2025</p></div>
+    </a>
+    <a class="project" href="#contact">
+      <div class="project-media" data-mask><img src="https://images.unsplash.com/photo-1580478491436-fd6a937acc9e?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MXx8ZmFzaGlvbiUyMGVkaXRvcmlhbHxlbnwxfDF8fHwxNzkwNTMzNTMyfDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=1200&q=75" alt="Woman in a red blazer sitting on concrete stairs" width="1200" height="1812" loading="lazy"></div>
+      <div class="project-meta"><h3 class="project-name">Rue Atelier</h3><p class="project-kind">Campaign</p><p class="project-year">2025</p></div>
+    </a>
+    <a class="project" href="#contact">
+      <div class="project-media" data-mask><img src="https://images.unsplash.com/photo-1717727683392-ac4497311fd5?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8N3x8YmlyZCUyMGJyYW5jaHxlbnwxfDF8fHwxNzkwNTMzNTMzfDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=1200&q=75" alt="Black and white bird perched on a bare branch" width="1200" height="1600" loading="lazy"></div>
+      <div class="project-meta"><h3 class="project-name">Kestrel</h3><p class="project-kind">Rebrand</p><p class="project-year">2024</p></div>
+    </a>
+  </div>
+</section>
+
+<section id="about" class="about" data-kind="manifesto">
+  <div class="about-grid wrap">
+    <figure class="about-photo" data-speed=".08"><img src="https://images.unsplash.com/photo-1761952171208-b125abf50fbe?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8N3x8aG9vZGVkJTIwcG9ydHJhaXR8ZW58MXwxfHx8MTc5MDUzMzUzMnww&ixlib=rb-4.1.0&auto=format&fit=crop&w=1000&q=75" alt="Man in a grey hooded sweatshirt looking straight at the camera" width="1000" height="1250" loading="lazy"></figure>
+    <div class="about-copy">
+      <h2 class="about-text" data-ink>We keep it simple: clear ideas, fast pages and design that earns its place. No jargon and no inflated promises — just work that helps a business grow and a brand stay remembered.</h2>
+      <div class="about-foot">
+        <p class="about-sign">Maren Okafor <span>Studio lead, founded sketsa® in 2016</span></p>
+        <a class="btn" href="#process">See how we work</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="services" class="services" data-kind="services">
+  <div class="svc-track">
+  <div class="svc-stage" data-flood>
+    <div class="svc-layer svc-light">
+      <h2 class="title dot">Services</h2>
+      <p class="svc-lede">Four practices under one roof, so your brand, your website and your campaigns speak with one voice.</p>
+    </div>
+    <div class="svc-layer svc-dark" aria-hidden="true"></div>
+  </div>
+  </div>
+  <div class="svc-body">
+    <div class="svc-list" data-accordion>
+      <div class="svc-item is-open" data-acc-item>
+        <button class="svc-btn" type="button" aria-expanded="true" data-acc-btn>
+          <span class="svc-name">Brand identity</span>
+          <span class="icon-btn" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path class="v" d="M7 0v14"/><path d="M0 7h14"/></svg></span>
+        </button>
+        <div data-acc-panel><div class="acc-in"><div class="svc-grid">
+          <img class="svc-img" src="https://images.unsplash.com/photo-1664638413302-d1ca29ac885b?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NHx8ZGVzaWduJTIwc3R1ZGlvJTIwaW50ZXJpb3J8ZW58MXwwfHx8MTc5MDUzMzUyNHww&ixlib=rb-4.1.0&auto=format&fit=crop&w=600&q=75" alt="Hand holding an orange material sample over a desk with design swatches" width="600" height="436" loading="lazy">
+          <p class="svc-text">Names, marks and visual systems that stay recognisable from a business card to a billboard — with guidelines your team will actually open.</p>
+          <ul class="tags"><li>Strategy</li><li>Logo</li><li>Typography</li><li>Guidelines</li><li>Packaging</li></ul>
+        </div></div></div>
+      </div>
+      <div class="svc-item" data-acc-item>
+        <button class="svc-btn" type="button" aria-expanded="false" data-acc-btn>
+          <span class="svc-name">Websites and products</span>
+          <span class="icon-btn" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path class="v" d="M7 0v14"/><path d="M0 7h14"/></svg></span>
+        </button>
+        <div data-acc-panel><div class="acc-in"><div class="svc-grid">
+          <img class="svc-img" src="https://images.unsplash.com/photo-1611186871348-b1ce696e52c9?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Mnx8bGFwdG9wJTIwZGVza3xlbnwxfDB8fHwxNzkwNTMzNTUwfDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=600&q=75" alt="Silver laptop open on a white table" width="600" height="400" loading="lazy">
+          <p class="svc-text">Fast, accessible websites and product screens designed to turn a first visit into an enquiry — and easy for you to edit afterwards.</p>
+          <ul class="tags"><li>UX</li><li>Design systems</li><li>Development</li><li>CMS</li></ul>
+        </div></div></div>
+      </div>
+      <div class="svc-item" data-acc-item>
+        <button class="svc-btn" type="button" aria-expanded="false" data-acc-btn>
+          <span class="svc-name">Campaigns and social</span>
+          <span class="icon-btn" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path class="v" d="M7 0v14"/><path d="M0 7h14"/></svg></span>
+        </button>
+        <div data-acc-panel><div class="acc-in"><div class="svc-grid">
+          <img class="svc-img" src="https://images.unsplash.com/photo-1717078279029-42eb0a3e8dd7?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NXx8Y29sb3VyJTIwc3dhdGNoZXN8ZW58MXwwfHx8MTc5MDUzMzU0OHww&ixlib=rb-4.1.0&auto=format&fit=crop&w=600&q=75" alt="Hand holding a fan of colourful cards" width="600" height="400" loading="lazy">
+          <p class="svc-text">Launch campaigns and steady, always-on content built around one clear message, with reporting you can read in five minutes.</p>
+          <ul class="tags"><li>Content plans</li><li>Art direction</li><li>Paid social</li><li>Reporting</li></ul>
+        </div></div></div>
+      </div>
+      <div class="svc-item" data-acc-item>
+        <button class="svc-btn" type="button" aria-expanded="false" data-acc-btn>
+          <span class="svc-name">Search and content</span>
+          <span class="icon-btn" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path class="v" d="M7 0v14"/><path d="M0 7h14"/></svg></span>
+        </button>
+        <div data-acc-panel><div class="acc-in"><div class="svc-grid">
+          <img class="svc-img" src="https://images.unsplash.com/photo-1581464668854-0da56c32393c?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NXx8c2tldGNoJTIwcGFwZXJ8ZW58MXwwfHx8MTc5MDUzMzU1MXww&ixlib=rb-4.1.0&auto=format&fit=crop&w=600&q=75" alt="Person writing in a white notebook" width="600" height="400" loading="lazy">
+          <p class="svc-text">Research-led articles and technical search work that bring the right people to your site — and give them a reason to come back.</p>
+          <ul class="tags"><li>Keyword research</li><li>Editorial</li><li>Technical SEO</li><li>Analytics</li></ul>
+        </div></div></div>
+      </div>
+    </div>
+    <div class="svc-foot">
+      <p>Not sure which you need? Most clients start with a one-hour call and a short written plan.</p>
+      <a class="btn btn--light" href="#contact">Start a project</a>
+    </div>
+  </div>
+</section>
+
+<section id="process" class="process" data-kind="process">
+  <div class="split-track">
+  <div class="split" data-split>
+    <h2 class="title dot split-title">Out in the open</h2>
+    <figure class="split-photo">
+      <img src="https://images.unsplash.com/photo-1506863530036-1efeddceb993?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MXx8YmxhY2slMjB3aGl0ZSUyMHBvcnRyYWl0fGVufDF8MHx8fDE3OTA1MzM1MjJ8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=2000&q=75" alt="Black and white portrait of a woman wearing a necklace" width="2000" height="1560" loading="lazy">
+      <figcaption class="split-cap">Every project runs in a shared workspace. You see drafts, decisions and numbers as they happen — never one big reveal at the end.</figcaption>
+    </figure>
+  </div>
+  </div>
+  <div class="steps wrap">
+    <div class="sec-head">
+      <h3 class="h2">Four stages, no surprises.</h3>
+      <p class="sec-lede">A fixed plan, weekly check-ins and one person who answers your messages. Most projects go live in six to eight weeks.</p>
+    </div>
+    <div class="steps-track">
+      <span class="steps-line" aria-hidden="true"></span>
+      <ol class="step-list">
+        <li class="step"><span class="step-node" aria-hidden="true"></span><p class="step-when">Week 1</p><h4 class="step-title">Listen</h4><p class="step-text">Workshops with your team and your customers to find out what actually matters.</p></li>
+        <li class="step"><span class="step-node" aria-hidden="true"></span><p class="step-when">Weeks 2–3</p><h4 class="step-title">Shape</h4><p class="step-text">A direction, a structure and a first design you can click through on your phone.</p></li>
+        <li class="step"><span class="step-node" aria-hidden="true"></span><p class="step-when">Weeks 4–6</p><h4 class="step-title">Build</h4><p class="step-text">Design and development in weekly releases, reviewed together every Friday.</p></li>
+        <li class="step"><span class="step-node" aria-hidden="true"></span><p class="step-when">After launch</p><h4 class="step-title">Grow</h4><p class="step-text">We measure, learn and keep improving whatever the numbers point to.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="reviews" class="reviews" data-kind="reviews">
+  <div class="rev-head wrap">
+    <h2 class="title dot">Kind words</h2>
+    <div class="rev-score">
+      <p class="score"><span class="score-num">4.9</span><span class="score-of">/5</span></p>
+      <p class="score-text">Average rating from more than sixty clients since 2016.</p>
+      <a class="link link--under" href="#contact">Leave a review</a>
+    </div>
+  </div>
+  <div class="marquee" data-marquee>
+    <ul class="marquee-track">
+      <li class="review">
+        <p class="review-text">“They listened more than they talked, and the new site shows it. Enquiries doubled in the first quarter.”</p>
+        <div class="review-by"><img class="review-face" src="https://images.unsplash.com/photo-1614276101470-329e78630ece?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8N3x8c3R1ZGlvJTIwcG9ydHJhaXQlMjBtYW58ZW58MXwxfHx8MTc5MDUzMzQ4M3ww&ixlib=rb-4.1.0&auto=format&fit=crop&w=160&q=75" alt="Smiling man in a black t-shirt" width="160" height="216" loading="lazy"><p class="review-name">James Carter <span>Wilson &amp; Co</span></p></div>
+      </li>
+      <li class="review">
+        <p class="review-text">“A calm process from the first call to launch day. We always knew what was happening and why.”</p>
+        <div class="review-by"><img class="review-face" src="https://images.unsplash.com/photo-1535579710123-3c0f261c474e?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Mnx8c3R1ZGlvJTIwcG9ydHJhaXQlMjB3b21hbnxlbnwxfDF8fHwxNzkwNTMzNDgyfDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=160&q=75" alt="Woman in a black top against a dark background" width="160" height="240" loading="lazy"><p class="review-name">Emily Davis <span>Harbour Hub</span></p></div>
+      </li>
+      <li class="review">
+        <p class="review-text">“Our new identity is exactly what we pictured — clean, confident and unmistakably ours.”</p>
+        <div class="review-by"><img class="review-face" src="https://images.unsplash.com/photo-1563170446-9c3c0622d8a9?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Nnx8c3R1ZGlvJTIwcG9ydHJhaXQlMjB3b21hbnxlbnwxfDF8fHwxNzkwNTMzNDgyfDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=160&q=75" alt="Woman with blue eyes in a white top" width="160" height="240" loading="lazy"><p class="review-name">Anna Martínez <span>Rue Atelier</span></p></div>
+      </li>
+      <li class="review">
+        <p class="review-text">“The team found the one sentence that explains what we do. Everything else followed from it.”</p>
+        <div class="review-by"><img class="review-face" src="https://images.unsplash.com/photo-1740102074295-c13fae3e4f8a?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NXx8c3R1ZGlvJTIwcG9ydHJhaXQlMjBncmF5fGVufDF8MXx8fDE3OTA1MzM0NTN8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=160&q=75" alt="Man in a grey shirt posing in a studio" width="160" height="240" loading="lazy"><p class="review-name">Daniel Brooks <span>Kestrel</span></p></div>
+      </li>
+      <li class="review">
+        <p class="review-text">“Fast, honest and properly good at the details. Our online shop has never looked or sold better.”</p>
+        <div class="review-by"><img class="review-face" src="https://images.unsplash.com/photo-1661859425965-0dc4dd6fb907?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8N3x8bWFuJTIwcG9ydHJhaXQlMjBzdHVkaW98ZW58MXwxfHx8MTc5MDUyNzkyNHww&ixlib=rb-4.1.0&auto=format&fit=crop&w=160&q=75" alt="Man with a beard looking at the camera" width="160" height="246" loading="lazy"><p class="review-name">Omar Haddad <span>Northwind</span></p></div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section id="results" class="results" data-kind="results">
+  <div class="sec-head wrap">
+    <h2 class="h2">Numbers we’re happy to be measured by.</h2>
+    <p class="sec-lede">One recent project in figures: a clinic website rebuilt around online booking.</p>
+  </div>
+  <div class="bento wrap" data-fixed="4">
+    <article class="tile tile-case">
+      <img class="tile-photo" src="https://images.unsplash.com/photo-1606143412458-acc5f86de897?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MXx8ZmFzaGlvbiUyMGVkaXRvcmlhbCUyMHBvcnRyYWl0fGVufDF8MXx8fDE3OTA1MDQyNjl8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=1000&q=75" alt="Woman in a black top against a dark background" width="1000" height="1400" loading="lazy" data-speed=".05">
+      <div class="tile-case-in">
+        <p class="tile-label">Case study</p>
+        <p class="tile-brand">Oda Clinic</p>
+        <p class="tile-sub">Website and booking redesign</p>
+        <a class="btn btn--light btn--sm" href="#contact">Read the case</a>
+      </div>
+    </article>
+    <article class="tile tile-figs">
+      <div class="fig"><p class="fig-num">+48%</p><p class="fig-label">Page speed</p></div>
+      <div class="fig"><p class="fig-num">−23%</p><p class="fig-label">Bounce rate</p></div>
+      <div class="fig"><p class="fig-num">4.2% → 5.9%</p><p class="fig-label">Visits that end in a booking</p></div>
+      <blockquote class="tile-quote"><p>“Since the redesign we get a steady sixty percent more bookings every month.”</p><footer>Dr. Angela Smit, Oda Clinic</footer></blockquote>
+    </article>
+    <article class="tile tile-ring" data-chart="ring">
+      <div class="ring-box">
+        <svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><circle class="ring-bg" cx="60" cy="60" r="52" pathLength="100"/><circle class="ring-fg" cx="60" cy="60" r="52" pathLength="100"/></svg>
+        <p class="ring-num">98</p>
+      </div>
+      <p class="tile-title">Performance score out of 100</p>
+      <p class="tile-text">Fast on a cheap phone on a slow train — that’s the test we build for.</p>
+    </article>
+    <article class="tile tile-bars">
+      <div><p class="fig-num">4.8k</p><p class="fig-label">Monthly visits, up 212% in six months</p></div>
+      <ul class="bars" data-chart="bars">
+        <li><span class="bar-val">1.1k</span><span class="bar"></span><span class="bar-label">Jan</span></li>
+        <li><span class="bar-val">1.4k</span><span class="bar"></span><span class="bar-label">Feb</span></li>
+        <li><span class="bar-val">1.3k</span><span class="bar"></span><span class="bar-label">Mar</span></li>
+        <li><span class="bar-val">1.9k</span><span class="bar"></span><span class="bar-label">Apr</span></li>
+        <li><span class="bar-val">2.6k</span><span class="bar"></span><span class="bar-label">May</span></li>
+        <li><span class="bar-val">4.8k</span><span class="bar"></span><span class="bar-label">Jun</span></li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<section id="studio" class="studio" data-kind="gallery">
+  <div class="studio-inner">
+    <div class="studio-copy-wrap">
+      <div class="studio-copy">
+        <h2 class="h2">A room built for making.</h2>
+        <p>Our Rotterdam studio has a print room, a photo corner and one long table where clients sit with us while the work happens.</p>
+        <a class="btn" href="#contact">Visit the studio</a>
+      </div>
+    </div>
+    <div class="collage" data-fixed="5">
+      <figure class="shot shot-a" data-speed=".3"><img src="https://images.unsplash.com/photo-1664638413509-6aa486866f9a?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Nnx8ZGVzaWduJTIwc3R1ZGlvJTIwaW50ZXJpb3J8ZW58MXwwfHx8MTc5MDUzMzUyNHww&ixlib=rb-4.1.0&auto=format&fit=crop&w=900&q=75" alt="Person writing notes on paper at a white desk" width="900" height="541" loading="lazy"></figure>
+      <figure class="shot shot-b" data-speed=".1"><img src="https://images.unsplash.com/photo-1568992688065-536aad8a12f6?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NHx8dGVhbSUyMG1lZXRpbmd8ZW58MXwwfHx8MTc5MDUzMzU1MXww&ixlib=rb-4.1.0&auto=format&fit=crop&w=1000&q=75" alt="People talking around a table in a bright room" width="1000" height="563" loading="lazy"></figure>
+      <figure class="shot shot-c" data-speed=".45"><img src="https://images.unsplash.com/photo-1525278070609-779c7adb7b71?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8M3x8c2tldGNoJTIwcGFwZXJ8ZW58MXwwfHx8MTc5MDUzMzU1MXww&ixlib=rb-4.1.0&auto=format&fit=crop&w=800&q=75" alt="Sketch pad and colouring pens on a table" width="800" height="548" loading="lazy"></figure>
+      <figure class="shot shot-d" data-speed=".2"><img src="https://images.unsplash.com/photo-1731694411560-050e5b91e943?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NXx8d29ya3Nob3AlMjB0b29sc3xlbnwxfDB8fHwxNzkwNTMzNTUyfDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=800&q=75" alt="Hand tools hanging on a workshop wall" width="800" height="533" loading="lazy"></figure>
+      <figure class="shot shot-e" data-speed=".33"><img src="https://images.unsplash.com/photo-1557243962-0a093922933f?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Mnx8c2tldGNoJTIwcGFwZXJ8ZW58MXwwfHx8MTc5MDUzMzU1MXww&ixlib=rb-4.1.0&auto=format&fit=crop&w=1000&q=75" alt="Stacks of printed paper on a brown surface" width="1000" height="667" loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<section id="pricing" class="pricing" data-kind="pricing">
+  <div class="sec-head wrap">
+    <h2 class="title dot">Pricing</h2>
+    <div class="price-side">
+      <p class="sec-lede">Fixed prices for defined projects, or a monthly plan when you want a team on call.</p>
+      <div class="switch" role="group" aria-label="Billing" data-switch>
+        <button class="switch-opt" type="button" aria-pressed="true" data-mode="project">Per project</button>
+        <button class="switch-opt" type="button" aria-pressed="false" data-mode="month">Monthly</button>
+      </div>
+    </div>
+  </div>
+  <div class="plans wrap" data-unfold>
+    <article class="plan">
+      <h3 class="plan-name">Launch</h3>
+      <p class="plan-for">A focused identity or website for a business that is just starting out.</p>
+      <p class="plan-price"><span class="price" data-project="$6,400" data-month="$1,900">$6,400</span><span class="per" data-project="per project" data-month="per month">per project</span></p>
+      <ul class="plan-list"><li>Logo and basic identity</li><li>Website up to five pages</li><li>Two rounds of changes</li><li>Live in three to four weeks</li></ul>
+      <a class="btn" href="#contact">Get in touch</a>
+    </article>
+    <article class="plan plan--main">
+      <h3 class="plan-name">Studio</h3>
+      <p class="plan-for">Identity and website designed together as one system.</p>
+      <p class="plan-price"><span class="price" data-project="$14,800" data-month="$3,900">$14,800</span><span class="per" data-project="per project" data-month="per month">per project</span></p>
+      <ul class="plan-list"><li>Full identity and guidelines</li><li>Website up to twelve pages</li><li>Content and search set-up</li><li>Live in six to eight weeks</li></ul>
+      <a class="btn btn--light" href="#contact">Get in touch</a>
+    </article>
+    <article class="plan">
+      <h3 class="plan-name">Partner</h3>
+      <p class="plan-for">An ongoing team for your brand, your site and your campaigns.</p>
+      <p class="plan-price"><span class="price" data-project="$24,000" data-month="$6,500">$24,000</span><span class="per" data-project="per project" data-month="per month">per project</span></p>
+      <ul class="plan-list"><li>Everything in Studio</li><li>Monthly campaigns</li><li>A report every week</li><li>One lead who knows you</li></ul>
+      <a class="btn" href="#contact">Get in touch</a>
+    </article>
+  </div>
+  <div class="price-note wrap">
+    <img class="price-face" src="https://images.unsplash.com/photo-1594751684241-bcef815d5a57?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8M3x8bWFuJTIwcG9ydHJhaXQlMjBzdHVkaW98ZW58MXwxfHx8MTc5MDUyODk5OXww&ixlib=rb-4.1.0&auto=format&fit=crop&w=160&q=75" alt="Man in a black t-shirt, the studio's client lead" width="160" height="240" loading="lazy">
+    <p>Looking for something else? Tell us about it and we’ll shape a quote around your goals, not ours.</p>
+    <a class="link link--under" href="#contact">Ask for a quote</a>
+  </div>
+</section>
+
+<section id="team" class="team" data-kind="team">
+  <div class="sec-head wrap">
+    <h2 class="h2">The people behind the work.</h2>
+    <div class="price-side">
+      <p class="sec-lede">Good work comes from a small team that talks a lot. Two of us stay with every project from the first call to launch day.</p>
+      <a class="link link--under" href="#contact">Join the team</a>
+    </div>
+  </div>
+  <ul class="people wrap" data-fan>
+    <li class="member">
+      <figure class="member-photo"><img src="https://images.unsplash.com/photo-1517462964-21fdcec3f25b?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MXx8c3R1ZGlvJTIwcG9ydHJhaXQlMjBncmF5fGVufDF8MXx8fDE3OTA1MzM0NTN8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=800&q=75" alt="Portrait of a woman in a grey and brown coat" width="800" height="1200" loading="lazy"></figure>
+      <p class="member-name">Maren Okafor</p>
+      <p class="member-role">Studio lead</p>
+    </li>
+    <li class="member">
+      <figure class="member-photo"><img src="https://images.unsplash.com/photo-1594751684241-bcef815d5a57?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8M3x8bWFuJTIwcG9ydHJhaXQlMjBzdHVkaW98ZW58MXwxfHx8MTc5MDUyODk5OXww&ixlib=rb-4.1.0&auto=format&fit=crop&w=800&q=75" alt="Man in a black t-shirt against a dark background" width="800" height="1200" loading="lazy"></figure>
+      <p class="member-name">Theo Brandt</p>
+      <p class="member-role">Lead developer</p>
+    </li>
+    <li class="member">
+      <figure class="member-photo"><img src="https://images.unsplash.com/photo-1601412436009-d964bd02edbc?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MXx8c3R1ZGlvJTIwcG9ydHJhaXQlMjB3b21hbnxlbnwxfDF8fHwxNzkwNTMzNDgyfDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=800&q=75" alt="Woman in a black crew-neck shirt looking at the camera" width="800" height="1000" loading="lazy"></figure>
+      <p class="member-name">Ines Varga</p>
+      <p class="member-role">Creative director</p>
+    </li>
+    <li class="member">
+      <figure class="member-photo"><img src="https://images.unsplash.com/photo-1614010966237-74489a16848b?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8OHx8bWFuJTIwcG9ydHJhaXQlMjBzdHVkaW98ZW58MXwxfHx8MTc5MDUyNzkyNHww&ixlib=rb-4.1.0&auto=format&fit=crop&w=800&q=75" alt="Man in a black button-up shirt" width="800" height="1200" loading="lazy"></figure>
+      <p class="member-name">Samuel Reyes</p>
+      <p class="member-role">Product designer</p>
+    </li>
+  </ul>
+</section>
+
+<section id="recognition" class="recognition" data-kind="awards">
+  <div class="rec-grid wrap">
+    <div class="rec-head">
+      <h2 class="h2">Recognition</h2>
+      <p class="sec-lede">A few moments we’re proud of. The best one is still a client who comes back for the next project.</p>
+    </div>
+    <ul class="rec-list" data-draw>
+      <li class="rec-row"><span class="rec-year">2026</span><span class="rec-award">Site of the year, shortlist</span><span class="rec-by">Nordic Web Awards</span><span class="rec-work">Halvard</span></li>
+      <li class="rec-row"><span class="rec-year">2026</span><span class="rec-award">Best packaging system</span><span class="rec-by">European Pack Prize</span><span class="rec-work">Northwind</span></li>
+      <li class="rec-row"><span class="rec-year">2025</span><span class="rec-award">Identity of the month</span><span class="rec-by">Brand Impact List</span><span class="rec-work">Kestrel</span></li>
+      <li class="rec-row"><span class="rec-year">2025</span><span class="rec-award">Health and care, gold</span><span class="rec-by">Dutch Design Review</span><span class="rec-work">Oda Clinic</span></li>
+      <li class="rec-row"><span class="rec-year">2024</span><span class="rec-award">Typography in use</span><span class="rec-by">Good Type Annual</span><span class="rec-work">Rue Atelier</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="faq" class="faq" data-kind="faq">
+  <div class="faq-grid wrap">
+    <div class="faq-side">
+      <h2 class="title dot">FAQ</h2>
+      <p class="sec-lede">Straight answers to what people usually ask before we start working together.</p>
+    </div>
+    <div class="faq-list" data-accordion data-clip>
+      <div class="faq-item" data-acc-item>
+        <button class="faq-btn" type="button" aria-expanded="false" data-acc-btn><span>How long does a project take?</span><span class="icon-btn" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path class="v" d="M7 0v14"/><path d="M0 7h14"/></svg></span></button>
+        <div data-acc-panel><div class="acc-in"><p class="faq-a">Most identities take three to four weeks and most websites six to eight. After the first call you get a dated plan, and we stick to it.</p></div></div>
+      </div>
+      <div class="faq-item" data-acc-item>
+        <button class="faq-btn" type="button" aria-expanded="false" data-acc-btn><span>Do you work with small businesses?</span><span class="icon-btn" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path class="v" d="M7 0v14"/><path d="M0 7h14"/></svg></span></button>
+        <div data-acc-panel><div class="acc-in"><p class="faq-a">Yes. About half of our clients have fewer than twenty people. The Launch plan was made for exactly that.</p></div></div>
+      </div>
+      <div class="faq-item" data-acc-item>
+        <button class="faq-btn" type="button" aria-expanded="false" data-acc-btn><span>What do we need to prepare?</span><span class="icon-btn" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path class="v" d="M7 0v14"/><path d="M0 7h14"/></svg></span></button>
+        <div data-acc-panel><div class="acc-in"><p class="faq-a">Nothing formal. Bring your goals, a rough budget and examples of work you like — or don't like. We handle the rest.</p></div></div>
+      </div>
+      <div class="faq-item" data-acc-item>
+        <button class="faq-btn" type="button" aria-expanded="false" data-acc-btn><span>Can you redesign our existing website?</span><span class="icon-btn" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path class="v" d="M7 0v14"/><path d="M0 7h14"/></svg></span></button>
+        <div data-acc-panel><div class="acc-in"><p class="faq-a">Often that's the best start. We keep what already works, measure what doesn't and move your content over without losing search rankings.</p></div></div>
+      </div>
+      <div class="faq-item" data-acc-item>
+        <button class="faq-btn" type="button" aria-expanded="false" data-acc-btn><span>How does the monthly plan work?</span><span class="icon-btn" aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path class="v" d="M7 0v14"/><path d="M0 7h14"/></svg></span></button>
+        <div data-acc-panel><div class="acc-in"><p class="faq-a">You get a fixed team for a fixed fee, with a shared list of priorities we agree on each month. Cancel with thirty days' notice.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="journal" class="journal" data-kind="blog">
+  <div class="sec-head wrap">
+    <h2 class="h2">Notes from the studio.</h2>
+    <div class="price-side">
+      <p class="sec-lede">Short, practical pieces on design, websites and getting found.</p>
+      <a class="link link--under" href="#">All articles</a>
+    </div>
+  </div>
+  <div class="posts wrap">
+    <a class="post" href="#">
+      <figure class="post-photo" data-inner><img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MXx8bGFwdG9wJTIwZGVza3xlbnwxfDB8fHwxNzkwNTMzNTUwfDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=900&q=75" alt="Laptop on a brown wooden table" width="900" height="600" loading="lazy"></figure>
+      <p class="post-date">12 September 2026</p>
+      <h3 class="post-title">Why your homepage needs fewer words</h3>
+      <p class="post-text">Visitors decide in seconds. Here is how we cut a homepage in half and doubled the enquiries.</p>
+    </a>
+    <a class="post" href="#">
+      <figure class="post-photo" data-inner><img src="https://images.unsplash.com/photo-1716471330478-7296f0266c59?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Nnx8Y29sb3VyJTIwc3dhdGNoZXN8ZW58MXwwfHx8MTc5MDUzMzU0OHww&ixlib=rb-4.1.0&auto=format&fit=crop&w=900&q=75" alt="Stack of rainbow-coloured cards on a table" width="900" height="503" loading="lazy"></figure>
+      <p class="post-date">28 August 2026</p>
+      <h3 class="post-title">Picking colours that survive a photocopier</h3>
+      <p class="post-text">A brand palette has to work on a screen, on a receipt and on a van. Our simple test.</p>
+    </a>
+    <a class="post" href="#">
+      <figure class="post-photo" data-inner><img src="https://images.unsplash.com/photo-1739476477643-cb7700017890?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Nnx8dHlwb2dyYXBoeSUyMHBvc3RlcnxlbnwxfDB8fHwxNzkwNTMzNTQ5fDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=900&q=75" alt="Sheet of paper with printed words on it" width="900" height="675" loading="lazy"></figure>
+      <p class="post-date">9 August 2026</p>
+      <h3 class="post-title">What a type specimen teaches a brand</h3>
+      <p class="post-text">Old printing habits that still make modern identities clearer, calmer and easier to read.</p>
+    </a>
+  </div>
+</section>
+
+<section id="contact" class="contact" data-kind="contact" data-loops>
+  <div class="contact-panel">
+    <div class="contact-bg">
+      <img src="https://images.unsplash.com/photo-1536405528985-0ab8ba47f25e?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NHx8YmxhY2slMjBzbW9rZXxlbnwxfDB8fHwxNzkwNTMzNTIxfDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=1800&q=75" alt="Smoke blowing through the air against a black background" width="1800" height="1200" loading="lazy">
+      <div class="hero-shade" aria-hidden="true"></div>
+      <div class="grain" aria-hidden="true"></div>
+    </div>
+    <div class="contact-in">
+      <div class="contact-copy">
+        <h2 class="title dot" data-rise>Let’s talk</h2>
+        <p class="contact-lede">Tell us about your project — a new brand, a website or a campaign. We read every message ourselves.</p>
+        <ul class="contact-notes">
+          <li><strong>Quick reply</strong>Within one working day, from a real person.</li>
+          <li><strong>Clear next steps</strong>A plan and a quote within a week of our call.</li>
+        </ul>
+        <div class="person">
+          <img class="person-photo" src="https://images.unsplash.com/photo-1517462964-21fdcec3f25b?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MXx8c3R1ZGlvJTIwcG9ydHJhaXQlMjBncmF5fGVufDF8MXx8fDE3OTA1MzM0NTN8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=300&q=75" alt="Portrait of a woman in a grey and brown coat" width="300" height="450" loading="lazy">
+          <div class="person-body">
+            <p class="person-role">Studio lead <span>at sketsa®</span></p>
+            <p class="person-name">Maren Okafor</p>
+            <a class="btn btn--sm" href="mailto:halo@contoh.id">Email me</a>
+          </div>
+        </div>
+      </div>
+      <form class="form" action="#" method="post" data-sent="Thanks — your message is on its way. We’ll reply within one working day.">
+        <p class="form-title">Have a project in mind?</p>
+        <label class="field"><span>Your name</span><input type="text" name="name" autocomplete="name" placeholder="Jane Doe" required></label>
+        <label class="field"><span>Email</span><input type="email" name="email" autocomplete="email" placeholder="halo@contoh.id" required></label>
+        <label class="field"><span>Message</span><textarea name="message" rows="4" placeholder="A few lines about your project"></textarea></label>
+        <button class="btn" type="submit">Send message</button>
+        <p class="form-status" role="status" aria-live="polite"></p>
+        <p class="form-small">We only use your details to reply to you.</p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="foot-top wrap">
+    <div class="foot-col">
+      <p class="foot-h">Say hello</p>
+      <a class="foot-big link" href="mailto:halo@contoh.id">halo@contoh.id</a>
+      <a class="link" href="tel:0000">(000) 000 0000</a>
+    </div>
+    <div class="foot-col">
+      <p class="foot-h">Studio</p>
+      <p>Van Nelleweg 1</p>
+      <p>3044 BC Rotterdam</p>
+    </div>
+    <nav class="foot-col" aria-label="Footer">
+      <p class="foot-h">Pages</p>
+      <a class="link" href="#work">Work</a>
+      <a class="link" href="#services">Services</a>
+      <a class="link" href="#pricing">Pricing</a>
+      <a class="link" href="#contact">Contact</a>
+    </nav>
+    <div class="foot-col">
+      <p class="foot-h">Follow</p>
+      <a class="link" href="#">Instagram</a>
+      <a class="link" href="#">LinkedIn</a>
+      <a class="link" href="#">Behance</a>
+    </div>
+  </div>
+  <div class="foot-mark-wrap"><p class="foot-mark" style="--len:7">sketsa<span class="reg">®</span></p></div>
+  <div class="foot-bottom wrap">
+    <p>© 2026 sketsa® Studio</p>
+    <a class="link" href="#">Privacy</a>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
+<script>(()=>{const root=document.documentElement;const init=(sel,fn)=>document.querySelectorAll(sel).forEach(el=>{try{fn(el)}catch(e){console.error(e)}});const cssVar=name=>getComputedStyle(root).getPropertyValue(name).trim();const px=name=>parseFloat(cssVar(name))||0;init('.site-header',header=>{const btn=header.querySelector('.menu-btn');if(!btn)return;const set=open=>{header.classList.toggle('is-open',open);btn.setAttribute('aria-expanded',open?'true':'false')};btn.addEventListener('click',()=>set(!header.classList.contains('is-open')));header.querySelectorAll('.nav a').forEach(a=>a.addEventListener('click',()=>set(false)));document.addEventListener('keydown',e=>{if(e.key==='Escape')set(false)})});init('[data-accordion]',acc=>{acc.addEventListener('click',e=>{const btn=e.target.closest('[data-acc-btn]');if(!btn||!acc.contains(btn))return;const item=btn.closest('[data-acc-item]');if(!item)return;const open=!item.classList.contains('is-open');acc.querySelectorAll('[data-acc-item].is-open').forEach(o=>{if(o===item)return;o.classList.remove('is-open');const b=o.querySelector('[data-acc-btn]');if(b)b.setAttribute('aria-expanded','false')});item.classList.toggle('is-open',open);btn.setAttribute('aria-expanded',open?'true':'false');if(window.ScrollTrigger)setTimeout(()=>ScrollTrigger.refresh(),650)})});init('.pricing',sec=>{const sw=sec.querySelector('[data-switch]');if(!sw)return;sw.addEventListener('click',e=>{const btn=e.target.closest('[data-mode]');if(!btn||btn.getAttribute('aria-pressed')==='true')return;const mode=btn.dataset.mode;sw.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b===btn?'true':'false'));const swapped=[];sec.querySelectorAll('[data-'+mode+']').forEach(el=>{if(el.dataset[mode]!=null){el.textContent=el.dataset[mode];swapped.push(el)}});if(window.gsap&&root.classList.contains('motion')&&swapped.length)gsap.fromTo(swapped,{yPercent:60,opacity:0},{yPercent:0,opacity:1,duration:0.6,ease:'power3.out',stagger:0.03})})});init('form[data-sent]',form=>{const status=form.querySelector('.form-status');form.addEventListener('submit',e=>{e.preventDefault();if(!form.checkValidity()){form.reportValidity();return}if(status)status.textContent=form.dataset.sent||'';form.reset()})});const num=t=>parseFloat(String(t||'').replace(/[^0-9.,-]/g,'').replace(',','.'))||0;init('[data-chart="ring"]',tile=>{const fg=tile.querySelector('.ring-fg');const label=tile.querySelector('.ring-num');if(!fg)return;const v=Math.max(0,Math.min(100,num(label?label.textContent:tile.dataset.value)));tile.dataset.ring=v;fg.style.strokeDashoffset=String(100-v)});init('[data-chart="bars"]',list=>{const items=[...list.children];const vals=items.map(li=>num((li.querySelector('.bar-val')||li).textContent));const max=Math.max(...vals,0)||1;items.forEach((li,i)=>li.style.setProperty('--h',(vals[i]/max).toFixed(3)))});if(!root.classList.contains('motion')||!window.gsap||!window.ScrollTrigger)return;gsap.registerPlugin(ScrollTrigger);ScrollTrigger.config({autoRefreshEvents:'visibilitychange,DOMContentLoaded,resize'});let lenis=null;if(window.Lenis){lenis=new Lenis({lerp:0.11});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0)}document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href');if(!id||id.length<2)return;let target=null;try{target=document.querySelector(id)}catch(err){return}if(!target)return;e.preventDefault();const header=document.querySelector('.site-header');const off=header?header.offsetHeight:0;if(lenis)lenis.scrollTo(target,{offset:-off,duration:1.4});else target.scrollIntoView({behavior:'smooth'})}));const docPos=el=>{let x=0,y=0;for(let n=el;n;n=n.offsetParent){x+=n.offsetLeft;y+=n.offsetTop}return{x,y}};const splitWords=(el,cls='w')=>{const out=[];const walk=node=>{[...node.childNodes].forEach(n=>{if(n.nodeType===3){const frag=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(part=>{if(!part)return;if(/^\s+$/.test(part)){frag.appendChild(document.createTextNode(part));return}const s=document.createElement('span');s.className=cls;s.textContent=part;frag.appendChild(s);out.push(s)});n.replaceWith(frag)}else if(n.nodeType===1&&!n.classList.contains('stop'))walk(n)})};walk(el);return out};const addStop=title=>{if(!title||!title.classList.contains('dot'))return null;let st=title.querySelector('.stop');if(!st){st=document.createElement('span');st.className='stop';st.setAttribute('aria-hidden','true');title.appendChild(st)}title.classList.add('has-stop');return st};const splitChars=el=>{const chars=[];splitWords(el,'wd').forEach(w=>{const t=w.textContent;w.textContent='';[...t].forEach(c=>{const s=document.createElement('span');s.className='ch';s.textContent=c;w.appendChild(s);chars.push(s)})});return chars};const headerH=()=>{const h=document.querySelector('.site-header');return h?h.offsetHeight:0};const relPos=(el,anc)=>{let x=0,y=0;for(let n=el;n&&n!==anc;n=n.offsetParent){x+=n.offsetLeft;y+=n.offsetTop}return{x,y}};const fx=[];const add=(sel,run,prep)=>fx.push({sel,run,prep});add('.hero',hero=>{const frame=hero.querySelector('.hero-frame');const photo=hero.querySelector('.hero-photo');const bottom=hero.querySelector('.hero-bottom');const studio=hero.querySelector('.hero-studio');const wm=hero.querySelector('[data-flight-from]');const logo=document.querySelector('[data-flight-to]');const dist=()=>Math.round(Math.min(window.innerHeight*0.72,600));const tl=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:hero,start:'top top',end:()=>'+='+dist(),scrub:true,invalidateOnRefresh:true}});if(frame)tl.fromTo(frame,{clipPath:()=>`inset(0% 0% 0% 0% round ${px('--r-xl')}px)`},{clipPath:()=>`inset(5% 3.5% 0% 3.5% round ${px('--r-xl')*1.8}px)`,duration:1},0);if(photo)tl.fromTo(photo,{scale:1.12},{scale:1,duration:1},0);if(bottom)tl.to(bottom,{y:()=>-window.innerHeight*0.1,duration:1},0);if(studio)tl.to(studio,{opacity:0,y:-30,duration:0.4},0);if(wm&&logo){const geo=()=>{const r=logo.getBoundingClientRect();const p=docPos(wm);const start=docPos(hero).y;const s=parseFloat(getComputedStyle(logo).fontSize)/parseFloat(getComputedStyle(wm).fontSize);return{x:r.left-p.x,y:r.top+start+dist()-p.y,s}};tl.to(wm,{x:()=>geo().x,y:()=>geo().y,scale:()=>geo().s,duration:1},0).to(wm,{color:()=>cssVar('--ink'),duration:0.3},0.62).to(logo,{opacity:1,duration:0.02},0.98).to(wm,{opacity:0,duration:0.02},0.98)}});add('.work-grid',grid=>{const mm=gsap.matchMedia();mm.add('(min-width: 761px)',()=>{const w=grid.clientWidth;[...grid.children].forEach(item=>{if(item.offsetWidth>w*0.7||item.offsetLeft<w*0.4)return;gsap.fromTo(item,{y:90},{y:-90,ease:'none',scrollTrigger:{trigger:item,start:'top bottom',end:'bottom top',scrub:true}})})})});add('.services',(sec,d)=>{const{track,stage,dark,dot,dotCopy}=d;const geo=()=>{const w=stage.offsetWidth,h=stage.offsetHeight;if(!dot)return{x:w/2,y:h/2,r0:0,r1:Math.hypot(w,h)/2+2};const p=relPos(dot,stage);const x=p.x+dot.offsetWidth/2,y=p.y+dot.offsetHeight/2;const r1=Math.max(Math.hypot(x,y),Math.hypot(w-x,y),Math.hypot(x,h-y),Math.hypot(w-x,h-y))+2;return{x,y,r0:dot.offsetWidth/2,r1}};const circle=k=>()=>{const g=geo();return`circle(${(k?g.r1:g.r0).toFixed(1)}px at ${g.x.toFixed(1)}px ${g.y.toFixed(1)}px)`};const tl=gsap.timeline({scrollTrigger:{trigger:track,start:()=>'top '+headerH(),end:()=>'bottom bottom-='+px('--frame'),scrub:true,invalidateOnRefresh:true}});tl.fromTo(dark,{clipPath:circle(0)},{clipPath:circle(1),ease:'power2.in',duration:1},0);if(dotCopy)tl.fromTo(dotCopy,{opacity:0},{opacity:1,duration:0.15},0.75);tl.to({},{duration:0.25})},sec=>{const track=sec.querySelector('.svc-track');const stage=sec.querySelector('[data-flood]');const light=stage&&stage.querySelector('.svc-light');const dark=stage&&stage.querySelector('.svc-dark');if(!track||!light||!dark)return null;addStop(light.querySelector('.dot'));dark.textContent='';[...light.children].forEach(c=>dark.appendChild(c.cloneNode(true)));return{track,stage,dark,dot:light.querySelector('.stop'),dotCopy:dark.querySelector('.stop')}});add('.process',(sec,d)=>{const{track,split,title,fig,a,b,over}=d;const img=fig.querySelector('img');const cap=fig.querySelector('figcaption');const pad=()=>parseFloat(getComputedStyle(title).paddingLeft)||0;const shiftA=()=>-(relPos(a,split).x-pad());const shiftB=()=>split.clientWidth-pad()-(relPos(b,split).x+b.offsetWidth);const tl=gsap.timeline({scrollTrigger:{trigger:track,start:()=>'top '+headerH(),end:()=>'bottom bottom-='+px('--frame'),scrub:true,invalidateOnRefresh:true}});const r=px('--r-xl');tl.fromTo(fig,{clipPath:'inset(34% 49% 34% 49% round 14px)'},{clipPath:`inset(0% 0% 0% 0% round ${r}px)`,ease:'power2.inOut',duration:1},0).fromTo([a,over.querySelector('.half-a')],{x:0},{x:shiftA,ease:'power2.inOut',duration:0.9},0).fromTo([b,over.querySelector('.half-b')],{x:0},{x:shiftB,ease:'power2.inOut',duration:0.9},0);if(img)tl.fromTo(img,{scale:1.35},{scale:1,ease:'power2.out',duration:1},0);if(cap)tl.fromTo(cap,{opacity:0,y:24},{opacity:1,y:0,duration:0.2},0.85);tl.to({},{duration:0.15})},sec=>{const track=sec.querySelector('.split-track');const split=sec.querySelector('[data-split]');const title=split&&split.querySelector('.split-title');const fig=split&&split.querySelector('.split-photo');if(!track||!title||!fig)return null;addStop(title);const words=splitWords(title);if(!words.length)return null;const cut=Math.ceil(words.length/2);const a=document.createElement('span'),b=document.createElement('span');a.className='half half-a';b.className='half half-b';let seen=0,gap=null;[...title.childNodes].forEach(n=>{if(n.nodeType===1&&n.classList.contains('w')){seen++;(seen>cut?b:a).appendChild(n)}else if(n.nodeType===3&&seen===cut&&!gap)gap=n;else(seen>cut?b:a).appendChild(n)});title.textContent='';title.append(a,gap||document.createTextNode(' '),b);const over=document.createElement('div');over.className='split-over';over.setAttribute('aria-hidden','true');over.appendChild(title.cloneNode(true));fig.insertBefore(over,fig.querySelector('figcaption'));return{track,split,title,fig,a,b,over}});add('.steps-track',track=>{const line=track.querySelector('.steps-line');const steps=[...track.querySelectorAll('.step')];if(!line)return;const mm=gsap.matchMedia();mm.add({wide:'(min-width: 761px)',narrow:'(max-width: 760px)'},ctx=>{const v=ctx.conditions.narrow;const prop=v?'scaleY':'scaleX';let marks=[];const measure=()=>{marks=steps.map(s=>v?s.offsetTop/Math.max(1,track.offsetHeight):s.offsetLeft/Math.max(1,track.offsetWidth))};const paint=p=>steps.forEach((s,i)=>{const on=p>=marks[i]+0.004;if(s.classList.contains('is-on')!==on)s.classList.toggle('is-on',on)});gsap.fromTo(line,{[prop]:0},{[prop]:1,ease:'none',scrollTrigger:{trigger:track,start:'top 78%',end:v?'bottom 55%':'top 30%',scrub:true,onRefresh:self=>{measure();paint(self.progress)},onUpdate:self=>paint(self.progress)}});return()=>steps.forEach(s=>s.classList.remove('is-on'))})});add('[data-marquee]',(box,track)=>{const tween=gsap.to(track,{xPercent:-50,ease:'none',repeat:-1,duration:Math.max(20,track.scrollWidth/2/38),paused:true});let hover=false,seen=false;const sync=()=>hover||!seen?tween.pause():tween.play();box.addEventListener('mouseenter',()=>{hover=true;sync()});box.addEventListener('mouseleave',()=>{hover=false;sync()});box.addEventListener('focusin',()=>{hover=true;sync()});box.addEventListener('focusout',()=>{hover=false;sync()});ScrollTrigger.create({trigger:box,start:'top bottom',end:'bottom top',onToggle:s=>{seen=s.isActive;sync()}})},box=>{const track=box.querySelector('.marquee-track');if(!track||!track.children.length)return null;[...track.children].forEach(li=>{const c=li.cloneNode(true);c.setAttribute('aria-hidden','true');c.querySelectorAll('a,button').forEach(el=>el.setAttribute('tabindex','-1'));track.appendChild(c)});return track});add('[data-chart="ring"]',tile=>{const fg=tile.querySelector('.ring-fg');if(!fg)return;const v=parseFloat(tile.dataset.ring)||0;gsap.fromTo(fg,{strokeDashoffset:100},{strokeDashoffset:100-v,duration:1.8,ease:'power3.inOut',scrollTrigger:{trigger:tile,start:'top 85%'}})});add('[data-chart="bars"]',list=>{const bars=list.querySelectorAll('.bar');if(!bars.length)return;gsap.fromTo(bars,{scaleY:0},{scaleY:1,duration:1.1,ease:'power3.out',stagger:0.08,scrollTrigger:{trigger:list,start:'top 88%'}})});add('[data-unfold]',box=>{const cards=[...box.children];if(!cards.length)return;gsap.set(cards,{transformOrigin:'50% 0%'});gsap.fromTo(cards,{rotationX:-24,y:80,opacity:0},{rotationX:0,y:0,opacity:1,duration:1.2,ease:'power3.out',stagger:0.12,clearProps:'transform',scrollTrigger:{trigger:box,start:'top 82%'}})});add('[data-fan]',list=>{const cards=[...list.children];if(cards.length<2)return;const dx=el=>list.clientWidth/2-(el.offsetLeft+el.offsetWidth/2);const dy=el=>list.offsetHeight/2-(el.offsetTop+el.offsetHeight/2);gsap.fromTo(cards,{x:(i,el)=>dx(el)*0.92,y:(i,el)=>dy(el)*0.92+40,rotation:(i,el)=>{const d=dx(el);return d===0?0:(d>0?-1:1)*Math.min(10,Math.abs(d)/list.clientWidth*22)}},{x:0,y:0,rotation:0,ease:'power2.out',stagger:0.04,scrollTrigger:{trigger:list,start:'top 90%',end:'top 30%',scrub:0.6,invalidateOnRefresh:true}})});add('[data-draw]',list=>{const rows=[...list.children];if(!rows.length)return;const tl=gsap.timeline({scrollTrigger:{trigger:list,start:'top 80%'}});tl.fromTo(rows,{'--draw':0},{'--draw':1,duration:1.1,ease:'power3.inOut',stagger:0.09},0).fromTo(rows.map(r=>[...r.children]).flat(),{y:22,opacity:0},{y:0,opacity:1,duration:0.8,ease:'power3.out',stagger:0.02},0.15)});add('[data-loops]',sec=>{ScrollTrigger.create({trigger:sec,start:'top bottom',end:'bottom top',onToggle:s=>sec.classList.toggle('is-off',!s.isActive)})});add('[data-clip]',list=>{const rows=[...list.children];if(!rows.length)return;gsap.fromTo(rows,{clipPath:'inset(0% 100% 0% 0%)'},{clipPath:'inset(0% 0% 0% 0%)',duration:1,ease:'power3.inOut',stagger:0.1,clearProps:'clipPath',scrollTrigger:{trigger:list,start:'top 82%'}})});add('[data-inner]',frame=>{const img=frame.querySelector('img');if(!img)return;gsap.fromTo(img,{yPercent:-7},{yPercent:7,ease:'none',scrollTrigger:{trigger:frame,start:'top bottom',end:'bottom top',scrub:true}})});add('.foot-mark-wrap',w=>{const m=w.querySelector('.foot-mark');if(!m)return;gsap.fromTo(m,{yPercent:55},{yPercent:0,ease:'none',scrollTrigger:{trigger:w,start:'top bottom',end:'bottom bottom',scrub:true}})});add('[data-mask]',el=>{const img=el.querySelector('img');const r=px('--r-md');const tl=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:el,start:'top bottom',end:'bottom 30%',scrub:true}});tl.fromTo(el,{clipPath:`inset(14% 9% 14% 9% round ${r}px)`},{clipPath:`inset(0% 0% 0% 0% round ${r}px)`,duration:0.55},0);if(img)tl.fromTo(img,{scale:1.28},{scale:1,duration:1},0)});add('[data-ink]',(el,words)=>{gsap.fromTo(words,{opacity:0.16},{opacity:1,ease:'none',stagger:0.12,scrollTrigger:{trigger:el,start:'top 82%',end:'bottom 50%',scrub:true}})},el=>{const w=splitWords(el);return w.length?w:null});const speedGroups=new Set;add('[data-speed]',el=>{const group=el.parentElement;if(!group||speedGroups.has(group))return;speedGroups.add(group);const items=[...group.children].filter(c=>parseFloat(c.dataset.speed));if(!items.length)return;const k=c=>()=>parseFloat(c.dataset.speed)*window.innerHeight*(window.innerWidth<761?0.35:1);const tl=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:group,start:'top bottom',end:'bottom top',scrub:true,invalidateOnRefresh:true}});items.forEach(c=>{const f=k(c);tl.fromTo(c,{y:f},{y:()=>-f(),duration:1},0)})});add('[data-rise]',(el,chars)=>{gsap.fromTo(chars,{yPercent:130},{yPercent:0,ease:'power3.out',duration:1.1,stagger:0.045,scrollTrigger:{trigger:el,start:'top 92%',toggleActions:'play none none reverse'}})},el=>{const chars=splitChars(el);if(!chars.length)return null;const st=addStop(el);if(st){const w=document.createElement('span');w.className='wd';st.replaceWith(w);w.appendChild(st);chars.push(st)}el.classList.add('is-split');return chars});const start=()=>{const jobs=[];document.querySelectorAll(fx.map(f=>f.sel).join(',')).forEach(el=>fx.forEach(f=>{if(!el.matches(f.sel))return;let data;if(f.prep){try{data=f.prep(el)}catch(e){console.error(e);return}if(data==null)return}jobs.push(()=>{try{f.run(el,data)}catch(e){console.error(e)}})}));const ch=new MessageChannel;const next=()=>{const t0=performance.now();do{const j=jobs.shift();if(j)j()}while(jobs.length&&performance.now()-t0<8);if(jobs.length)ch.port2.postMessage(0)};ch.port1.onmessage=next;ch.port2.postMessage(0)};if(document.fonts&&document.fonts.status!=='loaded')document.fonts.ready.then(start);else start()})();</script>
+</body>
+</html>

@@ -1,0 +1,1596 @@
+<!doctype html>
+<!--
+  Free website template by 8B: https://8b.com/templates/burrow/
+  Source: https://github.com/8bsite/veterinary-website-template
+  MIT License (code) https://8b.com/ · Photos: Unsplash License, see CREDITS.md · Fonts: Google Fonts (OFL)
+  One HTML file, no build step. Notes for people and AI agents: README.md and AGENTS.md.
+  Scroll motion: CSS scroll-driven animations and an inline script, no libraries. A GSAP build of this page: index.gsap.html.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8"><!-- Kode berlisensi MIT dari 8B, lihat keterangan di baris paling atas. --><meta name="robots" content="noindex"><script>
+/* Contoh di Ruang Digital: tombol yang keluar halaman hanya memberi tahu, tidak mengirim apa pun. */
+(function(){
+for(const n of['localStorage','sessionStorage']){try{window[n].getItem('x')}catch(e){const m=new Map();Object.defineProperty(window,n,{value:{getItem:k=>m.has(String(k))?m.get(String(k)):null,setItem:(k,v)=>{m.set(String(k),String(v))},removeItem:k=>{m.delete(String(k))},clear:()=>m.clear(),key:i=>[...m.keys()][i]??null,get length(){return m.size}}})}}
+let kotak,jam;const en=()=>/^en/.test(document.documentElement.lang);
+const kata=u=>{u=String(u||'');const t=/wa\.me|whatsapp/.test(u)?'WhatsApp':/instagram/.test(u)?'Instagram':/tiktok/.test(u)?'TikTok':/youtube/.test(u)?'YouTube':/maps/.test(u)?'Google Maps':/^mailto/.test(u)?'email':/^tel/.test(u)?(en()?'the phone':'telepon'):(en()?'another page':'halaman lain');return en()?'On the finished site this opens '+t+'.':'Di website jadi, tombol ini membuka '+t+'.'};
+const bilang=u=>{if(!kotak){kotak=document.createElement('div');kotak.setAttribute('role','status');kotak.style.cssText='position:fixed;left:50%;bottom:24px;translate:-50% 0;z-index:2147483647;width:max-content;box-sizing:border-box;max-width:min(88vw,420px);margin:0;padding:12px 20px;border:0;border-radius:22px;background:#0b1220;color:#fff;font:600 15px/1.4 system-ui,sans-serif;text-align:center;box-shadow:0 8px 30px #0006'}
+(document.querySelector('dialog[open]')||document.body).append(kotak);if(kotak.showPopover){kotak.popover='manual';kotak.style.inset='auto auto 24px 50%';try{kotak.hidePopover()}catch(e){}try{kotak.showPopover()}catch(e){}}kotak.textContent=kata(u);clearTimeout(jam);jam=setTimeout(()=>kotak.remove(),3800)};
+const luar=u=>/^(https?:|mailto:|tel:)/.test(u||'')&&!String(u).startsWith(location.origin+'/contoh');
+window.open=u=>{bilang(u);return null};
+addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(a&&luar(a.getAttribute('href'))){e.preventDefault();bilang(a.getAttribute('href'))}},true);
+const klik=HTMLAnchorElement.prototype.click;HTMLAnchorElement.prototype.click=function(){luar(this.getAttribute('href'))?bilang(this.getAttribute('href')):klik.call(this)};
+addEventListener('submit',e=>{const f=e.target;if(!e.defaultPrevented&&f.method!=='dialog'){e.preventDefault();bilang(f.getAttribute('action'))}});
+/* On a card the page scrolls by itself. */
+if(location.hash==='#jalan')addEventListener('load',()=>setTimeout(()=>{let t=performance.now();const r=n=>{scrollBy({top:Math.min(n-t,50)*.32,behavior:'instant'});t=n;requestAnimationFrame(r)};requestAnimationFrame(r)},1800));
+HTMLFormElement.prototype.submit=function(){bilang(this.getAttribute('action'))};
+})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mpuskita — jual kucing gemas, sehat dan sih adopsi (contoh)</title>
+<meta name="description" content="Mpuskita menjual kucing ras dan kucing kampung: cek kesehatan, vaksin, microchip dan garansi 30 hari, plus kelas pemula untuk pemilik baru.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mpuskita — jual kucing gemas, sehat dan sih adopsi">
+<meta property="og:description" content="Mpuskita menjual kucing ras dan kucing kampung: cek kesehatan, vaksin, microchip dan garansi 30 hari, plus kelas pemula untuk pemilik baru.">
+<meta property="og:image" content="https://your-domain.example/preview.png" data-cc-placeholder="og-image">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2064%2064'%3E%3Crect%20width%3D'64'%20height%3D'64'%20rx%3D'14'%20fill%3D'%23f26b45'%2F%3E%3Ctext%20x%3D'32'%20y%3D'45'%20font-family%3D'Arial%2CHelvetica%2Csans-serif'%20font-size%3D'38'%20font-weight%3D'700'%20text-anchor%3D'middle'%20fill%3D'%231f0b08'%3EK%3C%2Ftext%3E%3C%2Fsvg%3E" data-cc-placeholder="favicon">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" href="https://fonts.gstatic.com/s/googlesans/v76/4UasrENHsxJlGDuGo1OIlJfC6l_24rlCK1Yo_Iqcsih3SAyH6cAwhX9RPjIUvQ.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* arabic */
+@font-face {
+  font-family: 'Google Sans';
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/googlesans/v76/4UasrENHsxJlGDuGo1OIlJfC6l_24rlCK1Yo_Iqcsih3SAyH6cAwhX9RPjcUvaYr.woff2) format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC, U+102E0-102FB, U+10E60-10E7E, U+10EC2-10EC7, U+10EC9-10EEE, U+10EF0-10EFF, U+1EE00-1EE03, U+1EE05-1EE1F, U+1EE21-1EE22, U+1EE24, U+1EE27, U+1EE29-1EE32, U+1EE34-1EE37, U+1EE39, U+1EE3B, U+1EE42, U+1EE47, U+1EE49, U+1EE4B, U+1EE4D-1EE4F, U+1EE51-1EE52, U+1EE54, U+1EE57, U+1EE59, U+1EE5B, U+1EE5D, U+1EE5F, U+1EE61-1EE62, U+1EE64, U+1EE67-1EE6A, U+1EE6C-1EE72, U+1EE74-1EE77, U+1EE79-1EE7C, U+1EE7E, U+1EE80-1EE89, U+1EE8B-1EE9B, U+1EEA1-1EEA3, U+1EEA5-1EEA9, U+1EEAB-1EEBB, U+1EEF0-1EEF1;
+}
+/* armenian */
+@font-face {
+  font-family: 'Google Sans';
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/googlesans/v76/4UasrENHsxJlGDuGo1OIlJfC6l_24rlCK1Yo_Iqcsih3SAyH6cAwhX9RPiIUvaYr.woff2) format('woff2');
+  unicode-range: U+0308, U+0530-058F, U+2010, U+2024, U+25CC, U+FB13-FB17;
+}
+/* bengali */
+@font-face {
+  font-family: 'Google Sans';
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/googlesans/v76/4UasrENHsxJlGDuGo1OIlJfC6l_24rlCK1Yo_Iqcsih3SAyH6cAwhX9RPiAUvaYr.woff2) format('woff2');
+  unicode-range: U+0951-0952, U+0964-0965, U+0980-09FE, U+1CD0, U+1CD2, U+1CD5-1CD6, U+1CD8, U+1CE1, U+1CEA, U+1CED, U+1CF2, U+1CF5-1CF7, U+200C-200D, U+20B9, U+25CC, U+A8F1, U+11DF0-11DF1;
+}
+/* canadian-aboriginal */
+@font-face {
+  font-family: 'Google Sans';
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/googlesans/v76/4UasrENHsxJlGDuGo1OIlJfC6l_24rlCK1Yo_Iqcsih3SAyH6cAwhX9RPh0UvaYr.woff2) format('woff2');
+  unicode-range: U+02C7, U+02D8-02D9, U+02DB, U+0307, U+1400-167F, U+18B0-18F5, U+25CC, U+11AB0-11ABF;
+}
+/* cyrillic-ext */
+@font-face {
+  font-family: 'Google Sans';
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/googlesans/v76/4UasrENHsxJlGDuGo1OIlJfC6l_24rlCK1Yo_Iqcsih3SAyH6cAwhX9RPj8UvaYr.woff2) format('woff2');
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+/* cyrillic */
+@font-face {
+  font-family: 'Google Sans';
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/googlesans/v76/4UasrENHsxJlGDuGo1OIlJfC6l_24rlCK1Yo_Iqcsih3SAyH6cAwhX9RPjYUvaYr.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+/* devanagari */
+@font-face {
+  font-family: 'Google Sans';
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/googlesans/v76/4UasrENHsxJlGDuGo1OIlJfC6l_24rlCK1Yo_Iqcsih3SAyH6cAwhX9RPjMUvaYr.woff2) format('woff2');
+  unicode-range: U+0900-097F, U+1CD0-1CF4, U+1CF7-1CF9, U+200C-200D, U+20A8, U+20B9, U+20F0, U+25CC, U+A830-A839, U+A8E0-A8FF, U+11B00-11B0A;
+}
+/* ethiopic */
+@font-face {
+  font-family: 'Google Sans';
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/googlesans/v76/4UasrENHsxJlGDuGo1OIlJfC6l_24rlCK1Yo_Iqcsih3SAyH6cAwhX9RPiMUvaYr.woff2) format('woff2');
+  unicode-range: U+030E, U+1200-1399, U+2D80-2DDE, U+AB01-AB2E, U+1E7E0-1E7E6, U+1E7E8-1E7EB, U+1E7ED-1E7EE, U+1E7F0-1E7FE;
+}
+/* georgian */
+@font-face {
+  font-family: 'Google Sans';
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/googlesans/v76/4UasrENHsxJlGDuGo1OIlJfC6l_24rlCK1Yo_Iqcsih3SAyH6cAwhX9RPi0UvaYr.woff2) format('woff2');
+  unicode-range: U+0589, U+10A0-10FF, U+1C90-1CBA, U+1CBD-1CBF, U+205A, U+2D00-2D2F, U+2E31;
+}
+/* greek-ext */
+@font-face {
+  font-family: 'Google Sans';
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/googlesans/v76/4UasrENHsxJlGDuGo1OIlJfC6l_24rlCK1Yo_Iqcsih3SAyH6cAwhX9RPj4UvaYr.woff2) format('woff2');
+  unicode-range: U+1F00-1FFF;
+}
+/* greek */
+@font-face {
+  font-family: 'Google Sans';
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/googlesans/v76/4UasrENHsxJlGDuGo1OIlJfC6l_24rlCK1Yo_Iqcsih3SAyH6cAwhX9RPjEUvaYr.woff2) format('woff2');
+  unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+}
+/* gujarati */
+@font-face {
+  font-family: 'Google Sans';
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/googlesans/v76/4UasrENHsxJlGDuGo1OIlJfC6l_24rlCK1Yo_Iqcsih3SAyH6cAwhX9RPikUvaYr.woff2) format('woff2');
+  unicode-range: U+0951-0952, U+0964-0965, U+0A80-0AFF, U+200C-200D, U+20B9, U+25CC, U+A830-A839;
+}
+/* gurmukhi */
+@font-face {
+  font-family: 'Google Sans';
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/googlesans/v76/4UasrENHsxJlGDuGo1OIlJfC6l_24rlCK1Yo_Iqcsih3SAyH6cAwhX9RPhEUvaYr.woff2) format('woff2');
+  unicode-range: U+0951-0952, U+0964-0965, U+0A01-0A76, U+200C-200D, U+20B9, U+25CC, U+262C, U+A830-A839;
+}
+/* hebrew */
+@font-face {
+  font-family: 'Google Sans';
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/googlesans/v76/4UasrENHsxJlGDuGo1OIlJfC6l_24rlCK1Yo_Iqcsih3SAyH6cAwhX9RPjAUvaYr.woff2) format('woff2');
+  unicode-range: U+0307-0308, U+0590-05FF, U+200C-2010, U+20AA, U+25CC, U+FB1D-FB4F;
+}
+/* kannada */
+@font-face {
+  font-family: 'Google Sans';
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/googlesans/v76/4UasrENHsxJlGDuGo1OIlJfC6l_24rlCK1Yo_Iqcsih3SAyH6cAwhX9RPigUvaYr.woff2) format('woff2');
+  unicode-range: U+0951-0952, U+0964-0965, U+0B83, U+0C80-0CF3, U+1CD0, U+1CD2-1CD3, U+1CDA, U+1CF2, U+1CF4, U+200C-200D, U+20B9, U+25CC, U+A830-A835;
+}
+/* khmer */
+@font-face {
+  font-family: 'Google Sans';
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/googlesans/v76/4UasrENHsxJlGDuGo1OIlJfC6l_24rlCK1Yo_Iqcsih3SAyH6cAwhX9RPjkUvaYr.woff2) format('woff2');
+  unicode-range: U+1780-17FF, U+19E0-19FF, U+200C-200D, U+25CC;
+}
+/* lao */
+@font-face {
+  font-family: 'Google Sans';
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/googlesans/v76/4UasrENHsxJlGDuGo1OIlJfC6l_24rlCK1Yo_Iqcsih3SAyH6cAwhX9RPjsUvaYr.woff2) format('woff2');
+  unicode-range: U+0E81-0EDF, U+200C-200D, U+25CC;
+}
+/* malayalam */
+@font-face {
+  font-family: 'Google Sans';
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/googlesans/v76/4UasrENHsxJlGDuGo1OIlJfC6l_24rlCK1Yo_Iqcsih3SAyH6cAwhX9RPioUvaYr.woff2) format('woff2');
+  unicode-range: U+0307, U+0323, U+0951-0952, U+0964-0965, U+0B83, U+0D00-0D7F, U+1CDA, U+1CF2, U+200C-200D, U+20B9, U+25CC, U+A830-A832;
+}
+/* oriya */
+@font-face {
+  font-family: 'Google Sans';
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/googlesans/v76/4UasrENHsxJlGDuGo1OIlJfC6l_24rlCK1Yo_Iqcsih3SAyH6cAwhX9RPisUvaYr.woff2) format('woff2');
+  unicode-range: U+0951-0952, U+0964-0965, U+0B01-0B77, U+1CDA, U+1CF2, U+200C-200D, U+20B9, U+25CC;
+}
+/* sinhala */
+@font-face {
+  font-family: 'Google Sans';
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/googlesans/v76/4UasrENHsxJlGDuGo1OIlJfC6l_24rlCK1Yo_Iqcsih3SAyH6cAwhX9RPi8UvaYr.woff2) format('woff2');
+  unicode-range: U+0964-0965, U+0D81-0DF4, U+1CF2, U+200C-200D, U+25CC, U+111E1-111F4;
+}
+/* symbols */
+@font-face {
+  font-family: 'Google Sans';
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/googlesans/v76/4UasrENHsxJlGDuGo1OIlJfC6l_24rlCK1Yo_Iqcsih3SAyH6cAwhX9RPlwUvaYr.woff2) format('woff2');
+  unicode-range: U+0001-000C, U+000E-001F, U+007F-009F, U+20DD-20E0, U+20E2-20E4, U+2150-218F, U+2190, U+2192, U+2194-2199, U+21AF, U+21E6-21F0, U+21F3, U+2218-2219, U+2299, U+22C4-22C6, U+2300-243F, U+2440-244A, U+2460-24FF, U+25A0-27BF, U+2800-28FF, U+2921-2922, U+2981, U+29BF, U+29EB, U+2B00-2BFF, U+4DC0-4DFF, U+FFF9-FFFB, U(000) 000 0000E, U(000) 000 0000C, U+101A0, U+101D0-101FD, U+102E0-102FB, U+10E60-10E7E, U+1D2C0-1D2D3, U+1D2E0-1D37F, U+1F000-1F0FF, U+1F100-1F1AE, U+1F1E6-1F1FF, U+1F30D-1F30F, U+1F315, U+1F31C, U+1F31E, U+1F320-1F32C, U+1F336, U+1F378, U+1F37D, U+1F382, U+1F393-1F39F, U+1F3A7-1F3A8, U+1F3AC-1F3AF, U+1F3C2, U+1F3C4-1F3C6, U+1F3CA-1F3CE, U+1F3D4-1F3E0, U+1F3ED, U+1F3F1-1F3F3, U+1F3F5-1F3F7, U+1F408, U+1F415, U+1F41F, U+1F426, U+1F43F, U+1F441-1F442, U+1F444, U+1F446-1F449, U+1F44C-1F44E, U+1F453, U+1F46A, U+1F47D, U+1F4A3, U+1F4B0, U+1F4B3, U+1F4B9, U+1F4BB, U+1F4BF, U+1F4C8-1F4CB, U+1F4D6, U+1F4DA, U+1F4DF, U+1F4E3-1F4E6, U+1F4EA-1F4ED, U+1F4F7, U+1F4F9-1F4FB, U+1F4FD-1F4FE, U+1F503, U+1F507-1F50B, U+1F50D, U+1F512-1F513, U+1F53E-1F54A, U+1F54F-1F5FA, U+1F610, U+1F650-1F67F, U+1F687, U+1F68D, U+1F691, U+1F694, U+1F698, U+1F6AD, U+1F6B2, U+1F6B9-1F6BA, U+1F6BC, U+1F6C6-1F6CF, U+1F6D3-1F6D7, U+1F6E0-1F6EA, U+1F6F0-1F6F3, U+1F6F7-1F6FC, U+1F700-1F80B, U+1F810-1F847, U+1F850-1F859, U+1F860-1F887, U+1F890-1F8AD, U+1F8B0-1F8BB, U+1F8C0-1F8C1, U+1F8D0-1F8D8, U+1F900-1F90B, U+1F93B, U+1F946, U+1F984, U+1F996, U+1F9E9, U+1FA00-1FA6F, U+1FA70-1FA7C, U+1FA80-1FAC6, U+1FAC8, U+1FACC-1FADD, U+1FADF-1FAEB, U+1FAEF-1FAFA, U+1FB00-1FBFF;
+}
+/* tamil */
+@font-face {
+  font-family: 'Google Sans';
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/googlesans/v76/4UasrENHsxJlGDuGo1OIlJfC6l_24rlCK1Yo_Iqcsih3SAyH6cAwhX9RPiQUvaYr.woff2) format('woff2');
+  unicode-range: U+0964-0965, U+0B82-0BFA, U+200C-200D, U+20B9, U+25CC;
+}
+/* telugu */
+@font-face {
+  font-family: 'Google Sans';
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/googlesans/v76/4UasrENHsxJlGDuGo1OIlJfC6l_24rlCK1Yo_Iqcsih3SAyH6cAwhX9RPi4UvaYr.woff2) format('woff2');
+  unicode-range: U+0951-0952, U+0964-0965, U+0B83, U+0C00-0C7F, U+1CD5-1CD6, U+1CD8, U+1CDA, U+1CF2, U+200C-200D, U+25CC;
+}
+/* thai */
+@font-face {
+  font-family: 'Google Sans';
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/googlesans/v76/4UasrENHsxJlGDuGo1OIlJfC6l_24rlCK1Yo_Iqcsih3SAyH6cAwhX9RPiYUvaYr.woff2) format('woff2');
+  unicode-range: U+02D7, U+0303, U+0331, U+0E01-0E5B, U+200C-200D, U+25CC;
+}
+/* vietnamese */
+@font-face {
+  font-family: 'Google Sans';
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/googlesans/v76/4UasrENHsxJlGDuGo1OIlJfC6l_24rlCK1Yo_Iqcsih3SAyH6cAwhX9RPj0UvaYr.woff2) format('woff2');
+  unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+}
+/* latin-ext */
+@font-face {
+  font-family: 'Google Sans';
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/googlesans/v76/4UasrENHsxJlGDuGo1OIlJfC6l_24rlCK1Yo_Iqcsih3SAyH6cAwhX9RPjwUvaYr.woff2) format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+/* latin */
+@font-face {
+  font-family: 'Google Sans';
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url(https://fonts.gstatic.com/s/googlesans/v76/4UasrENHsxJlGDuGo1OIlJfC6l_24rlCK1Yo_Iqcsih3SAyH6cAwhX9RPjIUvQ.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+</style>
+<style data-cc-part="layers">
+@layer tokens, base, atoms, layout, sections, scenes;
+</style>
+<style data-cc-part="tokens">
+@layer tokens {
+:root {
+  --color-1: #f7efe2;
+  --color-2: #1f0b08;
+  --color-3: #ebe2d3;
+  --color-4: #6a5c53;
+  --color-5: #f26b45;
+  --color-6: #63a4bc;
+  --color-7: #dcb155;
+  --color-8: #96503f;
+  --color-9: #3dac91;
+  --color-10: #e2a8d3;
+  --color-11: #8e8565;
+  --font-1: "Google Sans", "Google Sans Fallback", Arial, sans-serif;
+  --radius-1: 32px;
+  --radius-2: 999px;
+  --radius-3: 14px;
+  --radius-4: 220px;
+  --space-1: clamp(96px, 11vw, 168px);
+  --space-2: clamp(16px, 3.2vw, 44px);
+}
+}
+</style>
+<style data-cc-part="base">
+@layer base {
+@font-face { font-family: "Google Sans Fallback"; src: local("Arial"), local("ArialMT"), local("Helvetica"); font-weight: 100 549; size-adjust: 102.5%; ascent-override: 94.6%; descent-override: 28.3%; line-gap-override: 0%; }
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; background: var(--color-1); color: var(--color-2); overflow-x: clip; }
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, h3, h4, p, ol, ul, dl, dd, figure, blockquote { margin: 0; }
+ol, ul { padding: 0; list-style: none; }
+a { color: inherit; }
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--color-2); outline-offset: 3px; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+.skip { position: fixed; left: 12px; top: 12px; z-index: 60; padding: 10px 16px; background: var(--color-2); color: var(--color-1); border-radius: var(--radius-3); transform: translateY(-160%); }
+.skip:focus-visible { transform: none; }
+}
+</style>
+<style data-cc-part="system">
+@layer atoms {
+.m-text { font-family: var(--font-1); font-size: 17px; font-weight: 400; line-height: 1.55; letter-spacing: 0; text-transform: none; font-style: normal; }
+
+.m-text-2 { font-family: var(--font-1); font-size: clamp(40px, 5.6vw, 84px); font-weight: 500; line-height: 1.02; letter-spacing: -0.035em; text-transform: none; font-style: normal; text-wrap: balance; }
+
+.m-text-3 { font-family: var(--font-1); font-size: clamp(21px, 1.9vw, 26px); font-weight: 500; line-height: 1.16; letter-spacing: -0.02em; text-transform: none; font-style: normal; }
+
+.m-text-4 { font-family: var(--font-1); font-size: 15px; font-weight: 400; line-height: 1.45; letter-spacing: 0; text-transform: none; font-style: normal; color: var(--color-4); }
+
+.m-btn { position: relative; isolation: isolate; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 26px; border: 0; border-radius: 26px 26px 10px 10px; background: var(--color-5); color: var(--color-2); font-family: var(--font-1); font-size: 16px; font-weight: 500; line-height: 1; letter-spacing: -0.005em; text-decoration: none; cursor: pointer; }
+.m-btn::before { content: ""; position: absolute; inset: -2px; z-index: -1; background: var(--color-2); border-radius: 50% 50% 0 0 / 70% 70% 0 0; transform: translateY(102%); transition: transform .5s cubic-bezier(.3, .7, .2, 1), border-radius .5s cubic-bezier(.3, .7, .2, 1); }
+.m-btn__label { position: relative; transition: color .3s ease; }
+
+.m-btn-2 { position: relative; isolation: isolate; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 26px; border: 0; border-radius: 10px 10px 26px 26px; background: var(--color-3); color: var(--color-2); font-family: var(--font-1); font-size: 16px; font-weight: 500; line-height: 1; letter-spacing: -0.005em; text-decoration: none; cursor: pointer; }
+.m-btn-2::before { content: ""; position: absolute; inset: -2px; z-index: -1; background: var(--color-2); border-radius: 50% 50% 0 0 / 70% 70% 0 0; transform: translateY(102%); transition: transform .5s cubic-bezier(.3, .7, .2, 1), border-radius .5s cubic-bezier(.3, .7, .2, 1); }
+
+.m-btn-3 { position: relative; isolation: isolate; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 28px; border: 0; border-radius: 26px 26px 10px 10px; background: var(--color-2); color: var(--color-1); font-family: var(--font-1); font-size: 16px; font-weight: 500; line-height: 1; letter-spacing: -0.005em; text-decoration: none; cursor: pointer; }
+.m-btn-3::before { content: ""; position: absolute; inset: -2px; z-index: -1; background: var(--color-1); border-radius: 50% 50% 0 0 / 70% 70% 0 0; transform: translateY(102%); transition: transform .5s cubic-bezier(.3, .7, .2, 1), border-radius .5s cubic-bezier(.3, .7, .2, 1); }
+@media (hover: hover) {
+  .m-btn:hover::before, .m-btn-2:hover::before, .m-btn-3:hover::before { transform: translateY(0); border-radius: 0; }
+  .m-btn:hover .m-btn__label, .m-btn-2:hover .m-btn__label { color: var(--color-1); }
+  .m-btn-3:hover .m-btn__label { color: var(--color-2); }
+}
+
+.m-link { color: inherit; text-decoration: none; background-image: linear-gradient(var(--color-5), var(--color-5)), linear-gradient(currentColor, currentColor); background-repeat: no-repeat; background-position: 0 100%, 0 100%; background-size: 100% 0, 100% 1px; padding-bottom: 1px; transition: background-size .35s cubic-bezier(.3, .7, .2, 1); }
+
+.m-link-2 { color: inherit; font-family: var(--font-1); font-size: 15px; font-weight: 500; line-height: 1.3; letter-spacing: -0.005em; text-transform: none; font-style: normal; text-decoration: none; background-image: linear-gradient(var(--color-5), var(--color-5)); background-repeat: no-repeat; background-position: 0 100%; background-size: 100% 0; transition: background-size .35s cubic-bezier(.3, .7, .2, 1); }
+@media (hover: hover) {
+  .m-link:hover { background-size: 100% 42%, 100% 1px; }
+  .m-link-2:hover { background-size: 100% 42%; }
+}
+
+.m-badge { display: inline-flex; align-items: center; min-height: 30px; padding: 0 14px; border-radius: var(--radius-2); background: var(--color-1); color: var(--color-2); font-family: var(--font-1); font-size: 14px; font-weight: 500; line-height: 1; letter-spacing: 0; text-transform: none; font-style: normal; }
+
+.m-surface { background: var(--color-3); color: var(--color-2); border-radius: var(--radius-1); }
+
+.m-field { display: grid; gap: 6px; font-family: var(--font-1); }
+.m-field__label { font-size: 14px; font-weight: 500; line-height: 1.2; letter-spacing: 0; }
+.m-field__input { width: 100%; min-height: 50px; padding: 12px 16px; border: 1.5px solid var(--color-2); border-radius: var(--radius-3); background: var(--color-1); color: var(--color-2); font-size: 16px; line-height: 1.3; }
+.m-field__input:focus-visible { outline: 3px solid var(--color-2); outline-offset: 2px; }
+textarea.m-field__input { min-height: 104px; resize: vertical; }
+
+.m-shape { display: inline-block; flex: none; width: var(--m-shape-size, 28px); aspect-ratio: 4 / 5; background: var(--color-2); border-radius: 50% 50% 0 0 / 40% 40% 0 0; }
+.m-shape-2 { display: inline-block; flex: none; width: var(--m-shape-size, 28px); aspect-ratio: 1; background: var(--color-2); border-radius: 50%; }
+.m-shape-3 { display: inline-block; flex: none; width: var(--m-shape-size, 28px); aspect-ratio: 1; background: var(--color-2); }
+.m-shape-4 { display: inline-block; flex: none; width: var(--m-shape-size, 28px); aspect-ratio: 1; background: var(--color-2); border-radius: 0 100% 0 0; }
+.m-shape-5 { display: inline-block; flex: none; width: var(--m-shape-size, 28px); aspect-ratio: 1; background: var(--color-2); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+.m-shape-6 { display: inline-block; flex: none; width: var(--m-shape-size, 28px); aspect-ratio: 1; background: var(--color-2); clip-path: polygon(34% 0, 66% 0, 66% 34%, 100% 34%, 100% 66%, 66% 66%, 66% 100%, 34% 100%, 34% 66%, 0 66%, 0 34%, 34% 34%); }
+}
+</style>
+<style data-cc-part="layout">
+@layer layout {
+.wrap { width: min(100% - 2 * var(--space-2), 1216px); margin-inline: auto; }
+.section-head { display: grid; justify-items: center; gap: 22px; text-align: center; }
+.section-head .m-text { max-width: 560px; }
+}
+</style>
+<style data-cc-part="section:navigation">
+@layer sections {
+#navigation { position: fixed; inset: 0 0 auto 0; z-index: 40; display: flex; align-items: center; gap: 16px; padding: 18px var(--space-2); transition: transform .45s cubic-bezier(.3, .7, .2, 1); }
+#navigation[data-hidden="true"] { transform: translateY(-110%); }
+#navigation .nav__logo { display: inline-flex; align-items: center; gap: 10px; margin-right: auto; padding: 8px 14px 8px 8px; border-radius: var(--radius-2); background: var(--color-1); text-decoration: none; }
+#navigation .nav__mark { width: 30px; aspect-ratio: 4 / 5; background: var(--color-5); border-radius: 50% 50% 0 0 / 40% 40% 0 0; }
+#navigation .nav__word { display: grid; font-family: var(--font-1); font-size: 23px; font-weight: 500; line-height: .9; letter-spacing: -0.04em; }
+#navigation .nav__word span { font-size: 12px; font-weight: 500; line-height: 1.2; letter-spacing: .01em; }
+#navigation .nav__menu { display: flex; align-items: center; gap: 4px; padding: 6px; border-radius: var(--radius-2); background: var(--color-3); }
+#navigation .nav__menu .m-link-2 { padding: 12px 14px; border-radius: var(--radius-2); background-position: 50% calc(100% - 9px); background-size: calc(100% - 28px) 0; }
+@media (hover: hover) { #navigation .nav__menu .m-link-2:hover { background-size: calc(100% - 28px) 34%; } }
+#navigation .nav__toggle { display: none; align-items: center; gap: 10px; min-height: 48px; padding: 0 18px; border: 0; border-radius: var(--radius-2); background: var(--color-3); color: var(--color-2); font-size: 15px; font-weight: 500; cursor: pointer; }
+#navigation .nav__bars { display: grid; gap: 5px; width: 18px; }
+#navigation .nav__bars i { height: 2px; background: currentColor; border-radius: 2px; transition: transform .35s cubic-bezier(.3, .7, .2, 1); }
+@media (hover: hover) { #navigation .nav__toggle:hover .nav__bars i:first-child { transform: translateX(-4px); } #navigation .nav__toggle:hover .nav__bars i:last-child { transform: translateX(4px); } }
+#navigation .nav__sheet { position: fixed; inset: 0; z-index: 50; display: grid; align-content: space-between; gap: 32px; padding: 96px var(--space-2) 32px; background: var(--color-5); color: var(--color-2); }
+#navigation .nav__sheet[hidden] { display: none; }
+#navigation .nav__sheet-links { display: grid; gap: 4px; }
+#navigation .nav__sheet-links a { font-family: var(--font-1); font-size: 40px; font-weight: 500; line-height: 1.15; letter-spacing: -0.03em; text-decoration: none; }
+#navigation .nav__close { position: absolute; top: 18px; right: var(--space-2); }
+@media (max-width: 900px) {
+  #navigation { padding: 12px var(--space-2); }
+  #navigation .nav__menu, #navigation .nav__cta { display: none; }
+  #navigation .nav__toggle { display: inline-flex; }
+}
+}
+</style>
+<style data-cc-part="section:opening">
+@layer sections {
+#opening { position: relative; isolation: isolate; overflow-x: clip; --door-ry: 80%; }
+#opening .op-first { position: relative; display: flex; flex-direction: column; align-items: center; padding: calc(var(--navigation-height, 92px) + clamp(28px, 4vw, 52px)) var(--space-2) 0; }
+#opening .op-intro { position: relative; z-index: 4; display: grid; justify-items: center; gap: 20px; text-align: center; }
+#opening .op-title { font-size: clamp(40px, 5.7vw, 82px); }
+#opening .op-title__line { display: block; }
+#opening .op-lede { max-width: 540px; }
+#opening .op-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 8px; }
+#opening .op-shapes { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+#opening .op-shape { position: absolute; display: block; }
+#opening .op-shape i { display: block; width: 100%; height: 100%; }
+#opening .op-shape--arch { left: calc(50% + clamp(330px, 34vw, 470px)); top: calc(var(--navigation-height, 92px) + 38px); width: 84px; height: 54px; }
+#opening .op-shape--arch i { background: var(--color-5); border-radius: 50% 50% 0 0 / var(--door-ry) var(--door-ry) 0 0; }
+#opening .op-shape--circle { left: calc(50% - clamp(400px, 38vw, 540px)); top: calc(var(--navigation-height, 92px) + 70px); width: 46px; height: 46px; }
+#opening .op-shape--circle i { background: var(--color-11); border-radius: 50%; }
+#opening .op-shape--plus { left: calc(50% + clamp(360px, 33vw, 470px)); top: calc(var(--navigation-height, 92px) + 230px); width: 44px; height: 44px; }
+#opening .op-shape--plus i { --m-shape-size: 100%; background: var(--color-10); }
+#opening .op-shape--diamond { left: calc(50% - clamp(330px, 30vw, 440px)); top: calc(var(--navigation-height, 92px) + 250px); width: 40px; height: 40px; }
+#opening .op-shape--diamond i { --m-shape-size: 100%; background: var(--color-6); }
+#opening .op-shape--square { left: calc(50% + clamp(250px, 24vw, 330px)); top: calc(var(--navigation-height, 92px) + 300px); width: 30px; height: 30px; }
+#opening .op-shape--square i { --m-shape-size: 100%; background: var(--color-7); }
+#opening .op-photo { position: relative; z-index: 0; width: 100%; max-width: 1216px; margin-top: clamp(36px, 4.5vw, 56px); border-radius: var(--radius-1) var(--radius-4) var(--radius-1) var(--radius-1); overflow: hidden; background: var(--color-3); }
+#opening .op-photo__in { aspect-ratio: 16 / 7.2; overflow: hidden; }
+#opening .op-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 74%; transform: scale(1.08); }
+#opening .op-second { position: relative; display: grid; align-content: center; min-height: 100svh; margin-top: clamp(72px, 9vw, 128px); padding: clamp(150px, 15vw, 220px) var(--space-2) clamp(72px, 8vw, 112px); }
+#opening .op-door { position: absolute; inset: 0; z-index: 0; background: var(--color-5); border-radius: 50% 50% 0 0 / var(--door-ry) var(--door-ry) 0 0; }
+#opening .op-visit { position: relative; z-index: 3; width: min(100%, 1080px); margin: 0 auto; display: grid; justify-items: center; gap: clamp(36px, 4.5vw, 60px); text-align: center; }
+#opening .op-visit__title { max-width: 13ch; font-size: clamp(38px, 4.8vw, 72px); }
+#opening .op-steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(16px, 2vw, 28px); width: 100%; text-align: left; }
+#opening .op-step { display: grid; align-content: start; gap: 12px; padding-top: 18px; border-top: 1.5px solid var(--color-2); }
+#opening .op-step__top { display: flex; align-items: center; justify-content: space-between; }
+#opening .op-step__mark { --m-shape-size: 30px; }
+#opening .op-step .m-text { font-size: 16px; }
+@media (max-width: 900px) {
+  #opening { --door-ry: 26%; }
+  #opening .op-title { font-size: 8.6vw; }
+  #opening .op-shape--arch { left: auto; right: calc(var(--space-2) + 2px); top: auto; bottom: calc((100vw - 2 * var(--space-2)) * .85 - 30px); width: 50px; height: 38px; }
+  #opening .op-shape--circle { left: var(--space-2); top: auto; bottom: 24%; width: 30px; height: 30px; }
+  #opening .op-shape--plus { left: calc(var(--space-2) + 14px); right: auto; top: auto; bottom: calc((100vw - 2 * var(--space-2)) * .85 - 48px); width: 26px; height: 26px; }
+  #opening .op-shape--diamond { display: none; }
+  #opening .op-shape--square { display: none; }
+  #opening .op-photo { border-radius: 22px 120px 22px 22px; }
+  #opening .op-photo__in { aspect-ratio: 4 / 3.4; }
+  #opening .op-second { padding-top: 132px; }
+  #opening .op-steps { grid-template-columns: 1fr; }
+}
+@media (min-width: 901px) and (max-width: 1120px) {
+  #opening .op-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #opening .op-intro { animation: op-rise .9s cubic-bezier(.2, .7, .2, 1) backwards; }
+  #opening .op-photo__in { animation: op-open 1.1s cubic-bezier(.2, .7, .2, 1) backwards; }
+  #opening .op-shapes { animation: op-fade .8s .25s ease-out backwards; }
+  #opening .op-photo img { animation: op-pan 7s ease-in-out infinite alternate; }
+  #opening .op-shape--circle i { animation: op-orbit 6s linear infinite; }
+  #opening .op-shape--plus i { animation: op-turn 5s ease-in-out infinite alternate; }
+  #opening .op-shape--diamond i { animation: op-swing 4.4s ease-in-out infinite alternate; }
+  #opening .op-shape--square i { animation: op-tilt 3.8s ease-in-out infinite alternate; }
+}
+@keyframes op-rise { from { transform: translateY(26px); } }
+@keyframes op-open { from { clip-path: inset(5% 4% 0 4% round 40px); transform: translateY(40px); } to { clip-path: inset(0 0 0 0 round 0px); transform: none; } }
+@keyframes op-fade { from { opacity: 0; transform: translateY(18px); } }
+@keyframes op-pan { from { transform: scale(1.08) translateX(-3%); } to { transform: scale(1.08) translateX(3%); } }
+@keyframes op-orbit { from { transform: rotate(0deg) translateX(30px) rotate(0deg); } to { transform: rotate(360deg) translateX(30px) rotate(-360deg); } }
+@keyframes op-turn { from { transform: translateY(-14px) rotate(-30deg); } to { transform: translateY(14px) rotate(60deg); } }
+@keyframes op-swing { from { transform: translateX(-18px) rotate(-20deg); } to { transform: translateX(18px) rotate(25deg); } }
+@keyframes op-tilt { from { transform: translateY(10px) rotate(-12deg); } to { transform: translateY(-12px) rotate(18deg); } }
+}
+</style>
+<style data-cc-part="section:doors">
+@layer sections {
+#doors { padding: var(--space-1) 0; overflow-x: clip; }
+#doors .dr-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr) minmax(0, 1fr); align-items: center; gap: clamp(20px, 3vw, 48px); }
+#doors .dr-door { position: relative; display: grid; justify-items: center; gap: 16px; }
+#doors .dr-door__frame { width: 100%; aspect-ratio: 3 / 4.3; overflow: hidden; border-radius: 999px 999px var(--radius-3) var(--radius-3); background: var(--color-3); }
+#doors .dr-door__frame img { width: 100%; height: 100%; object-fit: cover; }
+#doors .dr-door--cat img { object-position: 52% 62%; }
+#doors .dr-door--dog img { object-position: 50% 40%; }
+#doors .dr-copy { position: relative; z-index: 0; display: grid; justify-items: center; gap: 20px; text-align: center; }
+#doors .dr-copy .m-text-2 { font-size: clamp(34px, 3.7vw, 54px); max-width: 12ch; }
+#doors .dr-copy > .m-text { max-width: 38ch; }
+#doors .dr-mark { --m-shape-size: 34px; background: var(--color-5); }
+#doors .dr-sides { display: grid; gap: 0; width: 100%; margin-top: 8px; text-align: left; }
+#doors .dr-side { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 4px 14px; padding: 14px 0; border-top: 1.5px solid var(--color-2); }
+#doors .dr-side .m-shape-2, #doors .dr-side .m-shape-3, #doors .dr-side .m-shape-4 { --m-shape-size: 18px; margin-top: 4px; grid-row: span 2; }
+#doors .dr-side:nth-child(1) span:first-child { background: var(--color-7); }
+#doors .dr-side:nth-child(2) span:first-child { background: var(--color-6); }
+#doors .dr-side:nth-child(3) span:first-child { background: var(--color-9); }
+#doors .dr-side .m-text-3 { font-size: 19px; }
+@media (max-width: 900px) {
+  #doors .dr-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 12px; }
+  #doors .dr-copy { grid-column: 1 / -1; grid-row: 2; }
+  #doors .dr-door .m-badge { font-size: 13px; padding: 0 10px; }
+}
+}
+</style>
+<style data-cc-part="section:species">
+@layer sections {
+#species { padding: var(--space-1) 0; overflow-x: clip; }
+#species .sp-stage { position: relative; margin-top: clamp(48px, 6vw, 88px); }
+#species .sp-row { position: relative; display: flex; justify-content: center; align-items: center; }
+#species .sp-panel { position: relative; flex: none; display: grid; justify-items: center; align-content: center; gap: 12px; width: clamp(240px, 23vw, 300px); min-height: clamp(330px, 30vw, 400px); padding: 36px 44px; text-align: center; }
+#species .sp-panel + .sp-panel { margin-left: clamp(-44px, -3vw, -28px); }
+#species .sp-panel--dogs { background: var(--color-6); border-radius: var(--radius-3); }
+#species .sp-panel--cats { z-index: 1; width: clamp(300px, 29vw, 380px); background: var(--color-7); border-radius: 50%; aspect-ratio: 1; min-height: 0; padding: clamp(36px, 4vw, 52px) clamp(48px, 5vw, 64px); gap: 8px; }
+#species .sp-panel--cats .sp-photo { width: clamp(84px, 7.5vw, 104px); }
+#species .sp-panel--small { background: var(--color-8); color: var(--color-1); border-radius: 0 var(--radius-4) 0 0; }
+#species .sp-panel--exotic { background: var(--color-9); border-radius: 999px 999px var(--radius-3) var(--radius-3); padding-top: 64px; }
+#species .sp-photo { width: clamp(96px, 9vw, 124px); aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: var(--color-3); }
+#species .sp-photo img { width: 100%; height: 100%; object-fit: cover; }
+#species .sp-panel .m-text { font-size: 16px; max-width: 24ch; }
+#species .sp-accent { position: absolute; z-index: 2; pointer-events: none; }
+#species .sp-accent--a { --m-shape-size: 44px; left: 8%; top: -40px; background: var(--color-11); }
+#species .sp-accent--b { --m-shape-size: 46px; right: 10%; top: -54px; background: var(--color-10); }
+#species .sp-accent--c { --m-shape-size: 40px; left: 46%; bottom: -46px; background: var(--color-6); }
+#species .sp-accent--d { --m-shape-size: 38px; right: 4%; bottom: -30px; background: var(--color-5); }
+@media (max-width: 1060px) and (min-width: 721px) {
+  #species .sp-row { flex-wrap: wrap; row-gap: 0; }
+  #species .sp-panel { width: 42%; }
+  #species .sp-panel:nth-child(3) { margin-left: 0; }
+}
+@media (max-width: 720px) {
+  #species .sp-row { flex-direction: column; }
+  #species .sp-panel { width: min(100% - 2 * var(--space-2), 360px); min-height: 0; }
+  #species .sp-panel + .sp-panel { margin-left: 0; margin-top: -26px; }
+  #species .sp-panel--small { padding-top: 48px; }
+}
+}
+</style>
+<style data-cc-part="section:care">
+@layer sections {
+#care { padding: var(--space-1) 0; }
+#care .ca-list { margin-top: clamp(48px, 6vw, 80px); border-bottom: 1.5px solid var(--color-2); }
+#care .ca-row { position: relative; display: grid; grid-template-columns: clamp(170px, 19vw, 250px) minmax(0, 1fr) minmax(150px, 210px); gap: clamp(20px, 3vw, 48px); align-items: center; padding: clamp(22px, 2.6vw, 34px) 0; }
+#care .ca-rule { position: absolute; inset: 0 0 auto 0; height: 1.5px; background: var(--color-2); transform-origin: 0 50%; }
+#care .ca-frame { aspect-ratio: 5 / 4; overflow: hidden; background: var(--color-3); }
+#care .ca-frame img { width: 100%; height: 100%; object-fit: cover; }
+#care .ca-row:nth-child(6n + 1) .ca-frame { border-radius: 50%; aspect-ratio: 1; width: 82%; }
+#care .ca-row:nth-child(6n + 2) .ca-frame { border-radius: 999px 999px 0 0; }
+#care .ca-row:nth-child(6n + 3) .ca-frame { border-radius: 0 var(--radius-4) 0 0; }
+#care .ca-row:nth-child(6n + 4) .ca-frame { border-radius: var(--radius-3); }
+#care .ca-row:nth-child(6n + 5) .ca-frame { border-radius: var(--radius-4) var(--radius-3) var(--radius-4) var(--radius-3); }
+#care .ca-row:nth-child(6n + 6) .ca-frame { border-radius: 0 0 999px 999px; }
+#care .ca-text { display: grid; gap: 10px; }
+#care .ca-text .m-text-3 { font-size: clamp(24px, 2.5vw, 34px); }
+#care .ca-text .m-text { max-width: 52ch; }
+#care .ca-note { display: grid; gap: 8px; justify-items: start; }
+#care .ca-note .m-shape-2, #care .ca-note .m-shape-3, #care .ca-note .m-shape-4, #care .ca-note .m-shape-5, #care .ca-note .m-shape-6, #care .ca-note .m-shape { --m-shape-size: 22px; }
+#care .ca-row:nth-child(6n + 1) .ca-note > span:first-child { background: var(--color-6); }
+#care .ca-row:nth-child(6n + 2) .ca-note > span:first-child { background: var(--color-7); }
+#care .ca-row:nth-child(6n + 3) .ca-note > span:first-child { background: var(--color-8); }
+#care .ca-row:nth-child(6n + 4) .ca-note > span:first-child { background: var(--color-9); }
+#care .ca-row:nth-child(6n + 5) .ca-note > span:first-child { background: var(--color-5); }
+#care .ca-row:nth-child(6n + 6) .ca-note > span:first-child { background: var(--color-10); }
+@media (max-width: 800px) {
+  #care .ca-row { grid-template-columns: 112px minmax(0, 1fr); gap: 14px 18px; align-items: start; }
+  #care .ca-row:nth-child(6n + 1) .ca-frame { width: 100%; }
+  #care .ca-note { grid-column: 2; }
+  #care .ca-note .m-shape-2, #care .ca-note .m-shape-3, #care .ca-note .m-shape-4, #care .ca-note .m-shape-5, #care .ca-note .m-shape-6, #care .ca-note .m-shape { display: none; }
+}
+}
+</style>
+<style data-cc-part="section:team">
+@layer sections {
+#team { padding: var(--space-1) 0; }
+#team .tm-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(18px, 2.4vw, 32px); margin-top: clamp(48px, 6vw, 88px); }
+#team .tm-person { display: grid; align-content: start; gap: 14px; }
+#team .tm-person:nth-child(2n) { margin-top: clamp(40px, 6vw, 88px); }
+#team .tm-frame { aspect-ratio: 4 / 5; overflow: hidden; background: var(--color-3); }
+#team .tm-frame img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; }
+#team .tm-person:nth-child(4n + 1) .tm-frame { border-radius: 999px 999px var(--radius-3) var(--radius-3); }
+#team .tm-person:nth-child(4n + 2) .tm-frame { border-radius: var(--radius-1) var(--radius-4) var(--radius-1) var(--radius-1); }
+#team .tm-person:nth-child(4n + 3) .tm-frame { border-radius: 50% 50% 50% 50% / 40% 40% 40% 40%; }
+#team .tm-person:nth-child(4n + 4) .tm-frame { border-radius: var(--radius-4) var(--radius-1) var(--radius-1) var(--radius-1); }
+#team .tm-name { display: flex; align-items: center; gap: 10px; }
+#team .tm-name span { --m-shape-size: 16px; }
+#team .tm-person:nth-child(4n + 1) .tm-name span { background: var(--color-5); }
+#team .tm-person:nth-child(4n + 2) .tm-name span { background: var(--color-6); }
+#team .tm-person:nth-child(4n + 3) .tm-name span { background: var(--color-9); }
+#team .tm-person:nth-child(4n + 4) .tm-name span { background: var(--color-7); }
+#team .tm-person .m-text { font-size: 16px; }
+@media (max-width: 900px) {
+  #team .tm-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 14px; }
+  #team .tm-person:nth-child(2n) { margin-top: 48px; }
+  #team .tm-person .m-text { font-size: 15px; }
+}
+}
+</style>
+<style data-cc-part="section:patients">
+@layer sections {
+#patients { padding: var(--space-1) 0; overflow-x: clip; }
+#patients .pt-pin { display: grid; grid-template-columns: minmax(0, 1fr); align-content: center; gap: clamp(28px, 4vw, 56px); }
+#patients .pt-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 18px 40px; }
+#patients .pt-head .m-text-2 { max-width: 10ch; }
+#patients .pt-head .m-text { max-width: 40ch; }
+#patients .pt-viewport { min-width: 0; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; }
+#patients .pt-track { display: flex; gap: clamp(14px, 2vw, 28px); width: max-content; padding: 24px var(--space-2) 40px; }
+#patients .pt-card { flex: none; display: grid; align-content: start; gap: 14px; width: clamp(240px, 22vw, 300px); scroll-snap-align: center; }
+#patients .pt-frame { aspect-ratio: 4 / 5; overflow: hidden; border-radius: var(--radius-1); background: var(--color-3); }
+#patients .pt-card:nth-child(3n + 1) .pt-frame { border-radius: var(--radius-1) var(--radius-4) var(--radius-1) var(--radius-1); }
+#patients .pt-card:nth-child(3n + 2) .pt-frame { border-radius: 999px 999px var(--radius-1) var(--radius-1); }
+#patients .pt-card:nth-child(3n + 3) .pt-frame { border-radius: var(--radius-1) var(--radius-1) var(--radius-4) var(--radius-1); }
+#patients .pt-frame img { width: 100%; height: 100%; object-fit: cover; }
+#patients .pt-body { display: grid; gap: 6px; }
+#patients .pt-body .m-text { font-size: 16px; }
+#patients .pt-meta { display: flex; align-items: baseline; gap: 10px; }
+@media (max-width: 720px) {
+  #patients .pt-card { width: 72vw; }
+}
+}
+</style>
+<style data-cc-part="section:prices">
+@layer sections {
+#prices { padding: var(--space-1) 0; background: var(--color-2); color: var(--color-1); }
+#prices :focus-visible { outline-color: var(--color-1); }
+#prices .pr-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(40px, 6vw, 96px); align-items: start; }
+#prices .pr-head { position: relative; display: grid; gap: 24px; }
+#prices .pr-head .m-text-2 { font-size: clamp(40px, 4.8vw, 72px); max-width: 10ch; }
+#prices .pr-head > .m-text { max-width: 40ch; }
+#prices .pr-note { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px; align-items: start; margin-top: 12px; padding: 22px 24px; border-radius: var(--radius-1) var(--radius-1) var(--radius-1) var(--radius-3); background: var(--color-5); color: var(--color-2); }
+#prices .pr-note .m-shape-6 { --m-shape-size: 26px; margin-top: 2px; }
+#prices .pr-accent { position: absolute; pointer-events: none; }
+#prices .pr-accent--a { --m-shape-size: 52px; right: 6%; top: 4px; background: var(--color-7); }
+#prices .pr-accent--b { --m-shape-size: 40px; right: 26%; bottom: -70px; background: var(--color-10); }
+#prices .pr-ledger { padding: clamp(10px, 1.6vw, 20px) clamp(20px, 3vw, 40px); }
+#prices .pr-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 20px; align-items: baseline; padding: 18px 0; border-bottom: 1.5px solid var(--color-2); }
+#prices .pr-row:last-child { border-bottom: 0; }
+#prices .pr-row dt { grid-column: 1; }
+#prices .pr-row .m-text-3 { font-size: 20px; }
+#prices .pr-row .m-text-4 { grid-column: 1; }
+#prices .pr-price { grid-column: 2; grid-row: 1 / span 2; align-self: center; font-family: var(--font-1); font-size: 22px; font-weight: 500; line-height: 1; letter-spacing: -0.02em; white-space: nowrap; }
+#prices .pr-price small { font-size: 14px; font-weight: 400; letter-spacing: 0; }
+@media (max-width: 900px) {
+  #prices .pr-grid { grid-template-columns: 1fr; }
+  #prices .pr-accent--b { display: none; }
+}
+}
+</style>
+<style data-cc-part="section:story">
+@layer sections {
+#story { padding: var(--space-1) 0; }
+#story .st-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: clamp(32px, 5vw, 80px); align-items: start; }
+#story .st-stage { position: sticky; top: calc(var(--navigation-height, 92px) + 16px); }
+#story .st-frame { height: min(78svh, 640px); overflow: hidden; border-radius: var(--radius-4) var(--radius-1) var(--radius-1) var(--radius-1); background: var(--color-3); }
+#story .st-frame img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; }
+#story .st-text { display: grid; }
+#story .st-text > .m-text-2 { font-size: clamp(40px, 4.6vw, 68px); max-width: 9ch; padding-bottom: 24px; }
+#story .st-step { display: grid; align-content: center; gap: 14px; min-height: 64svh; padding: 32px 0; border-top: 1.5px solid var(--color-2); }
+#story .st-step .m-text-3 { font-size: clamp(26px, 2.6vw, 36px); max-width: 16ch; }
+#story .st-step .m-text { max-width: 42ch; }
+#story .st-step .m-badge { justify-self: start; background: var(--color-3); }
+@media (max-width: 900px) {
+  #story .st-grid { grid-template-columns: 1fr; gap: 0; }
+  #story .st-stage { top: 0; z-index: 1; margin-top: calc(-1 * var(--navigation-height, 72px)); padding: calc(var(--navigation-height, 72px) + 8px) 0 12px; background: var(--color-1); }
+  #story .st-frame { height: 32svh; border-radius: 120px var(--radius-3) var(--radius-3) var(--radius-3); }
+  #story .st-text { position: relative; z-index: 0; padding-top: 28px; background: var(--color-1); }
+  #story .st-step { min-height: 52svh; align-content: end; }
+}
+}
+</style>
+<style data-cc-part="section:faq">
+@layer sections {
+#faq { padding: var(--space-1) 0; }
+#faq .fq-grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
+#faq .fq-head { display: grid; gap: 22px; }
+#faq .fq-head .m-text-2 { font-size: clamp(40px, 4.6vw, 68px); max-width: 9ch; }
+#faq .fq-list { border-top: 1.5px solid var(--color-2); }
+#faq .fq-item { border-bottom: 1.5px solid var(--color-2); }
+#faq .fq-item summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 22px 0; cursor: pointer; list-style: none; }
+#faq .fq-item summary::-webkit-details-marker { display: none; }
+#faq .fq-sign { --m-shape-size: 22px; background: var(--color-5); transition: transform .45s cubic-bezier(.3, .7, .2, 1); }
+#faq .fq-item[open] .fq-sign { transform: rotate(45deg); }
+#faq .fq-item .m-text { max-width: 60ch; padding: 0 0 24px; }
+@media (hover: hover) { #faq .fq-item summary:hover .fq-sign { transform: rotate(90deg); } #faq .fq-item[open] summary:hover .fq-sign { transform: rotate(135deg); } }
+@media (max-width: 900px) { #faq .fq-grid { grid-template-columns: 1fr; } }
+}
+</style>
+<style data-cc-part="section:contact">
+@layer sections {
+#contact { padding: var(--space-1) var(--space-2) clamp(40px, 5vw, 72px); }
+#contact .ct-panel { position: relative; max-width: 1280px; margin: 0 auto; padding: clamp(150px, 16vw, 230px) clamp(20px, 5vw, 72px) clamp(40px, 5vw, 72px); background: var(--color-5); color: var(--color-2); border-radius: 50% 50% var(--radius-1) var(--radius-1) / 300px 300px var(--radius-1) var(--radius-1); }
+#contact .ct-head { display: grid; justify-items: center; gap: 18px; text-align: center; margin-bottom: clamp(40px, 5vw, 64px); }
+#contact .ct-head .m-text { max-width: 46ch; }
+#contact .ct-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(28px, 4vw, 64px); align-items: start; }
+#contact .ct-photo { aspect-ratio: 16 / 10; overflow: hidden; border-radius: 999px 999px var(--radius-3) var(--radius-3); background: var(--color-3); }
+#contact .ct-photo img { width: 100%; height: 100%; object-fit: cover; }
+#contact .ct-facts { display: grid; gap: 0; margin-top: 24px; }
+#contact .ct-fact { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 16px; padding: 14px 0; border-top: 1.5px solid var(--color-2); }
+#contact .ct-fact dt { font-weight: 500; }
+#contact .ct-hours { display: grid; grid-template-columns: auto auto; gap: 2px 16px; justify-content: start; }
+#contact .ct-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; padding: clamp(20px, 3vw, 36px); border-radius: var(--radius-1); background: var(--color-1); }
+#contact .ct-form .ct-wide { grid-column: 1 / -1; }
+#contact .ct-form .m-text-4 { grid-column: 1 / -1; }
+#contact .ct-form .m-btn-3 { justify-self: start; }
+#contact .ct-status { grid-column: 1 / -1; padding: 14px 16px; border-radius: var(--radius-3); background: var(--color-3); }
+@media (max-width: 900px) {
+  #contact .ct-panel { padding-top: 120px; border-radius: 50% 50% var(--radius-3) var(--radius-3) / 150px 150px var(--radius-3) var(--radius-3); }
+  #contact .ct-grid { grid-template-columns: 1fr; }
+  #contact .ct-form { grid-template-columns: 1fr; padding: 18px; }
+  #contact .ct-fact { grid-template-columns: 1fr; gap: 4px; }
+}
+}
+</style>
+<style data-cc-part="section:footer">
+@layer sections {
+#footer { padding: 0 var(--space-2) var(--space-2); }
+#footer .ft-panel { position: relative; overflow: hidden; display: grid; grid-template-columns: 1.2fr repeat(3, minmax(0, .6fr)); gap: 40px 32px; padding: clamp(40px, 5vw, 64px); border-radius: var(--radius-1) var(--radius-1) var(--radius-1) var(--radius-4); background: var(--color-3); }
+#footer .ft-brand { display: grid; align-content: start; gap: 22px; }
+#footer .ft-brand .m-text-3 { max-width: 18ch; font-size: clamp(24px, 2.4vw, 32px); }
+#footer .ft-col { display: grid; align-content: start; gap: 12px; }
+#footer .ft-col .m-text-4 { margin-bottom: 4px; }
+#footer .ft-col .m-link-2 { justify-self: start; }
+#footer .ft-base { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 12px 32px; justify-content: space-between; padding-top: 28px; border-top: 1.5px solid var(--color-2); }
+#footer .ft-shapes { grid-column: 1 / -1; display: flex; justify-content: flex-end; gap: 10px; }
+#footer .ft-shapes span:nth-child(1) { background: var(--color-5); }
+#footer .ft-shapes span:nth-child(2) { background: var(--color-6); }
+#footer .ft-shapes span:nth-child(3) { background: var(--color-7); }
+#footer .ft-shapes span:nth-child(4) { background: var(--color-9); }
+@media (max-width: 900px) {
+  #footer .ft-panel { grid-template-columns: repeat(2, minmax(0, 1fr)); border-radius: 24px 24px 24px 120px; }
+  #footer .ft-brand { grid-column: 1 / -1; }
+  #footer .ft-shapes { justify-content: flex-start; }
+}
+}
+</style>
+<style data-cc-part="motion">
+@layer scenes {
+[data-cc-live] { --ease-power3-out: linear(0, 0.0963, 0.1855, 0.2679, 0.3439, 0.4138, 0.478, 0.5367, 0.5904, 0.6392, 0.6836, 0.7237, 0.7599, 0.7924, 0.8215, 0.8474, 0.8704, 0.8907, 0.9085, 0.924, 0.9375, 0.9491, 0.959, 0.9674, 0.9744, 0.9802, 0.985, 0.9888, 0.9919, 0.9943, 0.9961, 0.9974, 0.9984, 0.9991, 0.9995, 0.9998, 0.9999, 1, 1, 1, 1); }
+[data-cc-live] [data-cc-motion~="rise"] .line__in { animation-name: motion-rise-line-in-translate; animation-duration: 0.95s; animation-delay: calc(0s + 0.09s * var(--i)); animation-timing-function: var(--ease-power3-out); animation-fill-mode: both; animation-play-state: paused; transform: none; }
+[data-cc-live] [data-cc-motion~="rise"].is-in .line__in { animation-play-state: running; }
+[data-cc-live] #footer .ft-panel { overflow-x: clip; overflow-y: clip; }
+[data-cc-live] [data-cc-motion~="drift"] { view-timeline: --motion-drift block; view-timeline-inset: 0; animation-name: motion-drift-translate, motion-drift-rotate; animation-timeline: --motion-drift; animation-range: cover 0% cover 100%; animation-timing-function: linear; animation-fill-mode: both; transform: none; }
+[data-cc-live] [data-cc-motion~="reshape"] { --motion-reshape-from: inset(9% 9% 9% 9% round 50% 50% 50% 50%); animation-name: motion-reshape-clip; animation-duration: 1.15s; animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1); animation-fill-mode: backwards; animation-play-state: paused; }
+[data-cc-live] [data-cc-motion~="reshape"][data-from="arch"] { --motion-reshape-from: inset(10% 6% 0% 6% round 50% 50% 0% 0%); }
+[data-cc-live] [data-cc-motion~="reshape"][data-from="square"] { --motion-reshape-from: inset(14% 14% 14% 14% round 0% 0% 0% 0%); }
+[data-cc-live] [data-cc-motion~="reshape"][data-from="diamond"] { --motion-reshape-from: inset(18% 18% 18% 18% round 12% 12% 12% 12%); }
+[data-cc-live] [data-cc-motion~="reshape"] img { animation-name: motion-reshape-image; animation-duration: 1.4s; animation-timing-function: cubic-bezier(0.25, 1, 0.5, 1); animation-fill-mode: backwards; animation-play-state: paused; }
+[data-cc-live] [data-cc-motion~="reshape"].is-in, [data-cc-live] [data-cc-motion~="reshape"].is-in img { animation-play-state: running; }
+@keyframes motion-reshape-clip { 0% { clip-path: var(--motion-reshape-from); } 100% { clip-path: inset(0% 0% 0% 0% round 0% 0% 0% 0%); } }
+@keyframes motion-reshape-image { 0% { scale: 1.22; } 100% { scale: 1; } }
+@keyframes motion-rise-line-in-translate { 0% { translate: 0px calc(105% + 0.126em); } 100% { translate: 0px 0px; } }
+@keyframes motion-drift-translate { 0% { translate: 0px var(--drift-translate-y-from, 70px); animation-timing-function: cubic-bezier(0.3333, 0.6667, 0.6667, 1); } 42% { translate: 0px 0px; animation-timing-function: linear(0, 0.0494, 0.0975, 0.1444, 0.19, 0.2344, 0.2775, 0.3194, 0.36, 0.3994, 0.4375, 0.4744, 0.51, 0.5444, 0.5775, 0.6094, 0.64, 0.6694, 0.6975, 0.7244, 0.75, 0.7744, 0.7975, 0.8194, 0.84, 0.8594, 0.8775, 0.8944, 0.91, 0.9244, 0.9375, 0.9494, 0.96, 0.9694, 0.9775, 0.9844, 0.99, 0.9944, 0.9975, 0.9994, 1); } 58% { translate: 0px 0px; animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 0.3333); } 100% { translate: 0px var(--drift-translate-y-to, -70px); } }
+@keyframes motion-drift-rotate { 0% { rotate: var(--drift-rotate-from, -40deg); animation-timing-function: cubic-bezier(0.3333, 0.6667, 0.6667, 1); } 42% { rotate: 0deg; } 58% { rotate: 0deg; animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 0.3333); } 100% { rotate: var(--drift-rotate-to, 40deg); } }
+}
+</style>
+<style data-cc-part="scene:opening-door">
+@layer scenes {
+[data-cc-live] { --ease-cb0991: linear(0, 0.1207, 0.2329, 0.3369, 0.433, 0.5215, 0.6026, 0.6767, 0.744, 0.8048, 0.8594, 0.908, 0.951, 0.9886, 1.0211, 1.0488, 1.072, 1.0909, 1.1059, 1.1171, 1.125, 1.1297, 1.1316, 1.131, 1.128, 1.123, 1.1164, 1.1083, 1.099, 1.0889, 1.0781, 1.0671, 1.056, 1.0452, 1.0349, 1.0254, 1.017, 1.01, 1.0046, 1.0012, 1); }
+[data-cc-live] #opening { --opening-u: 1050px; view-timeline: --opening-t1 block; view-timeline-inset: 0; }
+[data-cc-live] #opening .op-shape--arch { animation-name: opening-arch-move, opening-arch-hide; animation-timeline: --opening-t1; animation-range: cover 100vh cover calc(100vh + var(--opening-u)), cover calc(100vh + var(--opening-u) - 1px) cover calc(100vh + var(--opening-u)); animation-timing-function: linear; animation-fill-mode: both; transform: none; transform-origin: 0px 0px; }
+[data-cc-live] #opening .op-photo { animation-name: opening-photo; animation-timeline: --opening-t1; animation-range: cover 100vh cover calc(100vh + var(--opening-u) * 0.85); animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 0.3333); animation-fill-mode: both; transform: none; }
+[data-cc-live] #opening .op-shape:not(.op-shape--arch) { animation-name: opening-fling; animation-timeline: --opening-t1; animation-range: cover calc(100vh + var(--opening-u) * var(--opening-at)) cover calc(100vh + var(--opening-u) * (var(--opening-at) + 0.6)); animation-timing-function: cubic-bezier(0.3333, 0.6667, 0.6667, 1); animation-fill-mode: both; transform: none; }
+[data-cc-live] #opening .op-shape--circle { --opening-at: 0; --opening-fling: -260px -120px; --opening-turn: -150deg; }
+[data-cc-live] #opening .op-shape--plus { --opening-at: 0.04; --opening-fling: 240px 160px; --opening-turn: 140deg; }
+[data-cc-live] #opening .op-shape--diamond { --opening-at: 0.08; --opening-fling: -200px 220px; --opening-turn: 120deg; }
+[data-cc-live] #opening .op-shape--square { --opening-at: 0.12; --opening-fling: 220px 260px; --opening-turn: -110deg; }
+[data-cc-live] #opening .op-visit__title { animation-name: opening-title; animation-timeline: --opening-t1; animation-range: cover calc(100vh + var(--opening-u) * 0.55) cover calc(100vh + var(--opening-u)); animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); animation-fill-mode: both; transform: none; transform-origin: 50% 100%; }
+[data-cc-live] #opening .op-step__mark { animation-name: opening-mark; animation-timeline: --opening-t1; animation-range: cover calc(100vh + var(--opening-u) * (0.7 + 0.05 * var(--i, 0))) cover calc(100vh + var(--opening-u) * (0.95 + 0.05 * var(--i, 0))); animation-timing-function: var(--ease-cb0991); animation-fill-mode: both; transform: none; }
+[data-cc-live] #opening .op-door { animation-name: opening-door-show; animation-timeline: --opening-t1; animation-range: cover calc(100vh + var(--opening-u) - 1px) cover calc(100vh + var(--opening-u)); animation-timing-function: linear; animation-fill-mode: both; }
+@keyframes opening-arch-move { 0% { translate: 0px 0px; scale: 1; } 100% { translate: var(--opening-dx, 0px) var(--opening-dy, 0px); scale: var(--opening-sx, 1) var(--opening-sy, 1); } }
+@keyframes opening-arch-hide { 0% { opacity: 1; visibility: visible; } 100% { opacity: 0; visibility: hidden; } }
+@keyframes opening-photo { 0% { scale: 1; translate: 0px 0px; } 100% { scale: 0.8; translate: 0px -6%; border-radius: 160px 260px 160px 160px; } }
+@keyframes opening-fling { 0% { translate: 0px 0px; rotate: 0deg; scale: 1; } 100% { translate: var(--opening-fling); rotate: var(--opening-turn); scale: 1.9; } }
+@keyframes opening-title { 0% { scale: 0.86; } 100% { scale: 1; } }
+@keyframes opening-mark { 0% { scale: 0.2; rotate: -120deg; } 100% { scale: 1; rotate: 0deg; } }
+@keyframes opening-door-show { 0% { opacity: 0; visibility: hidden; } 100% { opacity: 1; visibility: visible; } }
+}
+</style>
+<style data-cc-part="scene:doors-open">
+@layer scenes {
+[data-cc-live] #doors .dr-grid { view-timeline: --doors-grid block; view-timeline-inset: 0; }
+[data-cc-live] #doors .dr-door, [data-cc-live] #doors .dr-door__frame, [data-cc-live] #doors .dr-door__frame img { animation-timeline: --doors-grid; animation-range: cover 18vh cover 78vh; }
+[data-cc-live] #doors .dr-door { animation-name: doors-door; animation-timing-function: linear(0, 0.00003, 0.00026, 0.00086, 0.00205, 0.004, 0.00691, 0.01098, 0.01638, 0.02333, 0.032, 0.04259, 0.0553, 0.0703, 0.08781, 0.108, 0.13107, 0.15722, 0.18662, 0.21949, 0.256, 0.29635, 0.34074, 0.38934, 0.44237, 0.5, 0.55763, 0.61066, 0.65926, 0.70365, 0.744, 0.78051, 0.81338, 0.84278, 0.86893, 0.892, 0.91219, 0.9297, 0.9447, 0.95741, 0.968, 0.97667, 0.98362, 0.98902, 0.99309, 0.996, 0.99795, 0.99914, 0.99974, 0.99997, 1); animation-fill-mode: both; }
+[data-cc-live] #doors .dr-door__frame { animation-name: doors-frame; animation-timing-function: linear(0, 0.00003, 0.00026, 0.00086, 0.00205, 0.004, 0.00691, 0.01098, 0.01638, 0.02333, 0.032, 0.04259, 0.0553, 0.0703, 0.08781, 0.108, 0.13107, 0.15722, 0.18662, 0.21949, 0.256, 0.29635, 0.34074, 0.38934, 0.44237, 0.5, 0.55763, 0.61066, 0.65926, 0.70365, 0.744, 0.78051, 0.81338, 0.84278, 0.86893, 0.892, 0.91219, 0.9297, 0.9447, 0.95741, 0.968, 0.97667, 0.98362, 0.98902, 0.99309, 0.996, 0.99795, 0.99914, 0.99974, 0.99997, 1); animation-fill-mode: backwards; }
+[data-cc-live] #doors .dr-door__frame img { animation-name: doors-image; animation-timing-function: cubic-bezier(0.3333, 0.6667, 0.6667, 1); animation-fill-mode: both; }
+@keyframes doors-door { 0% { translate: calc(var(--doors-shift, 0px) * 0.92) 0px; } 100% { translate: 0px 0px; } }
+@keyframes doors-frame { 0% { clip-path: inset(0% 30% 0% 30% round 999px 999px 0px 0px); } 100% { clip-path: inset(0% 0% 0% 0% round 0px 0px 0px 0px); } }
+@keyframes doors-image { 0% { translate: calc(-14% * var(--doors-side, 0)) 0px; scale: 1.18; } 100% { translate: 0px 0px; scale: 1; } }
+}
+</style>
+<style data-cc-part="scene:species-deal">
+@layer scenes {
+[data-cc-live] #species .sp-row { view-timeline: --species-t1 block; view-timeline-inset: 0; }
+[data-cc-live] #species .sp-row > li { animation-name: species-deal; animation-timeline: --species-t1; animation-range: cover calc(15vh - 12.2449vh * var(--i) + 16.3265% * var(--i)) cover calc(51.0204% + 16.3265% * var(--i) - 23.2653vh - 12.2449vh * var(--i)); animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); animation-fill-mode: both; transform: none; }
+@keyframes species-deal { 0% { translate: var(--species-x, 0px) var(--species-y, 30px); rotate: var(--species-turn, 0deg); scale: 0.86; } 100% { translate: 0px 0px; rotate: 0deg; scale: 1; } }
+}
+</style>
+<style data-cc-part="scene:care-index">
+@layer scenes {
+[data-cc-live] #care .ca-list > li { view-timeline: --care-item block; view-timeline-inset: 0; }
+[data-cc-live] #care .ca-list > li > .ca-frame { animation-name: care-div-ca-frame-clippath; animation-timeline: --care-item; animation-range: cover 0% cover 100%; animation-timing-function: linear(0, 0.00003, 0.00026, 0.00086, 0.00205, 0.004, 0.00691, 0.01098, 0.01638, 0.02333, 0.032, 0.04259, 0.0553, 0.0703, 0.08781, 0.108, 0.13107, 0.15722, 0.18662, 0.21949, 0.256, 0.29635, 0.34074, 0.38934, 0.44237, 0.5, 0.55763, 0.61066, 0.65926, 0.70365, 0.744, 0.78051, 0.81338, 0.84278, 0.86893, 0.892, 0.91219, 0.9297, 0.9447, 0.95741, 0.968, 0.97667, 0.98362, 0.98902, 0.99309, 0.996, 0.99795, 0.99914, 0.99974, 0.99997, 1); animation-fill-mode: both; }
+[data-cc-live] #care .ca-list > li > .ca-frame > img { animation-name: care-div-ca-frame-img-scale; animation-timeline: --care-item; animation-range: cover 0% cover 100%; animation-timing-function: linear; animation-fill-mode: both; transform: none; }
+[data-cc-live] #care .ca-list > li > .ca-rule { animation-name: care-span-ca-rule-scale, care-span-ca-rule-backgroundcolor; animation-timeline: --care-item; animation-range: cover 0% cover 36%, cover 0% cover 82%; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1), linear; animation-fill-mode: both; transform: none; }
+@keyframes care-div-ca-frame-clippath { 0% { clip-path: inset(38% 70% 38% 0% round 999px); } 36% { clip-path: inset(0%); } 64% { clip-path: inset(0%); } 100% { clip-path: inset(38% 70% 38% 0% round 999px); } }
+@keyframes care-div-ca-frame-img-scale { 0% { scale: 1.3; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); } 36% { scale: 1; } 64% { scale: 1; animation-timing-function: cubic-bezier(0.3333, 0, 0.6667, 0); } 100% { scale: 1.3; } }
+@keyframes care-span-ca-rule-scale { 0% { scale: 0.08 1; } 100% { scale: 1; } }
+@keyframes care-span-ca-rule-backgroundcolor { 0% { background-color: var(--color-2); animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); } 43.9024% { background-color: rgb(var(--care-span-ca-rule-backgroundcolor-at43_9024, 99), var(--care-span-ca-rule-backgroundcolor-at43_9024-2, 164), var(--care-span-ca-rule-backgroundcolor-at43_9024-3, 188)); } 75.6098% { background-color: rgb(var(--care-span-ca-rule-backgroundcolor-at75_6098, 99), var(--care-span-ca-rule-backgroundcolor-at75_6098-2, 164), var(--care-span-ca-rule-backgroundcolor-at75_6098-3, 188)); animation-timing-function: linear(0, 0.0494, 0.0975, 0.1444, 0.19, 0.2344, 0.2775, 0.3194, 0.36, 0.3994, 0.4375, 0.4744, 0.51, 0.5444, 0.5775, 0.6094, 0.64, 0.6694, 0.6975, 0.7244, 0.75, 0.7744, 0.7975, 0.8194, 0.84, 0.8594, 0.8775, 0.8944, 0.91, 0.9244, 0.9375, 0.9494, 0.96, 0.9694, 0.9775, 0.9844, 0.99, 0.9944, 0.9975, 0.9994, 1); } 100% { background-color: var(--color-2); } }
+}
+</style>
+<style data-cc-part="scene:patients-track">
+@layer scenes {
+[data-cc-live] #patients { padding-block: 0; view-timeline: --patients-hold block; view-timeline-inset: 0; }
+[data-cc-live] #patients::after { content: ""; display: block; height: var(--patients-distance, 0px); }
+[data-cc-live] #patients .pt-pin { position: sticky; top: 0; min-height: 100svh; padding-block: calc(var(--navigation-height, 92px) * .6) 24px; }
+[data-cc-live] #patients .pt-viewport { overflow: visible; scroll-snap-type: none; }
+[data-cc-live] #patients .pt-track { padding-inline: calc(50vw - clamp(240px, 22vw, 300px) / 2); animation-name: patients-slide; animation-timeline: --patients-hold; animation-range: cover 100vh cover calc(100vh + var(--patients-distance, 0px)); animation-timing-function: linear; animation-fill-mode: both; }
+@media (max-width: 720px) {
+  [data-cc-live] #patients .pt-track { padding-inline: 14vw; }
+}
+@keyframes patients-slide { 0% { translate: 0px 0px; } 100% { translate: calc(-1 * var(--patients-distance, 0px)) 0px; } }
+}
+</style>
+<style data-cc-part="scene:story-walk">
+@layer scenes {
+[data-cc-live] { --ease-power2-inout: linear(0, 0.0001, 0.0005, 0.0017, 0.004, 0.0078, 0.0135, 0.0214, 0.032, 0.0456, 0.0625, 0.0832, 0.108, 0.1373, 0.1715, 0.2109, 0.256, 0.3071, 0.3645, 0.4287, 0.5, 0.5713, 0.6355, 0.6929, 0.744, 0.7891, 0.8285, 0.8627, 0.892, 0.9168, 0.9375, 0.9544, 0.968, 0.9786, 0.9865, 0.9922, 0.996, 0.9983, 0.9995, 0.9999, 1); }
+[data-cc-live] #story { timeline-scope: --story-t1; }
+[data-cc-live] #story .st-text { view-timeline: --story-t1 block; view-timeline-inset: 0; }
+[data-cc-live] #story .st-frame > img { animation-name: story-figure-st-frame-img-scale; animation-timeline: --story-t1; animation-range: cover 45vh cover calc(100% - 75vh); animation-timing-function: var(--ease-power2-inout); animation-fill-mode: both; transform: none; }
+@keyframes story-figure-st-frame-img-scale { 0% { scale: 2.2; transform-origin: 42% 88%; } 42% { scale: 2.2; transform-origin: 42% 88%; } 62% { scale: 1.75; transform-origin: 56% 30%; } 72% { scale: 1.75; transform-origin: 56% 30%; } 92% { scale: 1; transform-origin: 50% 50%; } 100% { scale: 1; transform-origin: 50% 50%; } }
+}
+</style>
+<style data-cc-part="scene:contact-arch">
+@layer scenes {
+[data-cc-live] #contact { --contact-corner: 32px; view-timeline: --contact-t1 block; view-timeline-inset: 0; }
+[data-cc-live] #contact .ct-panel { animation-name: contact-arch; animation-timeline: --contact-t1; animation-range: cover 5vh cover 85vh; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); animation-fill-mode: both; transform: none; }
+@media (max-width: 900px) {
+  [data-cc-live] #contact { --contact-corner: 14px; }
+}
+@keyframes contact-arch { 0% { scale: 0.9; translate: 0px 60px; border-radius: var(--contact-corner); } 100% { scale: 1; translate: 0px 0px; border-radius: var(--contact-half, 50%) var(--contact-half, 50%) var(--contact-corner) var(--contact-corner); } }
+}
+</style>
+<script data-cc-part="motion-gate">
+if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.supports('animation-timeline: view()')) document.documentElement.setAttribute('data-cc-live', '');
+</script>
+</head>
+<body class="m-text">
+<a class="skip m-link-2" href="#main">Langsung ke konten</a>
+<!-- navigation: top bar: arch logo and wordmark, section links, Book a visit button; phone menu overlay -->
+<header id="navigation" data-cc-section="navigation">
+  <a class="nav__logo" href="#opening" aria-label="Mpuskita, kembali ke atas">
+    <span class="nav__mark" aria-hidden="true"></span>
+    <span class="nav__word" aria-hidden="true">mpus<span>kita</span></span>
+  </a>
+  <nav class="nav__menu" aria-label="Main">
+    <a class="m-link-2" href="#doors">Kandang</a>
+    <a class="m-link-2" href="#care">Layanan</a>
+    <a class="m-link-2" href="#team">Tim</a>
+    <a class="m-link-2" href="#prices">Harga</a>
+    <a class="m-link-2" href="#contact">Kontak</a>
+  </nav>
+  <a class="m-btn nav__cta" href="#contact"><span class="m-btn__label">Lihat kucing</span></a>
+  <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-sheet"><span class="nav__bars" aria-hidden="true"><i></i><i></i></span><span>Menu</span></button>
+  <div class="nav__sheet" id="nav-sheet" hidden>
+    <nav class="nav__sheet-links" aria-label="Main, mobile">
+      <a href="#doors">The clinic</a>
+      <a href="#care">Care</a>
+      <a href="#team">Vets</a>
+      <a href="#prices">Prices</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="m-btn-3" href="#contact"><span class="m-btn__label">Lihat kucing</span></a>
+    <button class="nav__toggle nav__close" type="button" aria-label="Close menu"><span class="nav__bars" aria-hidden="true"><i></i><i></i></span><span>Tutup</span></button>
+  </div>
+</header>
+<main id="main">
+<!-- opening: first screen: headline, two buttons, wide photo and floating shapes; second screen: four numbered steps of a visit on a coral arch (animation: scene:opening-door) -->
+<section id="opening" data-cc-section="opening">
+  <div class="op-first">
+    <div class="op-intro">
+      <h1 class="m-text-2 op-title"><span class="op-title__line">Cari kucing?</span> <span class="op-title__line">Mpuskita jawab.</span></h1>
+      <p class="m-text op-lede">Toko kucing online untuk yang pengen teman berbulu: kucing ras dan kucing kampung, semua sudah cek kesehatan, vaksin dan siap diadopsi. Buka enam hari seminggu.</p>
+      <div class="op-actions">
+        <a class="m-btn" href="#contact"><span class="m-btn__label">Lihat kucingnya</span></a>
+        <a data-cc-placeholder="phone" class="m-btn-2" href="tel:0000"><span class="m-btn__label">WA 0812 0000 0000</span></a>
+      </div>
+    </div>
+    <div class="op-shapes" aria-hidden="true">
+      <span class="op-shape op-shape--arch"><i></i></span>
+      <span class="op-shape op-shape--circle"><i></i></span>
+      <span class="op-shape op-shape--plus"><i class="m-shape-6"></i></span>
+      <span class="op-shape op-shape--diamond"><i class="m-shape-5"></i></span>
+      <span class="op-shape op-shape--square"><i class="m-shape-3"></i></span>
+    </div>
+    <figure class="op-photo">
+      <div class="op-photo__in">
+        <img src="https://images.unsplash.com/photo-1543852786-1cf6624b9987?ixlib=rb-4.1.0&auto=format&fit=crop&w=1300&q=60" width="1600" height="1067" alt="Anak kucing tabby duduk di selimut" fetchpriority="high">
+      </div>
+    </figure>
+  </div>
+  <div class="op-second">
+    <div class="op-door" aria-hidden="true"></div>
+    <div class="op-visit">
+      <h2 class="m-text-2 op-visit__title">Mau adopsi? Ini cara kerjanya.</h2>
+      <ol class="op-steps" data-cc-items=":scope > li" data-cc-fixed="4">
+        <li class="op-step">
+          <div class="op-step__top"><span class="m-badge">Step 1</span><span class="m-shape-2 op-step__mark" aria-hidden="true"></span></div>
+          <h3 class="m-text-3">Lihat dulu via video</h3>
+          <p class="m-text">Chat kami, kami kirim video kucing yang lagi aktif. Nggak perlu datang dulu buat tau sifatnya.</p>
+        </li>
+        <li class="op-step">
+          <div class="op-step__top"><span class="m-badge">Step 2</span><span class="m-shape-6 op-step__mark" aria-hidden="true"></span></div>
+          <h3 class="m-text-3">Kunjungi kandangnya</h3>
+          <p class="m-text">Slot kunjungan setengah jam biar kucing tetap tenang. Kamu boleh mangku, main, dan lihat kondisi kandang langsung.</p>
+        </li>
+        <li class="op-step">
+          <div class="op-step__top"><span class="m-badge">Step 3</span><span class="m-shape-5 op-step__mark" aria-hidden="true"></span></div>
+          <h3 class="m-text-3">Sertifikat sebelum dibawa</h3>
+          <p class="m-text">Setiap kucing keluar dengan catatan kesehatan, kartu vaksin dan garansi 30 hari. Nggak ada biaya siluman.</p>
+        </li>
+        <li class="op-step">
+          <div class="op-step__top"><span class="m-badge">Step 4</span><span class="m-shape-3 op-step__mark" aria-hidden="true"></span></div>
+          <h3 class="m-text-3">Dampingan seminggu</h3>
+          <p class="m-text">Hari pertama di rumah baru selalu paling berantakan. Chat kami gratis selama sebulan pertama.</p>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+<!-- clinic-sides: two arch-cut photos either side of the copy (demo: separate cat and dog sides of the clinic) (animation: scene:doors-open) -->
+<section id="doors" data-cc-section="clinic-sides">
+  <div class="wrap dr-grid">
+    <figure class="dr-door dr-door--cat">
+      <div class="dr-door__frame"><img src="https://images.unsplash.com/photo-1592194996308-7b43878e84a6?ixlib=rb-4.1.0&auto=format&fit=crop&w=430&q=60" width="1600" height="2400" alt="Kucing abu-abu duduk rapi di sofa" loading="lazy"></div>
+      <figcaption class="m-badge">Ruang anak kucing</figcaption>
+    </figure>
+    <div class="dr-copy">
+      <span class="m-shape dr-mark" aria-hidden="true"></span>
+      <h2 class="m-text-2">Dua ruangan. Kucing besar nggak ditaruh bareng anak kucing.</h2>
+      <p class="m-text">Kandang kami dipisah dua sisi: satu untuk anak kucing yang masih sensitif, satu untuk kucing dewasa. Tiap sisi punya pintu, ruang bermain dan aturan kebersihan sendiri.</p>
+      <dl class="dr-sides">
+        <div class="dr-side"><span class="m-shape-2" aria-hidden="true"></span><dt class="m-text-3">Ruang anak kucing</dt><dd class="m-text-4">Hangat dan tenang, rak naik biar kandang nggak nempel lantai.</dd></div>
+        <div class="dr-side"><span class="m-shape-3" aria-hidden="true"></span><dt class="m-text-3">Ruang dewasa</dt><dd class="m-text-4">Timbangan di lantai, tempat minum dan ruang main yang lega.</dd></div>
+        <div class="dr-side"><span class="m-shape-4" aria-hidden="true"></span><dt class="m-text-3">Ruang isolasi</dt><dd class="m-text-4">Kucing yang baru datang diobservasi dulu di ruang hangat.</dd></div>
+      </dl>
+    </div>
+    <figure class="dr-door dr-door--dog">
+      <div class="dr-door__frame"><img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?ixlib=rb-4.1.0&auto=format&fit=crop&w=460&q=60" width="1600" height="2134" alt="Kucing dewasa duduk di lantai terang" loading="lazy"></div>
+      <figcaption class="m-badge">Ruang kucing dewasa</figcaption>
+    </figure>
+  </div>
+</section>
+<!-- species: four overlapping colour panels, one per group (demo: animals the clinic treats) (animation: scene:species-deal) -->
+<section id="species" data-cc-section="species">
+  <div class="wrap section-head">
+    <h2 class="m-text-2" data-cc-motion="rise" data-cc-split="lines">Ras import sampai kucing kampung.</h2>
+    <p class="m-text">Semua kucing kami lolos seleksi kesehatan sebelum masuk daftar: vaksin lengkap, bebas cacing dan hewan parasit, dan sudah bersosialisasi dengan manusia.</p>
+  </div>
+  <div class="sp-stage">
+    <ul class="sp-row" data-cc-items=":scope > li" data-cc-fixed="4">
+      <li class="sp-panel sp-panel--dogs" style="--species-turn: -9deg">
+        <div class="sp-photo"><img src="https://images.unsplash.com/photo-1592194996308-7b43878e84a6?ixlib=rb-4.1.0&auto=format&fit=crop&w=160&q=60" width="1600" height="2400" alt="Kucing Persian putih berbulu panjang" loading="lazy"></div>
+        <h3 class="m-text-3">Persian &amp; anggora</h3>
+        <p class="m-text">Bulut panjang yang butuh disikat tiap hari, sifat santai dan manja.</p>
+      </li>
+      <li class="sp-panel sp-panel--cats" style="--species-turn: 6deg">
+        <div class="sp-photo"><img src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?ixlib=rb-4.1.0&auto=format&fit=crop&w=200&q=60" width="1600" height="1067" alt="British shorthair dengan wajah bulat" loading="lazy"></div>
+        <h3 class="m-text-3">British &amp; scottish</h3>
+        <p class="m-text">Wajah bulat, pendiam, cocok untuk apartemen dan anak-anak.</p>
+      </li>
+      <li class="sp-panel sp-panel--small" style="--species-turn: -4deg">
+        <div class="sp-photo"><img src="https://images.unsplash.com/photo-1533738363-b7f9aef128ce?ixlib=rb-4.1.0&auto=format&fit=crop&w=150&q=60" width="1600" height="1740" alt="Anak kucing munchkin berdiri" loading="lazy"></div>
+        <h3 class="m-text-3">Munchkin &amp; bengal</h3>
+        <p class="m-text">Aktif dan lincah, butuh ruang main dan pemilik yang mau main bareng.</p>
+      </li>
+      <li class="sp-panel sp-panel--exotic" style="--species-turn: 11deg">
+        <div class="sp-photo"><img src="https://images.unsplash.com/photo-1519052537078-e6302a4968d4?ixlib=rb-4.1.0&auto=format&fit=crop&w=160&q=60" width="1600" height="1600" alt="Kucing kampung tabby melihat ke atas" loading="lazy"></div>
+        <h3 class="m-text-3">Kucing kampung</h3>
+        <p class="m-text">Adopsi gratis, sehat, dan paling tahu cara jadi teman terbaik.</p>
+      </li>
+    </ul>
+    <span class="m-shape-2 sp-accent sp-accent--a" data-cc-motion="drift" aria-hidden="true" style="--drift-translate-y-from: 70px; --drift-translate-y-to: -70px; --drift-rotate-from: -40deg; --drift-rotate-to: 40deg"></span>
+    <span class="m-shape-6 sp-accent sp-accent--b" data-cc-motion="drift" data-drift="-1" aria-hidden="true" style="--drift-translate-y-from: -70px; --drift-translate-y-to: 70px; --drift-rotate-from: 40deg; --drift-rotate-to: -40deg"></span>
+    <span class="m-shape-5 sp-accent sp-accent--c" data-cc-motion="drift" aria-hidden="true" style="--drift-translate-y-from: 70px; --drift-translate-y-to: -70px; --drift-rotate-from: -40deg; --drift-rotate-to: 40deg"></span>
+    <span class="m-shape sp-accent sp-accent--d" data-cc-motion="drift" data-drift="-1" aria-hidden="true" style="--drift-translate-y-from: -70px; --drift-translate-y-to: 70px; --drift-rotate-from: 40deg; --drift-rotate-to: -40deg"></span>
+  </div>
+</section>
+<!-- services: list of six services, each row with a photo, text and a short note (animation: scene:care-index) -->
+<section id="care" data-cc-section="services">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="m-text-2" data-cc-motion="rise" data-cc-split="lines">Yang kami siapkan buat kamu.</h2>
+      <p class="m-text">Bukan sekadar jual: cek kesehatan, vaksin, microchip, kelas pemula dan garansi. Kalau nanti butuh dokter hewan, kami kasih surat rujukan hari itu juga.</p>
+    </div>
+    <ol class="ca-list" data-cc-items=":scope > li">
+      <li class="ca-row" style="--care-span-ca-rule-backgroundcolor-at43_9024: 99; --care-span-ca-rule-backgroundcolor-at43_9024-2: 164; --care-span-ca-rule-backgroundcolor-at43_9024-3: 188; --care-span-ca-rule-backgroundcolor-at75_6098: 99; --care-span-ca-rule-backgroundcolor-at75_6098-2: 164; --care-span-ca-rule-backgroundcolor-at75_6098-3: 188">
+        <span class="ca-rule" aria-hidden="true"></span>
+        <div class="ca-frame"><img src="https://images.unsplash.com/photo-1574158622682-e40e69881006?ixlib=rb-4.1.0&auto=format&fit=crop&w=390&q=60" width="1600" height="1065" alt="Anak kucing di meja pemeriksaan dengan cek kesehatan" loading="lazy"></div>
+        <div class="ca-text"><h3 class="m-text-3">Cek kesehatan lengkap</h3><p class="m-text">Pemeriksaan kepala sampai ekor sebelum kucing dipulangkan: berat, gigi, jantung, bulut dan telinga. Hasilnya ditulis, bukan dihafal.</p></div>
+        <p class="ca-note m-text-4"><span class="m-shape-2" aria-hidden="true"></span>30 menit, sebelum pulang</p>
+      </li>
+      <li class="ca-row" style="--care-span-ca-rule-backgroundcolor-at43_9024: 220; --care-span-ca-rule-backgroundcolor-at43_9024-2: 177; --care-span-ca-rule-backgroundcolor-at43_9024-3: 85; --care-span-ca-rule-backgroundcolor-at75_6098: 220; --care-span-ca-rule-backgroundcolor-at75_6098-2: 177; --care-span-ca-rule-backgroundcolor-at75_6098-3: 85">
+        <span class="ca-rule" aria-hidden="true"></span>
+        <div class="ca-frame"><img src="https://images.unsplash.com/photo-1518791841217-8f162f1e1131?ixlib=rb-4.1.0&auto=format&fit=crop&w=340&q=60" width="1600" height="1200" alt="Kucing diperiksa dengan stetoskop" loading="lazy"></div>
+        <div class="ca-text"><h3 class="m-text-3">Vaksin dan microchip</h3><p class="m-text">Sudah termasuk di harga: vaksin sesuai umur dan microchip biar kucing nggak hilang tanpa jejak.</p></div>
+        <p class="ca-note m-text-4"><span class="m-shape" aria-hidden="true"></span>Sudah termasuk</p>
+      </li>
+      <li class="ca-row" style="--care-span-ca-rule-backgroundcolor-at43_9024: 150; --care-span-ca-rule-backgroundcolor-at43_9024-2: 80; --care-span-ca-rule-backgroundcolor-at43_9024-3: 63; --care-span-ca-rule-backgroundcolor-at75_6098: 150; --care-span-ca-rule-backgroundcolor-at75_6098-2: 80; --care-span-ca-rule-backgroundcolor-at75_6098-3: 63">
+        <span class="ca-rule" aria-hidden="true"></span>
+        <div class="ca-frame"><img src="https://images.unsplash.com/photo-1533738363-b7f9aef128ce?ixlib=rb-4.1.0&auto=format&fit=crop&w=380&q=60" width="1600" height="1067" alt="Kucing digosok bulutnya dengan sikat" loading="lazy"></div>
+        <div class="ca-text"><h3 class="m-text-3">Grooming awal</h3><p class="m-text">Kuku dirapikan, bulut disikat dan pembersihan mata sebelum kucing naik mobil pulang.</p></div>
+        <p class="ca-note m-text-4"><span class="m-shape-4" aria-hidden="true"></span>Sebelum dibawa pulang</p>
+      </li>
+      <li class="ca-row" style="--care-span-ca-rule-backgroundcolor-at43_9024: 61; --care-span-ca-rule-backgroundcolor-at43_9024-2: 172; --care-span-ca-rule-backgroundcolor-at43_9024-3: 145; --care-span-ca-rule-backgroundcolor-at75_6098: 61; --care-span-ca-rule-backgroundcolor-at75_6098-2: 172; --care-span-ca-rule-backgroundcolor-at75_6098-3: 145">
+        <span class="ca-rule" aria-hidden="true"></span>
+        <div class="ca-frame"><img src="https://images.unsplash.com/photo-1571566882372-1598d88abd90?ixlib=rb-4.1.0&auto=format&fit=crop&w=400&q=60" width="1600" height="1017" alt="Kucing tidur nyenyak sebelum sterilisasi" loading="lazy"></div>
+        <div class="ca-text"><h3 class="m-text-3">Sterilisasi</h3><p class="m-text">Sudah steril sebelum adopsi. Kalau belum umurnya, kami kasih voucher dan bantuan jadwal dokter hewan.</p></div>
+        <p class="ca-note m-text-4"><span class="m-shape-3" aria-hidden="true"></span>Sudah atau voucher</p>
+      </li>
+      <li class="ca-row" style="--care-span-ca-rule-backgroundcolor-at43_9024: 242; --care-span-ca-rule-backgroundcolor-at43_9024-2: 107; --care-span-ca-rule-backgroundcolor-at43_9024-3: 69; --care-span-ca-rule-backgroundcolor-at75_6098: 242; --care-span-ca-rule-backgroundcolor-at75_6098-2: 107; --care-span-ca-rule-backgroundcolor-at75_6098-3: 69">
+        <span class="ca-rule" aria-hidden="true"></span>
+        <div class="ca-frame"><img src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?ixlib=rb-4.1.0&auto=format&fit=crop&w=380&q=60" width="1600" height="1069" alt="Kucing menyembul dari carrier terbuka" loading="lazy"></div>
+        <div class="ca-text"><h3 class="m-text-3">Garansi 30 hari</h3><p class="m-text">Ada keluhan kesehatan dalam sebulan pertama? Bawa balik, cek ulang gratis.</p></div>
+        <p class="ca-note m-text-4"><span class="m-shape-6" aria-hidden="true"></span>Cek ulang gratis</p>
+      </li>
+      <li class="ca-row" style="--care-span-ca-rule-backgroundcolor-at43_9024: 226; --care-span-ca-rule-backgroundcolor-at43_9024-2: 168; --care-span-ca-rule-backgroundcolor-at43_9024-3: 211; --care-span-ca-rule-backgroundcolor-at75_6098: 226; --care-span-ca-rule-backgroundcolor-at75_6098-2: 168; --care-span-ca-rule-backgroundcolor-at75_6098-3: 211">
+        <span class="ca-rule" aria-hidden="true"></span>
+        <div class="ca-frame"><img src="https://images.unsplash.com/photo-1518791841217-8f162f1e1131?ixlib=rb-4.1.0&auto=format&fit=crop&w=320&q=60" width="1600" height="2400" alt="Kucing dewasa berbulu abu-abu di lantai" loading="lazy"></div>
+        <div class="ca-text"><h3 class="m-text-3">Kelas pemula</h3><p class="m-text">Belum pernah pelihara kucing? Ikut kelas 30 menit: pasir, makanan, mainan dan tanda-tanda kucing sakit.</p></div>
+        <p class="ca-note m-text-4"><span class="m-shape-5" aria-hidden="true"></span>Setiap hari Sabtu</p>
+      </li>
+    </ol>
+  </div>
+</section>
+<!-- team: four people with portraits, role and one line (demo: vets and head nurse) -->
+<section id="team" data-cc-section="team">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="m-text-2" data-cc-motion="rise" data-cc-split="lines">Orang-orang di belakang Mpuskita.</h2>
+      <p class="m-text">Empat orang yang tiap hari ngurusin, main dan mendampingi kucing-kucing kami.</p>
+    </div>
+    <ul class="tm-grid" data-cc-items=":scope > li">
+      <li class="tm-person">
+        <div class="tm-frame" data-cc-motion="reshape" data-cc-enter="86%" data-from="circle"><img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-4.1.0&auto=format&fit=crop&w=340&q=60" width="1600" height="2000" alt="Potret Rani Prameswari, pendiri Mpuskita, tersenyum" loading="lazy"></div>
+        <h3 class="m-text-3 tm-name"><span class="m-shape" aria-hidden="true"></span>Rani Prameswari</h3>
+        <p class="m-text-4">Pendiri, sehari-hari ngecek semua kucing</p>
+        <p class="m-text">Buka Mpuskita setelah sepuluh tahun jadi relawan penampungan kucing. Tetap jadi orang pertama yang menyapa kucing baru.</p>
+      </li>
+      <li class="tm-person">
+        <div class="tm-frame" data-cc-motion="reshape" data-cc-enter="86%" data-from="arch"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.1.0&auto=format&fit=crop&w=340&q=60" width="1600" height="2263" alt="Potret Dimas Prasetyo, co-pendiri, tersenyum" loading="lazy"></div>
+        <h3 class="m-text-3 tm-name"><span class="m-shape-4" aria-hidden="true"></span>Dimas Prasetyo</h3>
+        <p class="m-text-4">Co-pendiri, kesehatan dan vaksin</p>
+        <p class="m-text">Dokter hewan yang bantu bangun prosedur cek kesehatan dan vaksin dari nol.</p>
+      </li>
+      <li class="tm-person">
+        <div class="tm-frame" data-cc-motion="reshape" data-cc-enter="86%" data-from="square"><img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.1.0&auto=format&fit=crop&w=340&q=60" width="1600" height="2400" alt="Potret Yani Kusuma, pengurus kesejahteraan kucing, tersenyum" loading="lazy"></div>
+        <h3 class="m-text-3 tm-name"><span class="m-shape-2" aria-hidden="true"></span>Yani Kusuma</h3>
+        <p class="m-text-4">Kesejahteraan dan sosialisasi</p>
+        <p class="m-text">Sepuluh tahun ngelatih anak kucing jadi nyaman dekat manusia, dari suara rumah sampai koper.</p>
+      </li>
+      <li class="tm-person">
+        <div class="tm-frame" data-cc-motion="reshape" data-cc-enter="86%" data-from="diamond"><img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?ixlib=rb-4.1.0&auto=format&fit=crop&w=340&q=60" width="1600" height="2400" alt="Potret Bagas Wicaksana, pengurus kandang dan gizi" loading="lazy"></div>
+        <h3 class="m-text-3 tm-name"><span class="m-shape-3" aria-hidden="true"></span>Bagas Wicaksana</h3>
+        <p class="m-text-4">Kelola kandang dan gizi</p>
+        <p class="m-text">Ngatur jadwal makan, kebersihan kandang dan menu gizi tiap kucing satu per satu.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+<!-- patients: pinned horizontal row of seven cards (demo: patients of the month, name, breed, age, why they came) (animation: scene:patients-track) -->
+<section id="patients" data-cc-section="patients">
+  <div class="pt-pin">
+    <div class="wrap pt-head">
+      <h2 class="m-text-2">Yang lagi siap adopsi bulan ini.</h2>
+      <p class="m-text">Tujuh kucing yang statusnya siap dibawa pulang minggu ini. Semua sudah cek kesehatan dan vaksin lengkap.</p>
+    </div>
+    <div class="pt-viewport">
+      <ul class="pt-track" data-cc-items=":scope > li">
+        <li class="pt-card">
+          <div class="pt-frame"><img src="https://images.unsplash.com/photo-1519052537078-e6302a4968d4?ixlib=rb-4.1.0&auto=format&fit=crop&w=450&q=60" width="1600" height="2400" alt="Kucing Persian putih tidur di selimut" loading="lazy"></div>
+          <div class="pt-body"><p class="pt-meta"><span class="m-text-3">Mochi</span><span class="m-text-4">Persian, 3</span></p><p class="m-text">Santai dan manja, suka tidur di pangkuan. Sudah steril dan vaksin lengkap.</p></div>
+        </li>
+        <li class="pt-card">
+          <div class="pt-frame"><img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?ixlib=rb-4.1.0&auto=format&fit=crop&w=510&q=60" width="1600" height="2133" alt="British shorthair duduk tenang" loading="lazy"></div>
+          <div class="pt-body"><p class="pt-meta"><span class="m-text-3">Bela</span><span class="m-text-4">British shorthair, 11</span></p><p class="m-text">Pendiam dan paling kalem di rumah. Cocok buat apartemen.</p></div>
+        </li>
+        <li class="pt-card">
+          <div class="pt-frame"><img src="https://images.unsplash.com/photo-1519052537078-e6302a4968d4?ixlib=rb-4.1.0&auto=format&fit=crop&w=650&q=60" width="1600" height="1600" alt="Munchkin berdiri dengan kaki pendek" loading="lazy"></div>
+          <div class="pt-body"><p class="pt-meta"><span class="m-text-3">Ciki</span><span class="m-text-4">Munchkin, 2</span></p><p class="m-text">Kaki pendek, energi tak terbatas. Butuh ruang main.</p></div>
+        </li>
+        <li class="pt-card">
+          <div class="pt-frame"><img src="https://images.unsplash.com/photo-1571566882372-1598d88abd90?ixlib=rb-4.1.0&auto=format&fit=crop&w=560&q=60" width="1600" height="2133" alt="Anggora dengan bulut panjang rapi" loading="lazy"></div>
+          <div class="pt-body"><p class="pt-meta"><span class="m-text-3">Ucup</span><span class="m-text-4">Anggora, 5 bulan</span></p><p class="m-text">Bulut panjang rapi, sudah terbiasa disikat. Manja dan sopan.</p></div>
+        </li>
+        <li class="pt-card">
+          <div class="pt-frame"><img src="https://images.unsplash.com/photo-1592194996308-7b43878e84a6?ixlib=rb-4.1.0&auto=format&fit=crop&w=560&q=60" width="1600" height="2844" alt="Anak kucing kampung di balik selimut" loading="lazy"></div>
+          <div class="pt-body"><p class="pt-meta"><span class="m-text-3">Lilo</span><span class="m-text-4">Kitten kampung, 10 minggu</span></p><p class="m-text">Vaksin pertama selesai dan microchip terpasang. Tidur nyenyak sepanjang proses.</p></div>
+        </li>
+        <li class="pt-card">
+          <div class="pt-frame"><img src="https://images.unsplash.com/photo-1533738363-b7f9aef128ce?ixlib=rb-4.1.0&auto=format&fit=crop&w=650&q=60" width="1600" height="1600" alt="Bengal bergaris duduk di rak" loading="lazy"></div>
+          <div class="pt-body"><p class="pt-meta"><span class="m-text-3">Kiko</span><span class="m-text-4">Bengal, 6</span></p><p class="m-text">Aktif dan pintar, suka main kejar-kejaran. Butuh pemilik yang main bareng.</p></div>
+        </li>
+        <li class="pt-card">
+          <div class="pt-frame"><img src="https://images.unsplash.com/photo-1571566882372-1598d88abd90?ixlib=rb-4.1.0&auto=format&fit=crop&w=560&q=60" width="1600" height="2133" alt="Kucing kampung dewasa memandang kamera" loading="lazy"></div>
+          <div class="pt-body"><p class="pt-meta"><span class="m-text-3">Atun</span><span class="m-text-4">Kucing kampung, 13</span></p><p class="m-text">Kucing dewasa yang paling pengin nyaman di hari tua. Adopsi gratis.</p></div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+<!-- prices: dark band: price list (service, what is included, price) and a note on estimates -->
+<section id="prices" data-cc-section="prices">
+  <div class="wrap pr-grid">
+    <div class="pr-head">
+      <h2 class="m-text-2" data-cc-motion="rise" data-cc-split="lines">Harga jelas sebelum adopsi.</h2>
+      <p class="m-text">Harga tahun ini untuk adopsi yang paling sering ditanya. Untuk lainnya, kami kasih rincian tertulis dulu sebelum kamu bayar.</p>
+      <aside class="pr-note"><span class="m-shape-6" aria-hidden="true"></span><p class="m-text">Kalau nanti butuh dokter hewan, kami kasih estimasi tertulis sebelum apa pun dimulai. Tidak ada biaya kejutan.</p></aside>
+      <span class="m-shape-2 pr-accent pr-accent--a" data-cc-motion="drift" aria-hidden="true" style="--drift-translate-y-from: 70px; --drift-translate-y-to: -70px; --drift-rotate-from: -40deg; --drift-rotate-to: 40deg"></span>
+      <span class="m-shape-4 pr-accent pr-accent--b" data-cc-motion="drift" data-drift="-1" aria-hidden="true" style="--drift-translate-y-from: -70px; --drift-translate-y-to: 70px; --drift-rotate-from: 40deg; --drift-rotate-to: -40deg"></span>
+    </div>
+    <dl class="pr-ledger m-surface" data-cc-items=":scope > div">
+      <div class="pr-row"><dt class="m-text-3">Kucing kampung</dt><dd class="m-text-4">Adopsi gratis, vaksin sudah termasuk</dd><dd class="pr-price">Gratis</dd></div>
+      <div class="pr-row"><dt class="m-text-3">Persian / anggora</dt><dd class="m-text-4">Ras import, sudah steril dan cek kesehatan</dd><dd class="pr-price">Rp4,5jt</dd></div>
+      <div class="pr-row"><dt class="m-text-3">British / scottish</dt><dd class="m-text-4">Ras populer, cocok apartemen</dd><dd class="pr-price">Rp5jt</dd></div>
+      <div class="pr-row"><dt class="m-text-3">Munchkin / bengal</dt><dd class="m-text-4">Aktif, butuh ruang main</dd><dd class="pr-price">Rp6,5jt</dd></div>
+      <div class="pr-row"><dt class="m-text-3">Microchip</dt><dd class="m-text-4">Registrasi seumur hidup, gratis</dd><dd class="pr-price">Termasuk</dd></div>
+      <div class="pr-row"><dt class="m-text-3">Paket pemula</dt><dd class="m-text-4">Kandang, pasir, makanan awal, kelas 30 menit</dd><dd class="pr-price"><small>dari</small> Rp750rb</dd></div>
+      <div class="pr-row"><dt class="m-text-3">Grooming awal</dt><dd class="m-text-4">Kuku, bulut dan mata dirapikan sebelum pulang</dd><dd class="pr-price"><small>dari</small> Rp150rb</dd></div>
+      <div class="pr-row"><dt class="m-text-3">Dampingan bulan pertama</dt><dd class="m-text-4">Chat via WhatsApp, gratis</dd><dd class="pr-price"><small>dari</small> Rp0</dd></div>
+      <div class="pr-row"><dt class="m-text-3">Visit ke rumah</dt><dd class="m-text-4">Kami bantu setting ruangan sebelum kucing datang</dd><dd class="pr-price">Rp300rb</dd></div>
+    </dl>
+  </div>
+</section>
+<!-- story: sticky building photo beside three dated paragraphs (demo: the clinic's history) (animation: scene:story-walk) -->
+<section id="story" data-cc-section="story">
+  <div class="wrap st-grid">
+    <div class="st-stage">
+      <figure class="st-frame"><img src="https://images.unsplash.com/photo-1480360202451-b59c9e7d20fd?ixlib=rb-4.1.0&auto=format&fit=crop&w=1600&q=60" width="1600" height="1200" alt="Rumah dua lantai dengan pintu biru, tempat Mpuskita bermula" loading="lazy"></figure>
+    </div>
+    <div class="st-text">
+      <h2 class="m-text-2" data-cc-motion="rise" data-cc-split="lines">Berawal dari satu kandang di rumah.</h2>
+      <article class="st-step">
+        <p class="m-badge">2020</p>
+        <h3 class="m-text-3">Satu kandang di teras rumah</h3>
+        <p class="m-text">Rani dan Dimas mulai dari satu kandang di teras: satu induk dan tiga anak kucing, plus pengumuman di grup rumah.</p>
+      </article>
+      <article class="st-step">
+        <p class="m-badge">2022</p>
+        <h3 class="m-text-3">Ruang anak kucing dan dewasa</h3>
+        <p class="m-text">Ruang bawah dibagi dua sisi biar anak kucing dan kucing dewasa punya ketenangan masing-masing.</p>
+      </article>
+      <article class="st-step">
+        <p class="m-badge">2025</p>
+        <h3 class="m-text-3">Mpuskita dan ruang isolasi</h3>
+        <p class="m-text">Yani ikut dengan metode sosialisasi, ruang belakang jadi ruang isolasi, dan nama Mpuskita lahir.</p>
+      </article>
+    </div>
+  </div>
+</section>
+<!-- faq: questions and answers (native <details>) -->
+<section id="faq" data-cc-section="faq">
+  <div class="wrap fq-grid">
+    <div class="fq-head">
+      <h2 class="m-text-2" data-cc-motion="rise" data-cc-split="lines">Sebelum adopsi.</h2>
+      <p class="m-text">Ada pertanyaan lain? Chat <a data-cc-placeholder="phone" class="m-link" href="tel:0000">0812 0000 0000</a> atau email <a data-cc-placeholder="email" class="m-link" href="mailto:halo@contoh.id">halo@contoh.id</a>.</p>
+    </div>
+    <div class="fq-list" data-cc-items=":scope > details">
+      <details class="fq-item">
+        <summary><span class="m-text-3">Kucingnya sakit setelah adopsi?</span><span class="m-shape-6 fq-sign" aria-hidden="true"></span></summary>
+        <p class="m-text">Garansi 30 hari aktif: bawa balik gratis untuk cek ulang. Malam hari dan hari besar kami rujuk ke dokter hewan 24 jam terdekat dan kirim riwayat kesehatannya.</p>
+      </details>
+      <details class="fq-item">
+        <summary><span class="m-text-3">Boleh main dengan kucingnya dulu?</span><span class="m-shape-6 fq-sign" aria-hidden="true"></span></summary>
+        <p class="m-text">Boleh, justru disarankan. Kucing jadi santai dengan calon pemiliknya di ruang main. Datang saat buka, slot kunjungan setengah jam.</p>
+      </details>
+      <details class="fq-item">
+        <summary><span class="m-text-3">Aku belum pernah pelihara kucing.</span><span class="m-shape-6 fq-sign" aria-hidden="true"></span></summary>
+        <p class="m-text">Tidak apa-apa: ikut kelas pemula 30 menit, gratis tiap Sabtu. Kandang, pasir, makanan awal dan dampingan satu bulan juga sudah termasuk.</p>
+      </details>
+      <details class="fq-item">
+        <summary><span class="m-text-3">Bawa apa saat kunjungan pertama?</span><span class="m-shape-6 fq-sign" aria-hidden="true"></span></summary>
+        <p class="m-text">Cukup dirimu sendiri dan kartu identitas. Carrier, pasir, makanan awal dan mainan bisa dibeli di tempat atau kami siapkan di paket pemula.</p>
+      </details>
+      <details class="fq-item">
+        <summary><span class="m-text-3">Rumahku punya kucing lain.</span><span class="m-shape-6 fq-sign" aria-hidden="true"></span></summary>
+        <p class="m-text">Bagus, kucing sosial yang paling cepat beradaptasi. Kami bantu atur masa perkenalan: pisahkan ruangan dulu, tukar bau, baru bertemu. Panduannya dikirim via chat.</p>
+      </details>
+      <details class="fq-item">
+        <summary><span class="m-text-3">Bisa bayar dicicil?</span><span class="m-shape-6 fq-sign" aria-hidden="true"></span></summary>
+        <p class="m-text">Untuk adopsi ras di atas Rp4jt, bisa dicicil tiga kali tanpa bunga. Tanya di meja atau sebut waktu minta rincian.</p>
+      </details>
+    </div>
+  </div>
+</section>
+<!-- contact: coral arch panel: address, phone, email, hours, photo and a visit request form (animation: scene:contact-arch) -->
+<section id="contact" data-cc-section="contact">
+  <div class="ct-panel">
+    <div class="ct-head">
+      <h2 class="m-text-2" data-cc-motion="rise" data-cc-split="lines">Mampir ya.</h2>
+      <p class="m-text">Isi formulir di bawah, chat, atau datang langsung. Kami buka enam hari seminggu, dan calon pemilik baru selalu disambut.</p>
+    </div>
+    <div class="ct-grid">
+      <div class="ct-info">
+        <div class="ct-photo" data-cc-motion="reshape" data-cc-enter="86%" data-from="arch"><img src="https://images.unsplash.com/photo-1480360202451-b59c9e7d20fd?ixlib=rb-4.1.0&auto=format&fit=crop&w=550&q=60" width="1600" height="1060" alt="Ruang kandang yang bersih dengan cahaya dari jendela tinggi" loading="lazy"></div>
+        <dl class="ct-facts">
+          <div class="ct-fact"><dt>Alamat</dt><dd><a data-cc-placeholder="map" class="m-link" href="https://maps.google.com/?q=Jl.+Riau+No.+14+Bandung+40115">Jl. Riau No. 14, Bandung 40115</a></dd></div>
+          <div class="ct-fact"><dt>WhatsApp</dt><dd><a data-cc-placeholder="phone" class="m-link" href="tel:0000">0812 0000 0000</a>, chat saja</dd></div>
+          <div class="ct-fact"><dt>Email</dt><dd><a data-cc-placeholder="email" class="m-link" href="mailto:halo@contoh.id">halo@contoh.id</a></dd></div>
+          <div class="ct-fact"><dt>Jam buka</dt><dd class="ct-hours"><span>Senin–Jumat</span><span>08.00 – 19.00</span><span>Sabtu</span><span>09.00 – 15.00</span><span>Minggu</span><span>Tutup</span></dd></div>
+        </dl>
+      </div>
+      <form data-cc-placeholder="form" class="ct-form" action="#contact" method="post">
+        <label class="m-field"><span class="m-field__label">Nama kamu</span><input class="m-field__input" name="name" type="text" autocomplete="name" required></label>
+        <label class="m-field"><span class="m-field__label">Nomor WhatsApp</span><input class="m-field__input" name="phone" type="tel" autocomplete="tel" required></label>
+        <label class="m-field"><span class="m-field__label">Nama kucing yang diminati</span><input class="m-field__input" name="pet" type="text"></label>
+        <label class="m-field"><span class="m-field__label">Ras yang diminati</span><select class="m-field__input" name="species"><option>Kucing kampung (gratis)</option><option>Persian / anggora</option><option>British / scottish</option><option>Munchkin / bengal</option><option>Belum tahu, mau lihat dulu</option></select></label>
+        <label class="m-field ct-wide"><span class="m-field__label">Ceritakan sedikit tentang rumahmu</span><textarea class="m-field__input" name="reason" rows="3"></textarea></label>
+        <p class="m-text-4">Kami balas dalam dua jam selama jam buka.</p>
+        <button class="m-btn-3" type="submit"><span class="m-btn__label">Minta jadwal kunjungan</span></button>
+        <p class="ct-status m-text" role="status" hidden>Terima kasih. Kami chat balik dalam dua jam selama jam buka.</p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+<!-- footer: rounded panel: brand line, address, three link columns, copyright -->
+<footer id="footer" data-cc-section="footer">
+  <div class="ft-panel">
+    <div class="ft-shapes" aria-hidden="true"><span class="m-shape" data-cc-motion="drift" data-drift="0.3" style="--drift-translate-y-from: 21px; --drift-translate-y-to: -21px; --drift-rotate-from: -12deg; --drift-rotate-to: 12deg"></span><span class="m-shape-2" data-cc-motion="drift" data-drift="-0.3" style="--drift-translate-y-from: -21px; --drift-translate-y-to: 21px; --drift-rotate-from: 12deg; --drift-rotate-to: -12deg"></span><span class="m-shape-3" data-cc-motion="drift" data-drift="0.3" style="--drift-translate-y-from: 21px; --drift-translate-y-to: -21px; --drift-rotate-from: -12deg; --drift-rotate-to: 12deg"></span><span class="m-shape-4" data-cc-motion="drift" data-drift="-0.3" style="--drift-translate-y-from: -21px; --drift-translate-y-to: 21px; --drift-rotate-from: 12deg; --drift-rotate-to: -12deg"></span></div>
+    <div class="ft-brand">
+      <p class="m-text-3">Mpuskita, toko dan adopsi kucing yang sehat, ramah dan jujur.</p>
+      <p class="m-text-4">Jl. Riau No. 14<br>Bandung 40115</p>
+    </div>
+    <nav class="ft-col" aria-label="Visit">
+      <p class="m-text-4">Kunjungi</p>
+      <a class="m-link-2" href="#contact">Jadwal kunjungan</a>
+      <a class="m-link-2" href="#doors">Kandang</a>
+      <a class="m-link-2" href="#prices">Harga</a>
+    </nav>
+    <nav class="ft-col" aria-label="Care">
+      <p class="m-text-4">Layanan</p>
+      <a class="m-link-2" href="#care">Yang kami siapkan</a>
+      <a class="m-link-2" href="#team">Tim kami</a>
+      <a class="m-link-2" href="#faq">Tanya jawab</a>
+    </nav>
+    <div class="ft-col">
+      <p class="m-text-4">Hubungi kami</p>
+      <a data-cc-placeholder="phone" class="m-link-2" href="tel:0000">0812 0000 0000</a>
+      <a data-cc-placeholder="email" class="m-link-2" href="mailto:halo@contoh.id">halo@contoh.id</a>
+      <a data-cc-placeholder="social" class="m-link-2" href="https://www.instagram.com/">Instagram</a>
+    </div>
+    <div class="ft-base">
+      <p class="m-text-4">© 2026 Mpuskita</p>
+      <a class="m-link-2" href="#contact">Privacy</a>
+      <p class="m-text-4">Sen–Jum 08–19, Sab 09–15</p>
+    </div>
+  </div>
+</footer>
+<script data-cc-part="section-script:navigation">
+(() => {
+  const nav = document.getElementById('navigation');
+  const sheet = nav.querySelector('.nav__sheet');
+  const open = nav.querySelector('.nav__toggle:not(.nav__close)');
+  const close = nav.querySelector('.nav__close');
+  const setSheet = state => {
+    sheet.hidden = !state;
+    open.setAttribute('aria-expanded', String(state));
+    if (state) { window.motionKit?.wheel?.stop(); close.focus(); } else { window.motionKit?.wheel?.start(); }
+  };
+  open.addEventListener('click', () => setSheet(true));
+  close.addEventListener('click', () => { setSheet(false); open.focus(); });
+  sheet.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setSheet(false)));
+  document.addEventListener('keydown', event => { if (event.key === 'Escape' && !sheet.hidden) { setSheet(false); open.focus(); } });
+  let last = window.scrollY, travel = 0, frame = 0;
+  const update = () => {
+    frame = 0;
+    const y = window.scrollY, delta = y - last;
+    last = y;
+    if (!delta) return;
+    travel = Math.sign(delta) === Math.sign(travel) ? travel + delta : delta;
+    if (y < 120 || travel < -24) nav.dataset.hidden = 'false';
+    else if (travel > 24 && sheet.hidden && !nav.contains(document.activeElement)) nav.dataset.hidden = 'true';
+  };
+  window.addEventListener('scroll', () => { if (!frame) frame = requestAnimationFrame(update); }, { passive: true });
+  nav.addEventListener('focusin', () => { nav.dataset.hidden = 'false'; });
+  const height = () => document.documentElement.style.setProperty('--navigation-height', `${nav.offsetHeight}px`);
+  height();
+  new ResizeObserver(height).observe(nav);
+})();
+</script>
+<script data-cc-part="section-script:opening">
+(() => {
+  const section = document.getElementById('opening');
+  const first = section.querySelector('.op-first');
+  const observer = new IntersectionObserver(([entry]) => { section.dataset.loops = entry.isIntersecting ? 'on' : 'off'; });
+  observer.observe(first);
+})();
+</script>
+<script data-cc-part="section-script:contact">
+(() => {
+  const form = document.querySelector('#contact .ct-form');
+  const status = form.querySelector('.ct-status');
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    if (!form.reportValidity()) return;
+    status.hidden = false;
+    form.reset();
+  });
+})();
+</script>
+<script data-cc-part="motion-kit">
+(() => {
+const live = document.documentElement.hasAttribute('data-cc-live');
+const measures = new Set();
+let queued = false;
+const run = fn => { try { fn(); } catch (error) { console.error('[motion-kit] measure failed', error); } };
+const remeasure = () => {
+if (queued) return;
+queued = true;
+requestAnimationFrame(() => { queued = false; measures.forEach(run); realign(); });
+};
+const realign = () => document.getAnimations().forEach(animation => {
+if (animation.timeline && animation.timeline !== document.timeline && animation.playState === 'running') { animation.pause(); animation.play(); }
+});
+window.motionKit = {
+live,
+box(element) {
+if (!(element instanceof HTMLElement)) { const r = element.getBoundingClientRect(); return { x: r.left + scrollX, y: r.top + scrollY, w: r.width, h: r.height }; }
+let x = 0, y = 0, node = element;
+while (node) { x += node.offsetLeft; y += node.offsetTop; node = node.offsetParent; }
+return { x, y, w: element.offsetWidth, h: element.offsetHeight };
+},
+set(element, vars) { for (const [name, value] of Object.entries(vars)) element.style.setProperty(name, String(value)); },
+measure(fn) { if (!live) return; measures.add(fn); run(fn); },
+scene(id, fn) {
+if (!live) return;
+try { fn(); } catch (error) {
+console.error(`[motion-kit] scene ${id} failed; its section stays static`, error);
+document.querySelector(`style[data-cc-part="scene:${id}"]`)?.setAttribute('media', 'not all');
+}
+}
+};
+if (!live) { window.motionReady = Promise.resolve(); return; }
+const number = () => document.querySelectorAll('[data-cc-items]').forEach(group => {
+let items;
+try { items = [...group.querySelectorAll(group.getAttribute('data-cc-items'))]; } catch { return; }
+items.forEach((item, index) => { item.style.setProperty('--i', index); item.style.setProperty('--n', items.length); });
+});
+number();
+measures.add(number);
+requestAnimationFrame(realign);
+new ResizeObserver(remeasure).observe(document.body);
+document.fonts?.ready.then(remeasure);
+addEventListener('load', remeasure);
+window.motionReady = (document.fonts?.ready ?? Promise.resolve()).then(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+})();
+(() => {
+const kit = window.motionKit;
+if (!kit.live || !matchMedia('(pointer: fine)').matches) return;
+let target = scrollY, current = scrollY, last = 0, running = false, paused = false;
+const inner = (node, dy) => {
+for (; node && node !== document.body && node !== document.documentElement; node = node.parentElement) {
+if (!/(auto|scroll)/.test(getComputedStyle(node).overflowY) || node.scrollHeight <= node.clientHeight) continue;
+if (dy > 0 ? node.scrollTop + node.clientHeight < node.scrollHeight - 1 : node.scrollTop > 0) return true;
+}
+return false;
+};
+const step = now => {
+current += (target - current) * (1 - Math.exp(-5.3 * Math.min(0.05, (now - last) / 1000)));
+last = now;
+if (Math.abs(target - current) < 0.5) current = target;
+scrollTo({ top: current, behavior: 'instant' });
+if (current !== target) requestAnimationFrame(step); else running = false;
+};
+addEventListener('wheel', event => {
+if (paused || event.ctrlKey || Math.abs(event.deltaX) > Math.abs(event.deltaY) || inner(event.target, event.deltaY)) return;
+event.preventDefault();
+if (!running) target = current = scrollY;
+const unit = event.deltaMode === 1 ? 40 : event.deltaMode === 2 ? innerHeight : 1;
+target = Math.max(0, Math.min(document.documentElement.scrollHeight - innerHeight, target + event.deltaY * unit * 0.95));
+if (!running) { running = true; last = performance.now(); requestAnimationFrame(step); }
+}, { passive: false });
+kit.wheel = { stop() { paused = true; }, start() { paused = false; } };
+})();
+(() => {
+const kit = window.motionKit;
+if (!kit.live) return;
+const at = element => {
+const own = /^(\d{1,3}(?:\.\d+)?)%$/.exec((element.getAttribute('data-cc-enter') || '').trim());
+return own && +own[1] <= 100 ? own[1] / 100 : 0.88;
+};
+let pending = [...document.querySelectorAll('[data-cc-motion]')].map(element => ({ element, y: 0, at: at(element) }));
+let queued = false;
+const check = () => {
+queued = false;
+pending = pending.filter(item => {
+if (item.y > scrollY + innerHeight * item.at) return true;
+item.element.classList.add('is-in');
+return false;
+});
+};
+const queue = () => { if (!queued) { queued = true; requestAnimationFrame(check); } };
+kit.measure(() => { pending.forEach(item => { item.y = kit.box(item.element).y; }); queue(); });
+addEventListener('scroll', queue, { passive: true });
+})();
+(() => {
+const kit = window.motionKit;
+if (!kit.live) return;
+const sheet = new CSSStyleSheet();
+sheet.replaceSync('.line{display:block;overflow:clip;padding-block:.12em;margin-block:-.12em}.line:not(:last-child){margin-bottom:0}.line+.line{margin-top:-.24em}.line+.line>.line__in{text-indent:0}:where(h1,h2,h3,h4,h5,h6,p,div,blockquote,figcaption,dd,dt):where([data-cc-split="lines"]:has(>.line)){display:flow-root}.line__in{display:block}.kit-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}');
+document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
+const sources = new WeakMap(), widths = new WeakMap();
+const graphemes = typeof Intl.Segmenter === 'function'
+? text => [...new Intl.Segmenter(undefined, { granularity: 'grapheme' }).segment(text)].map(part => part.segment)
+: text => [...text];
+const span = (className, text) => { const element = document.createElement('span'); element.className = className; if (text != null) element.textContent = text; return element; };
+const split = element => {
+const mode = element.getAttribute('data-cc-split');
+if (sources.has(element)) element.innerHTML = sources.get(element); else sources.set(element, element.innerHTML);
+const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT), texts = [];
+while (walker.nextNode()) texts.push(walker.currentNode);
+let index = 0;
+for (const node of texts) {
+const fragment = document.createDocumentFragment();
+for (const piece of node.data.split(/(\s+)/)) {
+if (!piece) continue;
+if (/^\s+$/.test(piece)) { fragment.append(piece); continue; }
+const word = span('w');
+if (mode === 'chars') {
+word.setAttribute('aria-hidden', 'true');
+for (const character of graphemes(piece)) { const c = span('c', character); c.style.setProperty('--i', index++); word.append(c); }
+} else {
+word.textContent = piece;
+if (mode === 'words') word.style.setProperty('--i', index++);
+}
+fragment.append(word);
+}
+node.replaceWith(fragment);
+}
+if (mode === 'chars') element.append(span('kit-sr', element.textContent.replace(/\s+/g, ' ').trim()));
+if (mode === 'lines') {
+const lines = [];
+let top = null;
+for (const child of [...element.childNodes]) {
+const probe = child.nodeType === 1 ? child : null;
+const at = probe ? probe.getBoundingClientRect().top : top;
+if (probe && (top === null || Math.abs(at - top) > 2)) { lines.push([]); top = at; }
+if (!lines.length) lines.push([]);
+lines.at(-1).push(child);
+}
+lines.forEach((nodes, i) => {
+const line = span('line'), inner = span('line__in');
+line.style.setProperty('--i', i);
+nodes[0].before(line);
+inner.append(...nodes);
+line.append(inner);
+});
+index = lines.length;
+widths.set(element, element.clientWidth);
+}
+element.style.setProperty('--n', index);
+};
+const pending = [];
+let busy = false;
+const drain = () => {
+if (busy) return;
+const element = pending.shift();
+if (!element) return;
+busy = true;
+setTimeout(() => { try { split(element); } catch (error) { console.error('[motion-kit] split failed', error); } busy = false; drain(); }, 0);
+};
+const near = new IntersectionObserver(entries => entries.forEach(entry => {
+if (!entry.isIntersecting) return;
+near.unobserve(entry.target);
+pending.push(entry.target);
+drain();
+}), { rootMargin: '100% 0px 100% 0px' });
+(document.fonts?.ready ?? Promise.resolve()).then(() => document.querySelectorAll('[data-cc-split]').forEach(element => near.observe(element)));
+kit.measure(() => document.querySelectorAll('[data-cc-split="lines"]').forEach(element => {
+if (sources.has(element) && widths.get(element) !== element.clientWidth) { pending.push(element); drain(); }
+}));
+})();
+(() => {
+if (!window.motionKit.live) return;
+const sheet = new CSSStyleSheet();
+sheet.replaceSync('[data-cc-off],[data-cc-off]::before,[data-cc-off]::after{animation-play-state:paused!important}');
+document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
+const watch = new IntersectionObserver(entries => entries.forEach(entry => entry.target.toggleAttribute('data-cc-off', !entry.isIntersecting)));
+const watched = new WeakSet();
+const scan = () => document.getAnimations().forEach(animation => {
+const element = animation.effect?.target;
+if (!element || watched.has(element) || animation.effect.getTiming().iterations !== Infinity || animation.timeline !== document.timeline) return;
+watched.add(element);
+watch.observe(element);
+});
+scan();
+addEventListener('load', scan);
+document.addEventListener('animationstart', scan, true);
+})();
+(() => {
+const kit = window.motionKit;
+kit.track = () => {};
+if (!kit.live) return;
+const named = { top: 0, center: 0.5, bottom: 1 };
+const point = text => text.trim().split(/\s+/).map(word => named[word] ?? parseFloat(word) / 100);
+kit.track = (element, start, end, fn) => {
+const [s0, v0] = point(start), [s1, v1] = point(end);
+let queued = false;
+const run = () => {
+queued = false;
+const box = element.getBoundingClientRect(), vh = innerHeight;
+const d0 = box.top + box.height * s0 - vh * v0, d1 = box.top + box.height * s1 - vh * v1;
+fn(d1 === d0 ? (d0 <= 0 ? 1 : 0) : Math.min(1, Math.max(0, -d0 / (d1 - d0))));
+};
+addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(run); } }, { passive: true });
+kit.measure(run);
+};
+})();
+</script>
+<script data-cc-part="scene-script:opening-door">
+motionKit.scene('opening-door', () => {
+  const section = document.getElementById('opening');
+  const arch = section.querySelector('.op-shape--arch');
+  const door = section.querySelector('.op-door');
+  const second = section.querySelector('.op-second');
+  motionKit.measure(() => {
+    const s = motionKit.box(section), a = motionKit.box(arch), d = motionKit.box(door), o = motionKit.box(second);
+    motionKit.set(section, {
+      '--opening-dx': `${d.x - a.x}px`, '--opening-dy': `${d.y - a.y}px`,
+      '--opening-sx': d.w / a.w, '--opening-sy': d.h / a.h,
+      '--opening-u': `${(o.y - s.y) / 1.1}px`
+    });
+  });
+});
+</script>
+<script data-cc-part="scene-script:doors-open">
+motionKit.scene('doors-open', () => {
+  const grid = document.querySelector('#doors .dr-grid');
+  const doors = [...grid.querySelectorAll('.dr-door')];
+  motionKit.measure(() => {
+    const g = motionKit.box(grid);
+    doors.forEach((door, index) => {
+      const d = motionKit.box(door);
+      motionKit.set(door, { '--doors-shift': `${g.w / 2 - (d.x + d.w / 2)}px`, '--doors-side': index ? 1 : -1 });
+    });
+  });
+});
+</script>
+<script data-cc-part="scene-script:species-deal">
+motionKit.scene('species-deal', () => {
+  const row = document.querySelector('#species .sp-row');
+  const panels = [...row.querySelectorAll(':scope > li')];
+  motionKit.measure(() => {
+    const r = motionKit.box(row);
+    panels.forEach(panel => {
+      const p = motionKit.box(panel);
+      motionKit.set(panel, { '--species-x': `${r.w / 2 - (p.x - r.x + p.w / 2)}px`, '--species-y': `${r.h / 2 - (p.y - r.y + p.h / 2) + 30}px` });
+    });
+  });
+});
+</script>
+<script data-cc-part="scene-script:patients-track">
+motionKit.scene('patients-track', () => {
+  const section = document.getElementById('patients');
+  const track = section.querySelector('.pt-track');
+  const cards = [...track.querySelectorAll('.pt-card')];
+  let distance = 0, top = 0, centres = [];
+  const wave = () => {
+    const shift = Math.min(distance, Math.max(0, scrollY - top));
+    const width = innerWidth;
+    cards.forEach((card, index) => {
+      const raw = Math.min(1.4, Math.max(-1.4, (centres[index] - shift - width / 2) / width));
+      const d = Math.sign(raw) * Math.max(0, Math.abs(raw) - 0.1);
+      motionKit.set(card, { translate: `0px ${120 * d * d}px`, rotate: `${10 * d}deg` });
+    });
+  };
+  motionKit.measure(() => {
+    distance = Math.max(0, track.scrollWidth - document.documentElement.clientWidth);
+    motionKit.set(section, { '--patients-distance': `${distance}px` });
+    top = motionKit.box(section).y;
+    centres = cards.map(card => { const box = motionKit.box(card); return box.x + box.w / 2; });
+    wave();
+  });
+  motionKit.track(section, 'top bottom', 'bottom top', wave);
+});
+</script>
+<script data-cc-part="scene-script:contact-arch">
+motionKit.scene('contact-arch', () => {
+  const panel = document.querySelector('#contact .ct-panel');
+  motionKit.measure(() => motionKit.set(panel, { '--contact-half': `${panel.offsetWidth / 2}px` }));
+});
+</script>
+</body>
+</html>

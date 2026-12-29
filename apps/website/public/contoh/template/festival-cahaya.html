@@ -1,0 +1,411 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><!-- Rancangan: Akhmad Sugiannoor, komunitas Codecuy. Dipakai dengan izin, nama usahanya diganti. --><meta name="robots" content="noindex"><script>
+/* Contoh di Ruang Digital: tombol yang keluar halaman hanya memberi tahu, tidak mengirim apa pun. */
+(function(){
+for(const n of['localStorage','sessionStorage']){try{window[n].getItem('x')}catch(e){const m=new Map();Object.defineProperty(window,n,{value:{getItem:k=>m.has(String(k))?m.get(String(k)):null,setItem:(k,v)=>{m.set(String(k),String(v))},removeItem:k=>{m.delete(String(k))},clear:()=>m.clear(),key:i=>[...m.keys()][i]??null,get length(){return m.size}}})}}
+let kotak,jam;const en=()=>/^en/.test(document.documentElement.lang);
+const kata=u=>{u=String(u||'');const t=/wa\.me|whatsapp/.test(u)?'WhatsApp':/instagram/.test(u)?'Instagram':/tiktok/.test(u)?'TikTok':/youtube/.test(u)?'YouTube':/maps/.test(u)?'Google Maps':/^mailto/.test(u)?'email':/^tel/.test(u)?(en()?'the phone':'telepon'):(en()?'another page':'halaman lain');return en()?'On the finished site this opens '+t+'.':'Di website jadi, tombol ini membuka '+t+'.'};
+const bilang=u=>{if(!kotak){kotak=document.createElement('div');kotak.setAttribute('role','status');kotak.style.cssText='position:fixed;left:50%;bottom:24px;translate:-50% 0;z-index:2147483647;width:max-content;box-sizing:border-box;max-width:min(88vw,420px);margin:0;padding:12px 20px;border:0;border-radius:22px;background:#0b1220;color:#fff;font:600 15px/1.4 system-ui,sans-serif;text-align:center;box-shadow:0 8px 30px #0006'}
+(document.querySelector('dialog[open]')||document.body).append(kotak);if(kotak.showPopover){kotak.popover='manual';kotak.style.inset='auto auto 24px 50%';try{kotak.hidePopover()}catch(e){}try{kotak.showPopover()}catch(e){}}kotak.textContent=kata(u);clearTimeout(jam);jam=setTimeout(()=>kotak.remove(),3800)};
+const luar=u=>/^(https?:|mailto:|tel:)/.test(u||'')&&!String(u).startsWith(location.origin+'/contoh');
+window.open=u=>{bilang(u);return null};
+addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(a&&luar(a.getAttribute('href'))){e.preventDefault();bilang(a.getAttribute('href'))}},true);
+const klik=HTMLAnchorElement.prototype.click;HTMLAnchorElement.prototype.click=function(){luar(this.getAttribute('href'))?bilang(this.getAttribute('href')):klik.call(this)};
+addEventListener('submit',e=>{const f=e.target;if(!e.defaultPrevented&&f.method!=='dialog'){e.preventDefault();bilang(f.getAttribute('action'))}});
+/* On a card the page scrolls by itself. */
+if(location.hash==='#jalan')addEventListener('load',()=>setTimeout(()=>{let t=performance.now();const r=n=>{scrollBy({top:Math.min(n-t,50)*.32,behavior:'instant'});t=n;requestAnimationFrame(r)};requestAnimationFrame(r)},1800));
+HTMLFormElement.prototype.submit=function(){bilang(this.getAttribute('action'))};
+})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumenbay — ten nights of light on the old harbour (contoh)</title>
+<meta name="description" content="Lumenbay is a free festival of light, colour and sound: twenty-four works along the old harbour, ten nights every November.">
+<script>(function(d){if(!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('motion');setTimeout(function(){if(!window.gsap)d.classList.remove('motion')},2500)}})(document.documentElement);</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400..700&family=Hubot+Sans:wdth,wght@75..125,200..900&display=swap">
+<style>:root{--paper:#fff4ea;--ink:#1d1030;--sun:#ff8a2e;--amber:#ffb12e;--flare:#ff3d1f;--rose:#f2476a;--orchid:#f36cf0;--sky:#2e62f6;--deep:#0d4658;--navy:#2a2b85;--moss:#3a8420;--butter:#ffe98c;--lilac:#cda2f2;--glow:#ffffff;--f-display:'Hubot Sans', system-ui, sans-serif;--f-text:'Google Sans', system-ui, sans-serif;--k-mark:.66;--gut:clamp(16px, 4vw, 56px);--max:1400px;--r-xl:clamp(30px, 6vw, 96px);--r-lg:clamp(22px, 3.2vw, 50px);--r-md:clamp(14px, 1.6vw, 24px);--hd:76px;}*,*::before,*::after{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-text);font-size:clamp(16px,1.15vw,18px);line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}img{display:block;max-width:100%}a{color:inherit}p,figure,blockquote{margin:0}h1,h2,h3{margin:0;overflow-wrap:break-word;font-family:var(--f-display);font-weight:850;font-stretch:112%;letter-spacing:-.028em;line-height:.96;text-wrap:balance}main > *{position:relative;overflow-x:clip}.wrap{width:min(100% - 2 * var(--gut), var(--max));margin-inline:auto}.h2{font-size:clamp(40px, 6vw, 98px)}.sec{padding-block:clamp(88px, 11vw, 170px)}.sec-head{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:end;margin-bottom:clamp(40px,6vw,88px)}.sec-side{display:grid;gap:18px;justify-items:start;max-width:44ch;font-size:clamp(16px,1.25vw,19px)}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}@media (max-width:760px){.sec-head{grid-template-columns:1fr}}.tone-sun{--t1:var(--amber);--t2:color-mix(in oklab, var(--sun) 60%, var(--flare));--tf:var(--ink)}.tone-sky,.tone-moss{--hl:84%}.tone-sky{--t1:var(--sky);--t2:color-mix(in oklab, var(--sky) 55%, var(--navy));--tf:var(--glow)}.tone-rose{--t1:color-mix(in oklab, var(--rose) 80%, var(--sun));--t2:color-mix(in oklab, var(--rose) 75%, var(--orchid));--tf:var(--ink)}.tone-butter{--t1:var(--butter);--t2:color-mix(in oklab, var(--butter) 45%, var(--sun));--tf:var(--ink)}.tone-lilac{--t1:var(--lilac);--t2:color-mix(in oklab, var(--lilac) 65%, var(--sky));--tf:var(--ink)}.tone-moss{--t1:var(--moss);--t2:color-mix(in oklab, var(--moss) 55%, var(--deep));--tf:var(--glow)}.glass{color:var(--tf);background:radial-gradient(90% 70% at 18% 0% in srgb, color-mix(in oklab, var(--t1) var(--hl, 45%), var(--glow)) 0%, transparent 58%), radial-gradient(60% 60% at 100% 100% in srgb, color-mix(in oklab, var(--glow) 38%, transparent) 0%, transparent 70%), linear-gradient(165deg in srgb, var(--t1) 12%, var(--t2) 100%);box-shadow:inset 0 0 0 1.5px color-mix(in oklab, var(--glow) 34%, transparent), inset 0 2px 0 color-mix(in oklab, var(--glow) 60%, transparent)}.btn{--b-bg:var(--ink);--b-fg:var(--paper);position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:.6em;white-space:nowrap;padding:1em 1.55em;border:0;border-radius:999px;background:var(--b-bg);color:var(--b-fg);font:600 16px/1 var(--f-text);text-decoration:none;cursor:pointer;transition:color .45s}.btn::before{content:"";position:absolute;z-index:-1;inset:-60% -30%;background:radial-gradient(closest-side in srgb, var(--glow) 0%, color-mix(in oklab, var(--butter) 85%, transparent) 55%, transparent 100%);transform:translateX(-100%) scale(.5);transition:transform .7s cubic-bezier(.2,.7,.2,1)}.btn-light{--b-bg:var(--paper);--b-fg:var(--ink)}.btn-sm{padding:.85em 1.3em;font-size:15px}@media (hover:hover){.btn:hover{color:var(--ink)}.btn:hover::before{transform:translateX(0) scale(1.25)}}.link{position:relative;display:inline-block;white-space:nowrap;font-weight:600;text-decoration:none;padding-bottom:4px;background:linear-gradient(in srgb, currentColor, currentColor) 0 100% / 100% 1.5px no-repeat}.link::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;border-radius:3px;background:linear-gradient(90deg in srgb, var(--sun), var(--butter) 60%, var(--glow));box-shadow:0 0 12px 2px color-mix(in oklab, var(--butter) 80%, transparent);transform:scaleX(0);transform-origin:0 50%;transition:transform .55s cubic-bezier(.2,.7,.2,1)}@media (hover:hover){.link:hover::after{transform:scaleX(1)}}.ibtn{position:relative;display:inline-grid;place-items:center;flex:none;width:46px;height:46px;padding:0;border:0;border-radius:50%;background:var(--ink);color:var(--paper);cursor:pointer}.ibtn svg{width:20px;height:20px}.ibtn::after{content:"";position:absolute;inset:0;border-radius:50%;border:1.5px solid var(--sun);opacity:0;pointer-events:none}@media (hover:hover){.ibtn:hover::after{animation:ripple 1s ease-out infinite}}@keyframes ripple{from{opacity:.9;transform:scale(1)}to{opacity:0;transform:scale(1.75)}}.site-header{position:fixed;z-index:50;top:12px;left:var(--gut);right:var(--gut);pointer-events:none}.hd-pill{pointer-events:auto;display:flex;align-items:center;gap:clamp(12px,2vw,28px);max-width:var(--max);min-height:56px;margin-inline:auto;padding:4px 4px 4px 21px;border:1px solid color-mix(in oklab, var(--glow) 80%, transparent);border-radius:999px;background:color-mix(in oklab, var(--paper) 92%, transparent);box-shadow:0 8px 18px -12px color-mix(in oklab, var(--ink) 50%, transparent)}.brand{font-family:var(--f-display);font-weight:900;font-stretch:125%;font-size:20px;letter-spacing:-.035em;text-decoration:none;white-space:nowrap}.hd-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 26px;margin-inline:auto;font-size:15px}.hd-nav .link{font-weight:500}.menu-btn{display:none;margin-left:auto}.menu-btn .l2{transition:transform .35s}.menu-btn .l1{transition:transform .35s}.menu-btn[aria-expanded="true"] .l1{transform:translateY(3px) rotate(45deg);transform-origin:12px 9px}.menu-btn[aria-expanded="true"] .l2{transform:translateY(-3px) rotate(-45deg);transform-origin:12px 15px}.menu{pointer-events:auto;position:fixed;inset:0;z-index:-1;display:grid;align-content:center;gap:40px;padding:110px var(--gut) 40px;background:radial-gradient(60% 50% at 100% 0% in srgb, color-mix(in oklab, var(--rose) 70%, transparent), transparent 70%), radial-gradient(70% 50% at 0% 100% in srgb, var(--amber), transparent 70%), var(--sun)}.menu[hidden]{display:none}.menu nav{display:grid;gap:6px;justify-items:start}.menu nav a{font-family:var(--f-display);font-weight:850;font-stretch:118%;font-size:clamp(40px,11vw,76px);letter-spacing:-.035em;line-height:1.02;text-decoration:none;white-space:nowrap}@media (max-width:900px){.hd-nav,.hd-cta{display:none}.menu-btn{display:inline-grid}}.hero{background:var(--sun)}.hero-stage{position:relative;height:100svh;min-height:560px;overflow:hidden;isolation:isolate;background:radial-gradient(45% 55% at 0% 58% in srgb, var(--amber) 0%, transparent 100%), radial-gradient(36% 42% at 60% 56% in srgb, var(--flare) 0%, transparent 100%), linear-gradient(180deg in srgb, color-mix(in oklab, var(--sun) 78%, var(--flare)) 0%, var(--sun) 42%, color-mix(in oklab, var(--sun) 65%, var(--amber)) 100%)}.motion .hero{height:230vh}.motion .hero-stage{position:sticky;top:0}.hero-art{position:absolute;inset:0;z-index:1}.sh{position:absolute;display:block;background-origin:border-box}.sh-w,.sh-s2,.sh-m{will-change:opacity}.sh-a{left:3%;top:-10%;width:38%;height:52%;border-radius:var(--r-xl);z-index:2;background:radial-gradient(75% 18% at 50% 100% in srgb, color-mix(in oklab, var(--glow) 80%, transparent) 0%, transparent 100%), radial-gradient(48% 42% at 58% 76% in srgb, color-mix(in oklab, var(--sky) 72%, var(--glow)) 0%, var(--sky) 32%, transparent 74%), radial-gradient(55% 62% at 100% 18% in srgb, color-mix(in oklab, var(--moss) 85%, var(--butter)) 0%, transparent 72%), linear-gradient(165deg in srgb, var(--deep) 0%, color-mix(in oklab, var(--deep) 62%, var(--moss)) 55%, color-mix(in oklab, var(--deep) 70%, var(--sky)) 100%);border:1.5px solid color-mix(in oklab, var(--glow) 30%, transparent)}.sh-o{left:20%;top:-12%;width:36%;height:20%;border-radius:var(--r-lg);z-index:3;background:linear-gradient(0deg in srgb, color-mix(in oklab, var(--butter) 55%, transparent) 0%, transparent 38%), linear-gradient(180deg in srgb, var(--flare) 0%, color-mix(in oklab, var(--flare) 55%, var(--sun)) 100%)}.sh-s1{left:25%;top:40%;width:13%;height:6.4%;border-radius:clamp(8px,1vw,16px);z-index:3;background:var(--glow)}.sh-s1::before,.sh-s2::before{content:"";position:absolute;z-index:-1;inset:-190% -55%;border-radius:50%;background:radial-gradient(closest-side in srgb, var(--glow) 0%, color-mix(in oklab, var(--glow) 85%, transparent) 24%, color-mix(in oklab, var(--butter) 55%, transparent) 50%, transparent 100%)}.sh-s2::before{inset:-110% -170%}.flood{position:absolute;left:50%;top:50%;width:36vmax;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%) scale(0);pointer-events:none;background:radial-gradient(closest-side in srgb, var(--glow) 0%, var(--glow) 54%, color-mix(in oklab, var(--glow) 70%, transparent) 70%, color-mix(in oklab, var(--butter) 40%, transparent) 84%, transparent 100%)}.sh-s2{left:-1%;top:27%;width:5%;height:8%;border-radius:0 14px 14px 0;z-index:3;background:var(--glow)}.sh-b{--rs:clamp(22px,2.6vw,38px);left:5%;top:46%;width:57%;height:84%;border-radius:var(--r-xl) var(--r-xl) 0 0;z-index:1;background:linear-gradient(180deg in srgb, color-mix(in oklab, var(--glow) 40%, transparent) 0, transparent 70px), repeating-radial-gradient(circle at 100% 0% in srgb, transparent 0, color-mix(in oklab, var(--glow) 34%, transparent) calc(var(--rs) * .35), transparent calc(var(--rs) * .62), color-mix(in oklab, var(--ink) 16%, transparent) calc(var(--rs) * .85), transparent var(--rs)), radial-gradient(60% 50% at 92% 4% in srgb, color-mix(in oklab, var(--flare) 70%, var(--glow)) 0%, transparent 70%), linear-gradient(175deg in srgb, var(--flare) 0%, var(--rose) 55%, color-mix(in oklab, var(--rose) 55%, var(--navy)) 100%);border:1.5px solid color-mix(in oklab, var(--glow) 25%, transparent)}.sh-c{left:69%;top:-14%;width:26%;height:80%;border-radius:clamp(60px,11vw,170px);z-index:2;background:linear-gradient(0deg in srgb, color-mix(in oklab, var(--glow) 70%, transparent) 0, transparent 90px), radial-gradient(60% 30% at 45% 12% in srgb, var(--glow) 0%, color-mix(in oklab, var(--glow) 70%, transparent) 45%, transparent 80%), linear-gradient(180deg in srgb, color-mix(in oklab, var(--sun) 22%, var(--glow)) 10%, color-mix(in oklab, var(--sun) 80%, var(--rose)) 58%, color-mix(in oklab, var(--sun) 40%, var(--glow)) 100%);border:1.5px solid color-mix(in oklab, var(--glow) 50%, transparent)}.c-dot{position:absolute;left:50%;top:58%;width:34%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle at 38% 32% in srgb, color-mix(in oklab, var(--rose) 55%, var(--glow)) 0%, var(--rose) 45%, color-mix(in oklab, var(--rose) 70%, var(--flare)) 88%, color-mix(in oklab, var(--rose) 60%, var(--ink)) 100%)}.sh-m{left:74%;top:3%;width:7vw;aspect-ratio:1;border-radius:50%;z-index:3;background:radial-gradient(circle in srgb, var(--orchid) 0%, color-mix(in oklab, var(--orchid) 55%, transparent) 38%, transparent 70%)}.sh-w{left:64%;top:36%;width:30%;height:38%;border-radius:50%;z-index:1;background:radial-gradient(closest-side in srgb, var(--glow) 0%, color-mix(in oklab, var(--glow) 75%, transparent) 45%, transparent 100%)}.sh-d{left:71%;top:43%;width:clamp(120px,16vw,260px);aspect-ratio:1;z-index:5}.sh-d::before{content:"";position:absolute;inset:-30%;border-radius:50%;background:radial-gradient(closest-side in srgb, color-mix(in oklab, var(--glow) 60%, transparent) 52%, transparent 100%)}.orb{position:absolute;inset:0;border-radius:50%;background-origin:border-box;background:radial-gradient(circle at 80% 84% in srgb, color-mix(in oklab, var(--sun) 50%, transparent) 0%, transparent 42%), linear-gradient(90deg in srgb, color-mix(in oklab, var(--flare) 75%, transparent) 0%, transparent 42%), radial-gradient(circle at 62% 36% in srgb, color-mix(in oklab, var(--glow) 88%, transparent) 0%, color-mix(in oklab, var(--butter) 80%, transparent) 34%, color-mix(in oklab, var(--butter) 55%, color-mix(in oklab, var(--sun) 60%, transparent)) 80%);border:1.5px solid color-mix(in oklab, var(--glow) 60%, transparent)}.sh-e{left:74%;top:77%;width:30%;height:42%;border-radius:var(--r-lg);z-index:2;background:linear-gradient(180deg in srgb, color-mix(in oklab, var(--glow) 55%, transparent) 0, transparent 60px), radial-gradient(55% 60% at 28% 30% in srgb, color-mix(in oklab, var(--sky) 45%, var(--glow)) 0%, transparent 65%), radial-gradient(50% 60% at 85% 80% in srgb, color-mix(in oklab, var(--navy) 80%, transparent) 0%, transparent 70%), linear-gradient(150deg in srgb, color-mix(in oklab, var(--sky) 60%, var(--glow)) 0%, var(--sky) 45%, color-mix(in oklab, var(--sky) 55%, var(--navy)) 100%);border:1.5px solid color-mix(in oklab, var(--glow) 40%, transparent)}.sh-f{left:-8%;top:73%;width:30vw;aspect-ratio:1;border-radius:50%;z-index:3;background:radial-gradient(circle at 70% 18% in srgb, color-mix(in oklab, var(--lilac) 40%, var(--glow)) 0%, transparent 45%), linear-gradient(170deg in srgb, color-mix(in oklab, var(--lilac) 70%, var(--orchid)) 0%, var(--lilac) 40%, color-mix(in oklab, var(--lilac) 45%, var(--sky)) 100%);border:1.5px solid color-mix(in oklab, var(--glow) 50%, transparent)}.sh-g{left:15%;top:88%;width:21vw;aspect-ratio:1;border-radius:50%;z-index:2;background:radial-gradient(circle at 35% 25% in srgb, color-mix(in oklab, var(--navy) 60%, var(--sky)) 0%, var(--navy) 62%)}.sh-r{left:2.2%;top:47%;width:clamp(14px,2.2vw,30px);aspect-ratio:1;border-radius:50%;z-index:2;background:radial-gradient(circle at 40% 35% in srgb, color-mix(in oklab, var(--rose) 55%, var(--glow)) 0%, var(--rose) 60%)}.hero-copy{position:absolute;z-index:4;left:var(--gut);right:var(--gut);top:45%;container-type:inline-size}.wordmark{font-size:min(calc(100cqi / (var(--len) * var(--k-mark))), 30svh);font-weight:900;font-stretch:125%;letter-spacing:-.04em;line-height:.8;white-space:nowrap}.hero-plate{position:absolute;z-index:6;right:var(--gut);bottom:clamp(18px,4vh,44px);width:min(460px,38vw);display:grid;gap:14px;justify-items:start;padding:clamp(18px,2vw,28px);border-radius:var(--r-lg);background:color-mix(in oklab, var(--paper) 92%, transparent);border:1.5px solid color-mix(in oklab, var(--glow) 80%, transparent)}.hero-dates{font-family:var(--f-display);font-weight:850;font-stretch:118%;font-size:clamp(28px,2.8vw,42px);line-height:1;letter-spacing:-.03em}.hero-lead{font-size:clamp(16px,1.3vw,19px);line-height:1.4}.hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}.hero-fade{position:absolute;inset:0;z-index:3;background:var(--paper);opacity:0;pointer-events:none}@media (max-width:760px){:root{--k-mark:.57}.wordmark,.site-footer .ft-mark{font-stretch:100%}.sh-a{left:-6%;top:-5%;width:74%;height:36%}.sh-o{left:30%;top:-7%;width:46%;height:11%}.sh-s1{left:30%;top:30.5%;width:26%;height:4.2%}.sh-s2{top:21%;height:6%;width:8%}.sh-b{left:4%;top:34.5%;width:80%;height:70%}.sh-c{left:72%;top:-6%;width:42%;height:60%;border-radius:22vw}.sh-m{left:78%;top:4%;width:18vw}.sh-w{left:58%;top:50%;width:54%;height:24%}.sh-d{left:58%;top:50%;width:34vw}.sh-e{left:52%;top:79%;width:60%;height:30%}.sh-f{left:-22%;top:77%;width:60vw}.sh-g{left:22%;top:88%;width:40vw}.sh-r{left:3%;top:44%;width:4vw}.hero-copy{top:40%}.hero-plate{left:var(--gut);right:var(--gut);width:auto;bottom:14px}}.intro{background:var(--paper);padding-block:clamp(48px,7vw,110px) clamp(88px,11vw,170px)}.statement{max-width:21ch;font-size:clamp(30px,4.4vw,70px);font-weight:760;font-stretch:108%;line-height:1.04;letter-spacing:-.03em;text-wrap:pretty}.facts{list-style:none;margin:clamp(56px,8vw,120px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.6vw,22px);align-items:end}.fact{container-type:inline-size;display:grid;align-content:center;justify-items:center;gap:8px;padding:12% 11%;text-align:center;aspect-ratio:1}.fact-pill{aspect-ratio:3/4;border-radius:999px}.fact-circle{border-radius:50%}.fact-squircle{aspect-ratio:1/1.12;border-radius:26%}.fact-wide{aspect-ratio:1/.86;border-radius:999px}.fact-fig{font-family:var(--f-display);font-weight:900;font-stretch:118%;line-height:.88;letter-spacing:-.045em;font-size:min(clamp(48px,8.4vw,140px), calc(80cqi / (var(--len) * .74)))}.fact-label{max-width:15ch;font-weight:500;font-size:clamp(14px,1.1vw,17px);line-height:1.3}.facts .fact{box-shadow:inset 0 0 0 1.5px color-mix(in oklab, var(--glow) 40%, transparent), inset 0 2px 0 color-mix(in oklab, var(--glow) 60%, transparent), 0 0 46px -6px color-mix(in oklab, var(--glow) 90%, transparent)}@media (min-width:761px){.facts .fact{margin-right:-2.6vw}}@media (max-width:760px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}.programme{color:var(--paper);background:radial-gradient(60% 40% at 92% 0% in srgb, color-mix(in oklab, var(--sky) 45%, transparent), transparent 70%), linear-gradient(180deg in srgb, var(--deep), color-mix(in oklab, var(--deep) 55%, var(--navy)))}.stack{position:relative;display:grid;gap:clamp(16px,3vw,32px)}.motion .stack{gap:16vh}.work{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);gap:clamp(20px,3vw,48px);min-height:min(72vh,680px);padding:clamp(16px,2.4vw,36px);border-radius:var(--r-xl);transform-origin:50% 0}.motion .work{position:sticky;top:calc(var(--hd) + 6vh)}.work::before{content:"";position:absolute;left:6%;right:6%;top:-34px;height:68px;border-radius:50%;background:radial-gradient(closest-side in srgb, var(--glow) 0%, var(--glow) 12%, color-mix(in oklab, var(--glow) 70%, transparent) 26%, color-mix(in oklab, var(--butter) 45%, transparent) 55%, transparent 100%);opacity:var(--seam,0);pointer-events:none}.work-body{display:flex;flex-direction:column;gap:18px;padding:clamp(6px,1.4vw,22px)}.work-title{font-size:clamp(42px,5.6vw,94px);font-weight:900;font-stretch:122%;line-height:.88;letter-spacing:-.04em}.work-text{max-width:38ch;font-size:clamp(16px,1.25vw,19px)}.work-meta{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px}.work-meta span{padding:.45em .9em;border-radius:999px;font-weight:600;font-size:14px;white-space:nowrap;background:color-mix(in oklab, var(--glow) 26%, transparent);box-shadow:inset 0 0 0 1px color-mix(in oklab, var(--glow) 45%, transparent)}.work-media{position:relative;min-height:280px;border-radius:var(--r-lg);overflow:hidden;background:color-mix(in oklab, var(--t2) 60%, var(--ink));box-shadow:0 0 0 1.5px color-mix(in oklab, var(--glow) 35%, transparent)}.work-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.work-veil{position:absolute;inset:0;border-radius:inherit;background:var(--ink);opacity:0;pointer-events:none}@media (max-width:760px){.work{grid-template-columns:1fr;min-height:0;gap:14px}.motion .work{top:calc(var(--hd) + 2vh)}.work-media{order:-1;min-height:0;aspect-ratio:16/10}.work-meta{margin-top:4px}}.place{background:var(--paper)}.ripple{position:relative;padding-bottom:clamp(24px,4vw,56px)}.ripple-slab{--rs:clamp(20px,2.4vw,34px);position:relative;height:min(84vh,800px);min-height:420px;border-radius:var(--r-xl);overflow:hidden;isolation:isolate;background:repeating-radial-gradient(circle at 100% 0% in srgb, transparent 0, color-mix(in oklab, var(--glow) 34%, transparent) calc(var(--rs) * .35), transparent calc(var(--rs) * .62), color-mix(in oklab, var(--ink) 16%, transparent) calc(var(--rs) * .85), transparent var(--rs)), radial-gradient(50% 50% at 100% 0% in srgb, color-mix(in oklab, var(--butter) 80%, var(--glow)) 0%, transparent 70%), linear-gradient(175deg in srgb, var(--flare) 0%, var(--rose) 55%, color-mix(in oklab, var(--rose) 55%, var(--navy)) 100%);box-shadow:inset 0 0 0 1.5px color-mix(in oklab, var(--glow) 30%, transparent)}.ripple-media{position:absolute;inset:0;z-index:1;overflow:hidden;background:color-mix(in oklab, var(--navy) 70%, var(--ink))}.ripple-media img{width:100%;height:100%;object-fit:cover}.motion .ripple-media{clip-path:circle(0px at 100% 0%)}.ripple-rings{position:absolute;inset:0;z-index:2;width:100%;height:100%;pointer-events:none;color:var(--glow)}.ripple-plate{position:absolute;z-index:3;left:clamp(16px,3vw,48px);bottom:0;margin:0;width:min(780px,72%);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px clamp(16px,2.4vw,36px);padding:clamp(18px,2.2vw,30px) clamp(20px,2.6vw,36px);border-radius:var(--r-lg);box-shadow:inset 0 0 0 1.5px color-mix(in oklab, var(--glow) 60%, transparent), 0 30px 70px -30px color-mix(in oklab, var(--ink) 55%, transparent)}.ripple-plate dt{font-size:15px;color:color-mix(in oklab, var(--tf) 70%, transparent)}.ripple-plate dd{margin:4px 0 0;font-family:var(--f-display);font-weight:800;font-stretch:112%;font-size:clamp(20px,1.9vw,28px);line-height:1.08;letter-spacing:-.02em}@media (max-width:760px){.ripple{padding-bottom:0}.ripple-slab{height:68svh;min-height:380px}.ripple-plate{position:relative;left:auto;bottom:auto;width:auto;margin:-56px 12px 0;grid-template-columns:1fr}}.artists{background:linear-gradient(180deg in srgb, var(--paper) 0%, color-mix(in oklab, var(--lilac) 40%, var(--paper)) 100%)}.people{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(40px,5vw,72px) clamp(16px,3vw,44px)}.person{display:grid;gap:6px;align-content:start}.person-art{position:relative;margin-bottom:14px}.person-halo{position:absolute;inset:-9% -7%;border-radius:50%;background:radial-gradient(closest-side in srgb, color-mix(in oklab, var(--t1) 90%, var(--glow)) 0%, color-mix(in oklab, var(--t2) 70%, transparent) 48%, transparent 100%);will-change:transform}.person-frame{position:relative;aspect-ratio:4/5;overflow:hidden;clip-path:inset(0% 0% 0% 0% round 26%);background:color-mix(in oklab, var(--t2) 55%, var(--ink))}.person-frame::after{content:"";position:absolute;inset:0;border-radius:26%;box-shadow:inset 0 0 0 1.5px color-mix(in oklab, var(--glow) 45%, transparent), inset 0 -30px 50px -30px color-mix(in oklab, var(--glow) 55%, transparent);pointer-events:none}.person-frame img{width:100%;height:100%;object-fit:cover}.person-name{font-size:clamp(24px,2.3vw,36px);font-weight:850;font-stretch:115%}.person-role{color:color-mix(in oklab, var(--ink) 70%, var(--paper));font-size:clamp(15px,1.1vw,17px)}@media (max-width:760px){.people{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 14px}.person-name{font-size:21px}}.night{background:radial-gradient(50% 60% at 100% 10% in srgb, color-mix(in oklab, var(--flare) 55%, transparent), transparent 70%), radial-gradient(60% 50% at 0% 100% in srgb, var(--amber), transparent 70%), var(--sun)}.night-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(40px,6vw,110px);align-items:start}.night-head{position:sticky;top:calc(var(--hd) + 6vh);display:grid;gap:24px;justify-items:start}.night-head > p{max-width:36ch;font-size:clamp(16px,1.3vw,20px)}.steps-line{position:relative;padding-left:clamp(44px,5vw,72px)}.steps-line::before{content:"";position:absolute;left:clamp(14px,1.6vw,22px);top:18px;bottom:0;width:2px;border-radius:2px;background:color-mix(in oklab, var(--ink) 22%, transparent)}.steps-fill{position:absolute;left:clamp(13px,1.6vw,21px);top:18px;bottom:0;width:4px;border-radius:4px;background:var(--glow);box-shadow:0 0 14px 3px var(--glow), 0 0 40px 10px color-mix(in oklab, var(--butter) 70%, transparent);transform-origin:50% 0}.steps{list-style:none;margin:0;padding:0;display:grid;gap:clamp(48px,6vw,88px)}.step{position:relative;container-type:inline-size;display:grid;gap:10px}.step::before{content:"";position:absolute;left:calc(-1 * clamp(44px,5vw,72px) + clamp(14px,1.6vw,22px) - 10px);top:12px;width:22px;height:22px;border-radius:50%;background:var(--sun);box-shadow:inset 0 0 0 2px color-mix(in oklab, var(--ink) 35%, transparent);transition:background .5s, box-shadow .5s}.step.is-lit::before{background:var(--glow);box-shadow:0 0 0 5px color-mix(in oklab, var(--glow) 40%, transparent), 0 0 30px 8px color-mix(in oklab, var(--butter) 85%, transparent)}.step-time{font-family:var(--f-display);font-weight:900;font-stretch:120%;letter-spacing:-.04em;line-height:.9;font-size:min(clamp(44px,5.4vw,84px), calc(100cqi / (var(--len) * .66)))}.step h3{font-size:clamp(24px,2.2vw,34px);font-weight:850}.step > p:last-child{max-width:44ch;font-size:clamp(16px,1.2vw,18px)}@media (max-width:760px){.night-grid{grid-template-columns:1fr}.night-head{position:static}}.gallery{background:linear-gradient(180deg in srgb, var(--paper), color-mix(in oklab, var(--butter) 30%, var(--paper)))}.gal-stage{position:relative;padding-block:clamp(88px,11vw,170px)}.gal-track{position:relative;z-index:1;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));align-items:start;gap:clamp(20px,3vw,44px);padding-inline:var(--gut)}.gal-intro{grid-column:1 / -1;display:grid;gap:22px;align-content:center;max-width:560px}.gal-intro p{max-width:40ch;font-size:clamp(16px,1.25vw,19px)}.shot{margin:0;display:grid;gap:14px}.shot-frame{position:relative;overflow:hidden;background:color-mix(in oklab, var(--navy) 70%, var(--ink));box-shadow:0 30px 70px -36px color-mix(in oklab, var(--flare) 80%, transparent), inset 0 0 0 1.5px color-mix(in oklab, var(--glow) 35%, transparent)}.shot-frame img{width:100%;height:100%;object-fit:cover}.shot figcaption{font-size:15px;font-weight:500}.shot-pill .shot-frame{aspect-ratio:3/5;border-radius:999px}.shot-wide .shot-frame{aspect-ratio:4/3;border-radius:var(--r-lg)}.shot-circle .shot-frame{aspect-ratio:1;border-radius:50%}.shot-squircle .shot-frame{aspect-ratio:4/5;border-radius:26%}.gal-orb{position:absolute;z-index:2;border-radius:50%;pointer-events:none;will-change:transform}.gal-orb-a{right:12%;top:14%;width:clamp(70px,9vw,140px);aspect-ratio:1;background:radial-gradient(circle at 62% 36% in srgb, var(--glow) 0%, var(--butter) 34%, color-mix(in oklab, var(--butter) 55%, var(--sun)) 80%);box-shadow:0 0 50px 6px color-mix(in oklab, var(--glow) 70%, transparent)}.gal-orb-b{right:34%;bottom:10%;width:clamp(36px,4vw,64px);aspect-ratio:1;background:radial-gradient(circle at 40% 35% in srgb, color-mix(in oklab, var(--rose) 55%, var(--glow)) 0%, var(--rose) 60%)}.motion .gal-stage{position:sticky;top:0;height:100svh;min-height:520px;padding-block:0;overflow:hidden;display:flex;align-items:center}.motion .gal-track{display:flex;align-items:center;width:max-content;gap:clamp(28px,4vw,72px);will-change:transform}.motion .gal-intro{width:min(520px,80vw);flex:none}.motion .shot{flex:none}.motion .shot-pill .shot-frame{height:60svh}.motion .shot-wide{align-self:flex-end;margin-bottom:9svh}.motion .shot-wide .shot-frame{height:44svh}.motion .shot-circle{align-self:flex-start;margin-top:12svh}.motion .shot-circle .shot-frame{height:42svh}.motion .shot-squircle .shot-frame{height:52svh}@media (max-width:760px){.motion .shot-pill .shot-frame{height:50svh}.motion .shot-wide .shot-frame{height:30svh}.motion .shot-circle .shot-frame{height:34svh}.motion .shot-squircle .shot-frame{height:44svh}}.voices{color:var(--paper);background:radial-gradient(55% 55% at 0% 100% in srgb, color-mix(in oklab, var(--orchid) 35%, transparent), transparent 70%), radial-gradient(50% 50% at 100% 0% in srgb, color-mix(in oklab, var(--sky) 55%, transparent), transparent 70%), color-mix(in oklab, var(--navy) 55%, var(--deep))}.v-row{padding-inline:var(--gut)}.v-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:clamp(14px,2vw,24px)}.voice{display:flex;flex-direction:column;justify-content:space-between;gap:28px;padding:clamp(22px,2.4vw,34px);border-radius:var(--r-lg)}.voice blockquote p{font-family:var(--f-display);font-weight:650;font-stretch:104%;font-size:clamp(21px,1.8vw,27px);line-height:1.18;letter-spacing:-.015em}.voice-by{display:flex;align-items:center;gap:12px;font-size:15px}.voice-by span{display:grid}.voice-orb{flex:none;width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 35% 30% in srgb, var(--glow) 0%, color-mix(in oklab, var(--t1) 60%, var(--glow)) 30%, var(--t2) 100%);box-shadow:0 0 0 2px color-mix(in oklab, var(--glow) 50%, transparent), 0 0 24px color-mix(in oklab, var(--glow) 45%, transparent)}.motion .v-row{padding-inline:0;overflow:hidden}.motion .v-list{display:flex;width:max-content;gap:0}.motion .voice{flex:none;width:clamp(290px,30vw,440px);margin-right:clamp(14px,2vw,24px)}.passes{background:radial-gradient(55% 65% at 50% 100% in srgb, color-mix(in oklab, var(--rose) 70%, transparent), transparent 72%), radial-gradient(45% 50% at 0% 0% in srgb, var(--amber), transparent 70%), linear-gradient(180deg in srgb, var(--sun), color-mix(in oklab, var(--sun) 55%, var(--flare)))}.pass-grid{--gap:clamp(12px,1.4vw,18px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:var(--gap);align-items:stretch}.pass{position:relative;container-type:inline-size;display:flex;flex-direction:column;gap:14px;padding:clamp(24px,2.6vw,40px);border-radius:var(--r-xl)}.pass + .pass::before{content:"";position:absolute;z-index:1;left:calc(var(--gap) / -2 - 30px);top:4%;bottom:4%;width:60px;border-radius:50%;background:radial-gradient(closest-side in srgb, var(--glow) 0%, var(--glow) 12%, color-mix(in oklab, var(--glow) 70%, transparent) 26%, color-mix(in oklab, var(--butter) 45%, transparent) 55%, transparent 100%);opacity:var(--flare,0);pointer-events:none}.pass-featured{color:var(--ink);background:radial-gradient(70% 45% at 50% 0% in srgb, var(--glow) 0%, color-mix(in oklab, var(--glow) 60%, transparent) 50%, transparent 80%), linear-gradient(180deg in srgb, color-mix(in oklab, var(--sun) 16%, var(--glow)) 0%, color-mix(in oklab, var(--sun) 45%, var(--glow)) 100%);box-shadow:inset 0 0 0 1.5px color-mix(in oklab, var(--glow) 80%, transparent), 0 0 50px -8px color-mix(in oklab, var(--glow) 75%, transparent)}.pass-name{font-size:clamp(26px,2.4vw,36px);font-weight:850}.pass-price{margin-top:clamp(12px,3vw,48px);font-family:var(--f-display);font-weight:900;font-stretch:122%;line-height:.85;letter-spacing:-.05em;font-size:min(clamp(64px,8vw,132px), calc(90cqi / (var(--len) * .84)))}.pass-note{font-weight:600}.pass-list{list-style:none;margin:8px 0 18px;padding:18px 0 0;display:grid;gap:10px;border-top:1.5px solid color-mix(in oklab, currentColor 25%, transparent)}.pass-list li{position:relative;padding-left:28px}.pass-list li::before{content:"";position:absolute;left:5px;top:.28em;width:6px;height:11px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}.pass .btn{margin-top:auto;align-self:flex-start}@media (max-width:760px){.pass + .pass::before{left:6%;right:6%;top:calc(var(--gap) / -2 - 30px);bottom:auto;width:auto;height:60px}}.faq{background:var(--paper)}.faq-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr);gap:clamp(36px,6vw,110px);align-items:start}.faq-head{display:grid;gap:24px}.faq-head > p{max-width:36ch;font-size:clamp(16px,1.25vw,19px)}.qa-list{display:grid;gap:12px}.qa{--t1:var(--butter);--t2:color-mix(in oklab, var(--butter) 50%, var(--sun));border-radius:clamp(30px,3.4vw,44px);background:color-mix(in oklab, var(--ink) 5%, var(--paper));box-shadow:inset 0 0 0 1.5px color-mix(in oklab, var(--ink) 8%, transparent);transition:background .5s, border-radius .5s, box-shadow .5s}.qa.is-open{border-radius:var(--r-md);background:radial-gradient(90% 80% at 15% 0% in srgb, color-mix(in oklab, var(--t1) 40%, var(--glow)) 0%, transparent 60%), linear-gradient(165deg in srgb, var(--t1), var(--t2));box-shadow:inset 0 0 0 1.5px color-mix(in oklab, var(--glow) 60%, transparent), 0 20px 60px -30px color-mix(in oklab, var(--sun) 90%, transparent)}.qa-q{font:inherit;letter-spacing:0}.qa-q button{display:flex;align-items:center;justify-content:space-between;gap:18px;width:100%;padding:clamp(18px,1.8vw,24px) clamp(18px,1.8vw,24px) clamp(18px,1.8vw,24px) clamp(22px,2.4vw,34px);border:0;background:none;color:inherit;text-align:left;cursor:pointer;font-family:var(--f-display);font-weight:750;font-stretch:108%;font-size:clamp(18px,1.6vw,24px);line-height:1.2;letter-spacing:-.01em}.qa-icon{position:relative;flex:none;width:40px;height:40px;border-radius:50%;background:var(--ink);transition:transform .5s cubic-bezier(.3,.7,.2,1)}.qa-icon::before,.qa-icon::after{content:"";position:absolute;left:50%;top:50%;width:14px;height:2px;margin:-1px 0 0 -7px;border-radius:2px;background:var(--paper)}.qa-icon::after{transform:rotate(90deg)}.qa.is-open .qa-icon{transform:rotate(135deg)}.qa-a{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .55s cubic-bezier(.3,.7,.2,1), visibility .55s}.qa-a > div{overflow:hidden}.qa-a p{max-width:58ch;padding:0 clamp(22px,2.4vw,34px) clamp(20px,2vw,28px)}.qa.is-open .qa-a{grid-template-rows:1fr;visibility:visible}@media (hover:hover){.qa:not(.is-open):hover{background:color-mix(in oklab, var(--butter) 45%, var(--paper))}}@media (max-width:760px){.faq-grid{grid-template-columns:1fr}}.visit{color:var(--glow);background:radial-gradient(50% 60% at 100% 100% in srgb, color-mix(in oklab, var(--orchid) 45%, transparent), transparent 70%), radial-gradient(45% 55% at 0% 0% in srgb, color-mix(in oklab, var(--sky) 55%, var(--glow)), transparent 70%), linear-gradient(170deg in srgb, var(--sky), color-mix(in oklab, var(--sky) 60%, var(--navy)))}.visit-orb{position:absolute;right:6%;top:8%;width:clamp(120px,18vw,280px);aspect-ratio:1;border-radius:50%;pointer-events:none;background:linear-gradient(90deg in srgb, color-mix(in oklab, var(--flare) 70%, transparent) 0%, transparent 42%), radial-gradient(circle at 62% 36% in srgb, var(--glow) 0%, var(--butter) 34%, color-mix(in oklab, var(--butter) 55%, var(--sun)) 82%);box-shadow:0 0 80px 10px color-mix(in oklab, var(--glow) 45%, transparent);will-change:transform}.visit-head .h2{max-width:11ch}@media (max-width:760px){.visit-orb{right:-5%;top:70px;width:26vw}}.visit-head{position:relative;display:grid;gap:clamp(20px,3vw,40px);margin-bottom:clamp(40px,6vw,90px)}.visit-mail{justify-self:start;max-width:100%;overflow-wrap:anywhere;font-family:var(--f-display);font-weight:850;font-stretch:115%;letter-spacing:-.035em;line-height:1;font-size:clamp(28px,5.4vw,88px);text-decoration:none;background:linear-gradient(in srgb, currentColor, currentColor) 0 100% / 100% 3px no-repeat;padding-bottom:.08em}@media (hover:hover){.visit-mail:hover{background-image:linear-gradient(90deg in srgb, var(--butter), var(--glow))}}.visit-grid{position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:clamp(12px,1.6vw,20px)}.slab{display:flex;flex-direction:column;gap:14px;padding:clamp(24px,2.6vw,38px);border-radius:var(--r-lg)}.slab h3{font-size:clamp(26px,2.4vw,36px);font-weight:850;margin-bottom:6px}.slab .link{margin-top:auto;align-self:flex-start}.site-footer{position:relative;overflow:hidden;color:var(--paper);padding-top:clamp(72px,9vw,140px);background:repeating-radial-gradient(circle at 50% 125% in srgb, transparent 0, color-mix(in oklab, var(--glow) 9%, transparent) 14px, transparent 28px, color-mix(in oklab, var(--ink) 18%, transparent) 36px, transparent 42px), radial-gradient(70% 62% at 50% 118% in srgb, color-mix(in oklab, var(--sun) 85%, transparent) 0%, color-mix(in oklab, var(--rose) 45%, transparent) 42%, transparent 78%), var(--deep)}.ft-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px 48px}.ft-note{max-width:42ch;font-size:clamp(16px,1.3vw,19px)}.ft-links{display:flex;flex-wrap:wrap;gap:10px 28px}.ft-mark-box{container-type:inline-size;margin-top:clamp(48px,7vw,110px)}.ft-mark{font-family:var(--f-display);font-weight:900;font-stretch:125%;letter-spacing:-.04em;line-height:.8;white-space:nowrap;text-align:center;font-size:calc(100cqi / (var(--len) * var(--k-mark)))}.ft-legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding:26px 0 30px;font-size:14px;color:color-mix(in oklab, var(--paper) 78%, transparent)}@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="hd-pill">
+    <a class="brand" href="#hero">Lumenbay</a>
+    <nav class="hd-nav" aria-label="Main">
+      <a class="link" href="#programme">Programme</a>
+      <a class="link" href="#artists">Artists</a>
+      <a class="link" href="#passes">Passes</a>
+      <a class="link" href="#visit">Visit</a>
+    </nav>
+    <a class="btn btn-sm hd-cta" href="#passes">Get a pass</a>
+    <button class="ibtn menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu" data-label-open="Open menu" data-label-close="Close menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="l1" d="M4 9h16"/><path class="l2" d="M4 15h16"/></svg>
+    </button>
+    <div class="menu" id="menu" hidden>
+      <nav aria-label="Menu">
+        <a href="#programme">Programme</a>
+        <a href="#artists">Artists</a>
+        <a href="#night">The night</a>
+        <a href="#passes">Passes</a>
+        <a href="#visit">Visit</a>
+      </nav>
+      <a class="btn" href="#passes">Get a pass</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="hero" data-kind="hero" class="hero">
+    <div class="hero-stage">
+      <div class="hero-art" aria-hidden="true">
+        <i class="sh sh-b" style="--depth:.7"></i>
+        <i class="sh sh-w" style="--depth:.6"></i>
+        <i class="sh sh-a" style="--depth:.85"></i>
+        <i class="sh sh-o" style="--depth:1.25"></i>
+        <i class="sh sh-c" style="--depth:.9"><b class="c-dot"></b></i>
+        <i class="sh sh-m" style="--depth:1.4"></i>
+        <i class="sh sh-e" style="--depth:1.1"></i>
+        <i class="sh sh-g" style="--depth:1"></i>
+        <i class="sh sh-f" style="--depth:1.2"></i>
+        <i class="sh sh-r" style="--depth:1.6"></i>
+        <i class="sh sh-s2" style="--depth:1"></i>
+        <i class="sh sh-d" style="--depth:1.45"><b class="orb"></b></i>
+        <i class="sh sh-s1"><b class="flood"></b></i>
+      </div>
+      <div class="hero-copy">
+        <h1 class="wordmark" style="--len:8">Lumenbay</h1>
+      </div>
+      <div class="hero-plate">
+        <p class="hero-dates">14–23 Nov</p>
+        <p class="hero-lead">Ten nights of light, colour and sound on the old harbour. The quays are free to walk; the rooms need a pass.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#passes">Get a pass</a>
+          <a class="link" href="#programme">See the programme</a>
+        </div>
+      </div>
+      <i class="hero-fade" aria-hidden="true"></i>
+    </div>
+  </section>
+
+  <section id="intro" data-kind="manifesto" class="intro">
+    <div class="wrap">
+      <h2 class="statement" data-light>For ten nights the harbour switches off its street lamps and hands the dark to twenty-four artists. Walk in at dusk, follow the colour, stay until the tide turns.</h2>
+      <ul class="facts">
+        <li class="fact fact-pill glass tone-sun"><p class="fact-fig" style="--len:2">10</p><p class="fact-label">nights, every November</p></li>
+        <li class="fact fact-circle glass tone-sky"><p class="fact-fig" style="--len:2">24</p><p class="fact-label">works of light and sound</p></li>
+        <li class="fact fact-squircle glass tone-rose"><p class="fact-fig" style="--len:4">2 km</p><p class="fact-label">of quays to wander</p></li>
+        <li class="fact fact-wide glass tone-butter"><p class="fact-fig" style="--len:4">Free</p><p class="fact-label">to walk the waterfront</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="programme" data-kind="programme" class="programme sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="h2" data-split>Five works worth crossing the city for</h2>
+        <div class="sec-side">
+          <p>Twenty-four pieces light the quays this year, from pocket-sized to building-sized. Start with these five, then let the colour pull you along.</p>
+          <a class="link" href="#passes">What each pass opens</a>
+        </div>
+      </div>
+      <div class="stack">
+        <article class="work glass tone-sun">
+          <div class="work-body">
+            <h3 class="work-title">Tidal Room</h3>
+            <p class="work-text">A pavilion of mirrored panels that brightens as the water rises and dims as it falls. Come back an hour later and it is a different room.</p>
+            <p class="work-meta"><span>Pier 4</span><span>Every night</span><span>Free</span></p>
+          </div>
+          <figure class="work-media"><img src="https://images.unsplash.com/photo-1768141724350-dcf6e26f31a2?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8N3x8bGlnaHQlMjBpbnN0YWxsYXRpb258ZW58MXwwfHx8MTc5MDU0NTI5NXww&ixlib=rb-4.1.0&auto=format&fit=crop&w=1200&q=75" width="1200" height="800" loading="lazy" alt="Geometric shapes lit by vivid neon light in a dark room"></figure>
+        </article>
+        <article class="work glass tone-sky">
+          <div class="work-body">
+            <h3 class="work-title">Blue Hour</h3>
+            <p class="work-text">Sixty metres of light and low sound inside a disused customs shed. Walk it slowly: the tunnel answers your footsteps.</p>
+            <p class="work-meta"><span>Shed 9</span><span>Timed entry</span><span>Night pass</span></p>
+          </div>
+          <figure class="work-media"><img src="https://images.unsplash.com/photo-1626243049847-7d8ed68a693f?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8N3x8cHJvamVjdGlvbiUyMG1hcHBpbmd8ZW58MXwwfHx8MTc5MDU0NTI5Nnww&ixlib=rb-4.1.0&auto=format&fit=crop&w=1200&q=75" width="1200" height="800" loading="lazy" alt="People walking through a tunnel of blue and white light"></figure>
+        </article>
+        <article class="work glass tone-rose">
+          <div class="work-body">
+            <h3 class="work-title">Afterimage</h3>
+            <p class="work-text">Flowers of light bloom across the old grain silo and follow whoever stands closest. Twenty minutes, on the hour.</p>
+            <p class="work-meta"><span>Silo Square</span><span>On the hour</span><span>Free</span></p>
+          </div>
+          <figure class="work-media"><img src="https://images.unsplash.com/photo-1761473780138-044ed0061bd2?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NXx8bGlnaHQlMjBpbnN0YWxsYXRpb24lMjBwZW9wbGV8ZW58MXwxfHx8MTc5MDU0NTMwNHww&ixlib=rb-4.1.0&auto=format&fit=crop&w=1200&q=75" width="1200" height="1600" loading="lazy" alt="Two people in silhouette watching a bright floral projection"></figure>
+        </article>
+        <article class="work glass tone-moss">
+          <div class="work-body">
+            <h3 class="work-title">Soft Giants</h3>
+            <p class="work-text">A herd of lanterns the size of houses grazes along the water's edge, breathing light in time with the waves.</p>
+            <p class="work-meta"><span>East Quay</span><span>Every night</span><span>Free</span></p>
+          </div>
+          <figure class="work-media"><img src="https://images.unsplash.com/photo-1764936509511-abb7366cf56c?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8OHx8Z2xvd2luZyUyMHNjdWxwdHVyZXxlbnwxfDB8fHwxNzkwNTQ1MzAwfDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=1200&q=75" width="1200" height="795" loading="lazy" alt="A glowing animal sculpture beside the water at night"></figure>
+        </article>
+        <article class="work glass tone-lilac">
+          <div class="work-body">
+            <h3 class="work-title">Firefly Hall</h3>
+            <p class="work-text">Four thousand small lamps hang from the rope-works ceiling and wake up one by one as people walk beneath them.</p>
+            <p class="work-meta"><span>Rope Works</span><span>Timed entry</span><span>Night pass</span></p>
+          </div>
+          <figure class="work-media"><img src="https://images.unsplash.com/photo-1718221621618-e477ce33485a?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MXx8bGlnaHQlMjBpbnN0YWxsYXRpb258ZW58MXwwfHx8MTc5MDU0NTI5NXww&ixlib=rb-4.1.0&auto=format&fit=crop&w=1200&q=75" width="1200" height="783" loading="lazy" alt="Hundreds of small lights hanging from a ceiling"></figure>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="place" data-kind="venue" class="place sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="h2" data-split>The whole harbour becomes the canvas</h2>
+        <div class="sec-side">
+          <p>Two kilometres of quays, cranes and warehouses turn into one long walk of light. Start at any pier: every outdoor work can be seen from the waterfront for free.</p>
+          <a class="link" href="#visit">How to get there</a>
+        </div>
+      </div>
+      <div class="ripple">
+        <div class="ripple-slab">
+          <figure class="ripple-media"><img src="https://images.unsplash.com/photo-1780352023017-1e528d249e2b?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Nnx8aGFyYm9yJTIwbmlnaHQlMjBsaWdodHN8ZW58MXwwfHx8MTc5MDU0NTI5Nnww&ixlib=rb-4.1.0&auto=format&fit=crop&w=1800&q=75" width="1800" height="1198" loading="lazy" alt="A harbour at night with boats and brightly lit buildings along the water"></figure>
+          <svg class="ripple-rings" aria-hidden="true"></svg>
+        </div>
+        <dl class="ripple-plate glass tone-butter">
+          <div><dt>Where</dt><dd>Piers 1–7, Old Harbour</dd></div>
+          <div><dt>When</dt><dd>18:00 until midnight</dd></div>
+          <div><dt>Entry</dt><dd>Free on the quays</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section id="artists" data-kind="team" class="artists sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="h2" data-split>Twenty-four artists. Six to meet first.</h2>
+        <div class="sec-side">
+          <p>Sculptors, composers, coders and one retired lighthouse keeper. Most of them are out on the quays every night, so say hello.</p>
+          <a class="link" href="#programme">See their works</a>
+        </div>
+      </div>
+      <ul class="people">
+        <li class="person tone-lilac">
+          <div class="person-art"><i class="person-halo" data-parallax="0.16" aria-hidden="true"></i><figure class="person-frame"><img src="https://images.unsplash.com/photo-1613698808499-f772ccb4f527?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NHx8bmVvbiUyMHBvcnRyYWl0JTIwd29tYW58ZW58MXwxfHx8MTc5MDU0NTMwM3ww&ixlib=rb-4.1.0&auto=format&fit=crop&w=700&q=75" width="700" height="875" loading="lazy" alt="Woman in black-framed glasses against a purple background"></figure></div>
+          <h3 class="person-name">Mira Okafor</h3>
+          <p class="person-role">Light sculpture</p>
+        </li>
+        <li class="person tone-sky">
+          <div class="person-art"><i class="person-halo" data-parallax="0.16" aria-hidden="true"></i><figure class="person-frame"><img src="https://images.unsplash.com/photo-1644353224392-7e532d7b8f4b?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MXx8bmVvbiUyMHBvcnRyYWl0JTIwbWFufGVufDF8MXx8fDE3OTA1NDUzMDN8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=700&q=75" width="700" height="1050" loading="lazy" alt="Man with arms crossed in front of a blue background"></figure></div>
+          <h3 class="person-name">Tomasz Weller</h3>
+          <p class="person-role">Sound and space</p>
+        </li>
+        <li class="person tone-rose">
+          <div class="person-art"><i class="person-halo" data-parallax="0.16" aria-hidden="true"></i><figure class="person-frame"><img src="https://images.unsplash.com/photo-1626775550407-c09be28b6053?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MXx8cG9ydHJhaXQlMjBjb2xvcmVkJTIwbGlnaHR8ZW58MXwxfHx8MTc5MDU0NTMwMnww&ixlib=rb-4.1.0&auto=format&fit=crop&w=700&q=75" width="700" height="889" loading="lazy" alt="Woman in a red tank top"></figure></div>
+          <h3 class="person-name">Inès Carvalho</h3>
+          <p class="person-role">Projection</p>
+        </li>
+        <li class="person tone-sun">
+          <div class="person-art"><i class="person-halo" data-parallax="0.16" aria-hidden="true"></i><figure class="person-frame"><img src="https://images.unsplash.com/photo-1611269260746-e2f584353ebe?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8M3x8bmVvbiUyMHBvcnRyYWl0JTIwbWFufGVufDF8MXx8fDE3OTA1NDUzMDN8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=700&q=75" width="700" height="933" loading="lazy" alt="Man in a red and black hoodie"></figure></div>
+          <h3 class="person-name">Daan Hoekstra</h3>
+          <p class="person-role">Kinetic light</p>
+        </li>
+        <li class="person tone-moss">
+          <div class="person-art"><i class="person-halo" data-parallax="0.16" aria-hidden="true"></i><figure class="person-frame"><img src="https://images.unsplash.com/photo-1535467728855-93fe6218a7b1?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8OHx8bmVvbiUyMHBvcnRyYWl0JTIwd29tYW58ZW58MXwxfHx8MTc5MDU0NTMwM3ww&ixlib=rb-4.1.0&auto=format&fit=crop&w=700&q=75" width="700" height="1057" loading="lazy" alt="Close-up of a woman near a neon sign"></figure></div>
+          <h3 class="person-name">Yuki Aramaki</h3>
+          <p class="person-role">Neon and glass</p>
+        </li>
+        <li class="person tone-butter">
+          <div class="person-art"><i class="person-halo" data-parallax="0.16" aria-hidden="true"></i><figure class="person-frame"><img src="https://images.unsplash.com/photo-1610741338724-8b60c2983768?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8NHx8bmVvbiUyMHBvcnRyYWl0JTIwbWFufGVufDF8MXx8fDE3OTA1NDUzMDN8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=700&q=75" width="700" height="1050" loading="lazy" alt="Man in a blue hoodie and black-framed glasses"></figure></div>
+          <h3 class="person-name">Lior Bensimon</h3>
+          <p class="person-role">Interactive rooms</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="night" data-kind="timeline" class="night sec">
+    <div class="wrap night-grid">
+      <div class="night-head">
+        <h2 class="h2" data-split>One night, from dusk to midnight</h2>
+        <p>Every evening follows the same tide of light. Come early for the switch-on, stay late for the quiet.</p>
+        <a class="btn" href="#passes">Plan your night</a>
+      </div>
+      <div class="steps-line">
+        <ol class="steps">
+          <li class="step"><p class="step-time" style="--len:5">17:30</p><h3>Lights out</h3><p>The street lamps along the harbour switch off and the quays sink into the dark for a few long minutes.</p></li>
+          <li class="step"><p class="step-time" style="--len:5">18:00</p><h3>First light</h3><p>All twenty-four works come on at once, from Pier 1 to Pier 7. Most people cheer; some just stand still.</p></li>
+          <li class="step"><p class="step-time" style="--len:5">19:30</p><h3>Glow walks</h3><p>Guided walks leave the Tidal Room every half hour, in four languages, with a stop for hot cider.</p></li>
+          <li class="step"><p class="step-time" style="--len:5">21:00</p><h3>Silo show</h3><p>Twenty minutes of projection on the old grain silo. The best view is from the steps on East Quay.</p></li>
+          <li class="step"><p class="step-time" style="--len:5">23:30</p><h3>Last light</h3><p>The indoor rooms close and the waterfront glows on until midnight, when the lamps come back.</p></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery" data-kind="gallery" class="gallery">
+    <div class="gal-stage">
+      <i class="gal-orb gal-orb-a" aria-hidden="true"></i>
+      <i class="gal-orb gal-orb-b" aria-hidden="true"></i>
+      <div class="gal-track">
+        <div class="gal-intro">
+          <h2 class="h2">Last November, in pictures</h2>
+          <p>Two hundred thousand people came down to the water over ten nights. Here are a few of the moments they took home.</p>
+        </div>
+        <figure class="shot shot-pill"><div class="shot-frame"><img src="https://images.unsplash.com/photo-1778092041653-d5797e2aea12?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Nnx8bGlnaHQlMjBpbnN0YWxsYXRpb24lMjBwZW9wbGV8ZW58MXwxfHx8MTc5MDU0NTMwNHww&ixlib=rb-4.1.0&auto=format&fit=crop&w=900&q=75" width="900" height="1351" loading="lazy" alt="Two people in silhouette in front of a glowing pink and blue circle"></div><figcaption>Circle of Dusk, Pier 2</figcaption></figure>
+        <figure class="shot shot-wide"><div class="shot-frame"><img src="https://images.unsplash.com/photo-1540039155733-5bb30b53aa14?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Nnx8ZmVzdGl2YWwlMjBjcm93ZCUyMG5pZ2h0fGVufDF8MHx8fDE3OTA1NDUyOTd8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=1200&q=75" width="1200" height="900" loading="lazy" alt="A crowd facing a brightly lit stage at night"></div><figcaption>Opening night on Silo Square</figcaption></figure>
+        <figure class="shot shot-circle"><div class="shot-frame"><img src="https://images.unsplash.com/photo-1548191265-cc70d3d45ba1?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8N3x8bmVvbiUyMHR1bm5lbHxlbnwxfDB8fHwxNzkwNTQ1Mjk1fDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=900&q=75" width="900" height="506" loading="lazy" alt="A tunnel lit in pink with a blue door at the end"></div><figcaption>The pink tunnel, Shed 9</figcaption></figure>
+        <figure class="shot shot-squircle"><div class="shot-frame"><img src="https://images.unsplash.com/photo-1742907000671-0ce2a7dc7385?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Mnx8Y29sb3JmdWwlMjBsaWdodHMlMjBuaWdodHxlbnwxfDF8fHwxNzkwNTQ1MzA1fDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=900&q=75" width="900" height="1350" loading="lazy" alt="Neon lights tracing wave-like shapes at night"></div><figcaption>Wave lines, East Quay</figcaption></figure>
+        <figure class="shot shot-pill"><div class="shot-frame"><img src="https://images.unsplash.com/photo-1643123729439-9386422db9eb?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Mnx8bGlnaHQlMjBpbnN0YWxsYXRpb24lMjBwZW9wbGV8ZW58MXwxfHx8MTc5MDU0NTMwNHww&ixlib=rb-4.1.0&auto=format&fit=crop&w=900&q=75" width="900" height="1350" loading="lazy" alt="A person standing in front of a rainbow-coloured wall"></div><figcaption>Rainbow wall, Rope Works</figcaption></figure>
+        <figure class="shot shot-wide"><div class="shot-frame"><img src="https://images.unsplash.com/photo-1699786677281-6722bfb4091b?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8OHx8bGlnaHQlMjByZWZsZWN0aW9uJTIwd2F0ZXJ8ZW58MXwwfHx8MTc5MDU0NTI5OHww&ixlib=rb-4.1.0&auto=format&fit=crop&w=1200&q=75" width="1200" height="800" loading="lazy" alt="Lights reflected on dark water at night"></div><figcaption>Lights on the water, last night</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="voices" data-kind="reviews" class="voices sec">
+    <div class="wrap sec-head">
+      <h2 class="h2" data-split>Heard on the quays last year</h2>
+      <div class="sec-side">
+        <p>We asked people on their way home what stayed with them. A few of the answers changed this year's programme.</p>
+      </div>
+    </div>
+    <div class="v-row">
+      <ul class="v-list">
+        <li class="voice glass tone-sun"><blockquote><p>“I came for one evening and bought a pass for the rest of the week before I even got home.”</p></blockquote><p class="voice-by"><i class="voice-orb" aria-hidden="true"></i><span><b>Hannah</b> visitor from the coast</span></p></li>
+        <li class="voice glass tone-sky"><blockquote><p>“The silo show made a whole square of strangers go quiet at exactly the same moment.”</p></blockquote><p class="voice-by"><i class="voice-orb" aria-hidden="true"></i><span><b>Ruben</b> photographer</span></p></li>
+        <li class="voice glass tone-rose"><blockquote><p>“Our kids still talk about the tunnel that answered their footsteps.”</p></blockquote><p class="voice-by"><i class="voice-orb" aria-hidden="true"></i><span><b>The Adeyemis</b> family of five</span></p></li>
+        <li class="voice glass tone-lilac"><blockquote><p>“Standing in Tidal Room felt like being inside the tide itself. I went back three times.”</p></blockquote><p class="voice-by"><i class="voice-orb" aria-hidden="true"></i><span><b>Sofia</b> architect</span></p></li>
+        <li class="voice glass tone-butter"><blockquote><p>“It is free, it is by the water, and it makes November feel far too short.”</p></blockquote><p class="voice-by"><i class="voice-orb" aria-hidden="true"></i><span><b>Marco</b> lives on East Quay</span></p></li>
+        <li class="voice glass tone-moss"><blockquote><p>“I volunteered on the glow walks and met half the city in ten nights.”</p></blockquote><p class="voice-by"><i class="voice-orb" aria-hidden="true"></i><span><b>Priya</b> volunteer</span></p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="passes" data-kind="pricing" class="passes sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="h2" data-split>Pick how much of the light you want</h2>
+        <div class="sec-side">
+          <p>The quays are always free. A pass opens the indoor rooms, where entry is timed so nobody has to queue in the cold.</p>
+          <a class="link" href="#faq">Discounts and free entry</a>
+        </div>
+      </div>
+      <div class="pass-grid">
+        <article class="pass glass tone-sky">
+          <h3 class="pass-name">Waterfront</h3>
+          <p class="pass-price" style="--len:4">Free</p>
+          <p class="pass-note">Every night, no booking</p>
+          <ul class="pass-list">
+            <li>All outdoor works on Piers 1–7</li>
+            <li>The silo show every hour</li>
+            <li>Glow walks, first come first served</li>
+          </ul>
+          <a class="btn btn-light" href="#visit">Plan a visit</a>
+        </article>
+        <article class="pass pass-featured">
+          <h3 class="pass-name">Night pass</h3>
+          <p class="pass-price" style="--len:3">€18</p>
+          <p class="pass-note">One evening, every room</p>
+          <ul class="pass-list">
+            <li>Everything on the waterfront</li>
+            <li>Timed entry to all four rooms</li>
+            <li>A seat at the 21:00 silo show</li>
+          </ul>
+          <a class="btn" href="#visit">Book a night</a>
+        </article>
+        <article class="pass glass tone-lilac">
+          <h3 class="pass-name">Ten nights</h3>
+          <p class="pass-price" style="--len:3">€49</p>
+          <p class="pass-note">The whole festival</p>
+          <ul class="pass-list">
+            <li>Every room, every night</li>
+            <li>Skip the queue at Blue Hour</li>
+            <li>One guided glow walk for two</li>
+          </ul>
+          <a class="btn" href="#visit">Get ten nights</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" data-kind="faq" class="faq sec">
+    <div class="wrap faq-grid">
+      <div class="faq-head">
+        <h2 class="h2" data-split>Good to know before you come</h2>
+        <p>Anything else? Write to <a class="link" href="mailto:halo@contoh.id">halo@contoh.id</a> and a volunteer will answer within a day.</p>
+      </div>
+      <div class="qa-list">
+        <div class="qa" data-reveal>
+          <h3 class="qa-q"><button type="button" id="qa-kids-b" aria-expanded="false" aria-controls="qa-kids"><span>Is Lumenbay good for children?</span><i class="qa-icon" aria-hidden="true"></i></button></h3>
+          <div class="qa-a" id="qa-kids" role="region" aria-labelledby="qa-kids-b"><div><p>Very. The quays are car-free, most works are at eye level for small people, and the first hour after switch-on is the quietest. Under-12s get into every room for free.</p></div></div>
+        </div>
+        <div class="qa" data-reveal>
+          <h3 class="qa-q"><button type="button" id="qa-rain-b" aria-expanded="false" aria-controls="qa-rain"><span>What happens when it rains?</span><i class="qa-icon" aria-hidden="true"></i></button></h3>
+          <div class="qa-a" id="qa-rain" role="region" aria-labelledby="qa-rain-b"><div><p>The works keep glowing, and wet stone doubles every light. Only the silo show pauses in storms; we post changes on the pier screens and in the newsletter.</p></div></div>
+        </div>
+        <div class="qa" data-reveal>
+          <h3 class="qa-q"><button type="button" id="qa-access-b" aria-expanded="false" aria-controls="qa-access"><span>Can I get around in a wheelchair?</span><i class="qa-icon" aria-hidden="true"></i></button></h3>
+          <div class="qa-a" id="qa-access" role="region" aria-labelledby="qa-access-b"><div><p>Yes. All seven piers are step-free, every room has a ramp, and there is a calm, low-light route marked in blue on the map at each entrance.</p></div></div>
+        </div>
+        <div class="qa" data-reveal>
+          <h3 class="qa-q"><button type="button" id="qa-camera-b" aria-expanded="false" aria-controls="qa-camera"><span>Can I bring a camera or a tripod?</span><i class="qa-icon" aria-hidden="true"></i></button></h3>
+          <div class="qa-a" id="qa-camera" role="region" aria-labelledby="qa-camera-b"><div><p>Cameras everywhere. Tripods on the quays only, and please keep them out of the walking lanes. Flash is off inside the rooms.</p></div></div>
+        </div>
+        <div class="qa" data-reveal>
+          <h3 class="qa-q"><button type="button" id="qa-book-b" aria-expanded="false" aria-controls="qa-book"><span>Do I have to book the rooms?</span><i class="qa-icon" aria-hidden="true"></i></button></h3>
+          <div class="qa-a" id="qa-book" role="region" aria-labelledby="qa-book-b"><div><p>With a pass you pick a time slot for each room when you book. Walk-in slots open at the box office every evening at 16:00.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="visit" data-kind="contact" class="visit sec">
+    <i class="visit-orb" aria-hidden="true" data-parallax="0.35"></i>
+    <div class="wrap">
+      <div class="visit-head">
+        <h2 class="h2" data-split>Come and find the light</h2>
+        <a class="visit-mail" href="mailto:halo@contoh.id">halo@contoh.id</a>
+      </div>
+      <div class="visit-grid">
+        <article class="slab glass tone-butter">
+          <h3>Box office</h3>
+          <p>Old Harbour, Pier 4<br>Quay Road 12</p>
+          <p>Open 16:00–23:30 during the festival and 12:00–18:00 on weekdays in October.</p>
+          <a class="link" href="#">Open in maps</a>
+        </article>
+        <article class="slab glass tone-rose">
+          <h3>Getting here</h3>
+          <p>Tram 4 to Old Harbour, or night bus N7 until 01:00. Bike racks on every pier; no car parking on the quays.</p>
+          <a class="link" href="#">Step-free routes</a>
+        </article>
+        <article class="slab glass tone-lilac">
+          <h3>Press and partners</h3>
+          <p>Photo passes, interviews and partnerships: (000) 000 0000, weekdays 10:00–17:00.</p>
+          <a class="link" href="mailto:halo@contoh.id">halo@contoh.id</a>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="ft-top">
+      <p class="ft-note">Lumenbay is run by a non-profit foundation together with the harbour board and two hundred volunteers. Ten nights, every November.</p>
+      <nav class="ft-links" aria-label="Footer">
+        <a class="link" href="#">Instagram</a>
+        <a class="link" href="#">Newsletter</a>
+        <a class="link" href="#">Accessibility</a>
+        <a class="link" href="#">Privacy</a>
+      </nav>
+    </div>
+    <div class="ft-mark-box" aria-hidden="true"><p class="ft-mark" style="--len:8">Lumenbay</p></div>
+    <div class="ft-legal"><p>© 2026 Lumenbay Festival Foundation</p><p>Old Harbour, Pier 4</p></div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js"></script>
+<script>(()=>{const init=(sel,fn)=>document.querySelectorAll(sel).forEach(el=>{try{fn(el)}catch(e){console.error(e)}});const root=document.documentElement;let lenis=null;init('.site-header',hd=>{const btn=hd.querySelector('.menu-btn'),menu=hd.querySelector('.menu');if(!btn||!menu)return;const set=open=>{btn.setAttribute('aria-expanded',String(open));if(btn.dataset.labelOpen)btn.setAttribute('aria-label',open?btn.dataset.labelClose:btn.dataset.labelOpen);menu.hidden=!open;if(lenis)open?lenis.stop():lenis.start()};btn.addEventListener('click',()=>set(btn.getAttribute('aria-expanded')!=='true'));menu.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden)set(false)})});document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);const t=id&&document.getElementById(id);if(!t)return;e.preventDefault();const off=t.id==='hero'?0:-((document.querySelector('.site-header')?.offsetHeight||0)+16);if(lenis)lenis.scrollTo(t,{offset:off,duration:1.4});else window.scrollTo(0,t.getBoundingClientRect().top+window.scrollY+off)});init('.qa',qa=>{const btn=qa.querySelector('.qa-q button');if(!btn)return;btn.addEventListener('click',()=>{const open=btn.getAttribute('aria-expanded')!=='true';btn.setAttribute('aria-expanded',String(open));qa.classList.toggle('is-open',open)})});if(!root.classList.contains('motion')||!window.gsap||!window.ScrollTrigger)return;gsap.registerPlugin(ScrollTrigger);ScrollTrigger.config({autoRefreshEvents:'visibilitychange,load,resize'});const hasSplit=!!window.SplitText;if(hasSplit)gsap.registerPlugin(SplitText);const tops=new Map([...document.querySelectorAll('[data-reveal], [data-split], .facts > *, .person-frame, .visit-grid > *')].map(el=>[el,el.getBoundingClientRect().top]));if(window.Lenis){lenis=new Lenis({lerp:0.1});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0)}const fontsReady=document.fonts?document.fonts.ready:Promise.resolve();const desk=window.matchMedia('(min-width: 761px)');const below=el=>(tops.has(el)?tops.get(el):el.getBoundingClientRect().top)>window.innerHeight;const clamp01=v=>v<0?0:v>1?1:v;const cssVar=name=>getComputedStyle(root).getPropertyValue(name).trim();const onEnter=(els,fn,margin='0px 0px -8% 0px')=>{if(!els.length)return;const io=new IntersectionObserver(entries=>{const hit=entries.filter(e=>e.isIntersecting).map(e=>e.target);hit.forEach(t=>io.unobserve(t));if(hit.length)fn(hit)},{rootMargin:margin});els.forEach(el=>io.observe(el))};const reveals=[...document.querySelectorAll('[data-reveal]')].filter(below);if(reveals.length){gsap.set(reveals,{autoAlpha:0,y:46});onEnter(reveals,els=>gsap.to(els,{autoAlpha:1,y:0,duration:1.1,ease:'expo.out',stagger:0.08,clearProps:'transform'}))}const splits=[...document.querySelectorAll('[data-split]')].filter(below);if(hasSplit&&splits.length)fontsReady.then(()=>onEnter(splits,els=>els.forEach((el,i)=>{SplitText.create(el,{type:'lines',mask:'lines',autoSplit:true,onSplit:s=>gsap.from(s.lines,{yPercent:108,duration:1.1,ease:'expo.out',stagger:0.09,delay:i*0.1})})}),'0px 0px 4% 0px'));const lights=[...document.querySelectorAll('[data-light]')];if(hasSplit&&lights.length)fontsReady.then(()=>onEnter(lights,els=>els.forEach(el=>{const s=SplitText.create(el,{type:'words'});gsap.fromTo(s.words,{opacity:0.14,color:cssVar('--sun')},{opacity:1,color:cssVar('--ink'),ease:'none',stagger:0.12,scrollTrigger:{trigger:el,start:'top 82%',end:'bottom 48%',scrub:true}})}),'0px 0px 60% 0px'));init('[data-parallax]',el=>{const v=parseFloat(el.dataset.parallax)||0.12;gsap.fromTo(el,{yPercent:-v*100},{yPercent:v*100,ease:'none',scrollTrigger:{trigger:el.parentElement||el,start:'top bottom',end:'bottom top',scrub:true}})});init('.hero',hero=>{const stage=hero.querySelector('.hero-stage'),seam=hero.querySelector('.sh-s1');if(!stage||!seam)return;const shapes=[...hero.querySelectorAll('.hero-art .sh')].filter(s=>s!==seam);const origin=()=>({x:seam.offsetLeft+seam.offsetWidth/2,y:seam.offsetTop+seam.offsetHeight/2});const depth=el=>parseFloat(getComputedStyle(el).getPropertyValue('--depth'))||1;const away=(el,axis)=>{const o=origin();const d=axis==='x'?el.offsetLeft+el.offsetWidth/2-o.x:el.offsetTop+el.offsetHeight/2-o.y;return d*0.95*depth(el)};const flood=seam.querySelector('.flood');const cover=()=>{const o=origin(),W=stage.clientWidth,H=stage.clientHeight;return 4.2*Math.hypot(Math.max(o.x,W-o.x),Math.max(o.y,H-o.y))/(flood?flood.offsetWidth:1)/1.8};const tl=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:hero,start:'top top',end:'bottom bottom',scrub:true,invalidateOnRefresh:true}});shapes.forEach(s=>tl.to(s,{x:()=>away(s,'x'),y:()=>away(s,'y'),rotation:()=>(away(s,'x')>0?7:-7)*depth(s),scale:1.1,ease:'power1.in',duration:1},0));tl.set(seam,{zIndex:11},0.1).to(seam,{scale:1.8,ease:'power1.inOut',duration:0.4},0.08);if(flood){gsap.set(flood,{x:0,y:0,xPercent:-50,yPercent:-50,scale:0});tl.to(flood,{scale:cover,ease:'power2.in',duration:0.76},0.12)}const mark=hero.querySelector('.wordmark'),plate=hero.querySelector('.hero-plate'),fade=hero.querySelector('.hero-fade');if(mark)tl.to(mark,{yPercent:-30,scale:1.08,duration:0.85},0);if(plate)tl.to(plate,{y:()=>stage.clientHeight*0.16,autoAlpha:0,duration:0.55,ease:'power1.in'},0);if(fade)tl.to(fade,{opacity:1,duration:0.16},0.84);const loops=gsap.timeline({paused:true});const orb=hero.querySelector('.orb');if(orb)loops.to(orb,{y:-18,rotation:10,duration:3.6,ease:'sine.inOut',repeat:-1,yoyo:true},0);const glows=hero.querySelectorAll('.sh-w, .sh-s2, .sh-m');if(glows.length)loops.to(glows,{opacity:0.5,duration:2.4,ease:'sine.inOut',repeat:-1,yoyo:true,stagger:0.8},0);ScrollTrigger.create({trigger:hero,start:'top bottom',end:'bottom top',onToggle:s=>s.isActive?loops.play():loops.pause()})});init('.facts',list=>{const items=[...list.children].filter(below);if(!items.length)return;gsap.set(items,{scale:0.55,y:70,autoAlpha:0});onEnter([list],()=>gsap.to(items,{scale:1,y:0,autoAlpha:1,duration:1.3,ease:'elastic.out(1, 0.7)',stagger:0.1}))});init('.stack',stack=>{const cards=[...stack.children];if(cards.length<2)return;const veils=cards.map(c=>{const v=document.createElement('i');v.className='work-veil';v.setAttribute('aria-hidden','true');c.append(v);return v});let docks=[],top=0,step=14;const measure=()=>{top=parseFloat(getComputedStyle(cards[0]).top)||0;const gap=parseFloat(getComputedStyle(stack).rowGap)||0;const base=stack.getBoundingClientRect().top+window.scrollY;let y=0;docks=cards.map(c=>{const d=base+y-top;y+=c.offsetHeight+gap;return d});step=Math.max(8,Math.min(18,window.innerHeight*0.018))};const update=()=>{const s=window.scrollY,run=Math.max(1,window.innerHeight-top);const p=docks.map(d=>clamp01((s-(d-run))/run));cards.forEach((c,i)=>{let depth=0;for(let j=i+1;j<cards.length;j++)depth+=p[j];const dd=Math.min(depth,3);const after=clamp01((s-docks[i])/(window.innerHeight*0.35));const seam=p[i]<1?p[i]*p[i]:1-after*0.75;gsap.set(c,{y:-dd*step,scale:1-dd*0.045,'--seam':depth>0.98?0:seam.toFixed(3)});veils[i].style.opacity=(Math.min(depth,1)*0.5).toFixed(3)})};ScrollTrigger.create({trigger:stack,start:'top bottom',end:'bottom top',onUpdate:update,onRefresh:()=>{measure();update()}})});init('.ripple-slab',slab=>{const svg=slab.querySelector('.ripple-rings'),media=slab.querySelector('.ripple-media');const NS='http://www.w3.org/2000/svg',rings=[];if(svg)for(let i=0;i<6;i++){const g=document.createElementNS(NS,'g');[[18,0.16],[2,0.9]].forEach(([w,o])=>{const c=document.createElementNS(NS,'circle');c.setAttribute('cx','100%');c.setAttribute('cy','0');c.setAttribute('r','0');c.setAttribute('fill','none');c.setAttribute('stroke','currentColor');c.setAttribute('stroke-width',w);c.setAttribute('stroke-opacity',o);g.append(c)});svg.append(g);rings.push(g)}const reach=()=>Math.hypot(slab.clientWidth,slab.clientHeight)+60;const tl=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:slab,start:'top 88%',end:'center 42%',scrub:true,invalidateOnRefresh:true}});rings.forEach((g,i)=>{tl.fromTo(g.children,{attr:{r:0}},{attr:{r:reach},duration:1},i*0.14).fromTo(g,{opacity:1},{opacity:0,duration:0.5,ease:'power1.in'},i*0.14+0.5)});if(media){tl.fromTo(media,{clipPath:'circle(0px at 100% 0%)'},{clipPath:()=>`circle(${reach()}px at 100% 0%)`,duration:1,ease:'power1.in'},0.12);const img=media.querySelector('img');if(img)tl.fromTo(img,{scale:1.18},{scale:1,duration:1.3},0)}});init('.people',list=>{const frames=[...list.querySelectorAll('.person-frame')].filter(below);if(!frames.length)return;gsap.set(frames,{clipPath:'inset(36% 36% 36% 36% round 50%)'});onEnter(frames,els=>gsap.to(els,{clipPath:'inset(0% 0% 0% 0% round 26%)',duration:1.5,ease:'expo.out',stagger:0.1}))});init('.steps-line',line=>{const items=[...line.querySelectorAll('.step')];if(!items.length)return;const fill=document.createElement('i');fill.className='steps-fill';fill.setAttribute('aria-hidden','true');line.append(fill);gsap.set(fill,{scaleY:0});let marks=[];const measure=()=>{const h=line.offsetHeight||1;marks=items.map(li=>(li.offsetTop+24)/h)};ScrollTrigger.create({trigger:line,start:'top 62%',end:'bottom 62%',scrub:true,onRefresh:measure,onUpdate:s=>{gsap.set(fill,{scaleY:s.progress});items.forEach((li,i)=>li.classList.toggle('is-lit',s.progress>=marks[i]))}})});init('.gallery',sec=>{const stage=sec.querySelector('.gal-stage'),track=sec.querySelector('.gal-track');if(!stage||!track)return;const dist=()=>Math.max(0,track.scrollWidth-stage.clientWidth);const setH=()=>{sec.style.height=dist()+window.innerHeight+'px'};ScrollTrigger.addEventListener('refreshInit',setH);if(document.readyState==='complete')setH();const tl=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:sec,start:'top top',end:'bottom bottom',scrub:true,invalidateOnRefresh:true}});tl.to(track,{x:()=>-dist(),duration:1},0);const imgs=track.querySelectorAll('.shot-frame img');if(imgs.length){gsap.set(imgs,{scale:1.2});tl.fromTo(imgs,{xPercent:-7},{xPercent:7,duration:1},0)}sec.querySelectorAll('.gal-orb').forEach((o,i)=>tl.fromTo(o,{x:()=>window.innerWidth*(0.3+i*0.25)},{x:()=>-window.innerWidth*(0.6+i*0.3),duration:1},0))});init('.v-row',row=>{const list=row.querySelector('.v-list');if(!list||!list.children.length)return;onEnter([row],()=>{[...list.children].forEach(li=>{const c=li.cloneNode(true);c.setAttribute('aria-hidden','true');c.querySelectorAll('a, button').forEach(x=>x.tabIndex=-1);list.append(c)});const tween=gsap.to(list,{xPercent:-50,ease:'none',repeat:-1,duration:Math.max(20,list.scrollWidth/2/42),paused:true});let held=false,seen=true;const sync=()=>seen&&!held?tween.play():tween.pause();row.addEventListener('mouseenter',()=>{held=true;sync()});row.addEventListener('mouseleave',()=>{held=false;sync()});row.addEventListener('focusin',()=>{held=true;sync()});row.addEventListener('focusout',()=>{held=false;sync()});ScrollTrigger.create({trigger:row,start:'top bottom',end:'bottom top',onToggle:s=>{seen=s.isActive;sync()}});sync()},'0px 0px 50% 0px')});init('.pass-grid',grid=>{const cards=[...grid.children];if(!cards.length)return;const off=(c,axis)=>axis==='x'?(c.offsetLeft+c.offsetWidth/2-grid.offsetWidth/2)*0.4:(c.offsetTop+c.offsetHeight/2-grid.offsetHeight/2)*0.25+50;const tl=gsap.timeline({scrollTrigger:{trigger:grid,start:'top 92%',end:'top 30%',scrub:true,invalidateOnRefresh:true}});tl.fromTo(cards,{x:(i,c)=>off(c,'x'),y:(i,c)=>off(c,'y'),rotation:(i,c)=>off(c,'x')/40},{x:0,y:0,rotation:0,ease:'power2.out',duration:1},0).fromTo(grid,{'--flare':0},{'--flare':1,ease:'power2.in',duration:0.22},0.8).to(grid,{'--flare':0.35,ease:'none',duration:0.3},1.02)});init('.visit-grid',grid=>{const slabs=[...grid.children].filter(below);if(!slabs.length)return;gsap.set(slabs,{x:()=>desk.matches?160:60,y:30,rotation:3,autoAlpha:0});onEnter([grid],()=>gsap.to(slabs,{x:0,y:0,rotation:0,autoAlpha:1,duration:1.3,ease:'expo.out',stagger:0.12}))});init('.site-footer',ft=>{const mark=ft.querySelector('.ft-mark');if(!mark)return;gsap.fromTo(mark,{yPercent:55},{yPercent:0,ease:'none',scrollTrigger:{trigger:ft,start:'top bottom',end:'bottom bottom',scrub:true}})})})();</script>
+</body>
+</html>
+
