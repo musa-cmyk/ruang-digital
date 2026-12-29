@@ -5,9 +5,9 @@ import { calendarLink, firstEvent, guestFrom, honored, hours, invitationTitle, k
 import { whatsappLink } from '@/lib/site';
 import { PartyCover, PartyHero, PartyPerson, type PartyModel } from './Birthday';
 import { portrait } from './figures';
-import { WindowCover } from './FreeCovers';
+import { PaperCover, WindowCover } from './FreeCovers';
 import { facelessPortrait } from './faceless';
-import { hati, payungMedali, payungScene, pita } from './free';
+import { payungMedali, payungScene } from './free';
 import { coverArt, scene, venueArt } from './scenes';
 import './invitation.css';
 import './free.css';
@@ -83,8 +83,8 @@ export function InvitationView({ data, model, marked, photos = {}, preview = fal
     return () => clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- once for each design
   }, [play, model]);
-  /** In Benang the thread itself is the "and" between the names. */
-  const names = (Tag: 'h1' | 'p', tied = true) => party ? <Tag className="inv-names"><Name from={0}>{data.nick1}</Name></Tag> : <Tag className="inv-names"><Name from={0}>{data.nick1}</Name>{model === 'benang' ? <i><em className="sr-only">&amp;</em><span dangerouslySetInnerHTML={{ __html: tied ? pita : hati }} /></i> : <i>&amp;</i>}<Name from={data.nick1.length + 1}>{data.nick2}</Name></Tag>;
+  /** In Benang a ribbon with a ring on it is the "and" between the names. */
+  const names = (Tag: 'h1' | 'p') => party ? <Tag className="inv-names"><Name from={0}>{data.nick1}</Name></Tag> : <Tag className="inv-names"><Name from={0}>{data.nick1}</Name>{model === 'benang' ? <i><em className="sr-only">&amp;</em><span className="b-pita" aria-hidden="true"><img src="/contoh/undangan/benang-pita.webp" alt="" /></span></i> : <i>&amp;</i>}<Name from={data.nick1.length + 1}>{data.nick2}</Name></Tag>;
   const guestName = guest || (preview && !marked ? 'Nama tamu' : '');
   const lines = (text: string) => text.split('\n').map((line) => line.trim()).filter(Boolean);
   const person = (place: 'one' | 'two', name: string, parents: string) => (
@@ -99,7 +99,7 @@ export function InvitationView({ data, model, marked, photos = {}, preview = fal
       {covered && (
         <div className="inv-cover" inert={open}>
           {party ? <PartyCover model={party} data={data} photos={photos} names={names('p')} date={shortDate} guest={guestName} onOpen={lift} /> : <>
-          {model === 'jendela' ? <WindowCover photo={photos.pair} /> : <Drawing className="inv-art" html={cover} />}
+          {model === 'jendela' ? <WindowCover photo={photos.pair} /> : model === 'benang' ? <PaperCover /> : <Drawing className="inv-art" html={cover} />}
           <div className="inv-words">
             <p>Undangan pernikahan</p>
             {names('p')}
@@ -117,7 +117,7 @@ export function InvitationView({ data, model, marked, photos = {}, preview = fal
           {style === 'foto' ? <div className={`inv-scene${photos.pair ? ' has-photo' : ''}`}><div className="inv-frame">{photos.pair && <img src={photos.pair} alt={couple} decoding="async" />}</div>{model === 'jendela' && <div className="rambat" aria-hidden="true"><img src="/contoh/undangan/jendela-bugenvil.webp" alt="" /></div>}</div>
             : model === 'benang' ? null : style === 'kartun' ? <Drawing className="inv-scene" html={stage} />
               : <div className="inv-scene" aria-hidden="true"><b>{data.nick1.slice(0, 1)}</b><b>{data.nick2.slice(0, 1)}</b></div>}
-          <div className="inv-words"><p>Kami akan menikah</p>{names('h1', false)}{first && <p>{longDate(first.date)}</p>}</div>
+          <div className="inv-words"><p>Kami akan menikah</p>{names('h1')}{first && <p>{longDate(first.date)}</p>}</div>
         </header>}
 
         <div className="inv-rest">
