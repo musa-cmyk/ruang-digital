@@ -3,7 +3,8 @@
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { Hint } from '@/components/layout/Hint';
-import { ANSWER_LIMIT, BRIEF_SERVICES, FILE_BYTES, FILE_LIMIT, FILE_TYPES, findModel, FIXED_PRICES, modelsFor, questionsFor, rupiah, safeFileName, shownFileName, STARTING_PRICES, TERMS, TERMS_VERSION, type FilesBy, type Question } from '@ruang-digital/business';
+import { ANSWER_LIMIT, BRIEF_SERVICES, FILE_BYTES, FILE_LIMIT, FILE_TYPES, findModel, FIXED_PRICES, modelsFor, priceBook, questionsFor, rupiah, safeFileName, shownFileName, STARTING_PRICES, TERMS, TERMS_VERSION, type FilesBy, type Question } from '@ruang-digital/business';
+import type { LivePrice } from '@/lib/prices';
 import { rememberOrder } from '@/components/order/saved';
 import type { SavedForm } from '@/lib/order-form';
 import { whatsappLink } from '@/lib/site';
@@ -29,7 +30,8 @@ async function send(path: string, body: object, tries: number): Promise<{ ok: bo
   }
 }
 
-export function OrderForm({ token, saved }: { token: string; saved: SavedForm }) {
+export function OrderForm({ token, saved, prices }: { token: string; saved: SavedForm; prices: LivePrice[] }) {
+  const priceOf = priceBook(prices);
   const key = `rd-formulir-${token.slice(0, 16)}`;
   const [service, setService] = useState(saved.service && saved.service in BRIEF_SERVICES ? saved.service : 'lainnya');
   const [answers, setAnswers] = useState<Answers>(saved.answers ?? {});
@@ -189,7 +191,7 @@ export function OrderForm({ token, saved }: { token: string; saved: SavedForm })
           {questions.some((question) => !answers[question.key]?.trim()) && <p className="form-note">Yang masih kosong akan kita bahas bersama.</p>}
           <section className="form-terms" aria-labelledby="ketentuan">
             <h3 id="ketentuan">Harga dan ketentuan</h3>
-            <ul>{[...FIXED_PRICES, ...STARTING_PRICES].map((line, index) => <li key={line.name}><span>{line.name}</span><strong>{`${index >= FIXED_PRICES.length ? 'mulai ' : ''}${rupiah(line.price)}`}</strong></li>)}</ul>
+            <ul>{[...FIXED_PRICES, ...STARTING_PRICES].map((line, index) => <li key={line.name}><span>{line.name}</span><strong>{`${index >= FIXED_PRICES.length ? 'mulai ' : ''}${rupiah(priceOf(`JASA-${line.art.toUpperCase()}`).price)}`}</strong></li>)}</ul>
             <ul className="form-term-list">{TERMS.map((term) => <li key={term.title}><strong>{term.title}</strong><span>{term.text}</span></li>)}</ul>
           </section>
           <label className="form-agree"><input id="setuju" type="checkbox" checked={agreed} onChange={(event) => { setAgreed(event.target.checked); setProblem(''); }} /><span>Saya sudah membaca dan setuju dengan harga dan ketentuan ini.</span></label>

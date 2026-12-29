@@ -4,7 +4,7 @@ import { mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
-import { boxKeyPrice, nextBoxCode, openParcel, readBoxFile } from '../src/boxqu';
+import { nextBoxCode, openParcel, readBoxFile } from '../src/boxqu';
 
 test('file names tell which item they belong to', () => {
   assert.deepEqual(readBoxFile('W-5 Rumah Makan.zip', 'LAINNYA', []), { code: 'W-5', title: 'Rumah makan', kind: 'TEMPLATE', extension: 'zip' });
@@ -12,9 +12,6 @@ test('file names tell which item they belong to', () => {
   assert.equal(readBoxFile('Lembar warna.pdf', 'JURNAL', ['J-7'])?.code, 'J-8');
   assert.equal(readBoxFile('tanpa-akhiran', 'JURNAL', []), null);
   assert.ok(Number(nextBoxCode('TEMPLATE', []).slice(2)) > 32);
-});
-test('a key never costs more than the bigger package', () => {
-  assert.deepEqual([0, 1, 4, 5, 17, 18, 34].map(boxKeyPrice), [0, 20_000, 80_000, 99_000, 99_000, 149_000, 149_000]);
 });
 test('a zip of zips is opened, a normal zip is left alone', async () => {
   const dir = mkdtempSync(join(tmpdir(), 'box-'));

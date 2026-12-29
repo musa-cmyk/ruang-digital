@@ -2,7 +2,9 @@
 
 import { useRouter } from 'next/navigation';
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
-import { currentModel, emptyEvent, emptyInvitation, firstEvent, freeModel, honored, INVITATION_KINDS, INVITATION_LIMITS, INVITATION_PLANS, INVITATION_STYLES, isInvitationModel, isMadeKind, KIND_WORDS, kindOfModel, longDate, LOOKS, modelLook, modelOf, modelsOf, photoName, placesFor, planOf, readInvitation, rupiah, sampleOf, ZONES, type InvitationData, type InvitationEvent, type InvitationModel, type InvitationPlan, type InvitationStyle, type InvitationZone, type Look, type MadeKind, type PhotoPlace } from '@ruang-digital/business';
+import { currentModel, emptyEvent, emptyInvitation, firstEvent, freeModel, honored, INVITATION_KINDS, INVITATION_LIMITS, INVITATION_PLANS, INVITATION_STYLES, isInvitationModel, isMadeKind, KIND_WORDS, kindOfModel, longDate, LOOKS, modelLook, modelOf, modelsOf, photoName, placesFor, planOf, priceBook, readInvitation, rupiah, sampleOf, ZONES, type InvitationData, type InvitationEvent, type InvitationModel, type InvitationPlan, type InvitationStyle, type InvitationZone, type Look, type MadeKind, type PhotoPlace } from '@ruang-digital/business';
+import { Was } from '@/components/price/Was';
+import type { LivePrice } from '@/lib/prices';
 import { Hint } from '@/components/layout/Hint';
 import { facelessPortrait } from './faceless';
 import { isPaper, PaperFace } from './PaperScenes';
@@ -25,7 +27,8 @@ function filled(data: InvitationData, model: InvitationModel): InvitationData {
   return { ...data, nick1: data.nick1 || sample.nick1, nick2: data.nick2 || sample.nick2, full1: data.full1 || (data.nick1 ? '' : sample.full1), full2: data.full2 || (data.nick2 ? '' : sample.full2), parents1: data.parents1 || (data.nick1 ? '' : sample.parents1), parents2: data.parents2 || (data.nick2 ? '' : sample.parents2), events };
 }
 
-export function InvitationMaker({ editing }: { editing?: Editing }) {
+export function InvitationMaker({ editing, prices }: { editing?: Editing; prices: LivePrice[] }) {
+  const priceOf = priceBook(prices);
   const router = useRouter();
   const [plan, setPlan] = useState<InvitationPlan>(editing?.wanted ?? 'FREE');
   const [model, setModel] = useState<InvitationModel>(editing ? currentModel(editing.model) : 'jendela');
@@ -172,7 +175,7 @@ export function InvitationMaker({ editing }: { editing?: Editing }) {
           <legend>Paket</legend>
           <div>{INVITATION_PLANS.filter((item) => item.open && !(paid && item.id === 'FREE')).map((item) => (
             <label key={item.id}><input type="radio" name="paket" checked={plan === item.id} onChange={() => pickPlan(item.id as InvitationPlan)} />
-              <span><strong>{item.name}</strong><b>{item.price ? rupiah(item.price) : 'Rp0'}</b><small>{`Tayang ${item.life}`}</small></span></label>))}</div>
+              <span><strong>{item.name}</strong><b>{item.price ? <><Was price={priceOf(`UNDANGAN-${item.id}`)} />{rupiah(priceOf(`UNDANGAN-${item.id}`).price)}</> : 'Rp0'}</b><small>{`Tayang ${item.life}`}</small></span></label>))}</div>
           <ul className="maker-gets">{chosen.gets.map((line) => <li key={line}>{line}</li>)}</ul>
         </fieldset>
 

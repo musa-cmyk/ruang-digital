@@ -1,9 +1,8 @@
 /**
  * @file packages/business/src/boxqu.ts
- * @description BoxQu, the store room: reading file names, and what a key costs.
+ * @description BoxQu, the store room: reading file names and parcels.
  */
 import { findModel, TEMPLATE_CODES } from './models';
-import { TEMPLATE_PRICES } from './pricing';
 
 export const BOX_KINDS = [
   { id: 'TEMPLATE', name: 'Template website', letter: 'W' },
@@ -31,12 +30,6 @@ export function nextBoxCode(kind: BoxKind, taken: string[]): string {
   const letter = BOX_KINDS.find((item) => item.id === kind)!.letter;
   const highest = [...taken, ...TEMPLATE_CODES].reduce((most, code) => { const [head, number] = code.split('-'); return head === letter ? Math.max(most, Number(number)) : most; }, 0);
   return `${letter}-${highest + 1}`;
-}
-
-/** The cheapest of the three template prices that covers this choice. */
-export function boxKeyPrice(templates: number): number {
-  const half = Math.floor(TEMPLATE_CODES.length / 2);
-  return templates <= 0 ? 0 : templates > half ? TEMPLATE_PRICES.all : Math.min(templates * TEMPLATE_PRICES.one, TEMPLATE_PRICES.half);
 }
 
 /** A zip that only wraps other zips is a parcel: give back the zips inside. Any other file comes back as it is. */

@@ -5,6 +5,7 @@ import { InvitationMaker } from '@/components/invitation/InvitationMaker';
 import { InvitationShare } from '@/components/invitation/InvitationShare';
 import { QrisPay } from '@/components/pay/QrisPay';
 import { getOwnInvitation } from '@/lib/invitation';
+import { getPrices } from '@/lib/prices';
 import { isLinkToken } from '@/lib/quotation';
 import { whatsappLink } from '@/lib/site';
 
@@ -16,12 +17,15 @@ const date = (value: string) => new Intl.DateTimeFormat('id-ID', { day: 'numeric
 export default async function OwnInvitationPage({ params, searchParams }: { params: Promise<{ token: string }>; searchParams: Promise<{ foto?: string }> }) {
   const [{ token }, { foto }] = await Promise.all([params, searchParams]);
   if (!isLinkToken(token)) notFound();
-  const own = await getOwnInvitation(token);
+  const [own, prices] = await Promise.all([getOwnInvitation(token), getPrices()]);
   if (!own) notFound();
   const couple = honored(own.data);
   const number = `U-${own.number}`;
   const waiting = own.state === 'OPEN' && own.wanted !== own.plan;
   const plan = planOf(own.wanted)!;
+  const amount = rupiah(own.price ?? plan.price);
+  // An order that waits for its payment keeps its own price in the form too.
+  const shown = waiting ? [...prices.filter((row) => row.code !== `UNDANGAN-${plan.id}`), { code: `UNDANGAN-${plan.id}`, price: own.price ?? plan.price, promo_price: null, promo_until: null }] : prices;
   const live = own.state === 'OPEN' && own.plan !== null;
   return (
     <>
@@ -37,14 +41,14 @@ export default async function OwnInvitationPage({ params, searchParams }: { para
         {waiting && (
           <aside className="invoice-pay">
             <p className="invoice-label">{`Paket ${plan.name}`}</p>
-            <p className="invoice-amount">{rupiah(plan.price)}</p>
-            {own.qris && <QrisPay payload={own.qris.payload} name={own.qris.name} amount={rupiah(plan.price)} heading="QRIS" />}
-            <a className="button water button-lime" href={whatsappLink(`Halo Ruang Digital, saya sudah membayar undangan ${number} paket ${plan.name} (${rupiah(plan.price)}). Ini buktinya.`)}>Kirim bukti bayar</a>
+            <p className="invoice-amount">{amount}</p>
+            {own.qris && <QrisPay payload={own.qris.payload} name={own.qris.name} amount={amount} heading="QRIS" />}
+            <a className="button water button-lime" href={whatsappLink(`Halo Ruang Digital, saya sudah membayar undangan ${number} paket ${plan.name} (${amount}). Ini buktinya.`)}>Kirim bukti bayar</a>
             <p>Kami periksa pembayarannya, lalu undangannya kami tayangkan.</p>
           </aside>
         )}
       </section>
-      {own.state === 'OPEN' && <InvitationMaker editing={{ token, plan: own.plan, wanted: own.wanted, model: own.model, data: own.data, photos: Object.keys(own.photos) as PhotoPlace[] }} />}
+      {own.state === 'OPEN' && <InvitationMaker prices={shown} editing={{ token, plan: own.plan, wanted: own.wanted, model: own.model, data: own.data, photos: Object.keys(own.photos) as PhotoPlace[] }} />}
     </>
   );
 }

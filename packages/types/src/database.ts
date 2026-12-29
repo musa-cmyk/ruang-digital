@@ -985,6 +985,12 @@ export type Database = {
         Update: never;
         Relationships: [];
       };
+      price_list: {
+        Row: import('./index').PriceListRead;
+        Insert: Omit<import('./index').PriceListRead, 'updated_at'>;
+        Update: Partial<Omit<import('./index').PriceListRead, 'updated_at'>>;
+        Relationships: [];
+      };
       box_items: {
         Row: import('./index').BoxItemRead;
         Insert: Pick<import('./index').BoxItemRead, 'workspace_id' | 'code' | 'kind' | 'title'> & Partial<Omit<import('./index').BoxItemRead, 'id' | 'created_at' | 'updated_at'>>;

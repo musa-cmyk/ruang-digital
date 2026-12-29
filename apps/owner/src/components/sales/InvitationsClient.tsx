@@ -30,7 +30,7 @@ export function InvitationsClient({ items, siteUrl }: { items: Invitation[]; sit
 
   async function activate(item: Invitation) {
     const plan = planOf(item.wanted)!;
-    if (await ask({ title: `Uang ${rupiah(plan.price)} sudah masuk?`, description: `U-${item.number}, ${item.title}. Undangannya langsung tayang ${plan.life}, dan uangnya dicatat di Arus kas.`, confirmLabel: 'Sudah, tayangkan' })) run(() => activateInvitationAction(item.id), `U-${item.number} sudah tayang.`);
+    if (await ask({ title: `Uang ${rupiah(item.price ?? plan.price)} sudah masuk?`, description: `U-${item.number}, ${item.title}. Undangannya langsung tayang ${plan.life}, dan uangnya dicatat di Arus kas.`, confirmLabel: 'Sudah, tayangkan' })) run(() => activateInvitationAction(item.id), `U-${item.number} sudah tayang.`);
   }
   async function hide(item: Invitation) {
     if (item.is_hidden || (await ask({ title: `Tutup undangan ${item.title}?`, description: 'Tamu tidak bisa membukanya lagi. Kamu bisa membukanya kembali kapan saja.', confirmLabel: 'Tutup' }))) run(() => hideInvitationAction(item.id, !item.is_hidden), item.is_hidden ? 'Undangan dibuka lagi.' : 'Undangan ditutup.');

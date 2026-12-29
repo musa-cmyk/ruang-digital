@@ -71,5 +71,6 @@ export * from './order-status';
 export * from './brief-questions';
 export * from './models';
 export * from './pricing';
+export * from './prices';
 export * from './invitation';
 export * from './order-form';

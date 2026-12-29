@@ -8,11 +8,11 @@ import type { CrmResult, InvitationRead } from '@ruang-digital/types';
 import { getAuthorizedWorkspace } from '../crm/auth';
 import { createClient } from '../supabase/server';
 
-export interface Invitation { id: string; number: number; slug: string; title: string; date: string | null; plan: string | null; wanted: string; model: string; is_hidden: boolean; created_at: string; expires_at: string | null }
-const COLUMNS = 'id, number, slug, model, plan, wanted, data, is_hidden, created_at, expires_at';
+export interface Invitation { id: string; number: number; slug: string; title: string; date: string | null; plan: string | null; wanted: string; price: number | null; model: string; is_hidden: boolean; created_at: string; expires_at: string | null }
+const COLUMNS = 'id, number, slug, model, plan, wanted, price, data, is_hidden, created_at, expires_at';
 const failed = (message: string) => ({ success: false, error: { code: 'DATABASE_ERROR', message } }) as const;
 
-function read(row: Pick<InvitationRead, 'id' | 'number' | 'slug' | 'model' | 'plan' | 'wanted' | 'data' | 'is_hidden' | 'created_at' | 'expires_at'>): Invitation {
+function read(row: Pick<InvitationRead, 'id' | 'number' | 'slug' | 'model' | 'plan' | 'wanted' | 'price' | 'data' | 'is_hidden' | 'created_at' | 'expires_at'>): Invitation {
   const { data, ...rest } = row;
   const content = (data ?? {}) as { nick1?: string; nick2?: string; events?: Array<{ date?: string }> };
   return { ...rest, title: [content.nick1, content.nick2].filter(Boolean).join(' & ') || 'Tanpa nama', date: content.events?.map((event) => event.date ?? '').filter(Boolean).sort()[0] ?? null };
@@ -35,10 +35,10 @@ export async function activateInvitation(id: string): Promise<CrmResult<null>> {
   const supabase = await createClient();
   const owner = await getAuthorizedWorkspace(supabase);
   if (!owner.success) return owner;
-  const { data: row } = await supabase.from('invitations').select('wanted').eq('id', id).maybeSingle();
+  const { data: row } = await supabase.from('invitations').select('wanted, price').eq('id', id).maybeSingle();
   const plan = planOf(row?.wanted);
   if (!plan) return failed('Undangannya tidak ditemukan. Muat ulang halaman.');
-  const { data, error } = await supabase.rpc('activate_invitation', { p_id: id, p_price: plan.price });
+  const { data, error } = await supabase.rpc('activate_invitation', { p_id: id, p_price: row?.price ?? plan.price });
   if (error) return failed('Belum tersimpan. Coba lagi sebentar.');
   return data === 'OK' ? { success: true, data: null } : failed('Undangan ini sudah tayang atau sudah dihapus. Muat ulang halaman.');
 }

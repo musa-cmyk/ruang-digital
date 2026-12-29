@@ -1,16 +1,18 @@
 import type { Metadata } from 'next';
 import { Page } from '@/components/motion/Page';
 import Link from 'next/link';
-import { findModel, INVITATION_KINDS, modelsOf, planOf, rupiah, TEMPLATE_CODES, TEMPLATE_PRICES, type MadeKind } from '@ruang-digital/business';
+import { cheapestTemplate, findModel, INVITATION_KINDS, modelsOf, priceBook, rupiah, TEMPLATE_CODES, type MadeKind, type Price } from '@ruang-digital/business';
 import { Closing } from '@/components/layout/Closing';
 import { Few } from '@/components/layout/Few';
 import { Hint } from '@/components/layout/Hint';
 import { Sign } from '@/components/layout/Sign';
 import { ModelCard } from '@/components/model/ModelCard';
+import { PromoNote, Was } from '@/components/price/Was';
 import { Racks, type Rack } from '@/components/store/Racks';
 import { KindAsk, Kinds } from '@/components/invitation/Kinds';
 import { Packs } from '@/components/invitation/Packs';
 import { Shelf } from '@/components/store/Shelf';
+import { getPrices } from '@/lib/prices';
 import { getWorks } from '@/lib/portfolio';
 import { small } from '@/lib/small';
 import { whatsappLink } from '@/lib/site';
@@ -35,7 +37,7 @@ const SHOWN = ['capy-journal', 'bedugin', 'jaitke', 'lakubun'];
 const HALF = Math.floor(TEMPLATE_CODES.length / 2);
 
 /** The designs of one occasion. A short shelf ends with a card that asks for examples. */
-function InviteShelf({ kind }: { kind: MadeKind }) {
+function InviteShelf({ kind, basic }: { kind: MadeKind; basic: Price }) {
   const models = modelsOf(kind), title = INVITATION_KINDS.find((item) => item.id === kind)!.title;
   return (
     <>
@@ -43,13 +45,15 @@ function InviteShelf({ kind }: { kind: MadeKind }) {
         <div className="hinted"><h2 id={`rak-${kind}`}>{title}</h2><Hint>Buka salah satu untuk melihat geraknya. Kalau cocok, kamu isi sendiri namanya, lalu tautannya dibagikan lewat WhatsApp.</Hint></div>
         <p className="rack-sums"><Link href={kind === 'nikah' ? '/undangan/buat' : `/undangan/buat?acara=${kind}`} className="button water button-dark">Buat undangan</Link></p>
       </div>
-      <ul className="invites">{models.map((model) => <li key={model.id}><Link href={`/undangan/contoh/${model.id}`} prefetch={false}><img src={`/kecil/contoh/undangan/${model.id}.webp`} alt="" width={440} height={782} loading="lazy" decoding="async" /><strong>{model.name}</strong><span>{model.free ? 'Gratis' : rupiah(planOf('BASIC')!.price)}</span></Link></li>)}{models.length % 4 > 1 && <KindAsk title={title} />}</ul>
+      <ul className="invites">{models.map((model) => <li key={model.id}><Link href={`/undangan/contoh/${model.id}`} prefetch={false}><img src={`/kecil/contoh/undangan/${model.id}.webp`} alt="" width={440} height={782} loading="lazy" decoding="async" /><strong>{model.name}</strong><span>{model.free ? 'Gratis' : <><Was price={basic} />{rupiah(basic.price)}</>}</span></Link></li>)}{models.length % 4 > 1 && <KindAsk title={title} />}</ul>
     </>
   );
 }
 
 export default async function StorePage() {
-  const [products, works] = await Promise.all([getProducts(), getWorks()]);
+  const [products, works, prices] = await Promise.all([getProducts(), getWorks(), getPrices()]);
+  const priceOf = priceBook(prices);
+  const single = cheapestTemplate(priceOf), half = priceOf('TEMPLATE-HALF'), all = priceOf('TEMPLATE-ALL'), basic = priceOf('UNDANGAN-BASIC');
   const free = works.filter((work) => work.is_free && work.live_url);
   // Four works that look different from each other, so the picture shows there is more than one.
   const shown = [...SHOWN.flatMap((slug) => free.find((work) => work.slug === slug) ?? []), ...free.filter((work) => !SHOWN.includes(work.slug))].slice(0, 4);
@@ -61,16 +65,16 @@ export default async function StorePage() {
         <section className="wrap" aria-labelledby="rak-template">
           <div className="shelf-head">
             <div className="hinted"><h2 id="rak-template">Template website</h2><Hint>Buka salah satu untuk mencobanya. Setiap template punya kode, sebutkan kodenya waktu membeli beberapa sekaligus. Berkasnya dikirim setelah lunas, lalu kamu ganti sendiri nama, tulisan, dan fotonya.</Hint></div>
-            <p className="rack-sums"><span>Satu <strong>{rupiah(TEMPLATE_PRICES.one)}</strong></span><a className="rack-pack" href={whatsappLink(`Halo Ruang Digital, saya mau membeli ${HALF} template website (${rupiah(TEMPLATE_PRICES.half)}). Kode yang saya pilih: `)}><span>{`Pilih ${HALF}`}</span><strong>{rupiah(TEMPLATE_PRICES.half)}</strong></a><a className="rack-pack is-full" href={whatsappLink(`Halo Ruang Digital, saya mau membeli semua template website (${rupiah(TEMPLATE_PRICES.all)}).`)}><span>{`Semua ${TEMPLATE_CODES.length}`}</span><strong>{rupiah(TEMPLATE_PRICES.all)}</strong></a></p>
+            <div className="rack-sums"><PromoNote prices={[single, half, all]} /><span>{single.from ? 'Mulai' : 'Satu'} <Was price={single} /><strong>{rupiah(single.price)}</strong></span><a className="rack-pack" href={whatsappLink(`Halo Ruang Digital, saya mau membeli ${HALF} template website (${rupiah(half.price)}). Kode yang saya pilih: `)}><span>{`Pilih ${HALF}`}</span><Was price={half} /><strong>{rupiah(half.price)}</strong></a><a className="rack-pack is-full" href={whatsappLink(`Halo Ruang Digital, saya mau membeli semua template website (${rupiah(all.price)}).`)}><span>{`Semua ${TEMPLATE_CODES.length}`}</span><Was price={all} /><strong>{rupiah(all.price)}</strong></a></div>
           </div>
-          <Few className="model-list" count={TEMPLATE_CODES.length}>{TEMPLATE_CODES.map((code) => <li key={code}><ModelCard model={findModel(code)!} heading="h3" /></li>)}</Few>
+          <Few className="model-list" count={TEMPLATE_CODES.length}>{TEMPLATE_CODES.map((code) => <li key={code}><ModelCard model={findModel(code)!} heading="h3" price={<><Was price={priceOf(code)} />{rupiah(priceOf(code).price)}</>} /></li>)}</Few>
         </section>
       ) },
     { id: 'undangan', name: 'Undangan digital', picture: <span className="rack-pic is-invite"><img src="/kecil/contoh/undangan/mawar.webp" alt="" loading="lazy" decoding="async" /><img src="/kecil/contoh/undangan/payung.webp" alt="" loading="lazy" decoding="async" /><img src="/kecil/contoh/undangan/lampion.webp" alt="" loading="lazy" decoding="async" /></span>,
       content: (
         <section className="wrap" aria-label="Undangan digital">
-          <Kinds shelves={{ nikah: <InviteShelf kind="nikah" />, 'ulang-tahun': <InviteShelf kind="ulang-tahun" />, aqiqah: <InviteShelf kind="aqiqah" />, khitanan: <InviteShelf kind="khitanan" />, wisuda: <InviteShelf kind="wisuda" />, syukuran: <InviteShelf kind="syukuran" />, pengajian: <InviteShelf kind="pengajian" /> }} />
-          <Packs />
+          <Kinds shelves={{ nikah: <InviteShelf kind="nikah" basic={basic} />, 'ulang-tahun': <InviteShelf kind="ulang-tahun" basic={basic} />, aqiqah: <InviteShelf kind="aqiqah" basic={basic} />, khitanan: <InviteShelf kind="khitanan" basic={basic} />, wisuda: <InviteShelf kind="wisuda" basic={basic} />, syukuran: <InviteShelf kind="syukuran" basic={basic} />, pengajian: <InviteShelf kind="pengajian" basic={basic} /> }} />
+          <Packs prices={prices} />
         </section>
       ) },
     ...(free.length > 0 ? [{ id: 'gratis', name: 'Aplikasi gratis', picture: <span className="rack-pic is-free">{shown.map((work) => <img key={work.id} src={small(work.image)} alt="" loading="lazy" decoding="async" />)}</span>,
