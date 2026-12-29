@@ -5,8 +5,9 @@ import { calendarLink, firstEvent, guestFrom, honored, hours, invitationTitle, k
 import { whatsappLink } from '@/lib/site';
 import { PartyCover, PartyHero, PartyPerson, type PartyModel } from './Birthday';
 import { portrait } from './figures';
+import { WindowCover } from './FreeCovers';
 import { facelessPortrait } from './faceless';
-import { bugenvil, hati, kisi, payungAtas, payungScene, pita } from './free';
+import { hati, payungAtas, payungScene, pita } from './free';
 import { coverArt, scene, venueArt } from './scenes';
 import './invitation.css';
 import './free.css';
@@ -42,7 +43,6 @@ export function InvitationView({ data, model, marked, photos = {}, preview = fal
   const couple = honored(data);
   const stage = useMemo(() => (model === 'payung' ? payungScene(data.look) : scene(model, data.look)), [model, data.look]);
   const cover = useMemo(() => (model === 'payung' ? payungAtas() : coverArt(model)), [model]);
-  const vine = useMemo(() => (model === 'jendela' ? bugenvil() : ''), [model]);
   const face = model === 'payung' ? facelessPortrait : portrait;
 
   // The name of the guest sits after the # sign, so it stays in the browser.
@@ -99,7 +99,7 @@ export function InvitationView({ data, model, marked, photos = {}, preview = fal
       {covered && (
         <div className="inv-cover" inert={open}>
           {party ? <PartyCover model={party} data={data} photos={photos} names={names('p')} date={shortDate} guest={guestName} onOpen={lift} /> : <>
-          {model === 'jendela' ? <div className="inv-art" aria-hidden="true"><div className="jendela"><div className="kaca">{photos.pair && <img src={photos.pair} alt="" decoding="async" />}</div><Drawing className="lengkung-atas" html={kisi} /><i className="daun-jendela kiri"><b /><b /></i><i className="daun-jendela kanan"><b /><b /></i></div><Drawing className="rambat" html={vine} /></div> : <Drawing className="inv-art" html={cover} />}
+          {model === 'jendela' ? <WindowCover photo={photos.pair} /> : <Drawing className="inv-art" html={cover} />}
           <div className="inv-words">
             <p>Undangan pernikahan</p>
             {names('p')}
@@ -114,7 +114,7 @@ export function InvitationView({ data, model, marked, photos = {}, preview = fal
 
       <div className="inv-inside" ref={inside} tabIndex={-1} inert={!open}>
         {party ? <PartyHero model={party} data={data} photos={photos} names={names('h1')} date={longDate} /> : <header className="inv-hero">
-          {style === 'foto' ? <div className={`inv-scene${photos.pair ? ' has-photo' : ''}`}><div className="inv-frame">{photos.pair && <img src={photos.pair} alt={couple} decoding="async" />}</div>{vine && <Drawing className="rambat" html={vine} />}</div>
+          {style === 'foto' ? <div className={`inv-scene${photos.pair ? ' has-photo' : ''}`}><div className="inv-frame">{photos.pair && <img src={photos.pair} alt={couple} decoding="async" />}</div>{model === 'jendela' && <div className="rambat" aria-hidden="true"><img src="/contoh/undangan/jendela-bugenvil.webp" alt="" /></div>}</div>
             : model === 'benang' ? null : style === 'kartun' ? <Drawing className="inv-scene" html={stage} />
               : <div className="inv-scene" aria-hidden="true"><b>{data.nick1.slice(0, 1)}</b><b>{data.nick2.slice(0, 1)}</b></div>}
           <div className="inv-words"><p>Kami akan menikah</p>{names('h1', false)}{first && <p>{longDate(first.date)}</p>}</div>

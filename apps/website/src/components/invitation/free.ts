@@ -4,16 +4,6 @@ import { daun, facelessCouple, kenikir, melati } from './faceless';
 const range = (count: number) => Array.from({ length: count }, (_, index) => index);
 const at = (radius: number, degrees: number) => `${(Math.cos((degrees * Math.PI) / 180) * radius).toFixed(1)} ${(Math.sin((degrees * Math.PI) / 180) * radius).toFixed(1)}`;
 
-/* Jendela: a bougainvillea that hangs over the window. Three paper-thin leaves around a small white flower. */
-const bogen = (x: number, y: number, r: number, turn: number, tone: number) => { const c = ['#d42a72', '#e4508f', '#b81d60', '#ee77a8'][tone % 4]; return `<g transform="translate(${x} ${y}) rotate(${turn})">${[0, 120, 240].map((a) => `<g transform="rotate(${a})"><path d="M0 0C-${r * 0.72}-${r * 0.3}-${r * 0.6}-${r * 0.95} 0-${r * 1.18}C${r * 0.6}-${r * 0.95} ${r * 0.72}-${r * 0.3} 0 0Z" fill="${c}"/><path d="M0-${r * 0.15}V-${r * 0.92}" stroke="#fff" stroke-opacity=".28" stroke-width="1.2"/></g>`).join('')}<circle r="${r * 0.2}" fill="#fff8e6"/></g>`; };
-export const bugenvil = () => {
-  const stems: Array<[number, number, number, number, number, number, number]> = [[-10, 20, 120, 30, 210, 60, 250], [-10, 40, 90, 90, 140, 150, 150], [-10, 10, 150, -6, 300, 20, 350]];
-  const along = stems.flatMap(([x0, y0, x1, y1, x2, y2, end], s) => range(s === 1 ? 9 : 10).map((i) => { const t = (i + 0.6) / 10, u = 1 - t; const x = u * u * u * x0 + 3 * u * u * t * x1 + 3 * u * t * t * x2 + t * t * t * (s === 1 ? 128 : end), y = u * u * u * y0 + 3 * u * u * t * y1 + 3 * u * t * t * y2 + t * t * t * (s === 1 ? 250 : s === 0 ? 150 : 74); return [x, y, i * 7 + s * 3] as const; }));
-  return `<svg class="bugenvil" viewBox="0 0 400 280" aria-hidden="true"><g fill="none" stroke="#6b5136" stroke-width="3" stroke-linecap="round"><path d="M-10 20C120 30 210 60 250 150"/><path d="M-10 40C90 90 140 150 128 250"/><path d="M-10 10C150-6 300 20 350 74"/></g>${along.map(([x, y, k]) => daun(x, y, k * 53, 26, k % 2 ? '#3f7f58' : '#5b9a68') + daun(x, y, k * 53 + 150, 22, '#4d8c60')).join('')}${along.map(([x, y, k]) => bogen(x + Math.sin(k * 2.3) * 13, y + Math.cos(k * 1.7) * 11, 15 + (k % 4) * 2.4, k * 41, k)).join('')}${along.filter((_, i) => i % 2).map(([x, y, k]) => bogen(x + Math.cos(k) * 22, y + Math.sin(k * 3) * 20, 12, k * 77, k + 1)).join('')}</svg>`;
-};
-/** Bars of the round light above the shutters. */
-export const kisi = '<svg class="kisi" viewBox="0 0 200 100" aria-hidden="true"><g fill="none" stroke="var(--kayu)" stroke-width="5"><path d="M100 100L20 40M100 100L66 6M100 100L134 6M100 100L180 40"/><path d="M64 100a36 36 0 0 1 72 0"/></g></svg>';
-
 /* Payung: the wedding umbrella, first from above and then from the side. */
 export const payungAtas = () => {
   const ribs = 16, step = 360 / ribs;
