@@ -3,7 +3,7 @@
 import { useRef, useState, useTransition, type FormEvent } from 'react';
 import { useRouter } from 'next/navigation';
 import { Check, Copy, ExternalLink, Eye, EyeOff, KeyRound, Lock, LockOpen, MessageCircle, Pencil, Plus, Trash2, Upload } from 'lucide-react';
-import { BOX_FILE_BYTES, BOX_KINDS, boxKeyPrice, nextBoxCode, readBoxFile, TEMPLATE_CODES, type BoxKind } from '@ruang-digital/business';
+import { BOX_FILE_BYTES, BOX_KINDS, boxKeyPrice, nextBoxCode, openParcel, readBoxFile, TEMPLATE_CODES, type BoxKind } from '@ruang-digital/business';
 import type { CrmResult } from '@ruang-digital/types';
 import { Button } from '@ruang-digital/ui/components/button';
 import { useConfirm } from '@/components/crm/useConfirm';
@@ -45,8 +45,10 @@ export function BoxClient({ items, keys, siteUrl, pictureUrl }: { items: BoxItem
     });
   }
 
-  async function fill(files: File[]) {
+  async function fill(picked: File[]) {
     setMessage(null);
+    setProgress('Membuka berkas...');
+    const files = (await Promise.all(picked.map((file) => openParcel(file).catch(() => [file])))).flat();
     const taken = items.map((item) => item.code), problems: string[] = [];
     let done = 0;
     for (const [index, file] of files.entries()) {
@@ -120,7 +122,7 @@ export function BoxClient({ items, keys, siteUrl, pictureUrl }: { items: BoxItem
 
       <section className={panel}>
         <h2 className="font-semibold text-foreground">Isi gudang</h2>
-        <p className="mt-1 text-sm text-muted-foreground">{items.length > 0 ? `${items.length} karya, ${weight(total)} dari 1 GB jatah gratis.` : 'Masih kosong. Pilih berkasnya sekaligus, namanya dibaca sendiri, misalnya W-5 Rumah Makan.zip.'}</p>
+        <p className="mt-1 text-sm text-muted-foreground">{items.length > 0 ? `${items.length} karya, ${weight(total)} dari 1 GB jatah gratis.` : 'Masih kosong. Pilih berkasnya sekaligus, namanya dibaca sendiri, misalnya W-5 Rumah Makan.zip. Zip yang berisi banyak zip dibuka sendiri.'}</p>
         <div className="mt-4 flex flex-wrap items-end gap-2">
           <label className="text-sm text-foreground">Jenis berkas<select className={field} value={kind} onChange={(event) => setKind(event.target.value as BoxKind)}>{BOX_KINDS.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</select></label>
           <Button disabled={busy} onClick={() => picker.current?.click()}><Upload aria-hidden="true" />Masukkan berkas</Button>
