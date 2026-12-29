@@ -20,6 +20,7 @@ export type BusinessModuleName = (typeof BUSINESS_MODULE_NAMES)[number];
 
 export * from './settings-validation';
 export * from './qris';
+export * from './boxqu';
 export * from './lead-validation';
 export {
   CANONICAL_CLIENT_TYPES,

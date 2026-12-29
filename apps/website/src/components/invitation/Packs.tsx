@@ -14,20 +14,21 @@ const No = () => <svg className="no" viewBox="0 0 20 20" aria-hidden="true"><pat
 const cost = (plan: (typeof INVITATION_PLANS)[number]) => (plan.price ? rupiah(plan.price) : 'Rp0');
 
 /** What stays the same while scrolling is measured once for each window size; only the place of the list is read every time. */
-let kept: { key: string; items: HTMLElement[]; at: number[]; rise: number; height: number; sheet: number; sticky: boolean; end: number } | null = null;
+let kept: { key: string; items: HTMLElement[]; cover: HTMLElement; at: number[]; rise: number; height: number; sheet: number; sticky: boolean; end: number } | null = null;
 function measure(list: HTMLOListElement) {
   const key = `${window.innerWidth}x${window.innerHeight}`;
   if (!kept || kept.key !== key || kept.items[0] !== list.firstElementChild) {
-    const items = [...list.children] as HTMLElement[];
+    const all = [...list.children] as HTMLElement[], items = all.slice(0, NATURAL.length), cover = all.at(-1)!;
     const styles = items.map((item) => getComputedStyle(item));
     const tops = styles.map((style) => parseFloat(style.top) || 0);
     let down = 0;
     const at = items.map((item, index) => { down += parseFloat(styles[index]!.marginTop) || 0; const place = down - tops[index]!; down += item.offsetHeight; return place; });
     const body = items[0]!.querySelector<HTMLElement>('.folder-body')!;
-    kept = { key, items, at, rise: tops[1]! - tops[0]!, height: body.offsetTop + body.offsetHeight, sheet: body.offsetHeight, sticky: styles[0]!.position === 'sticky', end: tops[4]! + items[4]!.offsetHeight };
+    kept = { key, items, cover, at, rise: tops[1]! - tops[0]!, height: body.offsetTop + body.offsetHeight, sheet: body.offsetHeight, sticky: styles[0]!.position === 'sticky', end: tops[4]! + items[4]!.offsetHeight };
   }
-  const box = list.getBoundingClientRect();
-  return { ...kept, left: kept.at.map((place) => box.top + place), slack: box.bottom - kept.end };
+  const top = list.getBoundingClientRect().top;
+  /* `slack`: how far the comparison still is from the pile. Below zero it already lies over it. */
+  return { ...kept, left: kept.at.map((place) => top + place), slack: kept.cover.getBoundingClientRect().top - kept.end };
 }
 const NATURAL = [0, 1, 2, 3, 4];
 const LAST = NATURAL.length - 1;
@@ -41,7 +42,7 @@ export function Packs() {
   const [order, setOrder] = useState(NATURAL);
   const [reached, setReached] = useState(0);
   const [flat, setFlat] = useState(false);
-  const [compare, setCompare] = useState(false);
+  const [covered, setCovered] = useState(false);
   const list = useRef<HTMLOListElement>(null);
   const now = useRef(NATURAL);
   const busy = useRef(false);
@@ -86,7 +87,11 @@ export function Packs() {
     let frame = 0;
     const read = () => {
       frame = 0;
-      const { left, sheet, sticky } = measure(box);
+      const { left, sheet, sticky, slack, end } = measure(box);
+      // The pile steps back a little while the comparison slides over it.
+      const over = sticky ? Math.min(1, Math.max(0, -slack / end)) : 0;
+      box.style.setProperty('--over', over.toFixed(3));
+      setCovered(over > 0.55);
       setFlat(!sticky);
       setReached(Math.max(0, left.findLastIndex((distance) => distance <= sheet * 0.45)));
       // Scrolling back takes the pile apart again, from the last folder on, so the order has to be the usual one.
@@ -119,16 +124,16 @@ export function Packs() {
       <ol className="folders" ref={list}>
         {INVITATION_PLANS.map((plan, index) => {
           const shown = index === front;
-          const covered = !flat && (mixed ? !shown : index < front);
+          const under = !flat && (mixed ? !shown : index < front);
           const has = PLAN_FEATURES.filter((feature) => feature.values[index]);
           const lacks = PLAN_FEATURES.filter((feature) => !feature.values[index]);
           const example = EXAMPLES[plan.id];
           return (
-            <li key={plan.id} className={`folder is-${plan.id.toLowerCase()}${shown ? ' is-open' : ''}`} style={{ '--i': index, '--at': order.indexOf(index) } as CSSProperties}>
-              <button type="button" className="folder-tab" aria-expanded={!covered} aria-controls={`${id}-${index}`} onClick={() => choose(index)}>
+            <li key={plan.id} inert={covered} className={`folder is-${plan.id.toLowerCase()}${shown ? ' is-open' : ''}`} style={{ '--i': index, '--at': order.indexOf(index) } as CSSProperties}>
+              <button type="button" className="folder-tab" aria-expanded={!under} aria-controls={`${id}-${index}`} onClick={() => choose(index)}>
                 <strong>{plan.name}</strong><span>{plan.open ? cost(plan) : 'Segera'}</span>
               </button>
-              <div className="folder-body" id={`${id}-${index}`} inert={covered}>
+              <div className="folder-body" id={`${id}-${index}`} inert={under}>
                 <div className="folder-in">
                   <div className="folder-words">
                     <p className="folder-price">{plan.from && <small>Mulai</small>}<strong>{cost(plan)}</strong><span>{`tayang ${plan.life}`}</span>{!plan.open && <em>Segera</em>}</p>
@@ -152,21 +157,19 @@ export function Packs() {
             </li>
           );
         })}
-      </ol>
-
-      <button type="button" className="button water button-line compare-button" aria-expanded={compare} aria-controls={`${id}-tabel`} onClick={() => setCompare(!compare)}>{compare ? 'Tutup perbandingan' : 'Bandingkan semua'}</button>
-      <div className={`compare${compare ? ' is-open' : ''}`} id={`${id}-tabel`} inert={!compare}>
-        <div>
-          <table>
-            <caption className="sr-only">Perbandingan paket undangan</caption>
+        <li className="compare">
+          <div className="wrap">
+          <h3 id={`${id}-banding`}>Perbandingan semua paket</h3>
+          <table aria-labelledby={`${id}-banding`}>
             <thead><tr><td />{INVITATION_PLANS.map((plan, index) => <th key={plan.id} scope="col" className={`is-${plan.id.toLowerCase()}`} style={{ '--i': index } as CSSProperties}><span><strong>{plan.name}</strong><b>{plan.price ? <><i>Rp</i>{(plan.price / 1000).toLocaleString('id-ID')}<i>rb</i></> : <><i>Rp</i>0</>}</b></span></th>)}</tr></thead>
             <tbody>
               <tr><th scope="row">Masa tayang</th>{INVITATION_PLANS.map((plan) => <td key={plan.id}>{plan.life}</td>)}</tr>
               {PLAN_FEATURES.map(({ name, values }) => <tr key={name}><th scope="row">{name}</th>{values.map((value, index) => <td key={index} className={value ? undefined : 'is-lacking'}>{typeof value === 'string' ? value : value ? <><Yes /><span className="sr-only">Ada</span></> : <><No /><span className="sr-only">Tidak ada</span></>}</td>)}</tr>)}
             </tbody>
           </table>
-        </div>
-      </div>
+          </div>
+        </li>
+      </ol>
     </section>
   );
 }

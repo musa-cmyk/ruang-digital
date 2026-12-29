@@ -15,6 +15,7 @@ export function PublicFooter() {
             <li><Link href="/model">Model contoh</Link></li>
             <li><Link href="/harga">Harga</Link></li>
             <li><Link href="/etalase">Etalase</Link></li>
+            <li><Link href="/boxqu">BoxQu</Link></li>
             <li><Link href="/request">Kirim kebutuhan</Link></li>
             <li><Link href="/pesanan">Pantau pesanan</Link></li>
             <li><Link href="/contact">Kontak</Link></li>

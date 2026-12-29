@@ -17,6 +17,7 @@ import {
   Landmark,
   Layers,
   MailOpen,
+  PackageOpen,
   LayoutDashboard,
   ListChecks,
   MessageSquareText,
@@ -58,6 +59,7 @@ export const NAVIGATION_DOMAINS: NavGroup[] = [
     items: [
       { title: 'Layanan', href: '/sales/services', icon: Layers },
       { title: 'Etalase', href: '/sales/store', icon: Store },
+      { title: 'BoxQu', href: '/sales/boxqu', icon: PackageOpen },
       { title: 'Undangan', href: '/sales/invitations', icon: MailOpen },
       { title: 'Rancangan', href: '/sales/briefs', icon: DraftingCompass },
       { title: 'Penawaran', href: '/sales/quotations', icon: FileText },

@@ -985,6 +985,18 @@ export type Database = {
         Update: never;
         Relationships: [];
       };
+      box_items: {
+        Row: import('./index').BoxItemRead;
+        Insert: Pick<import('./index').BoxItemRead, 'workspace_id' | 'code' | 'kind' | 'title'> & Partial<Omit<import('./index').BoxItemRead, 'id' | 'created_at' | 'updated_at'>>;
+        Update: Partial<Omit<import('./index').BoxItemRead, 'id' | 'workspace_id' | 'created_at'>>;
+        Relationships: [];
+      };
+      box_keys: {
+        Row: import('./index').BoxKeyRead;
+        Insert: never;
+        Update: Partial<Pick<import('./index').BoxKeyRead, 'holder' | 'is_closed'>>;
+        Relationships: [];
+      };
       invitations: {
         Row: import('./index').InvitationRead;
         Insert: never;
@@ -1275,6 +1287,7 @@ export type Database = {
         Args: { p_client_id: string; p_quotation_version_id: string | null; p_name: string; p_description: string | null; p_start_date: string | null; p_deadline: string | null; p_milestones: string[] };
         Returns: string;
       };
+      create_box_key: { Args: { p_holder: string; p_codes: string[]; p_all_templates: boolean; p_price: number }; Returns: string };
       activate_invitation: { Args: { p_id: string; p_price: number }; Returns: string };
       issue_credit_note: { Args: { p_invoice_id: string; p_amount: number; p_reason: string }; Returns: string };
       delete_invoice: { Args: { p_invoice_id: string }; Returns: undefined };

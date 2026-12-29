@@ -41,7 +41,7 @@ function InviteShelf({ kind }: { kind: MadeKind }) {
         <div className="hinted"><h2 id={`rak-${kind}`}>{title}</h2><Hint>Buka salah satu untuk melihat geraknya. Kalau cocok, kamu isi sendiri namanya, lalu tautannya dibagikan lewat WhatsApp.</Hint></div>
         <p className="rack-sums"><Link href={kind === 'nikah' ? '/undangan/buat' : `/undangan/buat?acara=${kind}`} className="button water button-dark">Buat undangan</Link></p>
       </div>
-      <ul className="invites">{models.map((model) => <li key={model.id}><Link href={`/undangan/contoh/${model.id}`} prefetch={false}><img src={`/kecil/contoh/undangan/${model.id}.webp`} alt="" width={440} height={782} loading="lazy" decoding="async" /><strong>{model.name}</strong><span>{model.free ? 'Gratis' : rupiah(planOf('BASIC')!.price)}</span><small>{INVITATION_STYLES[model.style]}</small></Link></li>)}{models.length % 4 === 3 && <KindAsk title={title} />}</ul>
+      <ul className="invites">{models.map((model) => <li key={model.id}><Link href={`/undangan/contoh/${model.id}`} prefetch={false}><img src={`/kecil/contoh/undangan/${model.id}.webp`} alt="" width={440} height={782} loading="lazy" decoding="async" /><strong>{model.name}</strong><span>{model.free ? 'Gratis' : rupiah(planOf('BASIC')!.price)}</span><small>{INVITATION_STYLES[model.style]}</small></Link></li>)}{models.length % 4 > 1 && <KindAsk title={title} />}</ul>
     </>
   );
 }
@@ -67,7 +67,7 @@ export default async function StorePage() {
     { id: 'undangan', name: 'Undangan digital', picture: <span className="rack-pic is-invite"><img src="/kecil/contoh/undangan/mawar.webp" alt="" loading="lazy" decoding="async" /><img src="/kecil/contoh/undangan/payung.webp" alt="" loading="lazy" decoding="async" /><img src="/kecil/contoh/undangan/lampion.webp" alt="" loading="lazy" decoding="async" /></span>,
       content: (
         <section className="wrap" aria-label="Undangan digital">
-          <Kinds shelves={{ nikah: <InviteShelf kind="nikah" />, 'ulang-tahun': <InviteShelf kind="ulang-tahun" />, aqiqah: <InviteShelf kind="aqiqah" />, khitanan: <InviteShelf kind="khitanan" /> }} />
+          <Kinds shelves={{ nikah: <InviteShelf kind="nikah" />, 'ulang-tahun': <InviteShelf kind="ulang-tahun" />, aqiqah: <InviteShelf kind="aqiqah" />, khitanan: <InviteShelf kind="khitanan" />, wisuda: <InviteShelf kind="wisuda" />, syukuran: <InviteShelf kind="syukuran" />, pengajian: <InviteShelf kind="pengajian" /> }} />
           <Packs />
         </section>
       ) },
@@ -85,7 +85,7 @@ export default async function StorePage() {
   ];
   return (
     <Page name="etalase">
-      <section className="wrap page-head store-head"><h1>Etalase</h1></section>
+      <section className="wrap page-head store-head"><h1>Etalase</h1><Link href="/boxqu" className="box-door"><svg viewBox="0 0 44 40" aria-hidden="true"><path fill="#B98750" d="M22 16 40 10v20L22 38z" /><path fill="#D3A26A" d="M22 16 4 10v20l18 8z" /><path fill="#8A6033" d="M4 10 22 4l18 6-18 6z" /><path fill="#E0B27B" d="M4 10 22 16l-5 6L0 15.500zM40 10 22 16l5 6 17-6.500z" /><path fill="#A3FF3F" d="m16 3 8-2 4 8-8 3z" /></svg>Buka BoxQu</Link></section>
       <Racks racks={racks} />
       <Closing title="Belum ada yang pas? Kami buatkan." />
     </Page>
