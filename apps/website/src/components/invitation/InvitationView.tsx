@@ -7,7 +7,7 @@ import { PartyCover, PartyHero, PartyPerson, type PartyModel } from './Birthday'
 import { portrait } from './figures';
 import { WindowCover } from './FreeCovers';
 import { facelessPortrait } from './faceless';
-import { hati, payungAtas, payungScene, pita } from './free';
+import { hati, payungMedali, payungScene, pita } from './free';
 import { coverArt, scene, venueArt } from './scenes';
 import './invitation.css';
 import './free.css';
@@ -42,7 +42,7 @@ export function InvitationView({ data, model, marked, photos = {}, preview = fal
   const party = kind === 'ulang-tahun' ? (model as PartyModel) : null;
   const couple = honored(data);
   const stage = useMemo(() => (model === 'payung' ? payungScene(data.look) : scene(model, data.look)), [model, data.look]);
-  const cover = useMemo(() => (model === 'payung' ? payungAtas() : coverArt(model)), [model]);
+  const cover = useMemo(() => (model === 'payung' ? payungMedali : coverArt(model)), [model]);
   const face = model === 'payung' ? facelessPortrait : portrait;
 
   // The name of the guest sits after the # sign, so it stays in the browser.

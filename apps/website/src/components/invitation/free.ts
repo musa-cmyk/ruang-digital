@@ -1,20 +1,38 @@
 import type { Look } from '@ruang-digital/business';
-import { daun, facelessCouple, kenikir, melati } from './faceless';
+import { facelessCouple } from './faceless';
 
 const range = (count: number) => Array.from({ length: count }, (_, index) => index);
-const at = (radius: number, degrees: number) => `${(Math.cos((degrees * Math.PI) / 180) * radius).toFixed(1)} ${(Math.sin((degrees * Math.PI) / 180) * radius).toFixed(1)}`;
 
-/* Payung: the wedding umbrella, first from above and then from the side. */
-export const payungAtas = () => {
-  const ribs = 16, step = 360 / ribs;
-  return `<svg viewBox="-210 -210 420 420" aria-hidden="true">${range(ribs).map((i) => `<path d="M0 0L${at(192, i * step)}Q${at(204, (i + 0.5) * step)} ${at(192, (i + 1) * step)}Z" fill="${i % 2 ? 'var(--payung)' : 'var(--payung-tua)'}"/>`).join('')}
-<circle r="172" fill="none" stroke="#f7c65a" stroke-width="4"/><circle r="160" fill="none" stroke="#fff4dc" stroke-width="2.5" stroke-dasharray="2 9" stroke-linecap="round"/>${range(ribs).map((i) => `<g transform="rotate(${(i + 0.5) * step})"><path d="M126 0C136-13 150-13 156 0C150 13 136 13 126 0Z" fill="#f7c65a"/><circle cx="141" r="4" fill="var(--payung-tua)"/></g><path d="M${at(116, i * step)}L${at(192, i * step)}" stroke="#7d1a14" stroke-width="1.6"/><g transform="translate(${at(197, i * step)})"><circle r="6.5" fill="#f7c65a"/></g>`).join('')}<circle r="119" fill="#f7c65a"/><circle r="114" fill="var(--kertas)"/></svg>`;
-};
-const payungSamping = () => `<svg class="p-payung" viewBox="0 0 520 470" aria-hidden="true"><path d="M254 66h12v404h-12z" fill="#7a4726"/><path d="M260 6l9 22h-18z" fill="#f7c65a"/><circle cx="260" cy="32" r="8" fill="#f7c65a"/>
-<path d="M30 156C70 84 158 40 260 38C362 40 450 84 490 156C450 142 414 142 376 156C340 142 298 142 260 156C222 142 180 142 144 156C106 142 70 142 30 156Z" fill="var(--payung)"/><path d="M144 156C160 96 200 52 260 38C320 52 360 96 376 156C340 142 298 142 260 156C222 142 180 142 144 156Z" fill="var(--payung-tua)"/><path d="M260 38V156M260 38C200 52 160 96 144 156M260 38C320 52 360 96 376 156" fill="none" stroke="#7d1a14" stroke-width="2"/><path d="M56 128C104 80 176 58 260 56S416 80 464 128" fill="none" stroke="#f7c65a" stroke-width="5"/><path d="M40 146C96 96 172 74 260 72S424 96 480 146" fill="none" stroke="#fff4dc" stroke-width="2.6" stroke-dasharray="1 9" stroke-linecap="round"/>
-<g class="p-rumbai">${range(24).map((i) => { const x = 32 + i * 19.85, wave = Math.abs(Math.sin(((x - 30) / 115) * Math.PI)); return `<path d="M${x.toFixed(1)} ${(155 - wave * 10).toFixed(1)}v17" stroke="#f7c65a" stroke-width="3.4" stroke-linecap="round"/><circle cx="${x.toFixed(1)}" cy="${(175 - wave * 10).toFixed(1)}" r="4" fill="${i % 2 ? '#fffdf6' : '#f2952b'}"/>`; }).join('')}</g></svg>`;
-const hamparan = () => `<svg class="p-bunga" viewBox="0 0 800 190" aria-hidden="true"><path d="M0 96C120 66 240 70 400 88S680 104 800 70V190H0Z" fill="#2f6b57"/>${range(34).map((i) => daun(i * 24.5, 100 + ((i * 37) % 46), -140 + ((i * 47) % 100), 34 + (i % 3) * 8, i % 2 ? '#4f8a68' : '#3c7a60')).join('')}${range(27).map((i) => { const x = 6 + i * 30.5, y = 92 + ((i * 53) % 74), r = 15 + (i % 4) * 4; return i % 3 === 1 ? melati(x, y, r) : kenikir(x, y, r, ['#f2952b', '#fbc34c', '#d6402f'][i % 3], ['#d96f1c', '#eda12c', '#b02b22'][i % 3]); }).join('')}</svg>`;
-export const payungScene = (look: Look) => `<div class="p-surya"></div>${payungSamping()}<div class="p-pasangan">${facelessCouple(look)}</div>${hamparan()}`;
+/*
+ * Payung: one umbrella in three dimensions, twelve ribs of four flat pieces each. The guest first looks straight down
+ * on it; opening tips that same umbrella upright, so nothing is swapped along the way. Sizes are shares of its radius.
+ */
+const RIBS = 12, HALF = Math.PI / RIBS;
+const PROFILE: Array<[number, number]> = [[0, 0.6], [0.34, 0.55], [0.66, 0.4], [0.88, 0.2], [1, -0.02]];
+const n = (value: number) => value.toFixed(4);
+const pieces = PROFILE.slice(1).map(([outer, low], index) => {
+  const [inner, high] = PROFILE[index]!; const run = (outer - inner) * Math.cos(HALF), drop = high - low;
+  return { inner, outer, high, length: Math.hypot(run, drop), slope: (Math.atan2(drop, run) * 180) / Math.PI };
+});
+const whole = pieces.reduce((sum, piece) => sum + piece.length, 0), chord = 2 * Math.sin(HALF);
+/** Where every rib ends up once the umbrella stands: 0 points away from the guest, 180 towards the guest. */
+const SPIN = 45;
+const towards = (rib: number) => 180 - Math.abs(((rib * 30 + SPIN) % 360) - 180);
+/** Pieces are drawn from the back to the front and each carries its own place, so the browser has nothing to sort. */
+export const payungTiga = `<div class="p-tiga"><div class="p-badan"><i class="p-tiang"></i>${range(RIBS).sort((one, two) => towards(one) - towards(two)).map((rib) => {
+  let done = 0;
+  const light = Math.cos(((rib * 30 + 40) * Math.PI) / 180);
+  const cloth = pieces.map((piece) => {
+    const wide = 2 * piece.outer * Math.sin(HALF), narrow = (piece.inner / piece.outer) * 50;
+    const style = `--w:${n(wide)};--h:${n(piece.length)};--full:${n(chord)};--all:${n(whole)};--from:${n(done)};clip-path:polygon(${n(50 - narrow - 0.6)}% 101%,-0.6% -1%,100.6% -1%,${n(50 + narrow + 0.6)}% 101%);--jauh:${n(-piece.inner * Math.cos(HALF))};--tinggi:${n(piece.high)};--miring:${n(piece.slope)}deg`;
+    done += piece.length;
+    return `<b class="${rib % 2 ? 'tua' : ''}" style="--ruas:${rib * 30}deg;${style};--gelap:${n(Math.max(0, -light) * 0.4)};--terang:${n(Math.max(0, light) * 0.16)}"></b>`;
+  });
+  const fringe = `<b class="rumbai" style="--ruas:${rib * 30}deg;--jauh:${n(-Math.cos(HALF) - 0.004)};--tinggi:-.01;--miring:90deg"></b>`;
+  return towards(rib) < 90 ? fringe + cloth.reverse().join('') : cloth.join('') + fringe;
+}).join('')}<i class="p-tutup"></i><i class="p-pucuk"></i></div></div>`;
+export const payungMedali = '<div class="p-medali"><img src="/contoh/undangan/payung-medali.webp" alt=""></div>';
+export const payungScene = (look: Look) => `<div class="p-surya"></div><div class="p-pasangan">${facelessCouple(look)}</div>${payungTiga}<div class="p-bunga"></div><div class="p-bunga-depan"></div>`;
 
 /* Benang: a red thread. A bow while it is closed, a heart that joins both names once it is pulled. */
 const thread = (d: string, name = '') => `<g class="${name}"><path class="b-tali" pathLength="1" d="${d}"/><path class="b-pilin" d="${d}"/></g>`;
