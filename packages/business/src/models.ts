@@ -89,9 +89,36 @@ export const MODELS: Model[] = [
     includes: ['Masuk sebagai siswa, pengajar, atau admin', 'Pelajaran dan video', 'Tugas dan kuis', 'Sertifikat'], changes: ['Pelajaran dan video', 'Nama, logo, dan warna', 'Supaya datanya tersimpan, perlu disambungkan ke server'] },
   { code: 'K-3', name: 'Dashboard logistik', for: 'Ekspedisi, rental armada, dan gudang', service: 'kasir', page: 'dashboard-logistik',
     includes: ['Volume pengiriman', 'Status kiriman', 'Armada dan gudang', 'Tema terang dan gelap'], changes: ['Kendaraan dan rute', 'Nama dan warna', 'Supaya datanya asli, perlu disambungkan ke server'] },
+  { code: 'W-33', name: 'Pasar malam', for: 'Bazar, food court, dan jajanan', service: 'website', page: 'pasar-malam',
+    includes: ['Cerita dari gerai ke gerai', 'Jagung bakar yang bisa diputar', 'Corak anyaman', 'Tulisannya bahasa Indonesia'], changes: ['Nama acara dan jam buka', 'Makanan dan gambarnya', 'Warna dan corak'] },
+  { code: 'W-34', name: 'Konsol gim', for: 'Gawai, mainan, dan barang baru', service: 'website', page: 'konsol-gim',
+    includes: ['Barang yang berpindah tiap layar', 'Spesifikasi', 'Tiga pilihan harga', 'Tampilan pesanan'], changes: ['Nama dan foto barang', 'Spesifikasi dan harga', 'Warna'] },
+  { code: 'W-35', name: 'Energi angin', for: 'Materi belajar, museum, dan pameran', service: 'website', also: ['sekolah'], page: 'energi-angin',
+    includes: ['Penjelasan bergambar langkah demi langkah', 'Anatomi turbin', 'Perbandingan tinggi', 'Tulisannya bahasa Indonesia'], changes: ['Topik dan tulisannya', 'Gambar', 'Angka dan fakta'] },
+  { code: 'W-36', name: 'Studio foto produk', for: 'Fotografer dan studio produk', service: 'website', page: 'studio-foto-produk',
+    includes: ['Dinding karya', 'Kotak cari contoh foto', 'Pesan lewat WhatsApp', 'Tulisannya bahasa Indonesia'], changes: ['Nama studio dan foto', 'Kata pencarian', 'Nomor WhatsApp'] },
+  { code: 'W-37', name: 'Motor gurun', for: 'Kendaraan, alat, dan barang petualangan', service: 'website', page: 'motor-gurun',
+    includes: ['Pemandangan gurun tiga dimensi', 'Kendaraan yang bisa diputar', 'Lembar spesifikasi', 'Pengaturan nama di satu tempat'], changes: ['Nama dan modelnya', 'Spesifikasi', 'Gambar dan warna'] },
+  { code: 'W-38', name: 'Portofolio ilustrator', for: 'Ilustrator, desainer, dan seniman', service: 'website', page: 'portofolio-ilustrator',
+    includes: ['Pembuka lampu neon dengan namamu', 'Dinding karya', 'Cerita tiap proyek', 'Pengaturan nama di satu tempat'], changes: ['Nama dan huruf logo', 'Karya dan ceritanya', 'Kontak'] },
+  { code: 'W-39', name: 'Poster bergerak', for: 'Aplikasi kreatif dan studio gerak', service: 'website', page: 'poster-bergerak',
+    includes: ['Poster yang berubah susunan saat digulir', 'Contoh efek yang bisa dicoba', 'Tampilan di HP', 'Halaman terang dan ringan'], changes: ['Nama dan gambar poster', 'Tulisan', 'Warna'] },
+  { code: 'W-40', name: 'Studio digital', for: 'Studio, agensi, dan pekerja lepas', service: 'website', page: 'studio-digital',
+    includes: ['Layanan', 'Karya yang bisa disaring', 'Cara kerja dan harga', 'Tanya jawab'], changes: ['Nama dan karya', 'Layanan dan harga', 'Kontak'] },
+  { code: 'W-41', name: 'Portofolio developer', for: 'Developer dan pekerja lepas', service: 'website', page: 'portofolio-developer',
+    includes: ['Keahlian', 'Karya', 'Pengalaman dan testimoni', 'Tulisannya bahasa Indonesia'], changes: ['Nama dan foto', 'Karya dan pengalaman', 'Email'] },
+  { code: 'W-42', name: 'Firma arsitek', for: 'Arsitek, interior, dan kontraktor', service: 'website', page: 'firma-arsitek',
+    includes: ['Angka pengalaman', 'Layanan', 'Karya pilihan', 'Ringan dan sederhana'], changes: ['Nama dan karya', 'Angka dan layanan', 'Foto'] },
+  { code: 'K-4', name: 'Operasional cabang', for: 'Kafe, toko, dan usaha banyak cabang', service: 'kasir', page: 'operasional-cabang',
+    includes: ['Omzet dan arus kas', 'Transaksi dan struk', 'Stok yang hampir habis', 'Bahasa Indonesia dan Inggris'], changes: ['Cabang dan produk', 'Nama dan warna', 'Supaya datanya asli, perlu disambungkan ke server'] },
+  { code: 'K-5', name: 'Dashboard developer', for: 'Tim produk dan pembuat aplikasi', service: 'kasir', page: 'dashboard-developer',
+    includes: ['Daftar proyek yang bisa disaring', 'Catatan kerja tim', 'Jadwal rilis', 'Tambah proyek'], changes: ['Proyek dan anggota tim', 'Nama dan warna', 'Supaya datanya asli, perlu disambungkan ke server'] },
+  { code: 'K-6', name: 'Panel admin', for: 'Toko online, sekolah, dan kantor', service: 'kasir', page: 'panel-admin',
+    includes: ['Ringkasan, pelanggan, dan keuangan', 'Kalender dan papan tugas', 'Email dan pengguna', 'Tema terang dan gelap'], changes: ['Menu dan data', 'Nama dan warna', 'Supaya datanya asli, perlu disambungkan ke server'] },
 ];
 /** Models whose files are sold on their own. The others are examples for a commissioned job. */
-export const TEMPLATE_CODES = ['W-5', 'W-7', 'W-12', 'W-14', 'W-8', 'W-10', 'W-9', 'W-11', 'W-6', 'W-13', 'T-2', 'W-4', 'E-1', 'K-2',
-  'W-15', 'W-16', 'W-17', 'W-18', 'W-19', 'W-20', 'W-21', 'W-22', 'W-23', 'W-24', 'W-25', 'W-26', 'W-27', 'W-28', 'W-29', 'W-30', 'W-31', 'W-32', 'S-2', 'K-3'];
+export const TEMPLATE_CODES = ['W-5', 'W-33', 'W-7', 'W-12', 'W-38', 'W-14', 'W-37', 'W-8', 'W-36', 'W-10', 'W-9', 'W-11', 'W-6', 'W-13', 'T-2', 'W-4', 'E-1', 'K-2',
+  'W-15', 'W-16', 'W-17', 'W-18', 'W-19', 'W-20', 'W-21', 'W-22', 'W-23', 'W-24', 'W-25', 'W-26', 'W-27', 'W-28', 'W-29', 'W-30', 'W-31', 'W-32', 'S-2', 'K-3',
+  'W-34', 'W-39', 'W-35', 'W-41', 'W-40', 'W-42', 'K-4', 'K-5', 'K-6'];
 export const findModel = (code: string | null | undefined) => MODELS.find((model) => model.code.toLowerCase() === code?.toLowerCase());
 export const modelsFor = (service: string) => MODELS.filter((model) => service === 'lainnya' || model.service === service || model.also?.some((item) => item === service));

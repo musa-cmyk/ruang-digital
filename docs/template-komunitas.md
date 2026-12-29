@@ -10,4 +10,19 @@ Delapan belas halaman lagi dari perancang yang sama, dipakai dengan izin yang sa
 
 Dua halaman memakai kode dari 8B (https://8b.com/) dengan lisensi MIT: studio-stiker dan toko-kucing. Keterangan lisensi di baris paling atas berkasnya wajib tetap ada, juga di berkas yang dijual.
 
-Halaman lain di koleksi komunitas tidak diambil karena asalnya dari pustaka atau produk orang lain, atau dibuat anggota lain yang belum dimintai izin.
+## Tambahan kedua, 29 Desember 2026
+
+Tiga belas halaman lagi. Musa menyatakan sudah mendapat izin dari para pembuatnya.
+
+- Azhar Azri: pasar-malam (tulisan Melayu diganti bahasa Indonesia)
+- Zhiro: konsol-gim (ditambah tampilan HP)
+- xonic: energi-angin, operasional-cabang
+- Danial Adam: studio-foto-produk (tulisan Melayu diganti bahasa Indonesia), motor-gurun, portofolio-ilustrator, poster-bergerak
+- Akhmad Sugiannoor: studio-digital, portofolio-developer, firma-arsitek, dashboard-developer
+- Mohammed Arham Khan, lisensi MIT: panel-admin, dari github.com/arhamkhnz/next-shadcn-admin-dashboard. Keterangan lisensi di baris paling atas wajib tetap ada, juga di berkas yang dijual.
+
+Gaya Tailwind dan ikon Lucide (ISC) sudah dirakit ke dalam berkas, jadi halamannya tidak lagi memuat keduanya dari luar.
+
+## Yang tidak diambil
+
+Sisa koleksi berasal dari pustaka atau merek orang lain: salinan komponen 21st.dev (syaratnya melarang penjualan ulang tanpa izin), salinan rancangan Dribbble, situs perusahaan sungguhan, tokoh Marvel, dan foto pasangan sungguhan.
