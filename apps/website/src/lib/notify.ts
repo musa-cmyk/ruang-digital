@@ -1,5 +1,10 @@
-/** Tells the owner through Telegram. Does nothing until both keys are set, and never stops the visitor's request. */
-export async function notifyOwner(text: string): Promise<void> {
+import { pushOwner } from './push';
+
+/** Tells the owner through Telegram and on his devices. Never stops the visitor's request. */
+export async function notifyOwner(text: string): Promise<void> { await Promise.all([telegram(text), pushOwner(text, CONTROL_URL)]); }
+
+/** Does nothing until both keys are set. */
+async function telegram(text: string): Promise<void> {
   const token = process.env.TELEGRAM_BOT_TOKEN;
   const chat = process.env.TELEGRAM_CHAT_ID;
   if (!token || !chat) return;

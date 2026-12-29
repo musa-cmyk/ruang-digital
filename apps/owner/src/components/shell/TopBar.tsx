@@ -4,6 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { Bell, LogOut } from 'lucide-react';
 import { usePathname } from 'next/navigation';
+import { CountMark, useMenuStatus } from './MenuStatus';
 import { NAVIGATION_DOMAINS } from './navigation';
 import { LanguageButton } from '@ruang-digital/ui/components/language';
 import { Badge } from '@ruang-digital/ui/components/badge';
@@ -28,6 +29,7 @@ function getRouteTitle(pathname: string): string {
 export function TopBar() {
   const pathname = usePathname();
   const pageTitle = getRouteTitle(pathname);
+  const { total } = useMenuStatus();
   const [isSigningOut, setIsSigningOut] = useState(false);
 
   const handleSignOut = async () => {
@@ -85,6 +87,7 @@ export function TopBar() {
           >
             <Bell className="size-4" aria-hidden="true" />
             <span className="hidden sm:inline">Notifikasi</span>
+            {total > 0 && <CountMark count={total} />}
           </Link>
         </div>
 

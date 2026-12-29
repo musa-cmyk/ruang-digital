@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { PanelLeftClose, PanelLeftOpen, SlidersHorizontal } from 'lucide-react';
 import { Logo, LogoMark } from '@ruang-digital/ui/components/logo';
+import { CountMark, GapMark, useMenuStatus } from './MenuStatus';
 import { useMenuPreferences } from './MenuPreferences';
 import { NAVIGATION_DOMAINS } from './navigation';
 
@@ -37,6 +38,7 @@ export interface SidebarProps {
 export function Sidebar({ onNavigate, drawer = false }: SidebarProps = {}) {
   const pathname = usePathname();
   const { archived, compact: wantsCompact, setCompact } = useMenuPreferences();
+  const { counts, gaps } = useMenuStatus();
   const compact = wantsCompact && !drawer;
   const current = useRef<HTMLAnchorElement>(null);
   // The menu is longer than most screens; the page you are on should be in sight.
@@ -59,13 +61,14 @@ export function Sidebar({ onNavigate, drawer = false }: SidebarProps = {}) {
             <h3 className={compact ? 'sr-only' : 'px-3 pb-1 text-xs font-semibold text-muted-foreground'}>{group.groupTitle}</h3>
             <ul className="space-y-0.5">
               {group.items.map((item) => {
-                const active = isRouteActive(pathname, item.href);
+                const active = isRouteActive(pathname, item.href), count = counts[item.href] ?? 0, gap = gaps[item.href];
                 return (
                   <li key={item.href}>
                     <Link ref={active ? current : undefined} href={item.href} onClick={onNavigate} aria-current={active ? 'page' : undefined}
-                      title={compact ? item.title : undefined} className={row(active)}>
+                      title={compact ? [item.title, gap].filter(Boolean).join('. ') : gap} className={row(active)}>
                       <item.icon className="size-4 shrink-0" aria-hidden="true" />
                       <span className={label}>{item.title}</span>
+                      {(count > 0 || gap) && <span className={compact ? 'absolute -right-0.5 -top-0.5' : 'ml-auto flex items-center gap-1.5'}>{gap && !(compact && count > 0) && <GapMark reason={gap} small={compact} />}{count > 0 && <CountMark count={count} small={compact} />}</span>}
                     </Link>
                   </li>
                 );

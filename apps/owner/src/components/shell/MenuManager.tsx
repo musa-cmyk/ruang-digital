@@ -3,12 +3,14 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { Button } from '@ruang-digital/ui/components/button';
+import { CountMark, GapMark, useMenuStatus } from './MenuStatus';
 import { useMenuPreferences } from './MenuPreferences';
 import { FIXED_MENUS, NAVIGATION_DOMAINS } from './navigation';
 import type { NavItem } from './types';
 
 export function MenuManager() {
   const { archived, setArchived } = useMenuPreferences();
+  const { counts, gaps } = useMenuStatus();
   const [notice, setNotice] = useState<{ text: string; href?: string } | null>(null);
 
   function toggle(item: NavItem) {
@@ -37,7 +39,8 @@ export function MenuManager() {
                 return (
                   <li key={item.href} className="flex min-h-12 items-center gap-3 px-4 py-2 text-sm">
                     <item.icon className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
-                    <span className="text-foreground">{item.title}</span>
+                    <span className="text-foreground">{item.title}{gaps[item.href] && <Link href={item.href} className="block text-xs text-warning underline-offset-2 hover:underline">{gaps[item.href]}</Link>}</span>
+                    {gaps[item.href] && <GapMark reason={gaps[item.href]!} />}{counts[item.href] && <CountMark count={counts[item.href]!} />}
                     {fixed ? <span className="ml-auto text-xs text-muted-foreground">Selalu tampil</span> : (
                       <button type="button" role="switch" aria-checked={shown} aria-label={`Tampilkan ${item.title}`} onClick={() => toggle(item)}
                         className={`ml-auto inline-flex h-6 w-11 shrink-0 items-center rounded-full border p-0.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${shown ? 'justify-end border-primary bg-primary' : 'justify-start border-muted-foreground bg-muted'}`}>

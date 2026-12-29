@@ -6,6 +6,7 @@
 export * from './AppearanceSettings';
 export * from './BackupSection';
 export * from './TelegramSection';
+export * from './PushSection';
 export * from './MfaEnrollmentSettings';
 export * from './MfaSwitch';
 export * from './BusinessSettingsSections';
