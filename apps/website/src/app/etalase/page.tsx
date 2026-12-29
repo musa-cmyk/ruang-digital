@@ -11,6 +11,7 @@ import { PromoNote, Was } from '@/components/price/Was';
 import { Racks, type Rack } from '@/components/store/Racks';
 import { KindAsk, Kinds } from '@/components/invitation/Kinds';
 import { Packs } from '@/components/invitation/Packs';
+import { Support } from '@/components/store/Support';
 import { Shelf } from '@/components/store/Shelf';
 import { getPrices } from '@/lib/prices';
 import { getWorks } from '@/lib/portfolio';
@@ -90,10 +91,13 @@ export default async function StorePage() {
       ) }] : []),
   ];
   return (
+    <>
     <Page name="etalase">
       <section className="wrap page-head store-head"><h1>Etalase</h1><Link href="/boxqu" className="box-door"><svg viewBox="0 0 44 40" aria-hidden="true"><path fill="#B98750" d="M22 16 40 10v20L22 38z" /><path fill="#D3A26A" d="M22 16 4 10v20l18 8z" /><path fill="#8A6033" d="M4 10 22 4l18 6-18 6z" /><path fill="#E0B27B" d="M4 10 22 16l-5 6L0 15.500zM40 10 22 16l5 6 17-6.500z" /><path fill="#A3FF3F" d="m16 3 8-2 4 8-8 3z" /></svg>Buka BoxQu</Link></section>
       <Racks racks={racks} />
       <Closing title="Belum ada yang pas? Kami buatkan." />
     </Page>
+    <Support />
+    </>
   );
 }

@@ -17,7 +17,8 @@ function picture(payload: string, name: string): Promise<Blob | null> {
   return new Promise((resolve) => canvas.toBlob(resolve, 'image/png'));
 }
 
-export function QrisPay({ payload, name, amount, heading }: { payload: string; name: string; amount: string; heading: string }) {
+/** Keeps the code as a picture on the visitor's device. */
+export function SaveQris({ payload, name }: { payload: string; name: string }) {
   const [state, setState] = useState<'idle' | 'done' | 'failed'>('idle');
   async function save() {
     const blob = await picture(payload, name).catch(() => null);
@@ -29,6 +30,10 @@ export function QrisPay({ payload, name, amount, heading }: { payload: string; n
     setState(blob ? 'done' : 'failed');
     setTimeout(() => setState('idle'), 3000);
   }
+  return <button type="button" className="copy-number" onClick={save}><span aria-live="polite">{state === 'done' ? 'Tersimpan' : state === 'failed' ? 'Belum bisa disimpan' : 'Simpan gambar'}</span></button>;
+}
+
+export function QrisPay({ payload, name, amount, heading }: { payload: string; name: string; amount: string; heading: string }) {
   return (
     <div className="invoice-bank">
       <h2>{heading}</h2>
@@ -37,7 +42,7 @@ export function QrisPay({ payload, name, amount, heading }: { payload: string; n
         <div>
           <p translate="no">a.n. {name}</p>
           <p>Pindai dengan aplikasi bank atau e-wallet apa saja, lalu isi {amount}.</p>
-          <button type="button" className="copy-number" onClick={save}><span aria-live="polite">{state === 'done' ? 'Tersimpan' : state === 'failed' ? 'Belum bisa disimpan' : 'Simpan gambar'}</span></button>
+          <SaveQris payload={payload} name={name} />
         </div>
       </div>
       <p>Membuka ini di HP? Simpan gambarnya, lalu pilih dari galeri di menu bayar atau pindai aplikasimu.</p>
