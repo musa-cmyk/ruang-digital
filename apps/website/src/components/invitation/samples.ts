@@ -6,5 +6,6 @@ const photo = (name: string) => `/contoh/undangan/contoh-${name}.webp`;
 export const SAMPLE_PHOTOS: Partial<Record<InvitationModel, Photos>> = {
   jendela: { pair: photo('taman'), venue: photo('lokasi') },
   mawar: { pair: photo('gapura'), one: photo('wanita'), two: photo('pria'), venue: photo('lokasi') },
+  angka: { pair: photo('balon'), venue: photo('pesta') },
   ladang: { pair: photo('senja'), one: photo('wanita'), two: photo('pria'), venue: photo('lokasi') },
 };

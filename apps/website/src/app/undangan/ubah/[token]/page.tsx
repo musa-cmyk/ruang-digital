@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { planOf, rupiah, type PhotoPlace } from '@ruang-digital/business';
+import { currentModel, honored, kindOfModel, planOf, rupiah, type PhotoPlace } from '@ruang-digital/business';
 import { InvitationMaker } from '@/components/invitation/InvitationMaker';
 import { InvitationShare } from '@/components/invitation/InvitationShare';
 import { QrisPay } from '@/components/pay/QrisPay';
@@ -18,7 +18,7 @@ export default async function OwnInvitationPage({ params, searchParams }: { para
   if (!isLinkToken(token)) notFound();
   const own = await getOwnInvitation(token);
   if (!own) notFound();
-  const couple = `${own.data.nick1} & ${own.data.nick2}`;
+  const couple = honored(own.data);
   const number = `U-${own.number}`;
   const waiting = own.state === 'OPEN' && own.wanted !== own.plan;
   const plan = planOf(own.wanted)!;
@@ -32,7 +32,7 @@ export default async function OwnInvitationPage({ params, searchParams }: { para
           <p className="own-tag"><span translate="no">{number}</span><span>{planOf(own.plan ?? own.wanted)!.name}</span></p>
           {foto === 'ulang' && <p role="alert" className="maker-warn">Tulisannya sudah tersimpan, tetapi ada foto yang belum terkirim. Pilih lagi fotonya di bawah, lalu simpan.</p>}
           {own.state !== 'OPEN' && <div className="actions"><a className="button water button-dark" href={whatsappLink(`Halo Ruang Digital, saya mau bertanya soal undangan ${number}.`)}>Tanya lewat WhatsApp</a></div>}
-          {own.state === 'OPEN' && <InvitationShare token={token} title={couple} address={`/undangan/${own.slug}`} couple={couple} live={live} personal={own.plan !== null && own.plan !== 'FREE'} />}
+          {own.state === 'OPEN' && <InvitationShare token={token} title={couple} address={`/undangan/${own.slug}`} couple={couple} kind={kindOfModel(currentModel(own.model))} live={live} personal={own.plan !== null && own.plan !== 'FREE'} />}
         </div>
         {waiting && (
           <aside className="invoice-pay">

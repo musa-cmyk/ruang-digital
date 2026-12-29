@@ -2,11 +2,12 @@
 
 import { useRouter } from 'next/navigation';
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
-import { CLOSING, currentModel, emptyEvent, emptyInvitation, firstEvent, freeModel, INVITATION_LIMITS, INVITATION_MODELS, INVITATION_PLANS, INVITATION_STYLES, isInvitationModel, longDate, LOOKS, modelLook, modelOf, OPENINGS, PHOTO_PLACES, placesFor, planOf, QUOTES, readInvitation, rupiah, SAMPLE_INVITATION, ZONES, type InvitationData, type InvitationEvent, type InvitationModel, type InvitationPlan, type InvitationStyle, type InvitationZone, type Look, type PhotoPlace } from '@ruang-digital/business';
+import { currentModel, emptyEvent, emptyInvitation, firstEvent, freeModel, honored, INVITATION_KINDS, INVITATION_LIMITS, INVITATION_PLANS, INVITATION_STYLES, isInvitationModel, KIND_WORDS, kindOfModel, longDate, LOOKS, modelLook, modelOf, modelsOf, photoName, placesFor, planOf, readInvitation, rupiah, sampleOf, ZONES, type InvitationData, type InvitationEvent, type InvitationModel, type InvitationPlan, type InvitationStyle, type InvitationZone, type Look, type MadeKind, type PhotoPlace } from '@ruang-digital/business';
 import { Hint } from '@/components/layout/Hint';
 import { facelessPortrait } from './faceless';
 import { portrait } from './figures';
 import { InvitationView, type Photos } from './InvitationView';
+import { KindPicture } from './KindPicture';
 import { shrink } from './shrink';
 import './maker.css';
 import { rememberInvitation, SavedInvitations } from './saved';
@@ -17,9 +18,10 @@ interface Draft { plan: InvitationPlan; model: InvitationModel; data: Invitation
 export interface Editing { token: string; plan: InvitationPlan | null; wanted: InvitationPlan; model: string; data: InvitationData; photos: PhotoPlace[] }
 
 /** Empty fields borrow the example, so the small phone never looks broken. */
-function filled(data: InvitationData): InvitationData {
-  const sample = SAMPLE_INVITATION;
-  const events = data.events.map((event, index) => { const from = sample.events[Math.min(index, 1)]!; return { ...event, name: event.name || from.name, date: event.date || from.date, start: event.start || from.start, place: event.place || from.place, address: event.address || (event.place ? '' : from.address) }; });
+function filled(data: InvitationData, model: InvitationModel): InvitationData {
+  const sample = sampleOf(model);
+  const events = data.events.map((event, index) => { const from = sample.events[Math.min(index, sample.events.length - 1)]!; return { ...event, name: event.name || from.name, date: event.date || from.date, start: event.start || from.start, place: event.place || from.place, address: event.address || (event.place ? '' : from.address) }; });
+  if (kindOfModel(model) !== 'nikah') return { ...data, age: data.age || sample.age, nick1: data.nick1 || sample.nick1, nick2: '', full1: data.full1 || (data.nick1 ? '' : sample.full1), parents1: data.parents1 || (data.nick1 ? '' : sample.parents1), events };
   return { ...data, nick1: data.nick1 || sample.nick1, nick2: data.nick2 || sample.nick2, full1: data.full1 || (data.nick1 ? '' : sample.full1), full2: data.full2 || (data.nick2 ? '' : sample.full2), parents1: data.parents1 || (data.nick1 ? '' : sample.parents1), parents2: data.parents2 || (data.nick2 ? '' : sample.parents2), events };
 }
 
@@ -28,6 +30,8 @@ export function InvitationMaker({ editing }: { editing?: Editing }) {
   const [plan, setPlan] = useState<InvitationPlan>(editing?.wanted ?? 'FREE');
   const [model, setModel] = useState<InvitationModel>(editing ? currentModel(editing.model) : 'jendela');
   const [data, setData] = useState<InvitationData>({ ...emptyInvitation(), ...editing?.data });
+  const kind = kindOfModel(model);
+  const words = KIND_WORDS[kind];
   const [style, setStyle] = useState<InvitationStyle>(modelOf(editing ? currentModel(editing.model) : 'jendela').style);
   const [photos, setPhotos] = useState<Photos>({});
   const [busy, setBusy] = useState<PhotoPlace | null>(null);
@@ -49,8 +53,9 @@ export function InvitationMaker({ editing }: { editing?: Editing }) {
         const draft = JSON.parse(localStorage.getItem(DRAFT) ?? 'null') as Draft | null;
         if (draft?.data?.events?.length) { setData({ ...emptyInvitation(), ...draft.data }); looked.current = true; if (isInvitationModel(draft.model)) { setModel(draft.model); setStyle(modelOf(draft.model).style); } if (planOf(draft.plan)?.open) setPlan(draft.plan); }
       } catch { /* starts empty */ }
-      const wanted = new URLSearchParams(window.location.search).get('model');
+      const asked = new URLSearchParams(window.location.search), wanted = asked.get('model'), occasion = asked.get('acara');
       if (isInvitationModel(wanted)) pickModel(wanted);
+      else if (occasion === 'ulang-tahun' || occasion === 'nikah') pickKind(occasion);
     }
     // The photos of a saved invitation come through the edit link, so they also show before it is live.
     if (editing) for (const place of editing.photos) void fetch('/api/undangan/foto', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ token: editing.token, place, read: true }) }).then((response) => response.json()).then(({ image }: { image?: string }) => { if (image) setPhotos((now) => ({ [place]: image, ...now })); }).catch(() => { /* the saved photo stays saved */ });
@@ -70,13 +75,23 @@ export function InvitationMaker({ editing }: { editing?: Editing }) {
 
   const change = (part: Partial<InvitationData>) => { setProblem(null); setState('idle'); setData((now) => ({ ...now, ...part })); };
   const changeEvent = (index: number, part: Partial<InvitationEvent>) => change({ events: data.events.map((event, at) => (at === index ? { ...event, ...part } : event)) });
+  /** Ready words of one occasion make way for those of the other; words somebody wrote stay. */
   function pickModel(id: InvitationModel) {
+    const next = kindOfModel(id), to = KIND_WORDS[next], all = Object.entries(KIND_WORDS).filter(([key]) => key !== next).map(([, item]) => item);
+    setData((now) => ({
+      ...now,
+      opening: all.some((item) => item.openings.some(({ text }) => text === now.opening)) ? to.openings[0]!.text : now.opening,
+      closing: all.some((item) => item.closing === now.closing) ? to.closing : now.closing,
+      ...(all.some((item) => item.quotes.some(({ text }) => text === now.quote)) ? { quote: '', quoteBy: '' } : {}),
+      events: now.events.map((event, index) => (all.some((item) => item.events.includes(event.name)) ? { ...event, name: to.events[Math.min(index, 1)]! } : event)),
+    }));
     setModel(id); setStyle(modelOf(id).style); setState('idle');
     if (!looked.current) setData((now) => ({ ...now, look: modelLook(id) }));
     if (!modelOf(id).free) setPlan((now) => (now === 'FREE' ? 'BASIC' : now));
   }
+  function pickKind(id: MadeKind) { setProblem(null); pickModel(modelsOf(id).find((item) => item.free && item.style === style)?.id ?? modelsOf(id)[0]!.id); }
   function pickPlan(id: InvitationPlan) { setPlan(id); setState('idle'); if (id === 'FREE') setModel((now) => freeModel(now)); }
-  function pickStyle(id: InvitationStyle) { setStyle(id); if (modelOf(model).style !== id) pickModel(INVITATION_MODELS.find((item) => item.style === id && item.free === (plan === 'FREE'))!.id); }
+  function pickStyle(id: InvitationStyle) { setStyle(id); if (modelOf(model).style !== id) pickModel((modelsOf(kind).find((item) => item.style === id && item.free === (plan === 'FREE')) ?? modelsOf(kind).find((item) => item.style === id)!).id); }
   async function pickPhoto(place: PhotoPlace, file: File | undefined) {
     if (!file) return;
     setBusy(place); setProblem(null); setState('idle');
@@ -99,7 +114,7 @@ export function InvitationMaker({ editing }: { editing?: Editing }) {
     return fine;
   }
 
-  const shown = useMemo(() => filled(data), [data]);
+  const shown = useMemo(() => filled(data, model), [data, model]);
   const chosen = planOf(plan)!;
   const paid = editing?.plan && editing.plan !== 'FREE';
   const first = firstEvent(data);
@@ -115,7 +130,7 @@ export function InvitationMaker({ editing }: { editing?: Editing }) {
   async function submit(event: FormEvent) {
     event.preventDefault();
     if (state === 'sending') return;
-    const read = readInvitation(data);
+    const read = readInvitation(data, kind);
     if (!read.valid) { fail(read.field, read.message); return; }
     setProblem(null);
     setState('sending');
@@ -129,7 +144,7 @@ export function InvitationMaker({ editing }: { editing?: Editing }) {
       if (response && response.status < 500) { done = true; if (!response.ok) { fail(answer.field, answer.message ?? 'Undangan belum tersimpan.'); return; } } else await new Promise((resolve) => setTimeout(resolve, 1200));
     }
     if (!done || !answer.token) { fail(undefined, answer.message ?? 'Undangan belum tersimpan.'); return; }
-    rememberInvitation(answer.token, `${read.value.nick1} & ${read.value.nick2}`);
+    rememberInvitation(answer.token, honored(read.value));
     const complete = await sendPhotos(answer.token);
     if (editing) { if (!complete) { fail(undefined, 'Tulisannya tersimpan, tetapi ada foto yang belum terkirim. Tekan simpan sekali lagi.'); router.refresh(); return; } setState('saved'); router.refresh(); return; }
     setState('saved');
@@ -139,14 +154,19 @@ export function InvitationMaker({ editing }: { editing?: Editing }) {
 
   const error = (field: string) => (problem?.field === field ? <p className="field-error" id={`${field}-salah`}>{problem.message}</p> : null);
   const bad = (field: string) => (problem?.field === field ? { 'aria-invalid': true, 'aria-describedby': `${field}-salah` } : {});
-  const line = (field: 'nick1' | 'nick2' | 'full1' | 'full2' | 'parents1' | 'parents2', label: string, limit: number, example: string) => (
-    <div className="field"><label htmlFor={field}>{label}</label><input id={field} value={data[field]} maxLength={limit} placeholder={example} autoComplete="off" onChange={(event) => change({ [field]: event.target.value })} {...bad(field)} />{error(field)}</div>
+  const line = (field: 'age' | 'nick1' | 'nick2' | 'full1' | 'full2' | 'parents1' | 'parents2', label: string, limit: number, example: string) => (
+    <div className="field"><label htmlFor={field}>{label}</label><input id={field} value={data[field]} maxLength={limit} inputMode={field === 'age' ? 'numeric' : undefined} placeholder={example} autoComplete="off" onChange={(event) => change({ [field]: event.target.value })} {...bad(field)} />{error(field)}</div>
   );
 
   return (
     <section className="wrap maker">
       <form className="form maker-form" onSubmit={submit} noValidate>
         {!editing && <div><h1>Buat undangan</h1><SavedInvitations /></div>}
+
+        {!editing && <fieldset className="maker-kinds">
+          <legend>Acara</legend>
+          <div>{INVITATION_KINDS.filter((item) => item.open).map((item) => <label key={item.id}><input type="radio" name="acara" checked={kind === item.id} onChange={() => pickKind(item.id as MadeKind)} /><span><KindPicture kind={item.id} />{item.name}</span></label>)}</div>
+        </fieldset>}
 
         <fieldset className="maker-plans">
           <legend>Paket</legend>
@@ -159,7 +179,7 @@ export function InvitationMaker({ editing }: { editing?: Editing }) {
         <fieldset className="maker-models">
           <legend>Model</legend>
           <div className="maker-styles" role="group" aria-label="Jenis gambar">{(Object.entries(INVITATION_STYLES) as Array<[InvitationStyle, string]>).map(([id, name]) => <button key={id} type="button" aria-pressed={style === id} onClick={() => pickStyle(id)}><StyleIcon style={id} /><span>{name}</span></button>)}</div>
-          <div className="maker-cards">{INVITATION_MODELS.filter((item) => item.style === style).map((item) => (
+          <div className="maker-cards">{modelsOf(kind).filter((item) => item.style === style).map((item) => (
             <label key={item.id}><input type="radio" name="model" checked={model === item.id} onChange={() => pickModel(item.id)} />
               <img src={`/contoh/undangan/${item.id}.webp`} alt="" width={360} height={640} decoding="async" /><span><strong>{item.name}</strong><small>{item.free ? 'Gratis' : 'Basic'}</small></span></label>))}</div>
         </fieldset>
@@ -169,16 +189,21 @@ export function InvitationMaker({ editing }: { editing?: Editing }) {
             <div key={place}>
               <label className={photos[place] ? 'has-photo' : undefined}><input id={`foto-${place}`} type="file" accept="image/*" disabled={busy !== null} onChange={(event) => { void pickPhoto(place, event.target.files?.[0]); event.target.value = ''; }} {...bad(`foto-${place}`)} />
                 {photos[place] ? <img src={photos[place]} alt="" /> : <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l1.5-2h7L17 7h3v12H4z M12 10a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" /></svg>}
-                <span>{busy === place ? 'Menyiapkan...' : PHOTO_PLACES[place]}</span></label>
-              {photos[place] && <button type="button" onClick={() => dropPhoto(place)} aria-label={`Hapus ${PHOTO_PLACES[place].toLowerCase()}`}>Hapus</button>}
+                <span>{busy === place ? 'Menyiapkan...' : photoName(place, kind)}</span></label>
+              {photos[place] && <button type="button" onClick={() => dropPhoto(place)} aria-label={`Hapus ${photoName(place, kind).toLowerCase()}`}>Hapus</button>}
               {error(`foto-${place}`)}
             </div>))}</div>
-          <p className="maker-hint">Boleh dikosongkan, nanti diganti gambar bunga. Pakai foto milikmu sendiri.</p>
+          <p className="maker-hint">Boleh dikosongkan, nanti diganti gambar yang sesuai. Pakai foto milikmu sendiri.</p>
         </fieldset>}
-        {style === 'kartun' && <fieldset className="maker-part"><legend>Busana tokoh</legend>
+        {style === 'kartun' && kind === 'nikah' && <fieldset className="maker-part"><legend>Busana tokoh</legend>
           <div className="maker-looks">{(Object.entries(LOOKS) as Array<[Look, string]>).map(([id, name]) => <label key={id}><input type="radio" name="busana" checked={data.look === id} onChange={() => { looked.current = true; change({ look: id }); }} /><span><i dangerouslySetInnerHTML={{ __html: (['one', 'two'] as const).map((who) => (model === 'payung' ? facelessPortrait : portrait)(who, id)).join('') }} />{name}</span></label>)}</div>
         </fieldset>}
 
+        {kind === 'ulang-tahun' ? <fieldset className="maker-part"><legend>Yang berulang tahun</legend>
+          <div className="field-pair">{line('nick1', 'Nama panggilan', L.nick, 'Dara')}{line('age', 'Usia (angka)', 3, '6')}</div>
+          {line('full1', 'Nama lengkap (boleh kosong)', L.full, 'Dara Anindita')}
+          {line('parents1', 'Orang tua (boleh kosong)', L.parents, 'Putri Bapak ... dan Ibu ...')}
+        </fieldset> : <>
         <fieldset className="maker-part"><legend>Mempelai wanita</legend>
           <div className="field-pair">{line('nick1', 'Nama panggilan', L.nick, 'Ayu')}{line('full1', 'Nama lengkap', L.full, 'Ayu Larasati, S.Pd.')}</div>
           {line('parents1', 'Orang tua', L.parents, 'Putri Bapak ... dan Ibu ...')}
@@ -186,7 +211,7 @@ export function InvitationMaker({ editing }: { editing?: Editing }) {
         <fieldset className="maker-part"><legend>Mempelai pria</legend>
           <div className="field-pair">{line('nick2', 'Nama panggilan', L.nick, 'Bima')}{line('full2', 'Nama lengkap', L.full, 'Bima Prakoso')}</div>
           {line('parents2', 'Orang tua', L.parents, 'Putra Bapak ... dan Ibu ...')}
-        </fieldset>
+        </fieldset></>}
 
         {data.events.map((event, index) => {
           const id = (key: string) => `events.${index}.${key}`;
@@ -208,13 +233,13 @@ export function InvitationMaker({ editing }: { editing?: Editing }) {
             </fieldset>
           );
         })}
-        <datalist id="nama-acara"><option value="Akad nikah" /><option value="Pemberkatan" /><option value="Resepsi" /><option value="Ngunduh mantu" /></datalist>
-        {data.events.length < L.events && <button type="button" className="button water button-line maker-add" onClick={() => { const last = data.events.at(-1)!; change({ events: [...data.events, { ...emptyEvent('Resepsi'), date: last.date, place: last.place, address: last.address, map: last.map }] }); }}>Tambah acara</button>}
+        <datalist id="nama-acara">{words.events.map((name) => <option key={name} value={name} />)}</datalist>
+        {data.events.length < L.events && <button type="button" className="button water button-line maker-add" onClick={() => { const last = data.events.at(-1)!; change({ events: [...data.events, { ...emptyEvent(words.events[1]), date: last.date, place: last.place, address: last.address, map: last.map }] }); }}>Tambah acara</button>}
 
         <fieldset className="maker-part"><legend>Kata-kata</legend>
-          <div className="maker-words" role="group" aria-label="Contoh pembuka">{([['islami', 'Pembuka Islami'], ['umum', 'Pembuka umum']] as const).map(([key, name]) => <button key={key} type="button" aria-pressed={data.opening === OPENINGS[key]} onClick={() => change({ opening: OPENINGS[key] })}>{name}</button>)}</div>
+          <div className="maker-words" role="group" aria-label="Contoh pembuka">{words.openings.map(({ name, text }) => <button key={name} type="button" aria-pressed={data.opening === text} onClick={() => change({ opening: text })}>{name}</button>)}</div>
           <div className="field"><label htmlFor="opening">Pembuka</label><textarea id="opening" rows={4} value={data.opening} maxLength={L.opening} onChange={(e) => change({ opening: e.target.value })} {...bad('opening')} />{error('opening')}</div>
-          <div className="field"><label htmlFor="closing">Penutup</label><textarea id="closing" rows={2} value={data.closing} maxLength={L.closing} placeholder={CLOSING} onChange={(e) => change({ closing: e.target.value })} {...bad('closing')} />{error('closing')}</div>
+          <div className="field"><label htmlFor="closing">Penutup</label><textarea id="closing" rows={2} value={data.closing} maxLength={L.closing} placeholder={words.closing} onChange={(e) => change({ closing: e.target.value })} {...bad('closing')} />{error('closing')}</div>
         </fieldset>
 
         <fieldset className="maker-part"><legend>Tambahan <small>(boleh kosong)</small></legend>
@@ -222,7 +247,7 @@ export function InvitationMaker({ editing }: { editing?: Editing }) {
           <div className="field"><label htmlFor="note">Pesan untuk tamu</label><textarea id="note" rows={2} value={data.note} maxLength={L.note} placeholder="Busana, parkir, atau protokol acara" onChange={(event) => change({ note: event.target.value })} {...bad('note')} />{error('note')}</div>
           <div className="field"><label htmlFor="also">Turut mengundang, satu baris satu nama</label><textarea id="also" rows={3} value={data.also} maxLength={L.also} placeholder={'Keluarga besar Bapak ...\nKeluarga besar Ibu ...'} onChange={(event) => change({ also: event.target.value })} {...bad('also')} />{error('also')}</div>
           <div className="field"><label htmlFor="quote">Ayat atau kutipan</label>
-            <div className="maker-words" role="group" aria-label="Contoh kutipan">{Object.values(QUOTES).map((quote) => <button key={quote.name} type="button" aria-pressed={data.quote === quote.text} onClick={() => change(data.quote === quote.text ? { quote: '', quoteBy: '' } : { quote: quote.text, quoteBy: quote.by })}>{quote.name}</button>)}</div>
+            <div className="maker-words" role="group" aria-label="Contoh kutipan">{words.quotes.map((quote) => <button key={quote.name} type="button" aria-pressed={data.quote === quote.text} onClick={() => change(data.quote === quote.text ? { quote: '', quoteBy: '' } : { quote: quote.text, quoteBy: quote.by })}>{quote.name}</button>)}</div>
             <textarea id="quote" rows={3} value={data.quote} maxLength={L.quote} onChange={(event) => change({ quote: event.target.value })} {...bad('quote')} />{error('quote')}</div>
           {data.quote && <div className="field"><label htmlFor="quoteBy">Sumber kutipan</label><input id="quoteBy" value={data.quoteBy} maxLength={L.quoteBy} autoComplete="off" onChange={(event) => change({ quoteBy: event.target.value })} {...bad('quoteBy')} />{error('quoteBy')}</div>}
         </fieldset>

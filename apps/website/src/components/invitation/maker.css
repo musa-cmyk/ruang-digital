@@ -98,3 +98,11 @@
 }
 @media (max-width:560px){.maker-cards{gap:10px}.maker-styles button{gap:7px}.maker-cards span{display:grid}.maker-photos{grid-template-columns:1fr 1fr!important}.maker .field-pair{grid-template-columns:1fr}.maker .maker-times{grid-template-columns:1fr 1fr!important}.maker-times .field:nth-child(3){grid-column:1/-1}.maker-times .field{align-self:end}.maker-plans>div{gap:10px}.maker-plans label>span{grid-template-columns:1fr;padding:14px 16px}}
 @media (max-width:380px){.maker-styles button{flex-direction:column;gap:3px;padding:8px 4px;font-size:.93rem}.maker-looks{gap:8px}.maker-looks label>span{padding:7px 5px 9px;font-size:.88rem}}
+/* Which occasion. */
+.maker-kinds>div{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.maker-kinds label{position:relative;cursor:pointer}
+.maker-kinds input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.maker-kinds span{display:flex;gap:10px;align-items:center;min-height:64px;padding:8px 14px;border-radius:18px;background:var(--panel);font-weight:700;line-height:1.25}
+.maker-kinds .kind-picture{flex:none;width:42px}
+.maker-kinds input:checked+span{box-shadow:inset 0 0 0 2.5px var(--navy)}
+.maker-kinds input:focus-visible+span{outline:3px solid var(--navy);outline-offset:3px}

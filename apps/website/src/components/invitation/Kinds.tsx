@@ -8,8 +8,8 @@ import './kinds.css';
 
 const STYLES = Object.keys(INVITATION_STYLES) as InvitationStyle[];
 
-/** The menu of occasions. Weddings have real designs (`children`); the others show what is coming. `#undangan-aqiqah` opens one directly. */
-export function Kinds({ children }: { children: ReactNode }) {
+/** The menu of occasions. The open ones have real designs (`shelves`); the others show what is coming. `#undangan-aqiqah` opens one directly. */
+export function Kinds({ shelves }: { shelves: Partial<Record<InvitationKind, ReactNode>> }) {
   const [open, setOpen] = useState<InvitationKind>('nikah');
   useEffect(() => {
     const read = () => { const wanted = window.location.hash.replace('#undangan-', ''); const kind = INVITATION_KINDS.find((item) => item.id === wanted); if (kind) setOpen(kind.id); };
@@ -25,7 +25,7 @@ export function Kinds({ children }: { children: ReactNode }) {
       </div>
       {INVITATION_KINDS.map((kind) => (
         <div key={kind.id} hidden={open !== kind.id}>
-          {kind.open ? children : (
+          {kind.open ? shelves[kind.id] : (
             <>
               <div className="shelf-head">
                 <h2>{kind.title}</h2>
@@ -40,7 +40,7 @@ export function Kinds({ children }: { children: ReactNode }) {
                   <p><strong>{INVITATION_STYLES[style]}</strong><em>Segera</em></p>
                 </li>
               ))}
-                <li><a className="kind-ask" href={whatsappLink(`Halo Ruang Digital, saya punya contoh ${kind.title.toLowerCase()} yang saya suka. Berikut contohnya: `)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16.500V19a1.500 1.500 0 0 0 1.500 1.500h13A1.500 1.500 0 0 0 20 19v-2.500M12 15.500v-12M7.500 8L12 3.500 16.500 8" /></svg><strong>Punya contoh yang kamu suka? Kirim ke kami</strong></a></li>
+                <KindAsk title={kind.title} />
               </ul>
             </>
           )}
@@ -49,3 +49,6 @@ export function Kinds({ children }: { children: ReactNode }) {
     </>
   );
 }
+
+/** The last card of a short shelf: send us an example you like. */
+export const KindAsk = ({ title }: { title: string }) => <li><a className="kind-ask" href={whatsappLink(`Halo Ruang Digital, saya punya contoh ${title.toLowerCase()} yang saya suka. Berikut contohnya: `)}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16.500V19a1.500 1.500 0 0 0 1.500 1.500h13A1.500 1.500 0 0 0 20 19v-2.500M12 15.500v-12M7.500 8L12 3.500 16.500 8" /></svg><strong>Punya contoh yang kamu suka? Kirim ke kami</strong></a></li>;

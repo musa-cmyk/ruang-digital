@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { guestLink } from '@ruang-digital/business';
+import { guestLink, type MadeKind } from '@ruang-digital/business';
 import { rememberInvitation } from './saved';
 
 function Copy({ text, label }: { text: string; label: string }) {
@@ -12,7 +12,7 @@ function Copy({ text, label }: { text: string; label: string }) {
 const chat = (text: string) => `https://wa.me/?text=${encodeURIComponent(text)}`;
 
 /** The link to share, and with Basic one link per guest. The guest list stays in this browser. */
-export function InvitationShare({ token, title, address, couple, live, personal }: { token: string; title: string; address: string; couple: string; live: boolean; personal: boolean }) {
+export function InvitationShare({ token, title, address, couple, kind, live, personal }: { token: string; title: string; address: string; couple: string; kind: MadeKind; live: boolean; personal: boolean }) {
   const key = `rd-tamu-${token.slice(0, 16)}`;
   const [origin, setOrigin] = useState('');
   const [guests, setGuests] = useState('');
@@ -20,7 +20,7 @@ export function InvitationShare({ token, title, address, couple, live, personal 
   useEffect(() => { rememberInvitation(token, title); setOrigin(window.location.origin); try { setGuests(localStorage.getItem(key) ?? ''); } catch { /* starts empty */ } setReady(true); }, [token, title, key]);
   useEffect(() => { if (ready) try { localStorage.setItem(key, guests); } catch { /* the list on screen still works */ } }, [ready, key, guests]);
   const link = `${origin || 'https://ruangdigital-id.pages.dev'}${address}`;
-  const words = (guest: string, url: string) => `${guest ? `Kepada Yth. ${guest}\n\n` : ''}Dengan hormat, kami mengundang Bapak/Ibu/Saudara ke pernikahan ${couple}. Undangannya bisa dibuka di sini:\n${url}`;
+  const words = (guest: string, url: string) => kind === 'ulang-tahun' ? `${guest ? `Untuk ${guest}\n\n` : ''}Kami mengundangmu ke ulang tahun ${couple}. Undangannya bisa dibuka di sini:\n${url}` : `${guest ? `Kepada Yth. ${guest}\n\n` : ''}Dengan hormat, kami mengundang Bapak/Ibu/Saudara ke pernikahan ${couple}. Undangannya bisa dibuka di sini:\n${url}`;
   const names = [...new Set(guests.split('\n').map((name) => name.trim().replace(/\s+/g, ' ')).filter(Boolean))].slice(0, 500);
   return (
     <>

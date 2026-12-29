@@ -1,5 +1,5 @@
 import { after, type NextRequest } from 'next/server';
-import { invitationSlug, isInvitationModel, modelOf, planOf, readInvitation, rupiah } from '@ruang-digital/business';
+import { invitationSlug, isInvitationModel, KIND_CODES, kindOfModel, modelOf, planOf, readInvitation, rupiah } from '@ruang-digital/business';
 import { saveInvitation, type SaveOutcome } from '@/lib/invitation';
 import { CONTROL_URL, notifyOwner } from '@/lib/notify';
 import { isLinkToken } from '@/lib/quotation';
@@ -17,12 +17,12 @@ export async function POST(request: NextRequest) {
   const plan = planOf(typeof input.plan === 'string' ? input.plan : null);
   if (!plan?.open || (plan.id !== 'FREE' && plan.id !== 'BASIC') || !isInvitationModel(input.model)) return reply(422, { message: 'Pilih paket dan modelnya dulu.' });
   if (plan.id === 'FREE' && !modelOf(input.model).free) return reply(422, { message: 'Model ini mulai dari paket Basic.' });
-  const read = readInvitation(input.data);
+  const read = readInvitation(input.data, kindOfModel(input.model));
   if (!read.valid) return reply(422, { message: read.message, field: read.field });
   let outcome: SaveOutcome;
   try {
     if (!key) throw new Error('database_not_configured');
-    outcome = await saveInvitation({ token: token as string | null, submission: token ? null : String(input.submission), model: input.model, wanted: plan.id, slug: invitationSlug(read.value), data: read.value, ip: anonymous(request, key).ip });
+    outcome = await saveInvitation({ token: token as string | null, submission: token ? null : String(input.submission), kind: KIND_CODES[kindOfModel(input.model)], model: input.model, wanted: plan.id, slug: invitationSlug(read.value), data: read.value, ip: anonymous(request, key).ip });
   } catch (error) { console.error('invitation_failed', error instanceof Error ? error.message : 'unknown'); return reply(503, { message: 'Undangan belum tersimpan.' }); }
   if (outcome.status === 'RATE_LIMITED') return reply(429, { message: 'Hari ini sudah banyak undangan dibuat dari jaringanmu. Coba lagi besok.' });
   if (outcome.status === 'HIDDEN') return reply(409, { message: 'Undangan ini sedang kami tutup. Hubungi kami lewat WhatsApp.' });
