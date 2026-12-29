@@ -7,7 +7,6 @@ import { ModelFrame } from '@/components/model/ModelFrame';
 import { Was } from '@/components/price/Was';
 import { getPrices } from '@/lib/prices';
 import { Page } from '@/components/motion/Page';
-import { whatsappLink } from '@/lib/site';
 
 export const revalidate = 300;
 export const generateStaticParams = () => MODELS.map((model) => ({ code: model.code.toLowerCase() }));
@@ -26,7 +25,7 @@ export default async function ModelPage({ params }: { params: Promise<{ code: st
       <section className="wrap-wide model-page">
         <header>
           <h1>{model.name} <span className="model-code">{model.code}</span></h1>
-          <div className="actions"><Link href={`/request?model=${model.code}`} className="button water button-dark">Pesan seperti ini</Link>{TEMPLATE_CODES.includes(model.code) ? <a href={whatsappLink(`Halo Ruang Digital, saya mau membeli template ${model.name} (${model.code}), ${rupiah(price.price)}.`)} className="button water button-line">{`Beli templatenya, ${rupiah(price.price)}`}<Was price={price} /></a> : <Link href="/model" className="button water button-line">Semua model</Link>}</div>
+          <div className="actions"><Link href={`/request?model=${model.code}`} className="button water button-dark">Pesan seperti ini</Link>{TEMPLATE_CODES.includes(model.code) ? <Link href={`/beli?kode=${model.code}`} className="button water button-line">{`Beli templatenya, ${rupiah(price.price)}`}<Was price={price} /></Link> : <Link href="/model" className="button water button-line">Semua model</Link>}</div>
         </header>
         <ModelFrame code={model.code} />
         <ul className="model-has" aria-label="Yang ada di model ini">{model.includes.map((item) => <li key={item}>{item}</li>)}</ul>

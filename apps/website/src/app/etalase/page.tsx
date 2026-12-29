@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { Page } from '@/components/motion/Page';
 import Link from 'next/link';
-import { cheapestTemplate, findModel, INVITATION_KINDS, modelsOf, priceBook, rupiah, TEMPLATE_CODES, type MadeKind, type Price } from '@ruang-digital/business';
+import { cheapestTemplate, COMPONENT_PACKS, findModel, HALF_COUNT, INVITATION_KINDS, modelsOf, priceBook, rupiah, TEMPLATE_CODES, type MadeKind, type Price } from '@ruang-digital/business';
 import { Closing } from '@/components/layout/Closing';
 import { Few } from '@/components/layout/Few';
 import { Hint } from '@/components/layout/Hint';
@@ -16,7 +16,6 @@ import { Shelf } from '@/components/store/Shelf';
 import { getPrices } from '@/lib/prices';
 import { getWorks } from '@/lib/portfolio';
 import { small } from '@/lib/small';
-import { whatsappLink } from '@/lib/site';
 import { getProducts } from '@/lib/store';
 
 export const revalidate = 300;
@@ -33,9 +32,6 @@ const BUYING = [
 ] as const;
 
 const SHOWN = ['capy-journal', 'bedugin', 'jaitke', 'lakubun'];
-
-/** Half of the shelf, whichever the buyer likes. */
-const HALF = Math.floor(TEMPLATE_CODES.length / 2);
 
 /** The designs of one occasion. A short shelf ends with a card that asks for examples. */
 function InviteShelf({ kind, basic }: { kind: MadeKind; basic: Price }) {
@@ -65,8 +61,8 @@ export default async function StorePage() {
       content: (
         <section className="wrap" aria-labelledby="rak-template">
           <div className="shelf-head">
-            <div className="hinted"><h2 id="rak-template">Template website</h2><Hint>Buka salah satu untuk mencobanya. Setiap template punya kode, sebutkan kodenya waktu membeli beberapa sekaligus. Berkasnya dikirim setelah lunas, lalu kamu ganti sendiri nama, tulisan, dan fotonya.</Hint></div>
-            <div className="rack-sums"><PromoNote prices={[single, half, all]} /><span>{single.from ? 'Mulai' : 'Satu'} <Was price={single} /><strong>{rupiah(single.price)}</strong></span><a className="rack-pack" href={whatsappLink(`Halo Ruang Digital, saya mau membeli ${HALF} template website (${rupiah(half.price)}). Kode yang saya pilih: `)}><span>{`Pilih ${HALF}`}</span><Was price={half} /><strong>{rupiah(half.price)}</strong></a><a className="rack-pack is-full" href={whatsappLink(`Halo Ruang Digital, saya mau membeli semua template website (${rupiah(all.price)}).`)}><span>{`Semua ${TEMPLATE_CODES.length}`}</span><Was price={all} /><strong>{rupiah(all.price)}</strong></a></div>
+            <div className="hinted"><h2 id="rak-template">Template website</h2><Hint>Buka salah satu untuk mencobanya. Berkasnya bisa diunduh setelah lunas, lalu kamu ganti sendiri nama, tulisan, dan fotonya. Komponen adalah potongan siap salin, seperti tombol, menu, dan kartu.</Hint></div>
+            <div className="rack-sums"><PromoNote prices={[single, half, all]} /><span>{single.from ? 'Mulai' : 'Satu'} <Was price={single} /><strong>{rupiah(single.price)}</strong></span><Link className="rack-pack" href="/beli?paket=pilihan"><span>{`Pilih ${HALF_COUNT} + ${COMPONENT_PACKS.HALF.count} komponen`}</span><Was price={half} /><strong>{rupiah(half.price)}</strong></Link><Link className="rack-pack is-full" href="/beli?paket=semua"><span>{`Semua ${TEMPLATE_CODES.length} + ${COMPONENT_PACKS.ALL.count} komponen`}</span><Was price={all} /><strong>{rupiah(all.price)}</strong></Link></div>
           </div>
           <Few className="model-list" count={TEMPLATE_CODES.length}>{TEMPLATE_CODES.map((code) => <li key={code}><ModelCard model={findModel(code)!} heading="h3" price={<><Was price={priceOf(code)} />{rupiah(priceOf(code).price)}</>} /></li>)}</Few>
         </section>

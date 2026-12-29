@@ -1,0 +1,69 @@
+.buy{padding-block:clamp(24px,3vw,44px) clamp(56px,7vw,100px)}
+.buy-room{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:clamp(24px,3vw,44px);align-items:start;margin-top:26px}
+.buy-pick .promo-note{margin:0 0 12px}
+.buy-packs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.buy-packs button{display:grid;gap:2px;padding:16px 20px;border:2px solid #CBD1DB;border-radius:18px;background:none;text-align:left;transition:border-color .2s,background .2s}
+.buy-packs button:hover{border-color:var(--navy)}
+.buy-packs button[aria-pressed=true]{border-color:var(--navy);background:var(--navy);color:var(--white)}
+.buy-packs button[aria-pressed=true] .was{color:inherit;opacity:.7}
+.buy-packs strong{font-size:1.02rem}
+.buy-price{font-size:1.6rem;font-weight:800;letter-spacing:-.04em;line-height:1.2}
+.buy-price .was{display:block;font-size:1rem;letter-spacing:0;margin:0}
+.buy-packs small{font-size:.93rem;color:var(--slate)}
+.buy-packs [aria-pressed=true] small{color:var(--lime)}
+.buy-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:22px 16px;margin-top:24px}
+.buy-list li{position:relative;min-width:0}
+.buy-list button{display:block;width:100%;padding:0;border:0;background:none;text-align:left}
+.buy-shot{position:relative;display:block;aspect-ratio:8/5;border-radius:12px;overflow:hidden;background:var(--panel);box-shadow:0 0 0 1px #0B12201A;transition:box-shadow .2s}
+.buy-shot img{width:100%;height:100%;object-fit:cover;object-position:top}
+.buy-shot svg{position:absolute;top:8px;right:8px;width:28px;height:28px;padding:5px;border-radius:50%;background:#FFFFFFE6;fill:none;stroke:transparent;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round;box-shadow:0 1px 5px #0B122040}
+.buy-list button:hover .buy-shot{box-shadow:0 0 0 2px var(--navy)}
+.buy-list [aria-pressed=true] .buy-shot{box-shadow:0 0 0 3px var(--navy)}
+.buy-list [aria-pressed=true] svg{background:var(--lime);stroke:var(--navy)}
+.buy-list strong{display:block;margin-top:9px;font-size:1rem;letter-spacing:-.02em;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.buy-list button>span:last-child{font-size:.93rem;color:var(--slate)}
+.buy-list a{position:absolute;right:0;bottom:-7px;padding:7px 0 7px 14px;font-size:.93rem;font-weight:700}
+.buy-sum{position:sticky;top:86px;display:grid;gap:14px;padding:24px;border-radius:22px;background:var(--navy);color:var(--white);scroll-margin-top:86px}
+.buy-sum :focus-visible{outline-color:var(--lime)}
+.buy-sum h2{font-size:1.4rem}
+.buy-gets{display:grid;gap:4px}
+.buy-gets li{display:flex;gap:10px;align-items:center}
+.buy-gets li::before{content:'';flex:none;width:8px;height:8px;border-radius:50%;background:var(--lime)}
+.buy-tip{padding:10px 14px;border-radius:12px;background:#A3FF3F1F;font-size:.95rem;line-height:1.45}
+.buy-empty{color:#C5CCD8}
+.buy-total{display:flex;justify-content:space-between;align-items:baseline;padding-top:12px;border-top:1px solid #2A3548}
+.buy-total strong{font-size:1.9rem;letter-spacing:-.04em}
+.buy-sum label{display:grid;gap:5px;font-weight:600;font-size:.95rem}
+.buy-sum input{min-height:46px;width:100%;padding:0 14px;border:1px solid #5B6B86;border-radius:12px;background:#141D2E;color:var(--white);font-size:1rem}
+.buy-sum input::placeholder{color:#8E9AAF}
+.buy-sum input[aria-invalid]{border-color:#FF9B8F}
+.buy-error{color:#FFC2BA;font-weight:600}
+.buy-bar{display:none}
+.buy-custom{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-top:clamp(40px,5vw,64px);padding:22px 28px;border-radius:22px;background:var(--panel)}
+.buy-custom>div{flex:1 1 320px}
+.buy-custom h2{font-size:1.35rem}
+.buy-cut{font-weight:500;color:var(--slate)}
+.buy-route{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:34px;color:var(--slate);font-weight:600}
+.buy-route li{display:flex;align-items:center;gap:9px}
+.buy-route [aria-current]{color:var(--navy)}
+.buy-route [aria-current] svg{background:var(--lime)}
+.buy-route svg{box-sizing:content-box;padding:8px;border-radius:50%;background:var(--panel)}
+.buy-pay{padding-top:clamp(24px,3vw,40px)}
+.buy-pay .invoice-pay{gap:14px;padding:clamp(22px,2.2vw,30px)}
+.buy-pay .copy-number{white-space:nowrap}
+.buy-ways{display:flex;flex-wrap:wrap;gap:8px}
+.buy-ways button{min-height:42px;padding:0 16px;border:1px solid #5B6B86;border-radius:99px;background:none;font-weight:700;transition:border-color .2s}
+.buy-ways button:hover{border-color:var(--lime)}
+.buy-ways [aria-pressed=true]{background:var(--white);border-color:var(--white);color:var(--navy)}
+.buy-qris{display:grid;grid-template-columns:184px minmax(0,1fr);gap:18px;align-items:center}
+.buy-qris svg{display:block;width:100%;height:auto;border-radius:14px}
+.buy-qris div{display:grid;gap:8px;font-size:.98rem;line-height:1.45}
+.buy-number,.buy-key{padding:16px 18px;border-radius:16px;background:#FFFFFF14}
+.buy-key{background:#FFFFFF80}
+:is(.buy-number,.buy-key) strong{display:block;font-size:1.4rem;letter-spacing:.01em;font-variant-numeric:tabular-nums}
+.invoice-label .invoice-amount{display:block}
+.buy-back{justify-self:start;padding:6px 0;border:0;background:none;color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:.2em}
+@media (max-width:1040px){.buy-room{grid-template-columns:minmax(0,1fr)}.buy-sum{position:static}
+.buy-bar{position:sticky;bottom:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:16px;margin-inline:calc(clamp(12px,4.4vw,64px)*-1);padding:10px clamp(12px,4.4vw,64px) calc(10px + env(safe-area-inset-bottom));background:var(--navy);color:var(--white)}
+.buy-bar span strong{display:block;font-size:1.25rem;letter-spacing:-.03em;line-height:1.2}.buy-pick{grid-row:1}.buy-sum{grid-row:3}.buy-bar{grid-row:2}}
+@media (max-width:560px){.buy-packs{gap:8px}.buy-packs button{padding:12px 10px;align-content:start}.buy-price{font-size:1.06rem}.buy-packs small{font-size:.88rem;line-height:1.35}.buy-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}.buy-qris{grid-template-columns:minmax(0,1fr)}.buy-qris svg{max-width:240px}}

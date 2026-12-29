@@ -109,6 +109,8 @@ export const MODELS: Model[] = [
     includes: ['Keahlian', 'Karya', 'Pengalaman dan testimoni', 'Tulisannya bahasa Indonesia'], changes: ['Nama dan foto', 'Karya dan pengalaman', 'Email'] },
   { code: 'W-42', name: 'Firma arsitek', for: 'Arsitek, interior, dan kontraktor', service: 'website', page: 'firma-arsitek',
     includes: ['Angka pengalaman', 'Layanan', 'Karya pilihan', 'Ringan dan sederhana'], changes: ['Nama dan karya', 'Angka dan layanan', 'Foto'] },
+  { code: 'W-43', name: 'Jaringan energi', for: 'Listrik, energi, dan teknologi', service: 'website', page: 'jaringan-energi',
+    includes: ['Cahaya emas yang bergerak saat digulir', 'Contoh dashboard', 'Daftar peluang', 'Tidak memakai foto'], changes: ['Nama dan tulisan', 'Angka di dashboard', 'Warna cahaya'] },
   { code: 'K-4', name: 'Operasional cabang', for: 'Kafe, toko, dan usaha banyak cabang', service: 'kasir', page: 'operasional-cabang',
     includes: ['Omzet dan arus kas', 'Transaksi dan struk', 'Stok yang hampir habis', 'Bahasa Indonesia dan Inggris'], changes: ['Cabang dan produk', 'Nama dan warna', 'Supaya datanya asli, perlu disambungkan ke server'] },
   { code: 'K-5', name: 'Dashboard developer', for: 'Tim produk dan pembuat aplikasi', service: 'kasir', page: 'dashboard-developer',
@@ -119,6 +121,6 @@ export const MODELS: Model[] = [
 /** Models whose files are sold on their own. The others are examples for a commissioned job. */
 export const TEMPLATE_CODES = ['W-5', 'W-33', 'W-7', 'W-12', 'W-38', 'W-14', 'W-37', 'W-8', 'W-36', 'W-10', 'W-9', 'W-11', 'W-6', 'W-13', 'T-2', 'W-4', 'E-1', 'K-2',
   'W-15', 'W-16', 'W-17', 'W-18', 'W-19', 'W-20', 'W-21', 'W-22', 'W-23', 'W-24', 'W-25', 'W-26', 'W-27', 'W-28', 'W-29', 'W-30', 'W-31', 'W-32', 'S-2', 'K-3',
-  'W-34', 'W-39', 'W-35', 'W-41', 'W-40', 'W-42', 'K-4', 'K-5', 'K-6'];
+  'W-43', 'W-34', 'W-39', 'W-35', 'W-41', 'W-40', 'W-42', 'K-4', 'K-5', 'K-6'];
 export const findModel = (code: string | null | undefined) => MODELS.find((model) => model.code.toLowerCase() === code?.toLowerCase());
 export const modelsFor = (service: string) => MODELS.filter((model) => service === 'lainnya' || model.service === service || model.also?.some((item) => item === service));

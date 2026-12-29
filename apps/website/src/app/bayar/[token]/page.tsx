@@ -91,6 +91,7 @@ export default async function InvoicePage({ params, searchParams }: { params: Pr
               {!config && !invoice.bank && !invoice.qris && !wallets.length && <p>Hubungi kami untuk cara pembayarannya.</p>}
             </>
           )}
+        <a href={`/api/invoice/${token}`} className="invoice-ask" download>Unduh invoice</a>
         <a href={ask} className="invoice-ask">Tanya lewat WhatsApp</a>
       </aside>
     </section>

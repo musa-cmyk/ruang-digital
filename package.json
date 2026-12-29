@@ -30,6 +30,7 @@
     "test:remove-records-db": "node --test supabase/test/remove-records.test.mjs",
     "test:all-menus-db": "node --test supabase/test/all-menus.test.mjs",
     "test:prices-db": "node --test supabase/test/prices.test.mjs",
+    "test:purchases-db": "node --test supabase/test/purchases.test.mjs",
     "test:boxqu-db": "node --test supabase/test/boxqu.test.mjs",
     "test:practice-db": "node --test supabase/test/practice.test.mjs",
     "test:website": "node --experimental-strip-types --test apps/website/test/midtrans.test.mjs apps/website/test/front.test.mjs apps/website/test/small.test.mjs",
