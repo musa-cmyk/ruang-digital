@@ -24,7 +24,7 @@
 .kind-card.is-polos::after{content:'';position:absolute;inset:14px;border:2px solid;border-radius:14px;opacity:.5}
 .kind-cards p{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
 .kind-ask{display:grid;align-content:center;justify-items:center;gap:12px;aspect-ratio:9/16;padding:10%;border:2px dashed #A9B3C1;border-radius:24px;text-align:center;text-decoration:none!important;transition:background .2s,border-color .2s}
-.invites .kind-ask{grid-template-columns:1fr}
+.invites a.kind-ask{grid-template-columns:1fr}
 .kind-ask svg{width:44px;height:44px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .kind-ask:hover{border-color:var(--navy);background:var(--panel)}
 .kind-cards em{color:var(--slate);font-style:normal;font-weight:600}

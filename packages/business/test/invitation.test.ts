@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { calendarLink, emptyInvitation, firstEvent, guestFrom, guestLink, hours, INVITATION_MODELS, INVITATION_PLANS, PLAN_FEATURES, invitationSlug, mapLink, readInvitation, rsvpNumber, safeMap, SAMPLE_INVITATION, shownModel, startsAt } from '../src/invitation.ts';
+import { modelsOf, sampleOf, honored, freeModel, rsvpLink, calendarLink, emptyInvitation, firstEvent, guestFrom, guestLink, hours, INVITATION_MODELS, INVITATION_PLANS, PLAN_FEATURES, invitationSlug, mapLink, readInvitation, rsvpNumber, safeMap, SAMPLE_INVITATION, shownModel, startsAt } from '../src/invitation.ts';
 
 const sample = () => structuredClone(SAMPLE_INVITATION);
 test('a complete invitation passes, an empty one names the first field', () => {
@@ -72,4 +72,15 @@ test('older invitations without the new parts are still read', () => {
 });
 test('a higher level never loses what a lower one has', () => {
   for (const { name, values } of PLAN_FEATURES) { assert.equal(values.length, INVITATION_PLANS.length); values.forEach((value, index) => assert.ok(!values[index - 1] || value, name)); }
+});
+test('a birthday needs one name and an age, and keeps nothing of a couple', () => {
+  for (const model of modelsOf('ulang-tahun')) { const read = readInvitation(sampleOf(model.id), 'ulang-tahun'); assert.ok(read.valid && read.value.age && honored(read.value) === read.value.nick1); }
+  const read = (change: object) => { const result = readInvitation({ ...sampleOf('lilin'), ...change }, 'ulang-tahun'); return result.valid ? result.value : result.field; };
+  for (const age of ['', '0', '07', '120', 'enam', '-3']) assert.equal(read({ age }), 'age', age);
+  assert.equal(read({ nick1: '' }), 'nick1');
+  const value = read({ nick2: 'Bima', full2: 'Bima', parents2: 'x' });
+  assert.ok(typeof value === 'object' && !value.nick2 && !value.full2 && !value.parents2);
+  assert.equal(freeModel('mawar'), 'jendela');
+  assert.equal(freeModel('karcis'), 'karcis');
+  assert.ok(decodeURIComponent(rsvpLink({ rsvp: '62812', nick1: 'Dara', nick2: '' }, true, 'Sari', 'ulang-tahun')).endsWith('di ulang tahun Dara.'));
 });
