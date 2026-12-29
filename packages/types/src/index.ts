@@ -894,7 +894,7 @@ export type PortfolioItemRead = {
 export type WorkRatingRead = { portfolio_item_id: string; visitor: string; workspace_id: string; stars: number | null; vote: number | null; ip_hash: string; created_at: string; updated_at: string };
 /** A visitor's wish or problem with a free work. */
 /** Columns the OWNER may read. The edit link and the visitor code stay out. */
-export type InvitationRead = { id: string; workspace_id: string; number: number; slug: string; kind: string; model: string; plan: string | null; wanted: string; data: Json; is_hidden: boolean; created_at: string; updated_at: string; activated_at: string | null; expires_at: string | null };
+export type InvitationRead = { id: string; workspace_id: string; number: number; slug: string; kind: string; model: string; plan: string | null; wanted: string; price: number | null; data: Json; is_hidden: boolean; created_at: string; updated_at: string; activated_at: string | null; expires_at: string | null };
 export type WorkFeedbackRead = { id: string; workspace_id: string; portfolio_item_id: string; submission_id: string; name: string | null; message: string; status: 'NEW' | 'DONE'; ip_hash: string; created_at: string };
 
 /** Money that does not pass through an invoice. */
@@ -1003,4 +1003,5 @@ export type CreditNoteRead = {
   created_by: string | null;
 };
 export type BoxItemRead = { id: string; workspace_id: string; code: string; kind: 'TEMPLATE' | 'UNDANGAN' | 'JURNAL' | 'APLIKASI' | 'LAINNYA'; title: string; summary: string | null; picture_path: string | null; link: string | null; price: number | null; file_path: string | null; file_name: string | null; file_size: number | null; is_published: boolean; created_at: string; updated_at: string };
+export type PriceListRead = { workspace_id: string; code: string; price: number; promo_price: number | null; promo_from: string | null; promo_until: string | null; updated_at: string };
 export type BoxKeyRead = { id: string; workspace_id: string; number: number; token: string; holder: string; codes: string[]; all_templates: boolean; is_closed: boolean; downloads: number; created_at: string; last_used_at: string | null };

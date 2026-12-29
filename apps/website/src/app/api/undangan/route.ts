@@ -1,7 +1,8 @@
 import { after, type NextRequest } from 'next/server';
-import { invitationSlug, isInvitationModel, KIND_CODES, kindOfModel, modelOf, planOf, readInvitation, rupiah } from '@ruang-digital/business';
+import { invitationSlug, isInvitationModel, KIND_CODES, kindOfModel, modelOf, planOf, priceBook, readInvitation, rupiah } from '@ruang-digital/business';
 import { saveInvitation, type SaveOutcome } from '@/lib/invitation';
 import { CONTROL_URL, notifyOwner } from '@/lib/notify';
+import { getPrices } from '@/lib/prices';
 import { isLinkToken } from '@/lib/quotation';
 import { UUID, anonymous, readOwnJson, reply } from '@/lib/visitor';
 
@@ -29,6 +30,6 @@ export async function POST(request: NextRequest) {
   if (outcome.status !== 'OK') return reply(404, { message: 'Undangan ini tidak ditemukan atau masa tayangnya sudah habis.' });
   // The number is enough. Names and places stay in the database.
   const made = outcome;
-  if (made.is_new) after(() => notifyOwner(`${made.wanted === 'FREE' ? `Undangan gratis baru: U-${made.number}.` : `Undangan ${plan.name} U-${made.number} menunggu pembayaran ${rupiah(plan.price)}.`}\nLihat di ${CONTROL_URL}/sales/invitations`));
+  if (made.is_new) after(async () => notifyOwner(`${made.wanted === 'FREE' ? `Undangan gratis baru: U-${made.number}.` : `Undangan ${plan.name} U-${made.number} menunggu pembayaran ${rupiah(priceBook(await getPrices())(`UNDANGAN-${plan.id}`).price)}.`}\nLihat di ${CONTROL_URL}/sales/invitations`));
   return reply(200, { token: made.token, slug: made.slug });
 }

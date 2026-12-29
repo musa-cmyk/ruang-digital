@@ -1,6 +1,7 @@
 import { unstable_cache } from 'next/cache';
-import { INVITATION_KINDS, INVITATION_MODELS, findModel, kindOfModel, planOf, TEMPLATE_CODES, TEMPLATE_PRICES } from '@ruang-digital/business';
+import { INVITATION_KINDS, INVITATION_MODELS, findModel, kindOfModel, priceBook, TEMPLATE_CODES } from '@ruang-digital/business';
 import { callDatabase } from './database';
+import { getPrices } from './prices';
 import { getWorks } from './portfolio';
 import { small } from './small';
 import { getProducts } from './store';
@@ -18,10 +19,11 @@ export const boxPicture = (row: Pick<Row, 'code' | 'picture'>) => (row.picture ?
 
 /** What the site knows by itself: templates, invitations, products and free apps. They take turns, so the first dozen shows some of each. */
 async function known(): Promise<BoxCard[]> {
-  const [products, works] = await Promise.all([getProducts().catch(() => []), getWorks().catch(() => [])]);
+  const [products, works, prices] = await Promise.all([getProducts().catch(() => []), getWorks().catch(() => []), getPrices()]);
+  const priceOf = priceBook(prices);
   const groups: BoxCard[][] = [
-    TEMPLATE_CODES.map((code) => { const model = findModel(code)!; return { id: code, kind: 'TEMPLATE', title: model.name, note: `Template ${code}`, picture: shipped(code), tall: false, href: `/model/${code.toLowerCase()}`, price: TEMPLATE_PRICES.one }; }),
-    INVITATION_MODELS.map((model) => ({ id: `undangan-${model.id}`, kind: 'UNDANGAN', title: model.name, note: INVITATION_KINDS.find((kind) => kind.id === kindOfModel(model.id))!.title, picture: `/kecil/contoh/undangan/${model.id}.webp`, tall: true, href: `/undangan/contoh/${model.id}`, price: model.free ? null : planOf('BASIC')!.price })),
+    TEMPLATE_CODES.map((code) => { const model = findModel(code)!; return { id: code, kind: 'TEMPLATE', title: model.name, note: `Template ${code}`, picture: shipped(code), tall: false, href: `/model/${code.toLowerCase()}`, price: priceOf(code).price }; }),
+    INVITATION_MODELS.map((model) => ({ id: `undangan-${model.id}`, kind: 'UNDANGAN', title: model.name, note: INVITATION_KINDS.find((kind) => kind.id === kindOfModel(model.id))!.title, picture: `/kecil/contoh/undangan/${model.id}.webp`, tall: true, href: `/undangan/contoh/${model.id}`, price: model.free ? null : priceOf('UNDANGAN-BASIC').price })),
     products.map((product) => ({ id: `produk-${product.slug}`, kind: 'JURNAL', title: product.name, note: 'Buku dan jurnal', picture: product.cover && small(product.cover), tall: true, href: `/etalase/${product.slug}`, price: product.promo_price ?? product.price })),
     works.filter((work) => work.is_free && work.live_url).map((work) => ({ id: `karya-${work.slug}`, kind: 'APLIKASI', title: work.title, note: work.category === 'android' ? 'Aplikasi Android' : 'Aplikasi di browser', picture: small(work.image), tall: false, href: `/portfolio/${work.slug}`, price: null })),
   ];

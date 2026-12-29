@@ -4,7 +4,7 @@ import { callDatabase } from './database';
 export type PublicInvitation = { state: 'CLOSED' | 'EXPIRED' } | { state: 'LIVE'; kind: string; model: string; plan: InvitationPlan; data: InvitationData; photos: PhotoVersions };
 export type PhotoVersions = Partial<Record<PhotoPlace, string>>;
 export interface OwnInvitation {
-  slug: string; number: number; kind: string; model: string; plan: InvitationPlan | null; wanted: InvitationPlan; data: InvitationData; expires_at: string | null;
+  slug: string; number: number; kind: string; model: string; plan: InvitationPlan | null; wanted: InvitationPlan; /** Kept from the day it was ordered; null: the usual price. */ price: number | null; data: InvitationData; expires_at: string | null;
   photos: PhotoVersions; state: 'OPEN' | 'HIDDEN' | 'EXPIRED'; qris: { payload: string; name: string } | null;
 }
 export type SaveOutcome = { status: 'RATE_LIMITED' | 'UNKNOWN' | 'HIDDEN' } | { status: 'OK'; token: string; slug: string; number: number; plan: InvitationPlan | null; wanted: InvitationPlan; is_new: boolean };

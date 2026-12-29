@@ -28,6 +28,7 @@ import {
   Settings,
   ShoppingCart,
   Store,
+  Tags,
   TrendingUp,
   TriangleAlert,
   Undo2,
@@ -59,6 +60,7 @@ export const NAVIGATION_DOMAINS: NavGroup[] = [
     items: [
       { title: 'Layanan', href: '/sales/services', icon: Layers },
       { title: 'Etalase', href: '/sales/store', icon: Store },
+      { title: 'Harga', href: '/sales/prices', icon: Tags },
       { title: 'BoxQu', href: '/sales/boxqu', icon: PackageOpen },
       { title: 'Undangan', href: '/sales/invitations', icon: MailOpen },
       { title: 'Rancangan', href: '/sales/briefs', icon: DraftingCompass },

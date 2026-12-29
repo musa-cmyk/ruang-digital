@@ -3,7 +3,7 @@
 import { useRef, useState, useTransition, type FormEvent } from 'react';
 import { useRouter } from 'next/navigation';
 import { Check, Copy, ExternalLink, Eye, EyeOff, KeyRound, Lock, LockOpen, MessageCircle, Pencil, Plus, Trash2, Upload } from 'lucide-react';
-import { BOX_FILE_BYTES, BOX_KINDS, boxKeyPrice, nextBoxCode, openParcel, readBoxFile, TEMPLATE_CODES, type BoxKind } from '@ruang-digital/business';
+import { BOX_FILE_BYTES, BOX_KINDS, nextBoxCode, openParcel, readBoxFile, priceBook, TEMPLATE_CODES, templatesPrice, type BoxKind, type PriceRow } from '@ruang-digital/business';
 import type { CrmResult } from '@ruang-digital/types';
 import { Button } from '@ruang-digital/ui/components/button';
 import { useConfirm } from '@/components/crm/useConfirm';
@@ -21,7 +21,7 @@ const weight = (bytes: number) => (bytes > 1_000_000 ? `${(bytes / 1_000_000).to
 /** W-5 before W-10. */
 const byCode = (a: { code: string }, b: { code: string }) => a.code.localeCompare(b.code, 'id', { numeric: true });
 
-export function BoxClient({ items, keys, siteUrl, pictureUrl }: { items: BoxItem[]; keys: BoxKey[]; siteUrl: string; pictureUrl: string }) {
+export function BoxClient({ items, keys, prices, siteUrl, pictureUrl }: { items: BoxItem[]; keys: BoxKey[]; prices: PriceRow[]; siteUrl: string; pictureUrl: string }) {
   const router = useRouter();
   const { ask, dialog } = useConfirm();
   const [pending, start] = useTransition();
@@ -107,7 +107,7 @@ export function BoxClient({ items, keys, siteUrl, pictureUrl }: { items: BoxItem
       <section className={panel}>
         <div className="flex flex-wrap items-center justify-between gap-3"><h2 className="font-semibold text-foreground">Kunci pembeli</h2>{!making && stocked.length > 0 && <Button size="sm" disabled={busy} onClick={() => setMaking(true)}><KeyRound aria-hidden="true" />Buat kunci</Button>}</div>
         {stocked.length === 0 && <p className="mt-2 text-sm text-muted-foreground">Isi dulu gudangnya di bawah. Setelah itu kamu bisa membuat kunci untuk pembeli.</p>}
-        {making && <KeyForm items={stocked} pending={busy} onCancel={() => setMaking(false)} onSave={(holder, codes, all, price) => run(() => createBoxKeyAction(holder, codes, all, price), `Kunci untuk ${holder} jadi. Kirim lewat WhatsApp atau salin tautannya di bawah.`, () => setMaking(false))} />}
+        {making && <KeyForm items={stocked} prices={prices} pending={busy} onCancel={() => setMaking(false)} onSave={(holder, codes, all, price) => run(() => createBoxKeyAction(holder, codes, all, price), `Kunci untuk ${holder} jadi. Kirim lewat WhatsApp atau salin tautannya di bawah.`, () => setMaking(false))} />}
         {keys.length > 0 ? <ul className="mt-2 divide-y divide-border/70">{keys.map((key) => (
           <li key={key.id} className="flex flex-wrap items-center justify-between gap-3 py-3">
             <div className="min-w-0 flex-1 basis-64 text-sm">
@@ -150,14 +150,14 @@ export function BoxClient({ items, keys, siteUrl, pictureUrl }: { items: BoxItem
   );
 }
 
-function KeyForm({ items, pending, onSave, onCancel }: { items: BoxItem[]; pending: boolean; onSave: (holder: string, codes: string[], all: boolean, price: number) => void; onCancel: () => void }) {
+function KeyForm({ items, prices, pending, onSave, onCancel }: { items: BoxItem[]; prices: PriceRow[]; pending: boolean; onSave: (holder: string, codes: string[], all: boolean, price: number) => void; onCancel: () => void }) {
   const [holder, setHolder] = useState('');
   const [codes, setCodes] = useState<string[]>([]);
   const [all, setAll] = useState(false);
   const [paid, setPaid] = useState<string | null>(null);
   const chosen = items.filter((item) => (all && item.kind === 'TEMPLATE') || codes.includes(item.code));
-  const templates = chosen.filter((item) => item.kind === 'TEMPLATE').length;
-  const price = (all ? boxKeyPrice(TEMPLATE_CODES.length) : boxKeyPrice(templates)) + chosen.reduce((sum, item) => sum + (item.kind === 'TEMPLATE' ? 0 : item.price ?? 0), 0);
+  const templates = all ? TEMPLATE_CODES : chosen.filter((item) => item.kind === 'TEMPLATE').map((item) => item.code);
+  const price = templatesPrice(templates, priceBook(prices)) + chosen.reduce((sum, item) => sum + (item.kind === 'TEMPLATE' ? 0 : item.price ?? 0), 0);
   return (
     <form className="mt-4 space-y-4 rounded-md bg-muted p-4" onSubmit={(event) => { event.preventDefault(); onSave(holder.trim(), codes, all, Number(paid ?? price) || 0); }}>
       <label className="block max-w-md text-sm text-foreground">Nama pembeli<input className={field} value={holder} maxLength={80} required minLength={2} onChange={(event) => setHolder(event.target.value)} /></label>

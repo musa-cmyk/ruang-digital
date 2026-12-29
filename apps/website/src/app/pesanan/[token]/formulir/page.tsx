@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { OrderForm } from '@/components/request/OrderForm';
 import { getOrderForm } from '@/lib/order-form';
+import { getPrices } from '@/lib/prices';
 import { isLinkToken } from '@/lib/quotation';
 import { whatsappLink } from '@/lib/site';
 
@@ -12,7 +13,7 @@ export const dynamic = 'force-dynamic';
 export default async function OrderFormPage({ params }: { params: Promise<{ token: string }> }) {
   const { token } = await params;
   if (!isLinkToken(token)) notFound();
-  const saved = await getOrderForm(token);
+  const [saved, prices] = await Promise.all([getOrderForm(token), getPrices()]);
   if (!saved) notFound();
   if (saved.state !== 'OPEN') {
     return (
@@ -23,5 +24,5 @@ export default async function OrderFormPage({ params }: { params: Promise<{ toke
       </section>
     );
   }
-  return <OrderForm token={token} saved={saved} />;
+  return <OrderForm token={token} saved={saved} prices={prices} />;
 }

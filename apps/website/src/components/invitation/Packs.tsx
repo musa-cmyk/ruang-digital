@@ -3,15 +3,17 @@
 import Link from 'next/link';
 import { useCallback, useEffect, useId, useRef, useState, type CSSProperties } from 'react';
 import { flushSync } from 'react-dom';
-import { INVITATION_PLANS, PLAN_FEATURES, rupiah, type InvitationModel } from '@ruang-digital/business';
+import { INVITATION_PLANS, PLAN_FEATURES, priceBook, rupiah, type InvitationModel, type Price } from '@ruang-digital/business';
 import { whatsappLink } from '@/lib/site';
+import { PromoNote, Was } from '@/components/price/Was';
+import type { LivePrice } from '@/lib/prices';
 import './packs.css';
 
 const EXAMPLES: Partial<Record<string, { show: InvitationModel; beside: InvitationModel }>> = { FREE: { show: 'payung', beside: 'benang' }, BASIC: { show: 'joglo', beside: 'lampion' } };
 
 const Yes = () => <svg className="yes" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" /></svg>;
 const No = () => <svg className="no" viewBox="0 0 20 20" aria-hidden="true"><path d="M5.5 10h9" /></svg>;
-const cost = (plan: (typeof INVITATION_PLANS)[number]) => (plan.price ? rupiah(plan.price) : 'Rp0');
+const FREE: Price = { price: 0, was: null, until: null };
 
 /** What stays the same while scrolling is measured once for each window size; only the place of the list is read every time. */
 let kept: { key: string; items: HTMLElement[]; cover: HTMLElement; at: number[]; rise: number; height: number; sheet: number; sticky: boolean; end: number } | null = null;
@@ -38,7 +40,9 @@ const calm = () => window.matchMedia('(prefers-reduced-motion:reduce)').matches;
  * Five folders that pile up while the visitor scrolls, each one in front of the one before.
  * Once all five lie there, a click pulls one out: it rises while those in front of it sink, and only when nothing overlaps does it change places.
  */
-export function Packs() {
+export function Packs({ prices }: { prices: LivePrice[] }) {
+  const priceOf = priceBook(prices);
+  const priced = INVITATION_PLANS.map((plan) => (plan.price ? priceOf(`UNDANGAN-${plan.id}`) : FREE));
   const [order, setOrder] = useState(NATURAL);
   const [reached, setReached] = useState(0);
   const [flat, setFlat] = useState(false);
@@ -121,6 +125,7 @@ export function Packs() {
   return (
     <section className="packs-box" aria-labelledby={`${id}-judul`}>
       <h3 id={`${id}-judul`}>Paket undangan</h3>
+      <PromoNote prices={priced.filter((_, index) => INVITATION_PLANS[index]!.open)} />
       <ol className="folders" ref={list}>
         {INVITATION_PLANS.map((plan, index) => {
           const shown = index === front;
@@ -131,12 +136,12 @@ export function Packs() {
           return (
             <li key={plan.id} inert={covered} className={`folder is-${plan.id.toLowerCase()}${shown ? ' is-open' : ''}`} style={{ '--i': index, '--at': order.indexOf(index) } as CSSProperties}>
               <button type="button" className="folder-tab" aria-expanded={!under} aria-controls={`${id}-${index}`} onClick={() => choose(index)}>
-                <strong>{plan.name}</strong><span>{plan.open ? cost(plan) : 'Segera'}</span>
+                <strong>{plan.name}</strong><span>{plan.open ? rupiah(priced[index]!.price) : 'Segera'}</span>
               </button>
               <div className="folder-body" id={`${id}-${index}`} inert={under}>
                 <div className="folder-in">
                   <div className="folder-words">
-                    <p className="folder-price">{plan.from && <small>Mulai</small>}<strong>{cost(plan)}</strong><span>{`tayang ${plan.life}`}</span>{!plan.open && <em>Segera</em>}</p>
+                    <p className="folder-price">{plan.from && <small>Mulai</small>}<Was price={priced[index]!} /><strong>{rupiah(priced[index]!.price)}</strong><span>{`tayang ${plan.life}`}</span>{!plan.open && <em>Segera</em>}</p>
                     <div className={`folder-lists${has.length > 7 ? ' is-long' : ''}`}>
                       <div><h4>Yang didapat</h4><ul>{has.map(({ name, values, says }) => <li key={name}><Yes />{typeof values[index] === 'string' ? says(values[index]) : name}</li>)}</ul></div>
                       {lacks.length > 0 && <div className="is-lacking"><h4>Belum termasuk</h4><ul>{lacks.map(({ name }) => <li key={name}><No />{name}</li>)}</ul></div>}
@@ -161,7 +166,7 @@ export function Packs() {
           <div className="wrap">
           <h3 id={`${id}-banding`}>Perbandingan semua paket</h3>
           <table aria-labelledby={`${id}-banding`}>
-            <thead><tr><td />{INVITATION_PLANS.map((plan, index) => <th key={plan.id} scope="col" className={`is-${plan.id.toLowerCase()}`} style={{ '--i': index } as CSSProperties}><span><strong>{plan.name}</strong><b>{plan.price ? <><i>Rp</i>{(plan.price / 1000).toLocaleString('id-ID')}<i>rb</i></> : <><i>Rp</i>0</>}</b></span></th>)}</tr></thead>
+            <thead><tr><td />{INVITATION_PLANS.map((plan, index) => <th key={plan.id} scope="col" className={`is-${plan.id.toLowerCase()}`} style={{ '--i': index } as CSSProperties}><span><strong>{plan.name}</strong><b>{plan.price ? <><i>Rp</i>{(priced[index]!.price / 1000).toLocaleString('id-ID')}<i>rb</i></> : <><i>Rp</i>0</>}</b></span></th>)}</tr></thead>
             <tbody>
               <tr><th scope="row">Masa tayang</th>{INVITATION_PLANS.map((plan) => <td key={plan.id}>{plan.life}</td>)}</tr>
               {PLAN_FEATURES.map(({ name, values }) => <tr key={name}><th scope="row">{name}</th>{values.map((value, index) => <td key={index} className={value ? undefined : 'is-lacking'}>{typeof value === 'string' ? value : value ? <><Yes /><span className="sr-only">Ada</span></> : <><No /><span className="sr-only">Tidak ada</span></>}</td>)}</tr>)}
