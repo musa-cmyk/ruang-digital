@@ -20,7 +20,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
   const { invoice, items, payments } = detail.data, business = settings.data.businessProfile, active = wallets.data.filter((wallet) => wallet.is_active), qris = active.find((wallet) => wallet.provider === 'QRIS');
   const file = invoicePdf({
     number: invoice.invoice_number, status: invoice.status, practice: invoice.is_practice, issued_at: invoice.issued_at, due_date: invoice.due_date, notes: invoice.notes,
-    items: items.map((item) => ({ ...item, quantity: Number(item.quantity), unit_price: Number(item.unit_price), total: Number(item.total) })), discount: Number(invoice.discount), total: Number(invoice.total), paid: Number(invoice.paid), credited: Number(invoice.credited),
+    items: items.map((item) => ({ ...item, quantity: Number(item.quantity), unit_price: Number(item.unit_price), total: Number(item.total) })), discount: Number(invoice.discount ?? 0), total: Number(invoice.total), paid: Number(invoice.paid), credited: Number(invoice.credited),
     client: { name: invoice.client_name, phone: invoice.client_phone, email: invoice.client_email, address: invoice.client_address },
     business: business ? { name: business.legal_name || business.business_name, phone: business.whatsapp_number || business.phone, email: business.email, address: business.address, tax_id: business.tax_id } : { name: 'Ruang Digital' },
     payments: payments.filter((payment) => payment.status === 'VALID').map((payment) => ({ way: way ?? payment.method, paid_at: payment.paid_at, amount: Number(payment.allocated) })).reverse(),
