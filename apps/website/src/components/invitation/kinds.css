@@ -1,0 +1,32 @@
+/* The menu of occasions */
+@font-face{font-family:'Undangan Yeseva';font-display:swap;src:url(/contoh/undangan/huruf/yeseva-one.woff2)}
+.kinds{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:12px;margin-bottom:clamp(30px,3.4vw,46px)}
+.kinds button{display:grid;gap:8px;align-content:start;justify-items:center;padding:0;border:0;background:none;color:var(--navy);font:inherit;cursor:pointer}
+.kinds button>span{display:grid;place-items:center;width:100%;aspect-ratio:1/.82;border-radius:22px;background:var(--tint);box-shadow:inset 0 0 0 0 var(--navy);transition:box-shadow .2s}
+.kinds .kind-picture{width:56%;transition:transform .35s cubic-bezier(.23,1,.32,1)}
+.kinds button:hover .kind-picture{transform:translateY(-4px) rotate(-3deg)}
+.kinds button[aria-pressed=true]>span{box-shadow:inset 0 0 0 3px var(--navy)}
+.kinds button:focus-visible{outline:0}.kinds button:focus-visible>span{outline:3px solid var(--navy);outline-offset:3px}
+.kinds strong{padding:3px 12px;border-radius:99px;font-size:.96rem;line-height:1.35;text-align:center;transition:background .2s,color .2s}
+.kinds button[aria-pressed=true] strong{background:var(--navy);color:var(--white)}
+.is-nikah{--tint:#F3E3D3;--deep:#6B3F22}.is-ulang-tahun{--tint:#FFE0EA;--deep:#9C2454}.is-aqiqah{--tint:#D9EFE4;--deep:#155B41}.is-khitanan{--tint:#D8E8F8;--deep:#16324F}
+.is-wisuda{--tint:#E4E1F7;--deep:#2E2A63}.is-syukuran{--tint:#FFF0C4;--deep:#6A4A06}.is-pengajian{--tint:#CFE9DB;--deep:#0F4D37}.is-lainnya{--tint:#E7EBF1;--deep:#0B1220}
+/* Sample cards of what is coming */
+.kind-cards{grid-template-columns:repeat(4,1fr)}
+.kind-card{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;overflow:hidden;container-type:inline-size;aspect-ratio:9/16;margin-bottom:14px;padding:16% 8% 0;border-radius:24px;background:var(--tint);color:var(--deep);text-align:center}
+.kind-card small{font-size:5.6cqw;font-weight:650;line-height:1.35;color:inherit}
+.kind-card b{font:400 15.5cqw/1.12 'Undangan Yeseva',Georgia,serif;overflow-wrap:anywhere}
+.kind-card>span{position:absolute;left:50%;bottom:12%;display:grid;place-items:center;width:74%;aspect-ratio:1;translate:-50% 0}
+.kind-card.is-foto>span{border:10px solid #fff;border-radius:999px 999px 22px 22px;aspect-ratio:3/3.7;width:68%;background:color-mix(in srgb,var(--deep) 16%,var(--tint));box-shadow:0 14px 30px #0b122026}
+.kind-card.is-foto .kind-picture{width:66%}
+.kind-card.is-polos{justify-content:center;padding-top:0;background:var(--deep);color:var(--tint)}
+.kind-card.is-polos b{font-size:19cqw}
+.kind-card.is-polos::after{content:'';position:absolute;inset:14px;border:2px solid;border-radius:14px;opacity:.5}
+.kind-cards p{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.kind-ask{display:grid;align-content:center;justify-items:center;gap:12px;aspect-ratio:9/16;padding:10%;border:2px dashed #A9B3C1;border-radius:24px;text-align:center;text-decoration:none!important;transition:background .2s,border-color .2s}
+.invites .kind-ask{grid-template-columns:1fr}
+.kind-ask svg{width:44px;height:44px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.kind-ask:hover{border-color:var(--navy);background:var(--panel)}
+.kind-cards em{color:var(--slate);font-style:normal;font-weight:600}
+@media (max-width:820px){.kinds{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 10px}.kind-cards{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.kinds strong{padding-inline:7px;font-size:.84rem}.kinds button>span{border-radius:18px}.kind-card,.kind-ask{border-radius:18px}.kind-card.is-foto>span{border-width:7px}}
