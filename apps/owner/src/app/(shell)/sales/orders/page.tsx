@@ -6,6 +6,7 @@ import { listLeads } from '@/lib/crm/leads-service';
 import { INVOICE_STATUS, rupiah, shortDate, WEBSITE_URL } from '@/lib/finance/format';
 import { listInvoices } from '@/lib/finance/service';
 import { PurchasesClient } from '@/components/sales/PurchasesClient';
+import { mailsFor } from '@/lib/mails/service';
 import { listPurchases, stockedCodes } from '@/lib/purchases/service';
 import { PROJECT_STATUS } from '@/lib/projects/labels';
 import { listProjects } from '@/lib/projects/service';
@@ -21,13 +22,14 @@ const action = (order: Order) => order.step === 'BILL' ? { href: `/sales/quotati
 
 export default async function SalesOrdersPage() {
   const [purchases, stock, quotations, invoices, projects, clients, leads] = await Promise.all([listPurchases(), stockedCodes(), listQuotationSummaries(), listInvoices(), listProjects(), listClients({ includeArchived: true }), listLeads({ includeArchived: true })]);
+  const mails = purchases.success ? await mailsFor(purchases.data.filter((item) => item.status === 'PAID' && item.buyer_email).slice(0, 100).map((item) => item.id)) : [];
   const failed = [quotations, invoices, projects, clients, leads].find((result) => !result.success);
   const names = new Map([...(clients.success ? clients.data.map((client) => [client.id, client.name] as const) : []), ...(leads.success ? leads.data.map((lead) => [lead.id, lead.contact_name] as const) : [])]);
   const orders = quotations.success && invoices.success && projects.success ? ordersFrom(quotations.data, invoices.data, projects.data, names) : [];
   return (
     <PageLayout>
       <PageHeader title="Pesanan" description="Pembelian template dari situs, dan pekerjaan yang sudah disetujui klien." />
-      {purchases.success ? <PurchasesClient items={purchases.data} stock={stock.success ? stock.data : null} siteUrl={WEBSITE_URL} /> : <p role="alert" className="rounded-lg border border-danger/30 bg-danger/10 p-4 text-sm text-danger">{purchases.error.message}</p>}
+      {purchases.success ? <PurchasesClient items={purchases.data} mails={mails} stock={stock.success ? stock.data : null} siteUrl={WEBSITE_URL} /> : <p role="alert" className="rounded-lg border border-danger/30 bg-danger/10 p-4 text-sm text-danger">{purchases.error.message}</p>}
       <h2 className="font-semibold text-foreground">Pesanan pengerjaan</h2>
       {failed && !failed.success ? <p role="alert" className="rounded-lg border border-danger/30 bg-danger/10 p-4 text-sm text-danger">{failed.error.message}</p>
         : orders.length === 0 ? <p className="rounded-lg border border-dashed border-border bg-surface p-6 text-sm text-muted-foreground">Belum ada pesanan. Begitu klien menyetujui penawaran lewat tautannya, pesanannya muncul di sini.</p> : (

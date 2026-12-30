@@ -101,7 +101,10 @@ export function RequestForm({ works }: { works: Array<{ slug: string; title: str
         <div className="field"><label htmlFor="name">Nama</label><input {...field('name')} autoComplete="name" maxLength={100} />{problem('name')}</div>
         <div className="field"><label htmlFor="phone">Nomor WhatsApp</label><input {...field('phone')} type="tel" inputMode="tel" autoComplete="tel" maxLength={25} />{problem('phone')}</div>
       </div>
-      {door === 'sure' && <div className="field"><label htmlFor="company">Usaha atau lembaga (boleh kosong)</label><input {...field('company')} autoComplete="organization" maxLength={150} />{problem('company')}</div>}
+      {door === 'sure' && <div className="field-pair">
+        <div className="field"><label htmlFor="email">Email</label><input {...field('email')} type="email" autoComplete="email" maxLength={200} />{problem('email')}</div>
+        <div className="field"><label htmlFor="company">Usaha atau lembaga (boleh kosong)</label><input {...field('company')} autoComplete="organization" maxLength={150} />{problem('company')}</div>
+      </div>}
       <div className="trap" aria-hidden="true"><label htmlFor="situs">Jangan isi kolom ini</label><input id="situs" name="situs" tabIndex={-1} autoComplete="off" /></div>
       {status.kind === 'failed' && (
         <div className="form-failed" role="alert" ref={outcome} tabIndex={-1}>
@@ -110,7 +113,7 @@ export function RequestForm({ works }: { works: Array<{ slug: string; title: str
         </div>
       )}
       <button type="submit" className="button water button-dark" disabled={status.kind === 'sending'}>{status.kind === 'sending' ? 'Mengirim…' : door === 'sure' ? 'Lanjut ke formulir lengkap' : 'Kirim pertanyaan'}</button>
-      <p className="form-note">Nama dan nomormu hanya dipakai untuk membalas dan membahas kebutuhan ini. {door === 'sure' && <>Harganya bisa kamu baca dulu di <a href="/harga">halaman harga</a>. </>}<a href="/privasi">Baca soal privasi</a></p>
+      <p className="form-note">{door === 'sure' ? 'Nama, nomor, dan emailmu hanya dipakai untuk pesanan ini. Tanda terima dan invoice dikirim lewat email.' : 'Nama dan nomormu hanya dipakai untuk membalas dan membahas kebutuhan ini.'} {door === 'sure' && <>Harganya bisa kamu baca dulu di <a href="/harga">halaman harga</a>. </>}<a href="/privasi">Baca soal privasi</a></p>
     </form>
   );
 }

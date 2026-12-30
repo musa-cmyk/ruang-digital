@@ -7,7 +7,7 @@ export const dynamic = 'force-dynamic';
 
 const TABLES = ['workspaces', 'user_profiles', 'business_profiles', 'bank_accounts', 'e_wallets', 'app_settings', 'briefs', 'work_records', 'credit_notes', 'clients', 'client_contacts', 'client_communications', 'inbound_requests', 'leads',
   'number_sequences', 'services', 'service_packages', 'service_package_features', 'quotations', 'quotation_versions', 'quotation_items', 'invoices', 'invoice_items', 'gateway_transactions',
-  'payments', 'payment_allocations', 'projects', 'milestones', 'tasks', 'portfolio_items', 'testimonials', 'work_ratings', 'work_feedback', 'cash_entries', 'store_products', 'price_list', 'invitations', 'box_items', 'box_keys', 'site_visits', 'audit_logs'] as const;
+  'payments', 'payment_allocations', 'projects', 'project_receipts', 'client_mails', 'milestones', 'tasks', 'portfolio_items', 'testimonials', 'work_ratings', 'work_feedback', 'cash_entries', 'store_products', 'price_list', 'invitations', 'box_items', 'box_keys', 'purchases', 'site_visits', 'audit_logs'] as const;
 /** Tables without an id column. */
 const ORDER: Partial<Record<(typeof TABLES)[number], string>> = { gateway_transactions: 'order_id', site_visits: 'day,path', work_ratings: 'portfolio_item_id,visitor' };
 /** Tables with columns the owner may not read. */

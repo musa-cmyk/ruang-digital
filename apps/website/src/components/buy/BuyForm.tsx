@@ -17,6 +17,7 @@ export function BuyForm({ prices }: { prices: LivePrice[] }) {
   const [pack, setPack] = useState<PurchaseTier>('ONE');
   const [codes, setCodes] = useState<string[]>([]);
   const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
   const [sending, setSending] = useState<Sending>({ state: 'idle' });
   const submission = useRef({ id: '', of: '' });
@@ -44,7 +45,7 @@ export function BuyForm({ prices }: { prices: LivePrice[] }) {
     event.preventDefault();
     if (!order || sending.state === 'busy') return;
     setSending({ state: 'busy' });
-    const body = { paket: pack, kode: codes, harga: order.price, nama: name, wa: phone }, of = JSON.stringify(body);
+    const body = { paket: pack, kode: codes, harga: order.price, nama: name, email, wa: phone }, of = JSON.stringify(body);
     if (submission.current.of !== of) submission.current = { id: fresh(), of };
     try {
       const response = await fetch('/api/beli', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ submission: submission.current.id, ...body }) });
@@ -85,7 +86,8 @@ export function BuyForm({ prices }: { prices: LivePrice[] }) {
           </>
         ) : <p className="buy-empty">Tekan template yang kamu mau.</p>}
         <label>Nama<input value={name} onChange={(event) => { setName(event.target.value); if (sending.state === 'failed') setSending({ state: 'idle' }); }} autoComplete="name" maxLength={80} required aria-invalid={wrong('nama')} /></label>
-        <label>Nomor WhatsApp<input value={phone} onChange={(event) => { setPhone(event.target.value); if (sending.state === 'failed') setSending({ state: 'idle' }); }} autoComplete="tel" inputMode="tel" maxLength={24} placeholder="0812 3456 7890" required aria-invalid={wrong('wa')} /></label>
+        <label>Email<input type="email" value={email} onChange={(event) => { setEmail(event.target.value); if (sending.state === 'failed') setSending({ state: 'idle' }); }} autoComplete="email" maxLength={200} required aria-invalid={wrong('email')} aria-describedby="email-guna" /><small id="email-guna">Invoice dan unduhannya dikirim ke sini.</small></label>
+        <label>Nomor WhatsApp (boleh kosong)<input value={phone} onChange={(event) => { setPhone(event.target.value); if (sending.state === 'failed') setSending({ state: 'idle' }); }} autoComplete="tel" inputMode="tel" maxLength={24} placeholder="0812 3456 7890" aria-invalid={wrong('wa')} /></label>
         {sending.state === 'failed' && <p role="alert" className="buy-error">{sending.message}</p>}
         <button type="submit" className="button water button-lime" disabled={!order || sending.state === 'busy'}>{sending.state === 'busy' ? 'Menyiapkan...' : 'Lanjut bayar'}</button>
       </form>

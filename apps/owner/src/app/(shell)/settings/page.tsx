@@ -5,6 +5,7 @@ import {
   BackupSection,
   TelegramSection,
   PushSection,
+  MailSection,
   MfaEnrollmentSettings,
   MfaSwitch,
   BusinessProfileSection,
@@ -16,12 +17,13 @@ import {
 import { getBusinessSettingsSnapshot } from '@/lib/settings';
 import { listEWallets } from '@/lib/settings/wallets';
 import { listDevices } from '@/lib/push/service';
+import { mailAccount } from '@/lib/mails/service';
 import { getOwnerLoginContext } from '@/lib/supabase/owner-context';
 import { createClient } from '@/lib/supabase/server';
 import { CANONICAL_REVISION_LIMIT } from '@ruang-digital/config';
 
 export default async function SettingsPage() {
-  const [snapshotResult, wallets, devices, context] = await Promise.all([getBusinessSettingsSnapshot(), listEWallets(), listDevices(), createClient().then(getOwnerLoginContext)]);
+  const [snapshotResult, wallets, devices, mail, context] = await Promise.all([getBusinessSettingsSnapshot(), listEWallets(), listDevices(), mailAccount(), createClient().then(getOwnerLoginContext)]);
   const mfaRequired = context?.mfa_required !== false;
 
   return (
@@ -81,6 +83,10 @@ export default async function SettingsPage() {
             </FormSection>
           </>
         )}
+
+        <FormSection title="Email ke klien" description="Tanda pesanan, tanda terima, invoice, dan tautan unduhan terkirim sendiri dari Gmail-mu.">
+          {mail.success ? <MailSection address={mail.data} suggested={snapshotResult.success ? snapshotResult.data.businessProfile?.email ?? '' : ''} /> : <p role="alert" className="text-sm text-danger">{mail.error.message}</p>}
+        </FormSection>
 
         <FormSection title="Notifikasi Telegram" description="Kabar penting langsung ke HP-mu.">
           <TelegramSection />

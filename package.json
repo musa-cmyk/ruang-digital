@@ -33,9 +33,10 @@
     "test:prices-db": "node --test supabase/test/prices.test.mjs",
     "test:push-db": "node --test supabase/test/push.test.mjs",
     "test:purchases-db": "node --test supabase/test/purchases.test.mjs",
+    "test:client-mails-db": "node --test supabase/test/client-mails.test.mjs",
     "test:boxqu-db": "node --test supabase/test/boxqu.test.mjs",
     "test:practice-db": "node --test supabase/test/practice.test.mjs",
-    "test:website": "node --experimental-strip-types --test apps/website/test/midtrans.test.mjs apps/website/test/small.test.mjs",
+    "test:website": "node --experimental-strip-types --test apps/website/test/midtrans.test.mjs apps/website/test/small.test.mjs apps/website/test/smtp.test.mjs",
     "test:dashboard": "node --experimental-strip-types --test apps/owner/src/lib/dashboard/__tests__/attention.test.mjs apps/owner/src/lib/dashboard/__tests__/menu-status.test.mjs apps/owner/src/lib/visits/__tests__/summary.test.mjs apps/owner/src/lib/finance/__tests__/money.test.mjs apps/owner/src/lib/records/__tests__/kinds.test.mjs apps/owner/src/lib/briefs/__tests__/questions.test.mjs apps/owner/src/lib/sales/__tests__/orders.test.mjs apps/owner/src/lib/reports/__tests__/month.test.mjs",
     "typecheck": "tsc --project packages/types/tsconfig.json --noEmit && tsc --project packages/config/tsconfig.json --noEmit && tsc --project packages/business/tsconfig.json --noEmit && tsc --project packages/ui/tsconfig.json --noEmit && tsc --project apps/owner/tsconfig.json --noEmit && tsc --project apps/website/tsconfig.json --noEmit"
   },

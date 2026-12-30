@@ -3,7 +3,7 @@
 import { useState, useTransition, type FormEvent } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { ArrowLeft, Images, Pencil, Quote, Plus, Trash2 } from 'lucide-react';
+import { ArrowLeft, Download, Images, Pencil, Printer, Quote, Plus, Trash2 } from 'lucide-react';
 import { Button } from '@ruang-digital/ui/components/button';
 import type { CrmResult, MilestoneRead, ProjectStatus, TaskPriority } from '@ruang-digital/types';
 import type { ProjectDetail } from '@/lib/projects/service';
@@ -14,11 +14,14 @@ import { ProjectTrackingPanel } from '@/components/tracking/ProjectTrackingPanel
 import type { ProjectTracking } from '@/lib/tracking/service';
 import { ProgressBar, ProjectStatusBadge } from './ProjectParts';
 import { TaskRow } from './TaskRow';
+import { MailNote } from '@/components/mails/MailNote';
+import { PracticeBadge } from '@/components/finance/PracticeMark';
+import type { MailState } from '@/lib/mails/service';
 import { useConfirm } from '@/components/crm/useConfirm';
 
 const field = 'mt-1 block w-full min-w-0 rounded-md border border-border bg-background px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring/50';
 
-export function ProjectDetailClient({ project, stages, tasks, today, quotation, tracking, siteUrl }: ProjectDetail & { tracking: ProjectTracking | null; siteUrl: string; today: string; quotation: { id: string; number: string } | null }) {
+export function ProjectDetailClient({ project, stages, tasks, today, quotation, tracking, receipt, siteUrl }: ProjectDetail & { receipt: { id: string; number: string; issuedAt: string; practice: boolean; mail: MailState | null } | null; tracking: ProjectTracking | null; siteUrl: string; today: string; quotation: { id: string; number: string } | null }) {
   const router = useRouter();
   const [pending, start] = useTransition();
   const [message, setMessage] = useState<{ error: boolean; text: string } | null>(null);
@@ -68,7 +71,7 @@ export function ProjectDetailClient({ project, stages, tasks, today, quotation, 
             <div className="min-w-0 space-y-1.5">
               <div className="flex flex-wrap items-center gap-3"><h1 className="text-2xl font-semibold text-foreground">{project.name}</h1><ProjectStatusBadge status={project.status} /></div>
               {project.status_note && <p className="text-sm text-foreground">{project.status_note}</p>}
-              <p className="text-sm text-muted-foreground"><Link href={`/crm/clients/${project.client_id}`} className="font-medium text-foreground hover:underline">{project.client_name}</Link>
+              <p className="text-sm text-muted-foreground"><span>{project.project_number}</span>, <Link href={`/crm/clients/${project.client_id}`} className="font-medium text-foreground hover:underline">{project.client_name}</Link>
                 {quotation && <>, dari penawaran <Link href={`/sales/quotations/${quotation.id}`} className="font-medium text-foreground hover:underline">{quotation.number}</Link></>}</p>
               <p className={`text-sm ${project.is_overdue ? 'font-medium text-danger' : 'text-muted-foreground'}`}>{project.deadline ? `${project.is_overdue ? 'Lewat tenggat' : 'Tenggat'} ${longDate(project.deadline)}` : 'Belum ada tenggat'}</p>
               {project.description && <p className="max-w-prose whitespace-pre-wrap pt-2 text-sm text-muted-foreground">{project.description}</p>}
@@ -91,6 +94,16 @@ export function ProjectDetailClient({ project, stages, tasks, today, quotation, 
       </section>
       {message && <p role={message.error ? 'alert' : 'status'} className={`rounded-md border p-3 text-sm ${message.error ? 'border-danger/40 text-danger' : 'border-success/40 text-success'}`}>{message.text}</p>}
       {locked && <p className="text-sm text-muted-foreground">Proyek ini sudah ditutup, jadi tugasnya tidak bisa diubah. Untuk melanjutkan, ganti statusnya di atas.</p>}
+
+      {quotation && (
+        <section className="space-y-3 rounded-lg border border-border bg-surface p-5 sm:p-6">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center gap-3"><h2 className="font-semibold text-foreground">Tanda terima</h2>{receipt && <span className="text-sm text-muted-foreground">{`${receipt.number}, ${longDate(receipt.issuedAt)}`}</span>}{receipt?.practice && <PracticeBadge />}</div>
+            {receipt && <div className="flex flex-wrap gap-2"><Button asChild size="sm" variant="outline"><a href={`/api/tanda-terima/${project.id}`} target="_blank" rel="noopener"><Printer aria-hidden="true" />Lihat dan cetak</a></Button><Button asChild size="sm" variant="outline"><a href={`/api/tanda-terima/${project.id}?unduh`} download><Download aria-hidden="true" />Unduh PDF</a></Button></div>}
+          </div>
+          {receipt ? <MailNote kind="RECEIPT" refId={receipt.id} mail={receipt.mail} email={project.client_email} clientId={project.client_id} /> : <p className="text-sm text-muted-foreground">Jadi dan terkirim sendiri setelah pembayaran uang mukanya kamu catat di invoice.</p>}
+        </section>
+      )}
 
       {tracking ? <ProjectTrackingPanel project={project} tracking={tracking} siteUrl={siteUrl} /> : <p role="alert" className="rounded-md border border-danger/40 p-3 text-sm text-danger">Tautan pantau belum bisa dimuat. Coba lagi sebentar.</p>}
 

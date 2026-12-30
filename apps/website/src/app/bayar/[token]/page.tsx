@@ -30,6 +30,8 @@ export default async function InvoicePage({ params, searchParams }: { params: Pr
   }
   const credited = invoice.credited ?? 0;
   const balance = invoice.total - invoice.paid - credited;
+  // The last invoice of a project shows the whole price with the down payment taken off. What is left stays the same.
+  const agreed = invoice.project_sheet, view = agreed ?? { items: invoice.items, discount: invoice.discount ?? 0, total: invoice.total, paid: invoice.paid };
   const wallets = invoice.wallets ?? [];
   const payable = invoice.status === 'ISSUED' && balance > 0;
   const checking = payable && !!selesai && invoice.pending_orders.length > 0;
@@ -39,27 +41,27 @@ export default async function InvoicePage({ params, searchParams }: { params: Pr
       <div className="invoice-main">
         {invoice.invoice_number.startsWith('UJI-') && <p role="note" className="invoice-alert">Ini invoice uji coba. Bukan tagihan dan tidak perlu dibayar.</p>}
         <h1>Invoice {invoice.invoice_number}</h1>
-        <p className="lead">Untuk {invoice.client_name}. Jatuh tempo {date(invoice.due_date)}.</p>
+        <p className="lead">{agreed?.project && <>{`${agreed.project.name}, ${agreed.project.number}`}<br /></>}Untuk {invoice.client_name}. Jatuh tempo {date(invoice.due_date)}.</p>
         <ul className="invoice-items">
-          {invoice.items.map((item, index) => (
-            <li key={index}><span>{item.description.split('\n')[0]}{item.description.includes('\n') && <small>{item.description.split('\n').slice(1).join(' ')}</small>}{(item.quantity !== 1 || invoice!.items.length > 1) && <small>{Number(item.quantity).toLocaleString('id-ID')} {item.unit} × {rupiah(item.unit_price)}</small>}</span><strong>{rupiah(item.total)}</strong></li>
+          {view.items.map((item, index) => (
+            <li key={index}><span>{item.description.split('\n')[0]}{item.description.includes('\n') && <small>{item.description.split('\n').slice(1).join(' ')}</small>}{(item.quantity !== 1 || view.items.length > 1) && <small>{Number(item.quantity).toLocaleString('id-ID')} {item.unit} × {rupiah(item.unit_price)}</small>}</span><strong>{rupiah(item.total)}</strong></li>
           ))}
         </ul>
         <dl className="invoice-sum">
-          {Number(invoice.discount ?? 0) > 0 && <div><dt>Potongan kode unik</dt><dd>{`-${rupiah(Number(invoice.discount))}`}</dd></div>}
-          <div><dt>Total</dt><dd>{rupiah(invoice.total)}</dd></div>
+          {Number(view.discount) > 0 && <div><dt>{agreed ? 'Potongan' : 'Potongan kode unik'}</dt><dd>{`-${rupiah(Number(view.discount))}`}</dd></div>}
+          <div><dt>Total</dt><dd>{rupiah(view.total)}</dd></div>
           {credited > 0 && <div><dt>Dikurangi nota kredit</dt><dd>{rupiah(credited)}</dd></div>}
-          {invoice.paid > 0 && <div><dt>Sudah dibayar</dt><dd>{rupiah(invoice.paid)}</dd></div>}
+          {view.paid > 0 && <div><dt>{agreed && balance > 0 ? 'Uang muka' : 'Sudah dibayar'}</dt><dd>{rupiah(view.paid)}</dd></div>}
         </dl>
         {invoice.notes && <p className="invoice-notes">{invoice.notes}</p>}
         {invoice.business && <p className="invoice-from">Ditagihkan oleh {invoice.business.name}, {invoice.business.address}</p>}
       </div>
       <aside className={payable ? 'invoice-pay' : 'invoice-pay is-done'} aria-live="polite">
         {invoice.status === 'VOID' ? <><h2>Invoice dibatalkan</h2><p>Tagihan ini tidak perlu dibayar.</p></>
-          : !payable ? <><h2>Lunas</h2>{invoice.paid > 0 ? <p>Terima kasih. Pembayaran {rupiah(invoice.paid)} sudah kami terima.</p> : <p>Tidak ada lagi yang perlu dibayar.</p>}</>
+          : !payable ? <><h2>Lunas</h2>{view.paid > 0 ? <p>Terima kasih. Pembayaran {rupiah(view.paid)} sudah kami terima.</p> : <p>Tidak ada lagi yang perlu dibayar.</p>}</>
           : (
             <>
-              <p className="invoice-label">{invoice.paid + credited > 0 ? 'Sisa yang perlu dibayar' : 'Yang perlu dibayar'}</p>
+              <p className="invoice-label">{view.paid + credited > 0 ? 'Sisa yang perlu dibayar' : 'Yang perlu dibayar'}</p>
               <p className="invoice-amount">{rupiah(balance)}</p>
               {checking && <><AutoRefresh /><p role="status" className="invoice-alert">Pembayaranmu sedang diperiksa. Halaman ini berubah sendiri begitu masuk. Kalau kamu belum membayar, tekan tombol di bawah untuk melanjutkan.</p></>}
               {gagal && <p role="alert" className="invoice-alert">Halaman bayar belum bisa dibuka. Coba lagi sebentar{invoice.bank ? ', atau transfer ke rekening di bawah' : ', atau hubungi kami'}.</p>}

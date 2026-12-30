@@ -2,6 +2,7 @@
 
 import { revalidatePath } from 'next/cache';
 import type { CrmResult, ProjectStatus } from '@ruang-digital/types';
+import { withMails } from '../mails/after';
 import * as service from './service';
 
 async function refreshed<T>(work: Promise<CrmResult<T>>): Promise<CrmResult<T>> {
@@ -10,7 +11,7 @@ async function refreshed<T>(work: Promise<CrmResult<T>>): Promise<CrmResult<T>> 
   return result;
 }
 
-export async function createProjectAction(input: service.CreateProjectInput) { return refreshed(service.createProject(input)); }
+export async function createProjectAction(input: service.CreateProjectInput) { return refreshed(withMails(service.createProject(input))); }
 export async function setProjectStatusAction(id: string, status: ProjectStatus, note: string | null) { return refreshed(service.setProjectStatus(id, status, note)); }
 export async function updateProjectAction(id: string, input: service.ProjectDetailsInput) { return refreshed(service.updateProject(id, input)); }
 export async function addStageAction(projectId: string, name: string, weight: number, order: number) { return refreshed(service.addStage(projectId, name, weight, order)); }

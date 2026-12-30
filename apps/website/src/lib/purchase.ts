@@ -13,12 +13,6 @@ export interface Purchase {
 }
 export const getPurchase = (token: string) => callDatabase<Purchase | null>('get_purchase', { p_token: token });
 type Started = { status: 'RATE_LIMITED' } | { status: 'OK'; token: string; number: number; is_new: boolean };
-export async function startPurchase(input: { submission: string; name: string; phone: string; title: string; codes: string[]; all: boolean; price: number; items: OrderLine[]; ip: string }): Promise<Started> {
-  const order = { p_submission: input.submission, p_name: input.name, p_phone: input.phone, p_title: input.title, p_codes: input.codes, p_all: input.all, p_price: input.price, p_ip_hash: input.ip };
-  try { return await callDatabase<Started>('start_purchase', { ...order, p_items: input.items }); } catch (error) {
-    // A database that does not keep the lines yet still sells; the invoice then has one line.
-    if (!(error instanceof Error) || !error.message.endsWith('_404')) throw error;
-    return callDatabase<Started>('start_purchase', order);
-  }
-}
+export const startPurchase = (input: { submission: string; name: string; phone: string; email: string; title: string; codes: string[]; all: boolean; price: number; items: OrderLine[]; ip: string }) =>
+  callDatabase<Started>('start_purchase', { p_submission: input.submission, p_name: input.name, p_phone: input.phone, p_title: input.title, p_codes: input.codes, p_all: input.all, p_price: input.price, p_ip_hash: input.ip, p_items: input.items, p_email: input.email });
 export const claimPurchase = (token: string, way: PayWay) => callDatabase<{ status: 'UNKNOWN' | 'SAME' | 'PAID' | 'CANCELLED' } | { status: 'NEW'; number: number; amount: number }>('claim_purchase', { p_token: token, p_method: way });

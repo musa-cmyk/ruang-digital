@@ -7,6 +7,8 @@ import { Check, ExternalLink, MessageCircle, ReceiptText, X } from 'lucide-react
 import { PAY_WAYS, TEMPLATE_CODES, type PayWay } from '@ruang-digital/business';
 import type { CrmResult } from '@ruang-digital/types';
 import { Button } from '@ruang-digital/ui/components/button';
+import { MailNote } from '@/components/mails/MailNote';
+import type { MailState } from '@/lib/mails/service';
 import { useConfirm } from '@/components/crm/useConfirm';
 import { rupiah, shortDate, whatsappNumber } from '@/lib/finance/format';
 import { cancelPurchaseAction, confirmPurchaseAction } from '@/lib/purchases/actions';
@@ -15,7 +17,7 @@ import type { Purchase } from '@/lib/purchases/service';
 const WAY: Record<PayWay, string> = { QRIS: 'QRIS', DANA: 'DANA', OVO: 'OVO', GOPAY: 'GoPay', BANK: 'Rekening bank' };
 const PAID_SHOWN = 10;
 
-export function PurchasesClient({ items, stock, siteUrl }: { items: Purchase[]; stock: string[] | null; siteUrl: string }) {
+export function PurchasesClient({ items, mails, stock, siteUrl }: { items: Purchase[]; mails: MailState[]; stock: string[] | null; siteUrl: string }) {
   const router = useRouter();
   const { ask, dialog } = useConfirm();
   const [pending, start] = useTransition();
@@ -48,6 +50,7 @@ export function PurchasesClient({ items, stock, siteUrl }: { items: Purchase[]; 
         <p className="font-semibold text-foreground"><span className="tabular-nums">{rupiah(item.amount)}</span>, <span translate="no">{item.buyer_name}</span></p>
         <p className="text-muted-foreground"><span>{item.title}</span></p>
         <p className="text-muted-foreground"><span>{`Nomor ${item.number}`}</span>, <span>{shortDate(item.paid_at ?? item.claimed_at ?? item.created_at)}</span>{item.method && <>, <span>{WAY[item.method]}</span></>}</p>
+        {item.status === 'PAID' && item.buyer_email ? <MailNote kind="PURCHASE" refId={item.id} mail={mails.find((mail) => mail.ref_id === item.id) ?? null} email={item.buyer_email} /> : item.buyer_email && <p translate="no" className="text-muted-foreground">{item.buyer_email}</p>}
         {item.status !== 'WAITING' && missing(item).length > 0 && <p className="text-warning">{`Belum ada berkasnya di BoxQu: ${missing(item).join(', ')}.`}</p>}
       </div>
       <div className="flex flex-wrap items-center gap-2">
@@ -55,7 +58,7 @@ export function PurchasesClient({ items, stock, siteUrl }: { items: Purchase[]; 
           <select id={`lewat-${item.id}`} className="h-9 rounded-md border border-border bg-background px-2 text-sm text-foreground" value={way(item)} onChange={(event) => setWays({ ...ways, [item.id]: event.target.value as PayWay })}>{PAY_WAYS.map((id) => <option key={id} value={id}>{WAY[id]}</option>)}</select>
           <Button size="sm" variant={item.status === 'CLAIMED' ? 'default' : 'outline'} disabled={pending} onClick={() => void confirm(item)}><Check aria-hidden="true" />Uang sudah masuk</Button></>}
         {item.invoice_id && <Button asChild size="sm" variant="outline"><Link href={`/finance/invoices/${item.invoice_id}`}><ReceiptText aria-hidden="true" />Invoice</Link></Button>}
-        <Button asChild size="sm" variant="outline"><a href={send(item)} target="_blank" rel="noopener noreferrer"><MessageCircle aria-hidden="true" />WhatsApp</a></Button>
+        {item.buyer_phone && <Button asChild size="sm" variant="outline"><a href={send(item)} target="_blank" rel="noopener noreferrer"><MessageCircle aria-hidden="true" />WhatsApp</a></Button>}
         {item.status !== 'PAID' && <Button size="sm" variant="ghost" className="text-danger" disabled={pending} onClick={() => void cancel(item)} aria-label={`Batalkan pembelian ${item.buyer_name}`}><X aria-hidden="true" /></Button>}
       </div>
     </li>

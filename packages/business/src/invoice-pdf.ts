@@ -14,6 +14,11 @@ export interface InvoiceSheet {
   wallets: Array<{ name: string; number: string; holder_name: string }>;
   /** The code as squares: `size` units wide, one "Mx yh1v1h-1z" per dark square. */
   qris: { size: number; path: string; name: string } | null;
+  /** RECEIPT: proof that the down payment arrived and the work starts. It asks for nothing. */
+  kind?: 'INVOICE' | 'RECEIPT';
+  tax?: number;
+  /** `link` is the page where the client follows the work. */
+  project?: { number: string; name: string; start?: string | null; deadline?: string | null; link?: string | null; promises?: string[] } | null;
   /** Where the client pays and sees this invoice. */
   link: string | null; site: string; signer: string;
   logo: { door: string; leaf: string; words: string; dot: { x: number; y: number; r: number } };
@@ -30,6 +35,7 @@ const rupiah = (amount: number) => `${amount < 0 ? '-' : ''}Rp${Math.round(Math.
 const day = (value: string) => new Intl.DateTimeFormat('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Jakarta' }).format(new Date(value));
 /** "+6281234567890" becomes "0812-3456-7890". */
 export const localPhone = (value: string) => { const digits = value.replace(/\D/g, '').replace(/^62/, '0'); return /^08\d{8,11}$/.test(digits) ? digits.replace(/(\d{4})(\d{4})(\d+)/, '$1-$2-$3') : value; };
+const date = (value: string) => new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Jakarta' }).format(new Date(value));
 export const PAY_WAY_NAME: Record<string, string> = { QRIS: 'QRIS', DANA: 'DANA', OVO: 'OVO', GOPAY: 'GoPay', BANK: 'Transfer bank', BANK_TRANSFER: 'Transfer bank', E_WALLET: 'E-wallet atau QRIS', CASH: 'Tunai', GATEWAY: 'Midtrans', OTHER: 'Lainnya' };
 
 const LEFT = 48, RIGHT = 547, FLOOR = 56, NAVY = '0.043 0.071 0.125', LIME = '0.659 0.973 0.263', SLATE = '0.29 0.333 0.408', WHITE = '1 1 1', MIST = '0.957 0.961 0.973', LINE = '0.8 0.82 0.86', PALE = '0.78 0.82 0.88';
@@ -64,7 +70,7 @@ export function invoicePdf(sheet: InvoiceSheet): Uint8Array<ArrayBuffer> {
   /** Starts a new page when what follows does not fit. */
   const room = (needed: number) => { if (y - needed >= FLOOR) return false; next(); return true; };
 
-  const left = Number(sheet.total) - Number(sheet.paid) - Number(sheet.credited), settled = sheet.status === 'ISSUED' && left <= 0, open = sheet.status === 'ISSUED' && left > 0;
+  const left = Number(sheet.total) - Number(sheet.paid) - Number(sheet.credited), settled = sheet.status === 'ISSUED' && left <= 0, receipt = sheet.kind === 'RECEIPT', open = sheet.status === 'ISSUED' && left > 0 && !receipt, project = sheet.project ?? null;
   const { business, client } = sheet;
 
   // Who sends it, and which invoice this is.
@@ -72,9 +78,9 @@ export function invoicePdf(sheet: InvoiceSheet): Uint8Array<ArrayBuffer> {
   draw(LEFT, 812, 0.1, WHITE, true);
   say('Rincian kontak', LEFT, 742, 11, { bold: true, color: WHITE });
   [business.phone && `WhatsApp: ${localPhone(business.phone)}`, business.email && `Email: ${business.email}`, business.address && `Alamat: ${business.address}`, business.tax_id && `NPWP: ${business.tax_id}`, `Situs: ${sheet.site}`].filter((line): line is string => Boolean(line)).forEach((line, index) => say(fold(line, 270, 9)[0]!, LEFT, 727 - index * 13, 9, { color: PALE }));
-  say('INVOICE', RIGHT, 784, 32, { bold: true, color: WHITE, end: true });
+  say(receipt ? 'TANDA TERIMA' : 'INVOICE', RIGHT, 784, receipt ? 27 : 32, { bold: true, color: WHITE, end: true });
   say(sheet.number ? `No: ${sheet.number}` : 'Belum diterbitkan', RIGHT, 764, 11.5, { bold: true, color: LIME, end: true });
-  [['Tanggal', sheet.issued_at], ['Jatuh tempo', sheet.due_date]].forEach(([label, value], index) => { say(label!, RIGHT, 740 - index * 32, 9.5, { bold: true, color: WHITE, end: true }); say(value ? day(value) : 'Belum ditentukan', RIGHT, 727 - index * 32, 9, { color: PALE, end: true }); });
+  [['Tanggal', sheet.issued_at], receipt ? ['Perkiraan selesai', project?.deadline ?? null] : ['Jatuh tempo', sheet.due_date]].forEach(([label, value], index) => { say(label!, RIGHT, 740 - index * 32, 9.5, { bold: true, color: WHITE, end: true }); say(value ? day(value) : 'Belum ditentukan', RIGHT, 727 - index * 32, 9, { color: PALE, end: true }); });
   y = 624;
   if (sheet.practice || sheet.status !== 'ISSUED') {
     const warning = sheet.practice ? 'Uji coba. Bukan tagihan dan tidak perlu dibayar.' : sheet.status === 'DRAFT' ? 'Draft. Belum menjadi tagihan resmi.' : 'Invoice ini sudah dibatalkan dan tidak perlu dibayar.';
@@ -86,12 +92,18 @@ export function invoicePdf(sheet: InvoiceSheet): Uint8Array<ArrayBuffer> {
   const top = y, name = fold(client.name, 280, 15, true).slice(0, 2);
   y -= 18; name.forEach((line) => { say(line, LEFT, y, 15, { bold: true }); y -= 17; });
   for (const line of [client.phone && localPhone(client.phone), client.email, client.address].filter((text): text is string => Boolean(text)).flatMap((text) => fold(text, 280, 9).slice(0, 2))) { say(line, LEFT, y + 1, 9, { color: SLATE }); y -= 13; }
-  const amount = sheet.status === 'VOID' ? 0 : settled ? Number(sheet.paid) || Number(sheet.total) : left;
-  say(settled ? 'Sudah dibayar' : 'Jumlah yang harus dibayar', RIGHT, top, 9.5, { color: SLATE, end: true });
+  const amount = sheet.status === 'VOID' ? 0 : receipt ? Number(sheet.paid) : settled ? Number(sheet.paid) || Number(sheet.total) : left;
+  say(receipt ? (left > 0 ? 'Uang muka diterima' : 'Pembayaran diterima') : settled ? 'Sudah dibayar' : 'Jumlah yang harus dibayar', RIGHT, top, 9.5, { color: SLATE, end: true });
   say(rupiah(amount), RIGHT, top - 25, 24, { bold: true, end: true });
-  const stamp = sheet.status === 'VOID' ? 'Dibatalkan' : sheet.status === 'DRAFT' ? 'Draft' : settled ? 'Lunas' : Number(sheet.paid) > 0 ? 'Dibayar sebagian' : 'Belum lunas', size = wide(stamp, 10, true) + 22;
-  box(RIGHT - size, top - 53, size, 19, settled ? LIME : '0.898 0.906 0.922'); say(stamp, RIGHT - 11, top - 47, 10, { bold: true, end: true });
+  const stamp = sheet.status === 'VOID' ? 'Dibatalkan' : sheet.status === 'DRAFT' ? 'Draft' : receipt ? 'Diterima' : settled ? 'Lunas' : Number(sheet.paid) > 0 ? 'Dibayar sebagian' : 'Belum lunas', size = wide(stamp, 10, true) + 22;
+  box(RIGHT - size, top - 53, size, 19, settled || receipt ? LIME : '0.898 0.906 0.922'); say(stamp, RIGHT - 11, top - 47, 10, { bold: true, end: true });
   y = Math.min(y, top - 58) - 32;
+  if (project) {
+    const facts: Array<[string, string]> = [['Project', project.name], ['Nomor', project.number], ...(receipt && project.start ? [['Mulai dikerjakan', date(project.start)] as [string, string]] : [])], columns = [LEFT + 12, 318, 432];
+    y += 12; box(LEFT, y - 30, RIGHT - LEFT, 44, MIST); box(LEFT, y - 30, 3, 44, LIME);
+    facts.forEach(([label, value], index) => { say(label, columns[index]!, y, 8.5, { color: SLATE }); say(fold(value, index ? 108 : 250, 10.5, true)[0]!, columns[index]!, y - 16, 10.5, { bold: true }); });
+    y -= 62;
+  }
 
   // What was bought.
   const UNIT = 372, COUNT = 412, TOTAL = 446;
@@ -108,8 +120,8 @@ export function invoicePdf(sheet: InvoiceSheet): Uint8Array<ArrayBuffer> {
   });
 
   // The sum on the right, the payment on the left.
-  const sums: Array<[string, number]> = [['Subtotal', Number(sheet.total) + Number(sheet.discount)], ...(sheet.discount > 0 ? [['Potongan kode unik', -sheet.discount] as [string, number]] : []), ['Pajak', 0]];
-  const after: Array<[string, number]> = [...(sheet.credited > 0 ? [['Nota kredit', -sheet.credited] as [string, number]] : []), ...(sheet.paid > 0 ? [['Sudah dibayar', -sheet.paid] as [string, number]] : []), ...(sheet.paid + sheet.credited > 0 ? [['Sisa', Math.max(0, left)] as [string, number]] : [])];
+  const sums: Array<[string, number]> = [['Subtotal', Number(sheet.total) + Number(sheet.discount) - Number(sheet.tax ?? 0)], ...(sheet.discount > 0 ? [[project ? 'Potongan' : 'Potongan kode unik', -sheet.discount] as [string, number]] : []), ['Pajak', Number(sheet.tax ?? 0)]];
+  const after: Array<[string, number]> = [...(sheet.credited > 0 ? [['Nota kredit', -sheet.credited] as [string, number]] : []), ...(sheet.paid > 0 ? [[project ? (left > 0 ? 'Uang muka' : 'Sudah dibayar') : 'Sudah dibayar', -sheet.paid] as [string, number]] : []), ...(sheet.paid + sheet.credited > 0 ? [[receipt && left > 0 ? 'Sisa saat project jadi' : 'Sisa', Math.max(0, left)] as [string, number]] : [])];
   const code = open ? sheet.qris : null, sumHeight = 18 + sums.length * 18 + 40 + after.length * 17 + (code ? 94 : 0), payHeight = open ? 150 : 90;
   y -= 22; room(Math.max(sumHeight, payHeight)); box(LEFT, y, RIGHT - LEFT, 1.5, NAVY); y -= 18;
   const start = y, SUM = 330;
@@ -117,11 +129,12 @@ export function invoicePdf(sheet: InvoiceSheet): Uint8Array<ArrayBuffer> {
   let at = y - 19;
   sums.forEach(([label, value]) => { say(label, SUM + 14, at, 10, { color: PALE }); say(rupiah(value), RIGHT - 14, at, 10, { color: WHITE, end: true }); at -= 18; });
   box(SUM + 14, at + 10, RIGHT - SUM - 28, .7, '0.35 0.4 0.49'); at -= 7;
-  say('Total', SUM + 14, at, 13, { bold: true, color: WHITE }); say(rupiah(sheet.total), RIGHT - 14, at, 13, { bold: true, color: LIME, end: true }); at -= 32;
-  after.forEach(([label, value]) => { const last = label === 'Sisa'; say(label, SUM + 14, at, 10, { bold: last }); say(rupiah(value), RIGHT - 14, at, 10, { bold: last, end: true }); at -= 17; });
+  say(receipt ? 'Harga sepakat' : 'Total', SUM + 14, at, 13, { bold: true, color: WHITE }); say(rupiah(sheet.total), RIGHT - 14, at, 13, { bold: true, color: LIME, end: true }); at -= 32;
+  after.forEach(([label, value]) => { const last = label.startsWith('Sisa'); say(label, SUM + 14, at, 10, { bold: last }); say(rupiah(value), RIGHT - 14, at, 10, { bold: last, end: true }); at -= 17; });
   say(sheet.payments.length > 0 ? 'Pembayaran' : 'Cara pembayaran', LEFT, y - 14, 12, { bold: true }); y -= 32;
   const note = (text: string, bold = false) => fold(text, 262, 9, bold).forEach((line) => { say(line, LEFT, y, 9, { bold, color: bold ? NAVY : SLATE }); y -= 13; });
   for (const payment of sheet.payments.slice(0, 6)) { note(`${PAY_WAY_NAME[payment.way] ?? payment.way}, ${rupiah(payment.amount)}`, true); note(`Diterima ${day(payment.paid_at)}`); y -= 3; }
+  if (receipt && project?.link) { const text = 'Pantau pengerjaannya', width = wide(text, 10, true) + 28; y -= 6; box(LEFT, y - 12, width, 22, LIME); say(text, LEFT + 14, y - 5, 10, { bold: true }); links.push({ page: pages.length, rect: `${LEFT} ${(y - 12).toFixed(2)} ${(LEFT + width).toFixed(2)} ${(y + 10).toFixed(2)}`, to: project.link }); y -= 24; }
   if (open) {
     if (sheet.link) { const text = 'Bayar di halaman invoice ini', width = wide(text, 10, true) + 28; box(LEFT, y - 12, width, 22, LIME); say(text, LEFT + 14, y - 5, 10, { bold: true }); links.push({ page: pages.length, rect: `${LEFT} ${(y - 12).toFixed(2)} ${(LEFT + width).toFixed(2)} ${(y + 10).toFixed(2)}`, to: sheet.link }); y -= 28; note('Atau kirim langsung ke:', true); }
     if (sheet.bank) note(`${sheet.bank.bank_name} ${sheet.bank.account_number} a.n. ${sheet.bank.account_holder_name}`);
@@ -136,6 +149,11 @@ export function invoicePdf(sheet: InvoiceSheet): Uint8Array<ArrayBuffer> {
 
   if (sheet.notes) { room(40); say('Catatan', LEFT, y, 10, { bold: true }); y -= 14; for (const line of sheet.notes.split('\n').flatMap((part) => fold(part, RIGHT - LEFT, 9))) { room(13); say(line, LEFT, y, 9, { color: SLATE }); y -= 13; } y -= 10; }
 
+  if (receipt && project?.promises?.length) {
+    room(24 + project.promises.length * 14); say('Yang kamu dapat', LEFT, y, 10, { bold: true }); y -= 15;
+    for (const line of project.promises) { box(LEFT, y + 1.5, 4, 4, LIME); fold(line, RIGHT - LEFT - 14, 9).forEach((part) => { say(part, LEFT + 12, y, 9, { color: SLATE }); y -= 13; }); } y -= 10;
+  }
+
   // Who stands behind it.
   room(52); y -= 6;
   say('Hormat kami,', LEFT, y, 9.5, { color: SLATE }); draw(LEFT, y - 12, 0.085, NAVY, false);
@@ -143,11 +161,11 @@ export function invoicePdf(sheet: InvoiceSheet): Uint8Array<ArrayBuffer> {
   say('Terima kasih', RIGHT, y - 28, 17, { bold: true, end: true }); say(`Ketentuan: ${sheet.site}/harga`, RIGHT, y - 43, 9, { color: SLATE, end: true });
   pages.push(out);
 
-  const feet = pages.map((content, index) => `${content}${LINE} rg ${LEFT} 48 ${RIGHT - LEFT} .6 re f\n${(out = '', say([sheet.number && `Invoice ${sheet.number}`, `Dibuat otomatis oleh ${business.name}`].filter(Boolean).join('. '), LEFT, 34, 8, { color: SLATE }), pages.length > 1 && say(`Halaman ${index + 1} dari ${pages.length}`, RIGHT, 34, 8, { color: SLATE, end: true }), out)}`);
+  const feet = pages.map((content, index) => `${content}${LINE} rg ${LEFT} 48 ${RIGHT - LEFT} .6 re f\n${(out = '', say([sheet.number && `${receipt ? 'Tanda terima' : 'Invoice'} ${sheet.number}`, `Dibuat otomatis oleh ${business.name}`].filter(Boolean).join('. '), LEFT, 34, 8, { color: SLATE }), pages.length > 1 && say(`Halaman ${index + 1} dari ${pages.length}`, RIGHT, 34, 8, { color: SLATE, end: true }), out)}`);
   const parts = ['<< /Type /Catalog /Pages 2 0 R >>', `<< /Type /Pages /Kids [${feet.map((_, index) => `${5 + index * 2} 0 R`).join(' ')}] /Count ${feet.length} >>`,
     '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>', '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>',
     ...feet.flatMap((content, index) => [`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /R 3 0 R /B 4 0 R >> >> /Contents ${6 + index * 2} 0 R /Annots [${links.filter((link) => link.page === index).map((link) => `<< /Type /Annot /Subtype /Link /Rect [${link.rect}] /Border [0 0 0] /A << /S /URI /URI (${quoted(link.to)}) >> >>`).join(' ')}] >>`, `<< /Length ${content.length} >>\nstream\n${content}endstream`]),
-    `<< /Title (${quoted(plain(`Invoice ${sheet.number ?? 'draft'}`))}) /Author (${quoted(plain(business.name))}) >>`];
+    `<< /Title (${quoted(plain(`${receipt ? 'Tanda terima' : 'Invoice'} ${sheet.number ?? 'draft'}`))}) /Author (${quoted(plain(business.name))}) >>`];
   let file = '%PDF-1.4\n';
   const places = parts.map((part, index) => { const position = file.length; file += `${index + 1} 0 obj\n${part}\nendobj\n`; return position; });
   const table = file.length;

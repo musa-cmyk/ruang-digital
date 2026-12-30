@@ -1,3 +1,4 @@
+import type { AgreedSheet } from '@ruang-digital/business';
 import type { EWalletProvider } from '@ruang-digital/types';
 import { callDatabase } from './database';
 import { fetchPaymentStatus, gatewayOutcome, gatewayTime, type GatewayConfig, type GatewayOutcome } from './midtrans';
@@ -24,6 +25,8 @@ export interface PublicInvoice {
   bank: { bank_name: string; account_number: string; account_holder_name: string } | null;
   wallets: Array<{ provider: EWalletProvider; number: string; holder_name: string }>;
   qris?: { payload: string; name: string } | null;
+  /** Only on the last invoice of a project: the whole price and everything paid for it. */
+  project_sheet?: AgreedSheet | null;
   pending_orders: string[];
 }
 

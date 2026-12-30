@@ -997,6 +997,18 @@ export type Database = {
         Update: Partial<Omit<import('./index').BoxItemRead, 'id' | 'workspace_id' | 'created_at'>>;
         Relationships: [];
       };
+      client_mails: {
+        Row: import('./index').ClientMailRead;
+        Insert: never;
+        Update: never;
+        Relationships: [];
+      };
+      project_receipts: {
+        Row: import('./index').ProjectReceiptRead;
+        Insert: never;
+        Update: never;
+        Relationships: [];
+      };
       push_devices: {
         Row: import('./index').PushDeviceRead;
         Insert: never;
@@ -1308,6 +1320,12 @@ export type Database = {
       ensure_push_keys: { Args: { p_public: string | null; p_private: string | null }; Returns: string | null };
       save_push_device: { Args: { p_endpoint: string; p_p256dh: string; p_auth: string; p_label: string }; Returns: string };
       get_my_push_targets: { Args: Record<string, never>; Returns: unknown };
+      get_invoice_sheet: { Args: { p_invoice_id: string }; Returns: unknown };
+      get_mail_account: { Args: Record<string, never>; Returns: string | null };
+      save_mail_account: { Args: { p_address: string; p_secret: string }; Returns: undefined };
+      remove_mail_account: { Args: Record<string, never>; Returns: undefined };
+      due_client_mails: { Args: Record<string, never>; Returns: string[] };
+      line_up_client_mail: { Args: { p_kind: string; p_ref: string | null }; Returns: { status: 'READY' | 'NO_ACCOUNT' | 'NO_ADDRESS'; id?: string } };
       confirm_purchase: { Args: { p_id: string; p_method: string }; Returns: { status: string } };
       cancel_purchase: { Args: { p_id: string }; Returns: string };
       create_box_key: { Args: { p_holder: string; p_codes: string[]; p_all_templates: boolean; p_price: number }; Returns: string };

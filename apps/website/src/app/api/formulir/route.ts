@@ -1,12 +1,13 @@
 import { after, type NextRequest } from 'next/server';
 import { readOrderForm } from '@ruang-digital/business';
+import { thankForOrder } from '@/lib/client-mail';
 import { CONTROL_URL, notifyOwner } from '@/lib/notify';
 import { saveOrderForm, serviceName, type FormOutcome } from '@/lib/order-form';
 import { isLinkToken } from '@/lib/quotation';
 import { readOwnJson, reply } from '@/lib/visitor';
 
 export const runtime = 'nodejs';
-export const maxDuration = 15;
+export const maxDuration = 30;
 
 /** Sending the same form twice changes nothing, so the page may safely try again. */
 export async function POST(request: NextRequest) {
@@ -20,5 +21,6 @@ export async function POST(request: NextRequest) {
   if (outcome === 'UNKNOWN') return reply(404, { message: 'Tautan formulirnya tidak dikenal.' });
   if (outcome === 'LOCKED' || outcome === 'CLOSED') return reply(409, { message: 'Formulir ini sudah kami bahas, jadi perubahannya kita bicarakan lewat WhatsApp.' });
   if (outcome !== 'SAME') after(() => notifyOwner(`${outcome === 'NEW' ? 'Formulir lengkap masuk' : 'Klien mengubah formulirnya'}: ${serviceName(form.value.service)}.\nRancangannya sudah terisi${form.value.filesBy === 'whatsapp' ? ', berkasnya menyusul lewat WhatsApp' : ''}.\nBuka: ${CONTROL_URL}/sales/briefs`));
+  if (outcome === 'NEW') after(() => thankForOrder(String(input.token)));
   return reply(200, { status: 'saved' });
 }
