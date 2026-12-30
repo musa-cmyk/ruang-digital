@@ -269,16 +269,8 @@ details[open] .faq-mark i{rotate:45deg}
 details p{padding:0 0 24px;color:var(--slate);max-width:38em}
 .closing-outer{padding-bottom:clamp(16px,2vw,32px)}
 .closing{position:relative;overflow:hidden;isolation:isolate;touch-action:pan-y;display:grid;justify-items:center;gap:26px;padding:clamp(56px,6.4vw,92px) var(--gap);border-radius:28px;background:var(--lime);text-align:center}
-.waves{position:absolute;inset:0;z-index:-1;overflow:hidden;border-radius:inherit}
-.waves i{position:absolute;left:0;bottom:-2px;width:calc(100% + 1200px);height:34%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 200' preserveAspectRatio='none'%3E%3Cpath fill='%23B7FF69' d='M0 90C200 20 400 20 600 90S1000 160 1200 90V200H0Z'/%3E%3C/svg%3E") 0 100%/1200px 100% repeat-x;animation:swell 19s linear infinite paused}
-.waves i:nth-last-child(2){height:26%;left:-1200px;width:calc(100% + 2400px);animation-duration:27s;animation-direction:reverse;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 200' preserveAspectRatio='none'%3E%3Cpath fill='%2396F22F' d='M0 90C200 20 400 20 600 90S1000 160 1200 90V200H0Z'/%3E%3C/svg%3E")}
-.waves i:last-child{height:16%;animation-duration:14s;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 200' preserveAspectRatio='none'%3E%3Cpath fill='%23C6FF8A' d='M0 90C200 20 400 20 600 90S1000 160 1200 90V200H0Z'/%3E%3C/svg%3E")}
-.is-seen .waves i{animation-play-state:running}
-@keyframes swell{to{transform:translateX(-1200px)}}
-.waves b{position:absolute;width:320px;height:320px;margin:-160px;border-radius:50%;background:radial-gradient(closest-side,#fff0 62%,#ffffff40 92%,#ffffffb0 97%,#fff0);opacity:0;animation:ring 1.5s cubic-bezier(.15,.6,.4,1)}
-.waves b.is-big{width:520px;height:520px;margin:-260px}
-@keyframes ring{from{transform:scale(.06);opacity:.85}to{transform:none;opacity:0}}
-@media (prefers-reduced-motion:reduce){.waves b{display:none}.waves i,.water::before{animation:none}}
+.pond{position:absolute;inset:0;z-index:-1;width:100%;height:100%;border-radius:inherit}
+@media (prefers-reduced-motion:reduce){.water::before{animation:none}}
 .closing h2{max-width:14em;font-size:clamp(1.89rem,3.55vw,3.2rem)}
 .footer{background:var(--navy);color:#C6CEDA}
 .footer :focus-visible{outline-color:var(--lime)}
