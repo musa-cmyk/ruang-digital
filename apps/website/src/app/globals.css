@@ -411,7 +411,7 @@ details p{padding:0 0 24px;color:var(--slate);max-width:38em}
 .invoice-pay h2{font-size:1.9rem}
 .invoice-amount{font-size:clamp(1.89rem,2.66vw,2.4rem);font-weight:800;letter-spacing:-.04em;line-height:1.1;font-variant-numeric:tabular-nums}
 .pay-button{width:100%;min-height:60px;font-size:1.1rem}
-.invoice-alert{padding:14px 16px;background:#FFE3B3;color:var(--navy);font-weight:600}
+.invoice-alert{padding:14px 16px;background:#FFE3B3;color:var(--navy);font-weight:600;margin-bottom:22px}
 .invoice-bank{display:grid;gap:8px;padding-top:20px;border-top:1px solid #2A3548}
 .invoice-bank h2{font-size:1.15rem;letter-spacing:-.02em}
 .invoice-bank strong{display:block;font-size:1.5rem;letter-spacing:.01em;font-variant-numeric:tabular-nums}
