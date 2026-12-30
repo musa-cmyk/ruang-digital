@@ -15,12 +15,14 @@ import { InvoiceForm } from './InvoiceForm';
 import { PracticeBadge } from './PracticeMark';
 import { InvoiceStatusBadge } from './InvoiceStatusBadge';
 import { ReasonDialog } from './ReasonDialog';
+import { MailNote } from '@/components/mails/MailNote';
+import type { MailState } from '@/lib/mails/service';
 import { MoneyInput } from '@/components/form/MoneyInput';
 
 const field = 'mt-1 block w-full min-w-0 rounded-md border border-border bg-background px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-ring/50';
 type Dialog = { kind: 'issue' } | { kind: 'void' } | { kind: 'delete' } | { kind: 'practice' } | { kind: 'reverse'; paymentId: string; amount: number } | null;
 
-export function InvoiceDetailClient({ invoice, items, payments, credits }: InvoiceDetail) {
+export function InvoiceDetailClient({ invoice, items, payments, credits, project, mails }: InvoiceDetail & { project: { id: string; name: string; total: number } | null; mails: MailState[] }) {
   const router = useRouter();
   const [pending, start] = useTransition();
   const [dialog, setDialog] = useState<Dialog>(null);
@@ -86,6 +88,7 @@ export function InvoiceDetailClient({ invoice, items, payments, credits }: Invoi
             {invoice.is_practice && <p className="text-sm text-muted-foreground">Tidak masuk hitungan uang dan tidak memakai nomor resmi.</p>}
             <p className="text-sm text-foreground">Untuk <Link href={`/crm/clients/${invoice.client_id}`} className="font-semibold hover:underline">{invoice.client_name}</Link></p>
             {[invoice.client_phone && localPhone(invoice.client_phone), invoice.client_email, invoice.client_address].some(Boolean) && <p translate="no" className="text-sm text-muted-foreground">{[invoice.client_phone && localPhone(invoice.client_phone), invoice.client_email, invoice.client_address].filter(Boolean).join(', ')}</p>}
+            {project && <p className="text-sm text-muted-foreground"><Link href={`/projects/${project.id}`} className="font-medium text-foreground hover:underline">{project.name}</Link>, <span>{`di PDF tertulis harga penuh ${rupiah(project.total)} dikurangi uang muka`}</span></p>}
             {invoice.issued_at && <p className="text-sm text-muted-foreground">{`Diterbitkan ${longDate(invoice.issued_at)}`}</p>}
             {invoice.due_date && <p className="text-sm text-muted-foreground">Jatuh tempo {longDate(invoice.due_date)}</p>}
             {invoice.void_reason && <p className="text-sm text-muted-foreground">Alasan dibatalkan: {invoice.void_reason}</p>}
@@ -120,6 +123,7 @@ export function InvoiceDetailClient({ invoice, items, payments, credits }: Invoi
                 <Button variant="outline" onClick={() => navigator.clipboard.writeText(link).then(() => setMessage({ error: false, text: 'Tautan disalin.' }), () => setMessage({ error: true, text: 'Tautan tidak bisa disalin otomatis. Salin manual dari kotak di atas.' }))}><Copy aria-hidden="true" />Salin tautan</Button>
                 {phone && balance > 0 && <Button variant="outline" asChild><a href={chat} target="_blank" rel="noopener noreferrer"><MessageCircle aria-hidden="true" />Kirim lewat WhatsApp</a></Button>}
               </div>
+              {project && <MailNote key={balance > 0 ? 'BILL' : 'PAID'} kind={balance > 0 ? 'BILL' : 'PAID'} refId={invoice.id} mail={mails.find((mail) => mail.kind === (balance > 0 ? 'BILL' : 'PAID')) ?? null} email={invoice.client_email ?? null} clientId={invoice.client_id} />}
             </section>
             {balance > 0 && (
               <form onSubmit={record} className="min-w-0 space-y-4 rounded-lg border border-border bg-surface p-5 sm:p-6">
@@ -159,7 +163,7 @@ export function InvoiceDetailClient({ invoice, items, payments, credits }: Invoi
           </section>
         )}
       </div>
-      <ConfirmModal isOpen={dialog?.kind === 'issue'} title="Terbitkan invoice ini?" description={invoice.is_practice ? 'Invoice mendapat nomor uji coba. Nomor resmi tidak terpakai.' : 'Invoice mendapat nomor resmi dan isinya tidak bisa diubah lagi. Setelah itu tautan bayarnya aktif.'} confirmLabel="Terbitkan" isLoading={pending} onCancel={() => setDialog(null)} onConfirm={() => run(() => issueInvoiceAction(invoice.id), 'Invoice terbit. Tautan bayarnya siap dikirim.')} />
+      <ConfirmModal isOpen={dialog?.kind === 'issue'} title="Terbitkan invoice ini?" description={invoice.is_practice ? 'Invoice mendapat nomor uji coba. Nomor resmi tidak terpakai.' : project && invoice.client_email ? 'Ini tagihan terakhir project. Kalau email sudah menyala, klien langsung dikabari bahwa project-nya sudah jadi, jadi terbitkan setelah hasilnya siap. Isinya tidak bisa diubah lagi.' : 'Invoice mendapat nomor resmi dan isinya tidak bisa diubah lagi. Setelah itu tautan bayarnya aktif.'} confirmLabel="Terbitkan" isLoading={pending} onCancel={() => setDialog(null)} onConfirm={() => run(() => issueInvoiceAction(invoice.id), 'Invoice terbit. Tautan bayarnya siap dikirim.')} />
       <ConfirmModal isOpen={dialog?.kind === 'practice'} title={invoice.is_practice ? 'Jadikan invoice sungguhan?' : 'Tandai sebagai uji coba?'} description={invoice.is_practice ? 'Invoice masuk hitungan uang dan memakai nomor resmi. Pembayaran yang kamu catat sendiri ikut dihitung.' : 'Invoice dan pembayaran yang kamu catat sendiri keluar dari hitungan uang. Nomor resminya dilepas.'} confirmLabel={invoice.is_practice ? 'Jadikan sungguhan' : 'Tandai uji coba'} isLoading={pending} onCancel={() => setDialog(null)} onConfirm={() => run(() => markInvoicePracticeAction(invoice.id, !invoice.is_practice), invoice.is_practice ? 'Sekarang invoice sungguhan.' : 'Ditandai uji coba.')} />
       <ConfirmModal isOpen={dialog?.kind === 'delete'} title={`Hapus ${invoice.invoice_number ?? 'draft invoice'} selamanya?`} description={`Invoice ${rupiah(invoice.total)} untuk ${invoice.client_name} hilang dan tidak bisa dikembalikan${invoice.status === 'ISSUED' ? ', dan tautan bayarnya mati' : ''}.${invoice.is_practice ? '' : ' Kalau invoicenya sudah dikirim ke klien, pilih Batalkan supaya riwayatnya tetap ada.'}`} confirmLabel="Hapus selamanya" variant="danger" isLoading={pending} onCancel={() => setDialog(null)} onConfirm={removeInvoice} />
       {dialog?.kind === 'void' && <ReasonDialog title="Batalkan invoice ini?" description="Invoice tetap ada di riwayat dengan status dibatalkan. Tindakan ini tidak bisa diurungkan." confirmLabel="Batalkan invoice" pending={pending} onCancel={() => setDialog(null)} onConfirm={(reason) => run(() => voidInvoiceAction(invoice.id, reason), 'Invoice dibatalkan.')} />}

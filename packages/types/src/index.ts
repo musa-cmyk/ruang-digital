@@ -825,6 +825,8 @@ export type ProjectRead = {
   updated_at: string;
   created_by: string | null;
   /** The client's own link, and what the client reads there. */
+  /** PRJ-0001, given by the database. */
+  project_number: string;
   tracking_token: string;
   inbound_request_id: string | null;
   client_note: string | null;
@@ -832,7 +834,7 @@ export type ProjectRead = {
 };
 
 /** Project with calculated progress and lateness (view project_overview). */
-export type ProjectOverview = Omit<ProjectRead, 'tracking_token' | 'inbound_request_id' | 'client_note' | 'client_note_at'> & { client_name: string; progress: number; open_tasks: number; total_tasks: number; is_overdue: boolean };
+export type ProjectOverview = Omit<ProjectRead, 'tracking_token' | 'inbound_request_id' | 'client_note' | 'client_note_at'> & { client_name: string; client_email: string | null; progress: number; open_tasks: number; total_tasks: number; is_overdue: boolean };
 export type MilestoneRead = { id: string; project_id: string; name: string; weight: number; is_done: boolean; sort_order: number; created_at: string };
 export type TaskRead = {
   id: string;
@@ -1009,5 +1011,11 @@ export type CreditNoteRead = {
 export type BoxItemRead = { id: string; workspace_id: string; code: string; kind: 'TEMPLATE' | 'UNDANGAN' | 'JURNAL' | 'APLIKASI' | 'LAINNYA'; title: string; summary: string | null; picture_path: string | null; link: string | null; price: number | null; file_path: string | null; file_name: string | null; file_size: number | null; is_published: boolean; created_at: string; updated_at: string };
 export type PriceListRead = { workspace_id: string; code: string; price: number; promo_price: number | null; promo_from: string | null; promo_until: string | null; updated_at: string };
 export type PushDeviceRead = { id: string; workspace_id: string; endpoint: string; p256dh: string; auth: string; label: string; created_at: string };
-export type PurchaseRead = { id: string; workspace_id: string; number: number; token: string; buyer_name: string; buyer_phone: string; title: string; codes: string[]; all_templates: boolean; price: number; cut: number; amount: number; status: 'WAITING' | 'CLAIMED' | 'PAID' | 'CANCELLED'; method: 'QRIS' | 'DANA' | 'OVO' | 'GOPAY' | 'BANK' | null; claimed_at: string | null; paid_at: string | null; invoice_id: string | null; key_id: string | null; created_at: string };
+export type PurchaseRead = { id: string; workspace_id: string; number: number; token: string; buyer_name: string; buyer_phone: string | null; buyer_email: string | null; title: string; codes: string[]; all_templates: boolean; price: number; cut: number; amount: number; status: 'WAITING' | 'CLAIMED' | 'PAID' | 'CANCELLED'; method: 'QRIS' | 'DANA' | 'OVO' | 'GOPAY' | 'BANK' | null; claimed_at: string | null; paid_at: string | null; invoice_id: string | null; key_id: string | null; created_at: string };
 export type BoxKeyRead = { id: string; workspace_id: string; number: number; token: string; holder: string; codes: string[]; all_templates: boolean; is_closed: boolean; downloads: number; created_at: string; last_used_at: string | null };
+
+/** One email to a client. `ref_id` is the request, receipt, invoice or purchase it is about. */
+export type ClientMailKind = 'ORDER' | 'RECEIPT' | 'BILL' | 'PAID' | 'PURCHASE' | 'TEST';
+export type ClientMailRead = { id: string; workspace_id: string; kind: ClientMailKind; ref_id: string; to_email: string; status: 'PENDING' | 'SENT' | 'FAILED'; problem: 'LOGIN' | 'ADDRESS' | 'LIMIT' | 'CONNECTION' | 'CONTENT' | null; taken_at: string | null; sent_at: string | null; created_at: string };
+/** `sheet` is what the client was given that day. */
+export type ProjectReceiptRead = { id: string; workspace_id: string; project_id: string; receipt_number: string; is_practice: boolean; sheet: unknown; issued_at: string };

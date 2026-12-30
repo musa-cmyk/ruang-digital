@@ -54,13 +54,14 @@ export const WHATSAPP_FORM = `*FORMULIR PESANAN RUANG DIGITAL*
 Salin pesan ini, isi setelah titik dua, lalu kirim balik. Yang belum tahu boleh dikosongkan.
 
 1. Nama:
-2. Nama usaha atau lembaga:
-3. Mau dibuatkan apa (website / aplikasi kasir / aplikasi sekolah / lainnya):
-4. Ceritakan kebutuhannya:
-5. Yang wajib ada:
-6. Siapa saja yang memakai:
-7. Kode model yang disukai, lihat di ruangdigital-id.pages.dev/model:
-8. Kapan dibutuhkan:
-9. Kisaran anggaran:
-10. Bahan yang sudah siap (logo, foto, tulisan):
-11. Sudah membaca dan setuju harga serta ketentuan di ruangdigital-id.pages.dev/harga (sudah / belum):`;
+2. Email (untuk tanda terima dan invoice):
+3. Nama usaha atau lembaga:
+4. Mau dibuatkan apa (website / aplikasi kasir / aplikasi sekolah / lainnya):
+5. Ceritakan kebutuhannya:
+6. Yang wajib ada:
+7. Siapa saja yang memakai:
+8. Kode model yang disukai, lihat di ruangdigital-id.pages.dev/model:
+9. Kapan dibutuhkan:
+10. Kisaran anggaran:
+11. Bahan yang sudah siap (logo, foto, tulisan):
+12. Sudah membaca dan setuju harga serta ketentuan di ruangdigital-id.pages.dev/harga (sudah / belum):`;

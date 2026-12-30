@@ -19,7 +19,7 @@ async function open() {
 export async function listPurchases(): Promise<CrmResult<Purchase[]>> {
   const { supabase, owner } = await open();
   if (!owner.success) return owner;
-  const { data, error } = await supabase.from('purchases').select('id, number, token, buyer_name, buyer_phone, title, codes, all_templates, price, cut, amount, status, method, claimed_at, paid_at, invoice_id, created_at').eq('workspace_id', owner.data.workspaceId).neq('status', 'CANCELLED').order('created_at', { ascending: false }).limit(300);
+  const { data, error } = await supabase.from('purchases').select('id, number, token, buyer_name, buyer_phone, buyer_email, title, codes, all_templates, price, cut, amount, status, method, claimed_at, paid_at, invoice_id, created_at').eq('workspace_id', owner.data.workspaceId).neq('status', 'CANCELLED').order('created_at', { ascending: false }).limit(300);
   return error ? failed('Pembelian belum bisa dimuat. Coba lagi sebentar.') : { success: true, data };
 }
 

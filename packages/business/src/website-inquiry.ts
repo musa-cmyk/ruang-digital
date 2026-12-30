@@ -55,7 +55,9 @@ export function validateWebsiteInquiry(input: unknown): WebsiteInquiryResult {
   if (!UUID.test(text('submissionId'))) errors.submissionId = 'Muat ulang halaman, lalu kirim lagi.';
   if (name.length < 2 || name.length > 100) errors.name = 'Tulis namamu, 2 sampai 100 huruf.';
   if (!phone) errors.phone = 'Tulis nomor WhatsApp yang aktif, misalnya 0812 3456 7890.';
-  if (email && (email.length > 200 || !EMAIL.test(email))) errors.email = 'Periksa lagi alamat emailnya, atau kosongkan.';
+  // Whoever is sure gets the papers of the project by email.
+  if (source.sure === true && !email) errors.email = 'Tulis emailmu. Tanda terima dan invoice dikirim ke sana.';
+  else if (email && (email.length > 200 || !EMAIL.test(email))) errors.email = 'Periksa lagi alamat emailnya.';
   if (company.length > 150) errors.company = 'Nama usaha atau lembaga maksimal 150 huruf.';
   if (budget.length > 60) errors.budget = 'Tulis perkiraan anggaran dengan lebih singkat.';
   if (!service) errors.service = 'Pilih salah satu kebutuhan.';
