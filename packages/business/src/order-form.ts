@@ -48,3 +48,19 @@ export function safeFileName(name: string): { name: string; type: string } | nul
 }
 /** Storage puts a short code before the name, so two files called logo.png do not replace each other. */
 export const shownFileName = (path: string) => path.slice(path.lastIndexOf('/') + 1).replace(/^[0-9a-f]{8}-/, '');
+
+/** For clients who only want to answer in WhatsApp. The owner gives the reply to Claude, who writes it down as an order. */
+export const WHATSAPP_FORM = `*FORMULIR PESANAN RUANG DIGITAL*
+Salin pesan ini, isi setelah titik dua, lalu kirim balik. Yang belum tahu boleh dikosongkan.
+
+1. Nama:
+2. Nama usaha atau lembaga:
+3. Mau dibuatkan apa (website / aplikasi kasir / aplikasi sekolah / lainnya):
+4. Ceritakan kebutuhannya:
+5. Yang wajib ada:
+6. Siapa saja yang memakai:
+7. Kode model yang disukai, lihat di ruangdigital-id.pages.dev/model:
+8. Kapan dibutuhkan:
+9. Kisaran anggaran:
+10. Bahan yang sudah siap (logo, foto, tulisan):
+11. Sudah membaca dan setuju harga serta ketentuan di ruangdigital-id.pages.dev/harga (sudah / belum):`;

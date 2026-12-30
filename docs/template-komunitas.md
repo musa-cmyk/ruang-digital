@@ -24,6 +24,10 @@ Tiga belas halaman lagi. Musa menyatakan sudah mendapat izin dari para pembuatny
 
 Gaya Tailwind dan ikon Lucide (ISC) sudah dirakit ke dalam berkas, jadi halamannya tidak lagi memuat keduanya dari luar.
 
+## Bukan dari komunitas
+
+training-5r (W-44) dibawa Musa sendiri pada 30 Desember 2026. Jadi template Ruang Digital, tanpa pembuat lain yang perlu disebut. Memuat GSAP dan Lenis dari jsDelivr.
+
 ## Yang tidak diambil
 
 Vetra (halaman pemasaran AI) adalah karya Aadarsh Guru dan Shreyas yang dijual di 21st.dev. The Wishing Tree memuat benda tiga dimensi dari server pembuatnya yang menolak situs lain, jadi rusak di tangan pembeli.
