@@ -3,7 +3,8 @@
 import { useState, useTransition, type FormEvent } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { ChevronRight, Plus } from 'lucide-react';
+import { Check, ChevronRight, Copy, Plus } from 'lucide-react';
+import { WHATSAPP_FORM } from '@ruang-digital/business';
 import { Button } from '@ruang-digital/ui/components/button';
 import type { BriefRead } from '@ruang-digital/types';
 import { startBriefAction } from '@/lib/briefs/actions';
@@ -16,6 +17,7 @@ export function BriefList({ briefs, clients }: { briefs: BriefRead[]; clients: A
   const [adding, setAdding] = useState(false);
   const [pending, start] = useTransition();
   const [error, setError] = useState('');
+  const [copied, setCopied] = useState(false);
   const open = briefs.filter((brief) => !['OFFERED', 'DROPPED'].includes(brief.status));
   const closed = briefs.filter((brief) => ['OFFERED', 'DROPPED'].includes(brief.status));
   function submit(event: FormEvent<HTMLFormElement>) {
@@ -43,7 +45,8 @@ export function BriefList({ briefs, clients }: { briefs: BriefRead[]; clients: A
   };
   return (
     <section className="space-y-4">
-      {!adding && <Button onClick={() => setAdding(true)}><Plus aria-hidden="true" />Buat rancangan</Button>}
+      {!adding && <div className="flex flex-wrap gap-2"><Button onClick={() => setAdding(true)}><Plus aria-hidden="true" />Buat rancangan</Button>
+        <Button variant="outline" onClick={() => navigator.clipboard.writeText(WHATSAPP_FORM).then(() => { setCopied(true); setError(''); }, () => setError('Belum tersalin. Coba tekan sekali lagi.'))}>{copied ? <Check aria-hidden="true" /> : <Copy aria-hidden="true" />}{copied ? 'Tersalin' : 'Salin formulir WhatsApp'}</Button></div>}
       {error && <p role="alert" className="rounded-md border border-danger/40 p-3 text-sm text-danger">{error}</p>}
       {adding && (
         <form onSubmit={submit} className="grid gap-4 rounded-lg border border-border bg-surface p-4 sm:grid-cols-2 sm:p-5">

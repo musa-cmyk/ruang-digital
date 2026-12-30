@@ -120,3 +120,21 @@ test('visitors and the control app cannot call the form functions directly', asy
   for (const role of ['anon', 'authenticated']) for (const call of ["public.get_order_form('x')", "public.get_order_upload('x')", "public.submit_order_form('x','website','{}','none','2026-12-28')", "public.mark_sure_request('99999999-9999-4999-8999-999999999999')"]) await fails(as(role, () => one(`select ${call}`)), /42501|permission/);
   await fails(run("update public.briefs set client_form='{}'"), /42501|permission/);
 });
+
+test('an order from WhatsApp makes the same two records, once, and only when written by the database owner', async () => {
+  const record = (input) => one('select private.record_whatsapp_order($1::jsonb)', [JSON.stringify(input)]);
+  const order = { name: 'Bu Rahasia', phone: '0812 0000-0777', company: 'Katering Uji', service: 'website', answers: { story, goal: 'pesan lebih cepat', budget: 'Rp500 ribu', later: '' } };
+  const first = await record(order);
+  assert.equal(first.status, 'NEW');
+  const { rows: [saved] } = await pg.query('select r.source, r.status, r.sender_phone, b.title, b.answers, b.client_form, b.status as brief from public.inbound_requests r join public.briefs b on b.inbound_request_id=r.id where r.tracking_token=$1', [first.token]);
+  assert.deepEqual(saved, { source: 'WHATSAPP', status: 'NEW', sender_phone: '+6281200000777', title: 'Website Katering Uji', answers: { story, goal: 'pesan lebih cepat', budget: 'Rp500 ribu' }, client_form: null, brief: 'NEW' });
+  assert.deepEqual(await record(order), { status: 'ALREADY', number: first.number, token: first.token });
+  // The client can still open the form behind the link, and agree to the terms there.
+  assert.equal((await form(first.token)).state, 'OPEN');
+  const agreed = await record({ ...order, terms: '2026-12-28', answers: { ...order.answers, story: 'Mau satu situs lagi untuk cabang kedua.' } });
+  assert.deepEqual(agreed.others.map((item) => item.number), [first.number]);
+  assert.equal(await one('select client_form->>\'terms\' from public.briefs where number=$1', [agreed.number]), '2026-12-28');
+  await fails(record({ ...order, phone: '123' }), /22023|valid/);
+  await fails(record({ ...order, answers: { story: 'x' } }), /22023|valid/);
+  for (const role of ['anon', 'authenticated', 'service_role']) await fails(as(role, () => one("select private.record_whatsapp_order('{}')")), /42501|permission/);
+});
