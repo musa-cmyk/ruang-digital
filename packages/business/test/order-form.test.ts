@@ -1,7 +1,7 @@
 import { existsSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { FIXED_PRICES, MODELS, modelsFor, questionsFor, readOrderForm, safeFileName, shownFileName, TERMS_VERSION } from '../src/index.ts';
+import { canDemo, FIXED_PRICES, MODELS, modelsFor, questionsFor, readOrderForm, safeFileName, shownFileName, TEMPLATE_CODES, TERMS_VERSION } from '../src/index.ts';
 
 const good = { service: 'website', filesBy: 'none', terms: TERMS_VERSION, answers: { story: 'Saya mau situs katering.', goal: ' Pesanan lewat situs ', items: '300', doubts: 'x', lain: 'y' } };
 
@@ -23,7 +23,8 @@ test('file names stay readable and harmless', () => {
 });
 test('every service has something to show and prices are whole', () => {
   assert.equal(new Set(MODELS.map((model) => model.code)).size, MODELS.length);
-  for (const model of MODELS) if (model.page) assert.ok(existsSync(new URL(`../../../apps/website/public/contoh/template/${model.page}.html`, import.meta.url)), model.code);
+  for (const model of MODELS) if (model.page) assert.ok(existsSync(new URL(model.page.startsWith('klien/') ? `../../../apps/website/contoh-klien/${model.page.slice(6)}.kunci` : `../../../apps/website/public/contoh/template/${model.page}.html`, import.meta.url)), model.code);
+  for (const model of MODELS) if (model.page?.startsWith('klien/')) assert.ok(!TEMPLATE_CODES.includes(model.code) && !canDemo(model.code), `${model.code} is made to order only`);
   for (const service of ['website', 'kasir', 'sekolah']) assert.ok(modelsFor(service).length);
   assert.ok(FIXED_PRICES.every((line) => Number.isInteger(line.price)));
   assert.ok(questionsFor('kasir').some((question) => question.key === 'items'));

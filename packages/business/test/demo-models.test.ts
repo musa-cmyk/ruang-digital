@@ -13,7 +13,9 @@ const OLD: Record<string, RegExp> = {
 };
 
 test('every complete website model can become a demo; apps and the effects collection cannot', () => {
-  const left = MODELS.filter((model) => !DEMO_MODELS.includes(model)).map((model) => model.code);
+  // The ones under klien/ stand on licensed templates, which may not feed a tool that makes sites by itself.
+  assert.ok(!DEMO_MODELS.some((model) => model.page?.startsWith('klien/')));
+  const left = MODELS.filter((model) => !DEMO_MODELS.includes(model) && !model.page?.startsWith('klien/')).map((model) => model.code);
   assert.ok(left.every((code) => /^(E|S|K)-/.test(code)), left.join(' '));
   assert.ok(DEMO_MODELS.length >= 45);
 });
@@ -58,5 +60,5 @@ test('a long name is shortened for giant letters, and a page made by hand gets t
 test('every outside photo of the models is on the list of copies', () => {
   const list = new Set(JSON.parse(readFileSync(new URL('../../../apps/website/src/lib/photo-list.json', import.meta.url), 'utf8')) as string[]);
   const dir = new URL('../../../apps/website/public/contoh/template/', import.meta.url);
-  for (const file of readdirSync(dir)) for (const [, id] of readFileSync(new URL(file, dir), 'utf8').matchAll(/images\.unsplash\.com\/(photo-[\w-]+)/g)) assert.ok(list.has(id!), `${file}: ${id}. Jalankan daftar fotonya lagi.`);
+  for (const file of readdirSync(dir).filter((name) => name.endsWith('.html'))) for (const [, id] of readFileSync(new URL(file, dir), 'utf8').matchAll(/images\.unsplash\.com\/(photo-[\w-]+)/g)) assert.ok(list.has(id!), `${file}: ${id}. Jalankan daftar fotonya lagi.`);
 });
