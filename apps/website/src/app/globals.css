@@ -901,3 +901,10 @@ legend .hinted>.hint{margin-left:7px}
 .support-more a:hover{background:var(--lime)}
 @media (prefers-reduced-motion:reduce){.support *{transition:none!important}}
 @media print{.support{display:none}}
+
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags :is(a,button){display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 15px 0 12px;border:0;border-radius:99px;background:var(--panel);color:var(--navy);font-weight:600;font-size:.97rem;text-decoration:none;transition:background .2s}
+.tags svg{flex:none}
+.tags :is(a,button):active{background:var(--lime)}
+@media (hover:hover){.tags :is(a,button):hover{background:var(--lime)}}
+.tags.is-big a{min-height:48px;padding:0 20px 0 15px;font-size:1.03rem}
