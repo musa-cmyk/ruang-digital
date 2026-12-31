@@ -21,7 +21,7 @@ export function BoxRoom({ first }: { first: BoxPage }) {
   const [words, setWords] = useState('');
   const [cards, setCards] = useState<BoxCard[]>(first.items);
   const [total, setTotal] = useState(first.total);
-  const [help, setHelp] = useState({ meant: first.meant, tags: first.tags });
+  const [help, setHelp] = useState({ meant: first.meant, tags: first.tags, asked: '' });
   const [state, setState] = useState<'idle' | 'busy' | 'failed'>('idle');
   const [room, setRoom] = useState<Room | null>(null);
   const [key, setKey] = useState('');
@@ -44,7 +44,7 @@ export function BoxRoom({ first }: { first: BoxPage }) {
       if (now !== turn.current) return;
       setCards((shown) => { const have = new Set(start ? shown.map((card) => card.id) : []); return [...(start ? shown : []), ...page.items.filter((card) => !have.has(card.id))]; });
       setTotal(page.items.length ? page.total : start);
-      if (start === 0) setHelp({ meant: page.meant, tags: page.tags });
+      if (start === 0) setHelp({ meant: page.meant, tags: page.tags, asked: query.trim() });
       setState('idle');
     } catch { if (now === turn.current) setState('failed'); }
   }, []);
@@ -100,7 +100,7 @@ export function BoxRoom({ first }: { first: BoxPage }) {
           <p>Gudang semua karya Ruang Digital.</p>
           <label className="box-search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.500 4a6.500 6.500 0 1 0 0 13 6.500 6.500 0 0 0 0-13zM15.500 15.500L20.500 20.500" /></svg><span className="sr-only">Cari di gudang</span><input type="search" value={words} maxLength={60} placeholder="Cari wisuda, toko, jurnal..." onChange={(event) => setWords(event.target.value)} /></label>
           <p className="box-meant" role="status">{help.meant && <>Maksudmu <button type="button" onClick={() => setWords(help.meant!)}>{help.meant}</button>?</>}</p>
-          {help.tags.length > 0 && <div className="tags" role="group" aria-label={words.trim() && total > 0 ? 'Yang serupa' : 'Sering dicari'}>{help.tags.slice(0, 7).map((id) => <button key={id} type="button" onClick={() => { setKind(''); setWords(TAGS[id].name); }}><TagIcon name={TAGS[id].icon} size={18} />{TAGS[id].name}</button>)}</div>}
+          {help.tags.length > 0 && <div className="tags" role="group" aria-label={help.asked && total > 0 ? 'Yang serupa' : 'Sering dicari'}>{help.tags.slice(0, 7).map((id) => <button key={id} type="button" onClick={() => { setKind(''); setWords(TAGS[id].name); }}><TagIcon name={TAGS[id].icon} size={18} />{TAGS[id].name}</button>)}</div>}
           <details className="box-key" open={Boolean(room) || undefined}>
             <summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 11a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM11 12.500L19.500 4M16 7.500l3 3" /></svg>Punya kunci?</summary>
             <form onSubmit={(event: FormEvent) => { event.preventDefault(); void unlock(key); }}>
@@ -124,7 +124,7 @@ export function BoxRoom({ first }: { first: BoxPage }) {
 
       <section className="wrap box-room" aria-label="Isi gudang" ref={list}>
         <div className="model-kinds" role="group" aria-label="Jenis karya">{KINDS.map((item) => <button key={item.id} type="button" aria-pressed={kind === item.id} onClick={() => setKind(item.id)}>{item.name}</button>)}</div>
-        <p className="box-count" role="status">{total > 0 ? (words.trim() ? `${total} karya untuk ${help.meant ?? words.trim()}` : `${total} karya`) : state === 'busy' ? 'Mencari...' : 'Belum ada yang cocok. Coba kata lain.'}</p>
+        <p className="box-count" role="status">{words.trim() !== help.asked && state !== 'failed' ? 'Mencari...' : total > 0 ? (help.asked ? `${total} karya untuk ${help.meant ?? help.asked}` : `${total} karya`) : state === 'busy' ? 'Mencari...' : 'Belum ada yang cocok. Coba kata lain.'}</p>
         {hint && <p role={hint.bad ? 'alert' : 'status'} className={`box-hint${hint.bad ? ' is-bad' : ''}`}>{hint.text}</p>}
         <ul className={`box-grid${state === 'busy' ? ' is-busy' : ''}`}>{cards.map((card) => {
           const inside = <><span className={card.tall ? 'box-pic is-tall' : 'box-pic'}>{card.picture ? <img src={card.picture} alt="" loading="lazy" decoding="async" /> : <b aria-hidden="true">{card.title.slice(0, 1)}</b>}</span><strong>{card.title}</strong><em>{card.made ? 'Pesan' : card.price ? rupiah(card.price) : 'Gratis'}</em>{card.own && <small>{card.own}</small>}</>;
