@@ -1,4 +1,4 @@
-import { billMail, invoicePdf, orderMail, paidMail, PAY_WAY_NAME, practiceMail, purchaseMail, receiptMail, receiptSheet, rupiah, testMail, type InvoiceSheet, type Mail, type MailFrom, type MailProblem, type ReceiptRead } from '@ruang-digital/business';
+import { billMail, demoMail, findModel, invoicePdf, orderMail, paidMail, PAY_WAY_NAME, practiceMail, purchaseMail, receiptMail, receiptSheet, rupiah, testMail, type InvoiceSheet, type Mail, type MailFrom, type MailProblem, type ReceiptRead } from '@ruang-digital/business';
 import { callDatabase } from './database';
 import { getInvoice } from './invoice';
 import { invoiceFile, paper, SITE_NAME } from './invoice-file';
@@ -10,6 +10,7 @@ type Taken = { to: string; account: { address: string; secret: string } | null; 
   | { kind: 'RECEIPT'; data: ReceiptRead }
   | { kind: 'BILL' | 'PAID'; data: { invoice_token: string } }
   | { kind: 'PURCHASE'; data: { client: string; title: string; token: string; amount: number; way: string | null; invoice_token: string | null } }
+  | { kind: 'DEMO'; data: { business: string; model: string | null; custom: boolean; token: string; until: string } }
   | { kind: 'TEST'; data: object });
 interface Ready { mail: Mail; file?: { name: string; bytes: Uint8Array } }
 
@@ -19,6 +20,7 @@ const need = <T,>(value: T | null | undefined, what: string): T => { if (value =
 async function write(job: Taken): Promise<Ready> {
   const from: MailFrom = { name: SITE.name, site: SITE_NAME, whatsapp: whatsappLink('Halo Ruang Digital, saya mau tanya soal email dari kalian.') };
   if (job.kind === 'TEST') return { mail: testMail(from) };
+  if (job.kind === 'DEMO') return { mail: demoMail(from, { business: job.data.business, model: findModel(job.data.model)?.name ?? 'Dibuat khusus', custom: job.data.custom, until: day(job.data.until), link: `${SITE.url}/demo/${job.data.token}` }) };
   if (job.kind === 'ORDER') return { mail: orderMail(from, { client: job.data.client, about: job.data.about, number: `R-${job.data.number}`, date: day(job.data.at), link: `${SITE.url}/pesanan/${job.data.token}` }) };
   if (job.kind === 'RECEIPT') {
     const { sheet, number, practice, client } = job.data, project = need(sheet.project, 'project'), left = Number(sheet.total) - Number(sheet.paid);
@@ -56,4 +58,10 @@ export async function sendClientMail(id: string): Promise<'SENT' | 'NOTHING' | M
 export async function thankForOrder(token: string): Promise<void> {
   try { const id = await callDatabase<string | null>('line_up_order_mail', { p_token: token }); if (id) await sendClientMail(id); }
   catch (error) { console.error('order_mail_failed', error instanceof Error ? error.message : 'unknown'); }
+}
+
+/** The link of a new demo. Never stops the visitor's request. */
+export async function sendDemoLink(token: string): Promise<void> {
+  try { const id = await callDatabase<string | null>('line_up_demo_mail', { p_token: token }); if (id) await sendClientMail(id); }
+  catch (error) { console.error('demo_mail_failed', error instanceof Error ? error.message : 'unknown'); }
 }

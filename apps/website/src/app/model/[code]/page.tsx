@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { findModel, MODELS, priceBook, rupiah, TEMPLATE_CODES } from '@ruang-digital/business';
+import { canDemo, findModel, MODELS, priceBook, rupiah, TEMPLATE_CODES } from '@ruang-digital/business';
 import { ModelCard } from '@/components/model/ModelCard';
 import { ModelFrame } from '@/components/model/ModelFrame';
 import { Was } from '@/components/price/Was';
@@ -25,7 +25,7 @@ export default async function ModelPage({ params }: { params: Promise<{ code: st
       <section className="wrap-wide model-page">
         <header>
           <h1>{model.name} <span className="model-code">{model.code}</span></h1>
-          <div className="actions"><Link href={`/request?model=${model.code}`} className="button water button-dark">Pesan seperti ini</Link>{TEMPLATE_CODES.includes(model.code) ? <Link href={`/beli?kode=${model.code}`} className="button water button-line">{`Beli templatenya, ${rupiah(price.price)}`}<Was price={price} /></Link> : <Link href="/model" className="button water button-line">Semua model</Link>}</div>
+          <div className="actions"><Link href={`/request?model=${model.code}`} className="button water button-dark">Pesan seperti ini</Link>{canDemo(model.code) && <Link href={`/demo?model=${model.code}`} className="button water button-lime">Coba dengan nama usahaku</Link>}{TEMPLATE_CODES.includes(model.code) ? <Link href={`/beli?kode=${model.code}`} className="button water button-line">{`Beli templatenya, ${rupiah(price.price)}`}<Was price={price} /></Link> : <Link href="/model" className="button water button-line">Semua model</Link>}</div>
         </header>
         <ModelFrame code={model.code} />
         <ul className="model-has" aria-label="Yang ada di model ini">{model.includes.map((item) => <li key={item}>{item}</li>)}</ul>

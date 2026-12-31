@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Page } from '@/components/motion/Page';
 import Link from 'next/link';
 import { SITE, whatsappLink } from '@/lib/site';
+import { DemoBand } from '@/components/demo/DemoBand';
 import { Doors } from '@/components/home/Doors';
 import { Journey } from '@/components/home/Journey';
 import { Steps } from '@/components/home/Steps';
@@ -64,6 +65,7 @@ export default async function HomePage() {
         <ServicePanels />
       </section>
       <div className="wrap-wide"><Showroom /></div>
+      <DemoBand />
       <section className="section" aria-labelledby="template">
         <div className="wrap rows-head">
           <h2 id="template">Template yang sudah berjalan</h2>

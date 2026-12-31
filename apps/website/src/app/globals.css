@@ -586,6 +586,9 @@ details p{padding:0 0 24px;color:var(--slate);max-width:38em}
 .doors label{position:relative;display:flex;cursor:pointer}
 .doors input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
 .doors span{flex:1;padding:20px 22px;border:2px solid #8490A3;border-radius:18px;color:var(--slate);line-height:1.45;transition:background .2s,border-color .2s}
+.doors-demo{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 20px;padding:14px 14px 14px 22px;border-radius:18px;background:var(--panel);text-decoration:none}
+.doors .doors-demo strong{margin:0;font-size:1.1rem}
+.doors .doors-demo span{flex:none;overflow:hidden;padding:0 22px;border-color:transparent;border-radius:999px;color:var(--navy)}
 .doors strong{display:block;margin-bottom:4px;color:var(--navy);font-size:1.2rem;letter-spacing:-.02em;line-height:1.25}
 .doors :checked+span{border-color:var(--navy);background:var(--lime);color:var(--navy)}
 .doors :focus-visible+span{outline:3px solid var(--navy);outline-offset:3px}

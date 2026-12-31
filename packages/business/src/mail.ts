@@ -56,6 +56,12 @@ export const purchaseMail = (from: MailFrom, buy: { client: string; items: strin
   rows: [['Yang dibeli', buy.items], ['Dibayar lewat', buy.way], ['Total', buy.total]], strong: 'Total',
   button: { label: 'Unduh berkas', link: buy.link }, file: `Invoice ${buy.invoice}.pdf`, after: 'Simpan email ini. Tautannya khusus untukmu, jadi jangan dibagikan.',
 });
+export const demoMail = (from: MailFrom, demo: { business: string; model: string; custom: boolean; until: string; link: string }) => writeMail(from, {
+  subject: `Demo website ${demo.business} sudah jadi`, title: 'Demomu sudah jadi', hello: `Halo ${demo.business},`,
+  words: [demo.custom ? 'Demo yang kamu minta sudah selesai kami buatkan. Buka di HP atau komputer, dan tunjukkan ke siapa saja yang perlu melihatnya.' : 'Ini tautan demo websitemu. Buka di HP atau komputer, dan tunjukkan ke siapa saja yang perlu melihatnya.'],
+  rows: [['Model', demo.model], ['Tautan aktif sampai', demo.until]], button: { label: 'Buka demoku', link: demo.link },
+  after: 'Demonya gratis dan tidak mewajibkan apa-apa. Kalau cocok, tekan "Aku cocok" di halaman demonya.',
+});
 export const testMail = (from: MailFrom) => writeMail(from, {
   subject: 'Email Ruang Digital sudah menyala', title: 'Emailnya sudah menyala', hello: 'Halo Musa,',
   words: ['Ini contoh dari ruang kontrol. Mulai sekarang klien mendapat email seperti ini secara otomatis.'],
