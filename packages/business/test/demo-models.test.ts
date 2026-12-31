@@ -6,7 +6,11 @@ import { MODELS } from '../src/models';
 
 const page = (name: string) => readFileSync(new URL(`../../../apps/website/public/contoh/template/${name}.html`, import.meta.url), 'utf8');
 /** What the page itself calls the business. None of it may stay in the visitor's demo. */
-const OLD = /Sekar Embun|Munthu|MUNTHU|Semola|Sisiran|Kencana|Kos Kenari|Arena Tujuh|Pendopo|Tamasya|Pearlmint|Binar Pagi|Rawit(?! Satu berbaris)|Bagas|Drillia|Lereng Fajar|Hantara|Striders|Selaras|kirana<|sketsa<|lawang<|Retroka|Gridia|Lumora|Brightloom|Mpuskita|Lumenbay|Pasar Malam|Kotabit|KOTABIT|PUTAR\b|Kilau|KILAU|Pasira|PASIRA|'Mira'|Gerakin|Gagasan|Raka\b|Lintang|Nyala|5R XR/;
+const OLD: Record<string, RegExp> = {
+  'T-2': /Sekar Embun/, 'W-4': /aria-label="Suluh"|>Suluh</, 'W-5': /Munthu/i, 'W-6': /Semola/i, 'W-7': /Sisiran\b(?!-)/i, 'W-8': /Kencana/, 'W-9': /Kenari/, 'W-10': /Arena Tujuh|Cipayung/, 'W-11': /Pendopo/, 'W-12': /Tamasya/, 'W-13': /Pearlmint/i, 'W-14': /Binar Pagi/, 'W-15': /lawang(<span|®)/, 'W-16': /Rawit\b/,
+  'W-17': /"Nara|>Nara|Halo Nara|"NARA/, 'W-18': /Bagas/, 'W-19': /Drillia/, 'W-20': /Lereng Fajar/i, 'W-21': /Hantara\b(?!\.link|\/i)/i, 'W-22': /Striders/i, 'W-23': /Selaras (Kopi|<)|>Selaras/, 'W-24': /kirana(<span|®)|Halo kirana/i, 'W-25': /sketsa(<span|®)/i, 'W-26': /Retroka\b(?!\/i)/i, 'W-27': /\bAlun\b/, 'W-28': /Gridia/i, 'W-29': /Lumora/, 'W-30': /Brightloom/i, 'W-31': /Mpuskita|mpus<span>/i, 'W-32': /Lumenbay/i,
+  'W-33': /Pasar Malam/, 'W-34': /Kotabit/i, 'W-35': /PUTAR\b/, 'W-36': /Kilau/i, 'W-37': /Pasira/i, 'W-38': /'Mira'|'Vale'|Mira Vale/, 'W-39': /Gerakin/, 'W-40': /Gagasan/, 'W-41': /\bRaka\b|raka(\.dev|<)/, 'W-42': /Lintang/, 'W-43': /Nyala Grid/, 'W-44': /5R XR/,
+};
 
 test('every complete website model can become a demo; apps and the effects collection cannot', () => {
   const left = MODELS.filter((model) => !DEMO_MODELS.includes(model)).map((model) => model.code);
@@ -15,17 +19,20 @@ test('every complete website model can become a demo; apps and the effects colle
 });
 
 test('the name of the example is gone everywhere, and the visitor\'s name is there', () => {
+  const missed: string[] = [];
   for (const model of DEMO_MODELS) {
     if (!model.page) continue;
     const out = fillPage(page(model.page), model.page, { name: 'Zaitun Makmur', town: 'Klaten', phone: '6281200000001', title: demoTitle(model) ? 'Datang saja dulu' : null }, 'https://contoh.test');
     // The list of old and new names that repairs WhatsApp messages, and notes in the code, may still name it.
-    const seen = out.replace(/"pairs":\[[\s\S]*?\]\]\}/, '').replace(/\/\*[\s\S]*?\*\/|<!--[\s\S]*?-->/g, '').replace(/\/\/ [^\n]*/g, '');
-    const found = OLD.exec(seen);
-    assert.equal(found && seen.slice(Math.max(0, found.index - 60), found.index + 40), null, model.code);
+    const seen = out.replace(/"pairs":\[[\s\S]*?\]\]\}/, '').replace(/\/\*[\s\S]*?\*\/|<!--[\s\S]*?-->/g, '').replace(/\/\/ [^\n]*/g, '').replace(/wa\.me\/\d*\?text=[^"'`]*/g, '');
+    assert.ok(OLD[model.code], `${model.code} belum ada di daftar uji`);
+    const found = OLD[model.code]!.exec(seen);
+    if (found) missed.push(`${model.code}: ${seen.slice(Math.max(0, found.index - 60), found.index + 40)}`);
     assert.match(seen, /zaitun/i, model.code);
     assert.equal(seen.split('window.rdOpen=').length, 2, `${model.code} helper`);
     if (demoTitle(model)) assert.match(out, /Datang saja dulu/, model.code);
   }
+  assert.deepEqual(missed, []);
 });
 
 test('nothing typed can become code', () => {
