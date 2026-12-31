@@ -80,3 +80,5 @@ export * from './order-form';
 export * from './project-sheet';
 export * from './mail';
 export * from './demo-models';
+export * from './tags';
+export * from './search';

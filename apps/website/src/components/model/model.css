@@ -138,9 +138,15 @@ iframe.model-view{display:block;width:100%;border:0}
 .store-cart blockquote{margin:0;padding:16px 18px;border-radius:4px 18px 18px 18px;background:#fff;white-space:pre-wrap}
 @container (max-width:640px){.store-goods ul{grid-template-columns:1fr 1fr;gap:24px 14px}.store-goods li{grid-template-columns:1fr}.store-goods li p{grid-row:auto}.store-goods li button{grid-area:auto;margin-top:8px}.store-cart{grid-template-columns:1fr}.store-cart li{grid-template-columns:1fr auto auto;gap:6px}}
 @media (prefers-reduced-motion:reduce){.model-window,.model-note,.food-menu li{transition:none;animation:none}}
-.model-has{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 clamp(48px,6vw,84px);padding-inline:clamp(12px,2vw,24px)}
+.model-has{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding-inline:clamp(12px,2vw,24px)}
 .model-has li{padding:7px 16px;border-radius:99px;background:var(--panel);font-weight:600}
 .model-more{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 24px;margin-bottom:22px;padding-inline:clamp(12px,2vw,24px)}
 .model-page>.model-list{padding-inline:clamp(12px,2vw,24px);padding-bottom:0}
 .model-page h1 .model-code{vertical-align:.35em;font-size:1rem;letter-spacing:0;line-height:1.5}
 @media (max-width:820px){.is-page .model-view{height:calc(100svh - 150px)}}
+.model-use{display:grid;grid-template-columns:1fr 1fr;gap:28px clamp(28px,5vw,72px);margin:clamp(32px,4vw,52px) 0 clamp(48px,6vw,84px);padding-inline:clamp(12px,2vw,24px)}
+.model-use h2{margin-bottom:14px;font-size:1.35rem}
+.model-words{display:flex;flex-wrap:wrap;gap:4px 18px}
+.model-words a{padding:6px 0;font-weight:600;text-underline-offset:.28em;text-decoration-color:#8490A3}
+.model-words a:hover{text-decoration-color:currentColor}
+@media (max-width:820px){.model-use{grid-template-columns:minmax(0,1fr)}}
