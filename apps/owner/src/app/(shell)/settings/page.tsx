@@ -20,7 +20,7 @@ import { listDevices } from '@/lib/push/service';
 import { mailAccount } from '@/lib/mails/service';
 import { getOwnerLoginContext } from '@/lib/supabase/owner-context';
 import { createClient } from '@/lib/supabase/server';
-import { CANONICAL_REVISION_LIMIT } from '@ruang-digital/config';
+import { FREE_REVISIONS } from '@ruang-digital/business';
 
 export default async function SettingsPage() {
   const [snapshotResult, wallets, devices, mail, context] = await Promise.all([getBusinessSettingsSnapshot(), listEWallets(), listDevices(), mailAccount(), createClient().then(getOwnerLoginContext)]);
@@ -78,7 +78,7 @@ export default async function SettingsPage() {
             >
               <OperationalDefaultsSection
                 workspace={snapshotResult.data.workspace}
-                revisionLimit={CANONICAL_REVISION_LIMIT}
+                revisionLimit={FREE_REVISIONS}
               />
             </FormSection>
           </>
