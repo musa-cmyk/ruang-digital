@@ -18,7 +18,7 @@ const FILLS: Record<string, Fill> = {
   'rumah-makan': { words: [['Munthu', '{n}'], ['MUNTHU', '{N}']], town: [['Jakarta Selatan', '{k}'], ['Senopati', 'Contoh']], raw: [[/<p>Artinya ulekan[\s\S]*?<\/p>/, '<p>Datang dengan lapar, pulang dengan kenyang.</p>']], title: first(), wrap: ['<span style="display:block;font-size:.62em;line-height:1.05;max-width:11ch;text-wrap:balance">', '</span>'] },
   'toko-roti': { words: [['Semola Bakery Ltd.', '{n}'], ['Semola', '{n}']] },
   barbershop: { words: [['Sisiran Barbershop', '{n}'], ['Sisiran', '{n}'], ['SISIRAN', '{S}']], town: [['Blok M, Depok, dan Bintaro', '{k}']] },
-  'rental-mobil': { words: [['Kencana Rental', '{n}'], ['Kencana', '{n}']], town: [['Yogyakarta', '{k}']], title: first() },
+  'rental-mobil': { words: [['Kencana Rental', '{n}'], ['Kencana', '{n}']], town: [['Yogyakarta', '{k}'], ['Dari Jogja', 'Dari {k}']], title: first() },
   'kos-bulanan': { words: [['Jl. Kenari Raya', 'Jl. Contoh Raya'], ['Kos Kenari Bandung', '{n}'], ['Kos Kenari', '{n}'], ['Kenari', '{n}']], town: [['Bandung', '{k}']], title: first() },
   'booking-lapangan': { words: [['Arena Tujuh', '{n}']], town: [['Cipayung, Jakarta Timur', '{k}'], ['Cipayung', '{k}']] },
   'jual-sewa-properti': { words: [['Pendopo Properti', '{n}'], ['Pendopo', '{n}']], town: [['Jl. Contoh No. 1, Jakarta Selatan', 'Jl. Contoh No. 1, {k}']], title: first() },
