@@ -1015,6 +1015,12 @@ export type Database = {
         Update: never;
         Relationships: [];
       };
+      demos: {
+        Row: import('./index').DemoRead;
+        Insert: never;
+        Update: never;
+        Relationships: [];
+      };
       purchases: {
         Row: import('./index').PurchaseRead;
         Insert: never;
@@ -1327,6 +1333,10 @@ export type Database = {
       due_client_mails: { Args: Record<string, never>; Returns: string[] };
       line_up_client_mail: { Args: { p_kind: string; p_ref: string | null }; Returns: { status: 'READY' | 'NO_ACCOUNT' | 'NO_ADDRESS'; id?: string } };
       confirm_purchase: { Args: { p_id: string; p_method: string }; Returns: { status: string } };
+      set_demo: { Args: { p_id: string; p_action: string }; Returns: string };
+      finish_demo: { Args: { p_id: string; p_model: string | null; p_page: string | null }; Returns: string };
+      show_demo: { Args: { p_id: string; p_name: string | null }; Returns: string };
+      delete_demo: { Args: { p_id: string }; Returns: string };
       cancel_purchase: { Args: { p_id: string }; Returns: string };
       create_box_key: { Args: { p_holder: string; p_codes: string[]; p_all_templates: boolean; p_price: number }; Returns: string };
       activate_invitation: { Args: { p_id: string; p_price: number }; Returns: string };

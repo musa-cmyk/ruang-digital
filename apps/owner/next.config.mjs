@@ -6,7 +6,7 @@ if (process.env.NEXT_EXPORT === 'true') {
 const nextConfig = {
   reactStrictMode: true,
   // Reopening a page visited in the last 30 seconds is instant; saving data clears this cache.
-  experimental: { staleTimes: { dynamic: 30 } },
+  experimental: { staleTimes: { dynamic: 30 }, serverActions: { bodySizeLimit: '2mb' } },
   transpilePackages: [
     '@ruang-digital/ui',
     '@ruang-digital/types',

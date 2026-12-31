@@ -89,6 +89,7 @@ export function RequestForm({ works }: { works: Array<{ slug: string; title: str
       <fieldset className="doors">
         <legend>Kamu sudah sampai mana?</legend>
         {DOORS.map((item) => <label key={item.id}><input type="radio" name="pintu" value={item.id} checked={door === item.id} onChange={() => { setDoor(item.id); setErrors({}); }} /><span><img src={`/foto/${item.id === 'ask' ? 'diskusi' : 'tulis'}.webp`} alt="" width={1000} height={521} decoding="async" /><strong>{item.title}</strong></span></label>)}
+        <Link href="/demo" className="doors-demo"><strong>Mau lihat dulu bentuknya?</strong><span className="button water button-lime">Buat demo gratis</span></Link>
       </fieldset>
       {door === 'sure' ? (
         <fieldset className="service-picks has-art">

@@ -3,7 +3,7 @@
  * The free plan may stop a request that computes too long. When that happens this one tries again, then shows the last good copy.
  * Deployed on its own as the Pages project "ruangdigital-id". Bindings: SITE and OWNER_BOT (Workers), COPIES (KV).
  */
-const PRIVATE = /^\/(api|bayar|penawaran|pesanan|testimoni|undangan|_next)(\/|$)/;
+const PRIVATE = /^\/((api|bayar|penawaran|pesanan|testimoni|undangan|_next)(\/|$)|(beli|demo)\/[0-9a-f]{64})/;
 // Both carry their own submission number, so the database keeps one record however often they arrive.
 const REPEATABLE = /^\/(api\/inbound|ulasan)$/;
 const HOURS_6 = 21_600;

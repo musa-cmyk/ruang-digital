@@ -31,7 +31,7 @@ test('a page that keeps failing shows its copy and tells the owner once', async 
   assert.equal(sent.length, 1);
 });
 test('without a copy the visitor gets a short message', async () => { assert.equal((await open(() => { throw new Error('cpu'); })).status, 503); });
-test('private links are never kept', async () => { await open(() => html('rahasia'), '/bayar/abc'); await open(() => html('rahasia'), '/penawaran/abc'); assert.equal(kv.size, 0); });
+test('private links are never kept', async () => { await open(() => html('rahasia'), '/bayar/abc'); await open(() => html('rahasia'), '/penawaran/abc'); await open(() => html('rahasia'), `/demo/${'a'.repeat(64)}`); assert.equal(kv.size, 0); await open(() => html('umum'), '/demo'); assert.equal(kv.size, 1); });
 test('missing pages are not kept', async () => { assert.equal((await open(() => html('tidak ada', 404), '/x')).status, 404); assert.equal(kv.size, 0); });
 test('a form is sent again with the same content, other posts only once', async () => {
   const init = { method: 'POST', body: '{"a":1}', headers: { 'content-length': '7' } }; const seen = [];

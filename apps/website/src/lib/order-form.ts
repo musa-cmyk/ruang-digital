@@ -7,7 +7,7 @@ const BUCKET = 'berkas-klien';
 
 export const getOrderForm = (token: string) => callDatabase<SavedForm | null>('get_order_form', { p_token: token });
 export const saveOrderForm = (token: string, form: OrderFormInput) => callDatabase<FormOutcome>('submit_order_form', { p_token: token, p_service: form.service, p_answers: form.answers, p_files_by: form.filesBy, p_terms: form.terms });
-const place = (token: string) => callDatabase<{ folder: string; state: 'OPEN' | 'FULL' | 'LOCKED' | 'CLOSED' } | null>('get_order_upload', { p_token: token });
+const place = (token: string) => callDatabase<Place | null>('get_order_upload', { p_token: token });
 export const serviceName = (service: string) => BRIEF_SERVICES[service] ?? 'Belum pasti';
 
 async function storage(method: string, path: string, body?: object): Promise<Response> {
@@ -19,11 +19,13 @@ async function storage(method: string, path: string, body?: object): Promise<Res
 }
 
 /** A one-time address the browser sends the file to, so the file itself never passes through this small server. */
-export async function openUpload(token: string, name: string, size: number): Promise<{ url: string; path: string; type: string } | { problem: string; status: number }> {
+export const openUpload = (token: string, name: string, size: number) => openPlace(() => place(token), name, size);
+export interface Place { folder: string; state: 'OPEN' | 'FULL' | 'LOCKED' | 'CLOSED' }
+export async function openPlace(find: () => Promise<Place | null>, name: string, size: number): Promise<{ url: string; path: string; type: string } | { problem: string; status: number }> {
   const file = safeFileName(name);
   if (!file) return { status: 422, problem: 'Jenis berkas ini belum bisa diunggah. Kirim lewat WhatsApp saja.' };
   if (!(size > 0 && size <= FILE_BYTES)) return { status: 422, problem: 'Ukuran berkas paling besar 5 MB. Yang lebih besar kirim lewat WhatsApp.' };
-  const target = await place(token);
+  const target = await find();
   if (!target) return { status: 404, problem: 'Tautan formulirnya tidak dikenal.' };
   if (target.state === 'FULL') return { status: 409, problem: 'Tempat berkasnya sudah penuh. Kirim sisanya lewat WhatsApp.' };
   if (target.state !== 'OPEN') return { status: 409, problem: 'Formulir ini sudah kami bahas, jadi berkas baru dikirim lewat WhatsApp saja.' };

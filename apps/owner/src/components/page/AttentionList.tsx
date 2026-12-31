@@ -1,9 +1,9 @@
 import Link from 'next/link';
-import { ChevronRight, DraftingCompass, FileText, FolderKanban, Inbox, Lightbulb, ListChecks, MailOpen, MailWarning, Quote, ReceiptText, ShoppingBag, UserPlus, Wrench } from 'lucide-react';
+import { ChevronRight, DraftingCompass, FileText, FolderKanban, Inbox, Lightbulb, ListChecks, MailOpen, MailWarning, MonitorPlay, Quote, ReceiptText, ShoppingBag, UserPlus, Wrench } from 'lucide-react';
 import type { AttentionItem, AttentionKind } from '@/lib/dashboard/attention';
 import { rupiah } from '@/lib/finance/format';
 
-const ICONS: Record<AttentionKind, typeof Inbox> = { invoice: ReceiptText, inbox: Inbox, lead: UserPlus, quotation: FileText, project: FolderKanban, task: ListChecks, testimonial: Quote, record: Wrench, brief: DraftingCompass, feedback: Lightbulb, invitation: MailOpen, purchase: ShoppingBag, mail: MailWarning };
+const ICONS: Record<AttentionKind, typeof Inbox> = { invoice: ReceiptText, inbox: Inbox, lead: UserPlus, quotation: FileText, project: FolderKanban, task: ListChecks, testimonial: Quote, record: Wrench, brief: DraftingCompass, feedback: Lightbulb, invitation: MailOpen, purchase: ShoppingBag, mail: MailWarning, demo: MonitorPlay };
 
 export function AttentionList({ items }: { items: AttentionItem[] }) {
   return (

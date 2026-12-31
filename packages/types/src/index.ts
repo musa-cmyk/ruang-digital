@@ -1014,8 +1014,10 @@ export type PushDeviceRead = { id: string; workspace_id: string; endpoint: strin
 export type PurchaseRead = { id: string; workspace_id: string; number: number; token: string; buyer_name: string; buyer_phone: string | null; buyer_email: string | null; title: string; codes: string[]; all_templates: boolean; price: number; cut: number; amount: number; status: 'WAITING' | 'CLAIMED' | 'PAID' | 'CANCELLED'; method: 'QRIS' | 'DANA' | 'OVO' | 'GOPAY' | 'BANK' | null; claimed_at: string | null; paid_at: string | null; invoice_id: string | null; key_id: string | null; created_at: string };
 export type BoxKeyRead = { id: string; workspace_id: string; number: number; token: string; holder: string; codes: string[]; all_templates: boolean; is_closed: boolean; downloads: number; created_at: string; last_used_at: string | null };
 
+/** `page`, a whole page made by hand, is large and only read when needed. */
+export type DemoRead = { id: string; workspace_id: string; number: number; token: string; kind: 'AUTO' | 'CUSTOM'; status: 'WAITING' | 'READY' | 'CLOSED'; model: string | null; business: string; town: string; headline: string | null; phone: string; email: string; story: string | null; refs: string | null; page: string | null; may_show: boolean; shown_as: string | null; choice: 'FREE' | 'PAID' | null; chosen_at: string | null; handled_at: string | null; visits: number; created_at: string; ready_at: string | null; expires_at: string | null };
 /** One email to a client. `ref_id` is the request, receipt, invoice or purchase it is about. */
-export type ClientMailKind = 'ORDER' | 'RECEIPT' | 'BILL' | 'PAID' | 'PURCHASE' | 'TEST';
+export type ClientMailKind = 'ORDER' | 'RECEIPT' | 'BILL' | 'PAID' | 'PURCHASE' | 'DEMO' | 'TEST';
 export type ClientMailRead = { id: string; workspace_id: string; kind: ClientMailKind; ref_id: string; to_email: string; status: 'PENDING' | 'SENT' | 'FAILED'; problem: 'LOGIN' | 'ADDRESS' | 'LIMIT' | 'CONNECTION' | 'CONTENT' | null; taken_at: string | null; sent_at: string | null; created_at: string };
 /** `sheet` is what the client was given that day. */
 export type ProjectReceiptRead = { id: string; workspace_id: string; project_id: string; receipt_number: string; is_practice: boolean; sheet: unknown; issued_at: string };

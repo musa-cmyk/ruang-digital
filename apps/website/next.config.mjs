@@ -16,6 +16,7 @@ const nextConfig = {
     { source: '/contoh/template/:path*', headers: [{ key: 'X-Frame-Options', value: 'SAMEORIGIN' }] },
     // Invoice links are secrets: keep them out of other sites' logs, search engines and shared caches.
     { source: '/bayar/:path*', headers: [{ key: 'Referrer-Policy', value: 'same-origin' }, { key: 'X-Robots-Tag', value: 'noindex, nofollow' }, { key: 'Cache-Control', value: 'private, no-store' }] },
+    { source: '/demo/:token([0-9a-f]{64})', headers: [{ key: 'Referrer-Policy', value: 'same-origin' }, { key: 'X-Robots-Tag', value: 'noindex, nofollow' }, { key: 'Cache-Control', value: 'private, no-store' }] },
     { source: '/testimoni/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }, { key: 'Cache-Control', value: 'private, no-store' }] },
   ],
   // Packages return once approved content exists (MASTER_PRD §18).
