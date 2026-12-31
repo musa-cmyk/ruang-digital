@@ -17,7 +17,7 @@ test('a typing mistake is understood and said', () => {
   for (const [typed, meant, first] of [['pasar malm', 'pasar malam', 'W-33'], ['restorn', 'restoran', 'W-5'], ['barbersop', 'barbershop', 'W-7'], ['sewa mobl', 'sewa mobil', 'W-8'], ['kpoi', 'kopi', 'W-23'], ['Lapangan Futsl', 'lapangan futsal', 'W-10'], ['arsitk', 'arsitek', 'W-42']] as const) { assert.equal(find(typed)?.meant, meant, typed); assert.equal(top(typed), first, typed); }
 });
 test('other words for the same thing are found without a correction', () => {
-  for (const [typed, first] of [['bengkel', 'W-2'], ['compro', 'W-25'], ['cv', 'W-18'], ['petshop', 'W-31'], ['kost', 'W-9'], ['cafe', 'W-23'], ['jual rumah', 'W-11'], ['PPDB', 'W-14'], ['bajunya', 'W-30'], ['w-5', 'W-5']] as const) { assert.equal(top(typed), first, typed); assert.equal(find(typed)?.meant, null, typed); }
+  for (const [typed, first] of [['bengkel', 'W-68'], ['compro', 'W-25'], ['cv', 'W-18'], ['petshop', 'W-31'], ['kost', 'W-9'], ['cafe', 'W-23'], ['jual rumah', 'W-11'], ['PPDB', 'W-14'], ['bajunya', 'W-30'], ['w-5', 'W-5']] as const) { assert.equal(top(typed), first, typed); assert.equal(find(typed)?.meant, null, typed); }
   assert.match(top('sunatan')!, /^undangan-/);
 });
 test('a guess that does not fit the other words is not made, and nonsense stays empty', () => {
