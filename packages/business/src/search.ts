@@ -32,7 +32,7 @@ const allowed = (length: number) => (length < 4 ? 0 : length < 6 ? 1 : length < 
 
 /** Someone after one kind of invitation gets the other kinds as well. */
 const PARTIES: TagId[] = ['nikah', 'ultah', 'aqiqah', 'khitan', 'wisuda', 'syukuran', 'pengajian'];
-const withParties = (tags: TagId[]) => (tags[0] && PARTIES.includes(tags[0]) ? [...new Set([...tags, ...PARTIES])] : tags);
+const withParties = (tags: TagId[]) => (tags[0] && PARTIES.includes(tags[0]) ? [...new Set([tags[0], ...PARTIES, ...tags])] : tags);
 
 type Entry<T> = { item: T; words: Map<string, number> };
 /** Everything that can be found, with how much each word weighs. Build it once per list. */

@@ -7,7 +7,7 @@ import { Page } from '@/components/motion/Page';
 export const metadata: Metadata = { title: 'Model contoh', description: 'Contoh website dan aplikasi yang bisa dicoba dan dijadikan acuan sebelum memesan.', alternates: { canonical: '/model' } };
 
 // The complete ones come first.
-const FIRST = ['W-5', 'W-7', 'W-12', 'W-14', 'W-8', 'K-1', 'T-2', 'W-10', 'W-9', 'W-4', 'K-2', 'W-11', 'S-1', 'W-6', 'W-13', 'E-1', 'W-1', 'T-1', 'W-3', 'W-2'];
+const FIRST = ['W-5', 'W-45', 'W-7', 'W-46', 'W-12', 'W-50', 'W-14', 'W-52', 'W-8', 'W-54', 'K-1', 'W-49', 'T-2', 'W-10', 'W-9', 'W-4', 'K-2', 'W-11', 'S-1', 'W-6', 'W-13', 'E-1', 'W-1', 'T-1', 'W-3', 'W-2'];
 const place = (code: string) => (FIRST.includes(code) ? FIRST.indexOf(code) : FIRST.length);
 const ORDER = [...MODELS].sort((a, b) => place(a.code) - place(b.code));
 
