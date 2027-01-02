@@ -29,6 +29,8 @@ export default defineConfig({
       // Named on the privacy page.
       SITE_HOST: bindings.text("Cloudflare"),
       OWNER_BOT: bindings.worker({ worker: "ai-factory-telegram-controller", exportName: "SiteNotifier" }),
+      // Only tells when the last backup was made; it cannot open one. See cloudflare/backup-worker.js.
+      BACKUP: bindings.worker({ worker: "ruangdigital-cadangan", exportName: "BackupStatus" }),
     },
   }),
 });

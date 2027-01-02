@@ -1,5 +1,6 @@
-import type { NextRequest } from 'next/server';
+import { after, type NextRequest } from 'next/server';
 import { normalizePhone, priceBook, readEmail, rupiah, templateOrder, type PurchaseTier } from '@ruang-digital/business';
+import { CONTROL_URL, notifyOwner } from '@/lib/notify';
 import { getPrices } from '@/lib/prices';
 import { startPurchase } from '@/lib/purchase';
 import { UUID, anonymous, readOwnJson, reply } from '@/lib/visitor';
@@ -24,6 +25,7 @@ export async function POST(request: NextRequest) {
     if (order.price !== input.harga) return reply(409, { message: `Harganya baru berubah menjadi ${rupiah(order.price)}. Muat ulang halaman, lalu pesan lagi.` });
     const made = await startPurchase({ submission: String(input.submission), name, phone, email, title: order.title, codes: order.codes, all: order.all, price: order.price, items: order.items, ip: anonymous(request, key).ip });
     if (made.status !== 'OK') return reply(429, { message: 'Hari ini sudah banyak pesanan dari jaringanmu. Coba lagi besok, atau hubungi kami lewat WhatsApp.' });
+    if (made.is_new) after(() => notifyOwner(`Pesanan baru nomor ${made.number} dari ${name}: ${order.title}.\nHarga ${rupiah(order.price)}, belum dibayar.\nLihat di ${CONTROL_URL}/sales/orders`));
     return reply(200, { token: made.token });
   } catch (error) { console.error('purchase_failed', error instanceof Error ? error.message : 'unknown'); return reply(503, { message: 'Pesanannya belum tersimpan. Coba lagi sebentar.' }); }
 }
