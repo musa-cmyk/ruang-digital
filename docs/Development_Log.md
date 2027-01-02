@@ -3485,3 +3485,4 @@ Checks: database tests store-cash 8, finance 13, quotation-link 4, portfolio 7, 
 - The marks in `private.form_tries` lose their network code after two days and are left out of the backups.
 - Worker secret `TURNSTILE_SECRET_KEY`. Migrations `form_guard_mail_vault` and, after a letter was sent from the vault, `mail_secret_plain_copy_removed`. Tests `npm run test:form-guard-db`, `npm run test:robot`.
 - Live since 2 January: Worker version `5fa34bef-843a-41e6-a474-7ce52935e8e0`, sent through the API as changes to the running one. Way back: `e7d9b088-e2ea-40ec-b5ec-dd0714daf7b4`; with that older code the database sends no demo link by email. A letter was sent from the vault to the OWNER's own address and arrived.
+- Both migrations are applied. The plain column is gone and the table was written anew; a letter can still be taken with the password from the vault, and the backup finishes without it.
