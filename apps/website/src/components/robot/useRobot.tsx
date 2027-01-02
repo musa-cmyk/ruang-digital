@@ -87,5 +87,5 @@ export function useRobot(on = true): Robot {
     }
   }, [take]);
 
-  return { take, send, box: on && <div className={asking ? 'robot is-asking' : 'robot'}>{asking && <p role="status">Centang kotak ini dulu. Setelah itu kirimannya jalan sendiri.</p>}<div ref={place} /></div> };
+  return { take, send, box: on && <div className={asking ? 'robot is-asking' : 'robot'}>{asking && <p role="status">Centang kotak di bawah ini supaya formnya bisa terkirim.</p>}<div ref={place} /></div> };
 }
