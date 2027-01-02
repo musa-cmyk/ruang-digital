@@ -15,8 +15,19 @@ export async function readOwnJson(request: NextRequest, limit: number): Promise<
   } catch { return null; }
 }
 
+/** One connection with IPv6 has more addresses than anyone could count, all with the same first half. That half is what counts as the network. */
+export function networkOf(address: string): string {
+  const plain = address.trim().toLowerCase();
+  if (!plain.includes(':')) return plain;
+  const inside = /^::ffff:(\d+\.\d+\.\d+\.\d+)$/.exec(plain);
+  if (inside) return inside[1]!;
+  const [head = '', tail] = plain.split('::'), first = head ? head.split(':') : [], last = tail ? tail.split(':') : [];
+  const all = tail === undefined ? first : [...first, ...Array<string>(Math.max(0, 8 - first.length - last.length)).fill('0'), ...last];
+  return `${all.slice(0, 4).map((part) => part.replace(/^0+(?=.)/, '')).join(':')}::/64`;
+}
+
 /** Codes that cannot be turned back into an address or a browser. */
-export function anonymous(request: NextRequest, key: string) {
+export function anonymous(request: { headers: Pick<Headers, 'get'> }, key: string) {
   const code = (value: string) => createHmac('sha256', key).update(value).digest('hex');
-  return { code, ip: code(request.headers.get('x-real-ip') ?? request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ?? 'unknown') };
+  return { code, ip: code(networkOf(request.headers.get('x-real-ip') ?? request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ?? 'unknown')) };
 }

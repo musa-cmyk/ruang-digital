@@ -364,6 +364,10 @@ details p{padding:0 0 24px;color:var(--slate);max-width:38em}
 .field-pair:has(.field-error){align-items:start}
 .trap{position:absolute;left:-9999px}
 .form-note{color:var(--slate);font-size:.95rem}
+.robot:not(.is-asking){height:0;overflow:hidden;margin:0!important}
+.form>.robot:not(.is-asking),.demo-fields>.robot:not(.is-asking){position:absolute}
+.robot.is-asking{display:grid;gap:8px;max-width:420px}
+.robot p{font-weight:700}
 .form-failed{display:grid;gap:16px;justify-items:start;padding:22px;background:var(--navy);color:var(--white)}
 .form-sent{display:grid;gap:18px;justify-items:start;padding:clamp(28px,4vw,52px);background:var(--lime)}
 .tour-band{background:var(--panel)}

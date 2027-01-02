@@ -60,8 +60,8 @@ export async function thankForOrder(token: string): Promise<void> {
   catch (error) { console.error('order_mail_failed', error instanceof Error ? error.message : 'unknown'); }
 }
 
-/** The link of a new demo. Never stops the visitor's request. */
-export async function sendDemoLink(token: string): Promise<void> {
-  try { const id = await callDatabase<string | null>('line_up_demo_mail', { p_token: token }); if (id) await sendClientMail(id); }
-  catch (error) { console.error('demo_mail_failed', error instanceof Error ? error.message : 'unknown'); }
+/** Lines up the email with the link of a new demo. Null: no email today, because the mailbox is off, the robot check did not load, or the day's share is gone. */
+export async function lineUpDemoLink(token: string): Promise<string | null> {
+  try { return await callDatabase<string | null>('line_up_demo_mail', { p_token: token }); }
+  catch (error) { console.error('demo_mail_failed', error instanceof Error ? error.message : 'unknown'); return null; }
 }

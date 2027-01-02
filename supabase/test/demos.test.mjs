@@ -2,6 +2,7 @@ import { strict as assert } from 'node:assert';
 import { readFileSync, readdirSync } from 'node:fs';
 import { test } from 'node:test';
 import { PGlite } from '@electric-sql/pglite';
+import { VAULT } from './vault.mjs';
 
 // Isolated PostgreSQL (WASM) with every real migration; not a remote test.
 const dir = new URL('../migrations/', import.meta.url);
@@ -23,6 +24,7 @@ await pg.exec(`
   alter default privileges in schema public grant execute on functions to anon, authenticated, service_role;
   insert into auth.users values ('${owner}');
 `);
+await pg.exec(VAULT);
 const files = readdirSync(dir).filter(name => name.endsWith('.sql')).sort();
 for (const file of files) {
   if (file.includes('invoices_payments_gateway')) await pg.exec(`
@@ -137,6 +139,9 @@ test('the link goes out by email once, and only when the mailbox is on', async (
   const { token } = await make(); const id = (await row(token)).id;
   assert.equal(await s('select public.line_up_demo_mail($1)', [token]), null);
   await o("select public.save_mail_account('toko@contoh.test','abcdabcdabcdabcd')");
+  const { submission_id } = await row(token);
+  await s("select public.enter_form('DEMO',$1,'aa',false)", [submission_id]); assert.equal(await s('select public.line_up_demo_mail($1)', [token]), null, 'not without the robot check');
+  await s("select public.enter_form('DEMO',$1,'aa',true)", [submission_id]);
   const mail = await s('select public.line_up_demo_mail($1)', [token]); assert.ok(mail); assert.equal(await s('select public.line_up_demo_mail($1)', [token]), null);
   const job = await take(mail); assert.equal(job.kind, 'DEMO'); assert.equal(job.to, 'sari@contoh.test'); assert.equal(job.data.token, token); assert.equal(job.data.custom, false);
   await s('select public.finish_client_mail($1,null)', [mail]); assert.equal(await take(mail), null);

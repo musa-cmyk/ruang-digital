@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { useRobot } from '@/components/robot/useRobot';
 import type { Work } from '@/lib/portfolio';
 
 /** For the free works: what should be added or repaired. */
@@ -20,6 +21,7 @@ function FeedbackDialog({ work, onClose }: { work: Pick<Work, 'id' | 'title'>; o
   const [state, setState] = useState<'writing' | 'sending' | 'sent'>('writing');
   const [problem, setProblem] = useState<string | null>(null);
   const field = useId();
+  const robot = useRobot();
   useEffect(() => { const box = dialog.current; if (box && !box.open) box.showModal(); }, []);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
@@ -28,7 +30,7 @@ function FeedbackDialog({ work, onClose }: { work: Pick<Work, 'id' | 'title'>; o
     setState('sending'); setProblem(null);
     let failed = 'Belum terkirim. Periksa koneksi, lalu coba lagi.';
     try {
-      const answer = await fetch('/api/masukan', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id, item: work.id, message: data.get('message'), name: data.get('name'), situs: data.get('situs') }) });
+      const answer = await robot.send('/api/masukan', { id, item: work.id, message: data.get('message'), name: data.get('name'), situs: data.get('situs') });
       if (answer.ok) { setState('sent'); return; }
       failed = ((await answer.json()) as { message?: string }).message ?? failed;
     } catch { /* told below */ }
@@ -46,6 +48,7 @@ function FeedbackDialog({ work, onClose }: { work: Pick<Work, 'id' | 'title'>; o
           <div className="field"><label htmlFor={`${field}-message`}>Apa yang perlu ditambah atau diperbaiki?</label><textarea id={`${field}-message`} name="message" rows={4} required minLength={5} maxLength={600} autoFocus /></div>
           <div className="field"><label htmlFor={`${field}-name`}>Nama (boleh kosong)</label><input id={`${field}-name`} name="name" maxLength={60} autoComplete="name" /></div>
           {problem && <p className="field-error" role="alert">{problem}</p>}
+          {robot.box}
           <div className="feedback-actions"><button type="submit" className="button button-dark" disabled={state === 'sending'}>{state === 'sending' ? 'Mengirim...' : 'Kirim masukan'}</button><button type="button" className="button button-line" onClick={() => dialog.current?.close()}>Batal</button></div>
         </form>
       )}

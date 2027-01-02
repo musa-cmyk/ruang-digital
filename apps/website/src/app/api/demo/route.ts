@@ -1,8 +1,9 @@
 import { after, type NextRequest } from 'next/server';
 import { canDemo, demoTitle, findModel, normalizePhone, readEmail, tidyName } from '@ruang-digital/business';
-import { sendDemoLink } from '@/lib/client-mail';
+import { lineUpDemoLink, sendClientMail } from '@/lib/client-mail';
 import { createDemo } from '@/lib/demo';
 import { CONTROL_URL, notifyOwner } from '@/lib/notify';
+import { enterForm, turnedAway } from '@/lib/robot';
 import { UUID, anonymous, readOwnJson, reply } from '@/lib/visitor';
 
 export const runtime = 'nodejs';
@@ -30,13 +31,18 @@ export async function POST(request: NextRequest) {
   if (!email) return reply(422, { field: 'email', message: 'Tulis emailmu. Tautan demonya dikirim ke sana.' });
   try {
     if (!key) throw new Error('database_not_configured');
-    const made = await createDemo({ submission: String(input.submission), kind: custom ? 'CUSTOM' : 'AUTO', model: model?.code ?? null, business, town, headline: !custom && model && demoTitle(model) ? title : null, phone, email, story: custom ? told : null, refs: custom ? refs || null : null, mayShow: input.pajang === true, ip: anonymous(request, key).ip });
+    const { ip } = anonymous(request, key), away = turnedAway(await enterForm('DEMO', String(input.submission), ip, input.robot));
+    if (away) return away;
+    const made = await createDemo({ submission: String(input.submission), kind: custom ? 'CUSTOM' : 'AUTO', model: model?.code ?? null, business, town, headline: !custom && model && demoTitle(model) ? title : null, phone, email, story: custom ? told : null, refs: custom ? refs || null : null, mayShow: input.pajang === true, ip });
     if (made.status === 'LIMIT') return reply(429, { message: `Tiga demomu bulan ini sudah terpakai. Kamu bisa membuat lagi mulai ${day(made.again)}. Kalau sudah ada yang cocok, kabari kami lewat WhatsApp.` });
     if (made.status !== 'OK') return reply(429, { message: 'Hari ini sudah banyak demo dari jaringanmu. Coba lagi besok, atau hubungi kami lewat WhatsApp.' });
+    let letter: string | null = null;
     if (made.is_new) {
       after(() => notifyOwner(custom ? `Minta demo khusus: ${business}, ${town}.\nBaca ceritanya, lalu buatkan.\nBuka: ${CONTROL_URL}/sales/demos` : `Demo baru: ${business}, ${town}.\nModel ${model!.code}, ${model!.name}. Sudah jadi sendiri.\nBuka: ${CONTROL_URL}/sales/demos`));
-      if (!custom) after(() => sendDemoLink(made.token));
+      letter = custom ? null : await lineUpDemoLink(made.token);
+      if (letter) after(() => sendClientMail(letter!).catch((error) => console.error('demo_mail_failed', error instanceof Error ? error.message : 'unknown')));
     }
-    return reply(200, { token: made.token });
+    // Without a letter the page asks him to keep the link himself.
+    return reply(200, { token: made.token, ...(custom || letter || !made.is_new ? {} : { keep: true }) });
   } catch (error) { console.error('demo_failed', error instanceof Error ? error.message : 'unknown'); return reply(503, { message: 'Demonya belum tersimpan. Coba lagi sebentar.' }); }
 }

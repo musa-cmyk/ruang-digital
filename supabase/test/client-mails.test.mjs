@@ -2,6 +2,7 @@ import { strict as assert } from 'node:assert';
 import { readFileSync, readdirSync } from 'node:fs';
 import { test } from 'node:test';
 import { PGlite } from '@electric-sql/pglite';
+import { VAULT } from './vault.mjs';
 
 // Isolated PostgreSQL (WASM) with every real migration; not a remote test.
 const dir = new URL('../migrations/', import.meta.url);
@@ -23,6 +24,7 @@ await pg.exec(`
   alter default privileges in schema public grant execute on functions to anon, authenticated, service_role;
   insert into auth.users values ('${owner}');
 `);
+await pg.exec(VAULT);
 const files = readdirSync(dir).filter(name => name.endsWith('.sql')).sort();
 for (const file of files) {
   if (file.includes('invoices_payments_gateway')) await pg.exec(`
@@ -162,6 +164,8 @@ test('an order with a finished form thanks the client once', async () => {
   const token = await send(1, 'rina@example.test'), none = await send(2, '');
   assert.equal(await s('select public.line_up_order_mail($1)', [token]), null, 'not before the form is filled in');
   for (const t of [token, none]) await s("select public.submit_order_form($1,'website',$2::jsonb,'none','2026-12-28')", [t, JSON.stringify({ story: 'Situs katering rumahan.', goal: 'Pesanan masuk' })]);
+  assert.equal(await s('select public.line_up_order_mail($1)', [token]), null, 'not without the robot check');
+  for (const n of [1, 2]) await s("select public.enter_form('INBOUND',$1,'aa',true)", [`88888888-9999-4999-8999-${String(n).padStart(12, '0')}`]);
   const id = await s('select public.line_up_order_mail($1)', [token]);
   const got = await take(id);
   assert.deepEqual([got.kind, got.to, got.data.client, got.data.token], ['ORDER', 'rina@example.test', 'Bu Rina', token]);
@@ -169,8 +173,8 @@ test('an order with a finished form thanks the client once', async () => {
 });
 
 test('nobody else reaches the mailbox', async () => {
-  for (const sql of ['select secret from private.mail_accounts', "select public.take_client_mail(gen_random_uuid())", 'select public.due_client_mails()', 'select * from public.client_mails', 'select * from public.project_receipts']) await fails(as('anon', () => pg.query(sql)), /permission denied/);
-  await fails(o('select secret from private.mail_accounts'), /permission denied/);
+  for (const sql of ['select secret_id from private.mail_accounts', "select public.take_client_mail(gen_random_uuid())", 'select public.due_client_mails()', 'select * from public.client_mails', 'select * from public.project_receipts']) await fails(as('anon', () => pg.query(sql)), /permission denied/);
+  await fails(o('select secret_id from private.mail_accounts'), /permission denied/);
   await fails(o('select public.take_client_mail(gen_random_uuid())'), /permission denied/);
   await fails(as(ROLE, () => pg.query('select public.due_client_mails()'), 'aal1'), /42501|AAL2/);
   await o('select public.remove_mail_account()'); assert.equal(await o('select public.get_mail_account()'), null);

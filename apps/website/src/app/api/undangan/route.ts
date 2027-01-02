@@ -4,6 +4,7 @@ import { saveInvitation, type SaveOutcome } from '@/lib/invitation';
 import { CONTROL_URL, notifyOwner } from '@/lib/notify';
 import { getPrices } from '@/lib/prices';
 import { isLinkToken } from '@/lib/quotation';
+import { enterForm, turnedAway } from '@/lib/robot';
 import { UUID, anonymous, readOwnJson, reply } from '@/lib/visitor';
 
 export const runtime = 'nodejs';
@@ -23,7 +24,11 @@ export async function POST(request: NextRequest) {
   let outcome: SaveOutcome;
   try {
     if (!key) throw new Error('database_not_configured');
-    outcome = await saveInvitation({ token: token as string | null, submission: token ? null : String(input.submission), kind: KIND_CODES[kindOfModel(input.model)], model: input.model, wanted: plan.id, slug: invitationSlug(read.value), data: read.value, ip: anonymous(request, key).ip });
+    const { ip } = anonymous(request, key);
+    // The secret edit link is proof enough for a change.
+    const away = token === null ? turnedAway(await enterForm('INVITATION', String(input.submission), ip, input.robot)) : null;
+    if (away) return away;
+    outcome = await saveInvitation({ token: token as string | null, submission: token ? null : String(input.submission), kind: KIND_CODES[kindOfModel(input.model)], model: input.model, wanted: plan.id, slug: invitationSlug(read.value), data: read.value, ip });
   } catch (error) { console.error('invitation_failed', error instanceof Error ? error.message : 'unknown'); return reply(503, { message: 'Undangan belum tersimpan.' }); }
   if (outcome.status === 'RATE_LIMITED') return reply(429, { message: 'Hari ini sudah banyak undangan dibuat dari jaringanmu. Coba lagi besok.' });
   if (outcome.status === 'HIDDEN') return reply(409, { message: 'Undangan ini sedang kami tutup. Hubungi kami lewat WhatsApp.' });

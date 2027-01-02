@@ -5,6 +5,7 @@ import { findModel, WEBSITE_SERVICES, serviceLabel, validateWebsiteInquiry, type
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { CopyLink, rememberOrder } from '@/components/order/saved';
+import { useRobot } from '@/components/robot/useRobot';
 import { whatsappLink } from '@/lib/site';
 import { SERVICES } from '@/lib/services';
 import { keepStart } from './start';
@@ -21,6 +22,7 @@ const DOORS: Array<{ id: Door; title: string }> = [
 
 export function RequestForm({ works }: { works: Array<{ slug: string; title: string }> }) {
   const router = useRouter();
+  const robot = useRobot();
   const [door, setDoor] = useState<Door>('ask');
   const [from, setFrom] = useState<{ service?: WebsiteServiceId; message?: string; model?: string }>({});
   useEffect(() => {
@@ -55,7 +57,7 @@ export function RequestForm({ works }: { works: Array<{ slug: string; title: str
     const opening = `Halo Ruang Digital, saya ${name}${company ? ` dari ${company}` : ''}.\nKebutuhan: ${serviceLabel(service)}${budget ? `\nPerkiraan anggaran: ${budget}` : ''}`;
     const whatsapp = whatsappLink(`${opening}\n\n${message}`.slice(0, 1800));
     try {
-      const response = await fetch('/api/inbound', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) });
+      const response = await robot.send('/api/inbound', data);
       if (response.ok) {
         const { track = null } = (await response.json().catch(() => ({}))) as { track?: string | null };
         if (track) rememberOrder(track, service === 'lainnya' ? 'Pesananmu' : serviceLabel(service));
@@ -113,6 +115,7 @@ export function RequestForm({ works }: { works: Array<{ slug: string; title: str
           <a className="button water button-lime" href={status.whatsapp} target="_blank" rel="noopener noreferrer">Kirim lewat WhatsApp</a>
         </div>
       )}
+      {robot.box}
       <button type="submit" className="button water button-dark" disabled={status.kind === 'sending'}>{status.kind === 'sending' ? 'Mengirim…' : door === 'sure' ? 'Lanjut ke formulir lengkap' : 'Kirim pertanyaan'}</button>
       <p className="form-note">{door === 'sure' ? 'Nama, nomor, dan emailmu hanya dipakai untuk pesanan ini. Tanda terima dan invoice dikirim lewat email.' : 'Nama dan nomormu hanya dipakai untuk membalas dan membahas kebutuhan ini.'} {door === 'sure' && <>Harganya bisa kamu baca dulu di <a href="/harga">halaman harga</a>. </>}<a href="/privasi">Baca soal privasi</a></p>
     </form>

@@ -1,12 +1,13 @@
 'use server';
 
-import { createHmac } from 'node:crypto';
 import { headers } from 'next/headers';
 import { after } from 'next/server';
 import { readTestimonial } from '@ruang-digital/business';
 import type { SendState } from '@/components/home/VoiceForm';
 import { CONTROL_URL, notifyOwner } from '@/lib/notify';
+import { ENTRY_WORDS, enterForm } from '@/lib/robot';
 import { submitReview } from '@/lib/testimonials';
+import { anonymous } from '@/lib/visitor';
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -21,10 +22,11 @@ export async function sendReview(_: SendState, form: FormData): Promise<SendStat
   const id = String(form.get('id') ?? '');
   const key = process.env.SUPABASE_SECRET_KEY;
   if (!UUID.test(id) || !key) return { sent: false, problem: 'Ulasan belum bisa dikirim. Muat ulang halaman, lalu coba lagi.' };
-  const from = await headers();
-  const ip = from.get('x-real-ip') ?? from.get('x-forwarded-for')?.split(',')[0]?.trim() ?? 'unknown';
+  const { ip } = anonymous({ headers: await headers() }, key);
   try {
-    if ((await submitReview(id, value, about, createHmac('sha256', key).update(ip).digest('hex'))) === 'RATE_LIMITED') return { sent: false, problem: 'Hari ini sudah banyak ulasan dari jaringanmu. Coba lagi besok.' };
+    const entry = await enterForm('REVIEW', id, ip, form.get('robot'));
+    if (entry !== 'OK') return { sent: false, problem: ENTRY_WORDS[entry], ...(entry === 'AGAIN' ? { robot: true } : {}) };
+    if ((await submitReview(id, value, about, ip)) === 'RATE_LIMITED') return { sent: false, problem: 'Hari ini sudah banyak ulasan dari jaringanmu. Coba lagi besok.' };
     after(() => notifyOwner(`Ulasan baru dari pengunjung: ${value.name}.\nBuka: ${CONTROL_URL}/projects/testimonials`));
     return { sent: true, problem: null };
   } catch (error) {

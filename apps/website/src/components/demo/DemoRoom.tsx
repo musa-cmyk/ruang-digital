@@ -9,18 +9,21 @@ import type { DemoChoice } from '@/lib/demo';
 import { whatsappLink } from '@/lib/site';
 import { DemoStage, type HandMade, type StageValues } from './DemoStage';
 
-interface Props { values: StageValues; code: string | null; hand?: HandMade; /** Only behind the secret link. */ own?: { token: string; number: number; until: string; choice: DemoChoice | null; price: string } }
+interface Props { /** This link was not emailed, so he has to keep it himself. */ keep?: boolean; values: StageValues; code: string | null; hand?: HandMade; /** Only behind the secret link. */ own?: { token: string; number: number; until: string; choice: DemoChoice | null; price: string } }
 
 /** The demo over the whole screen, with one bar of ours above it. */
-export function DemoRoom({ values, code, hand, own }: Props) {
+export function DemoRoom({ values, code, hand, own, keep }: Props) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [chosen, setChosen] = useState<DemoChoice | null>(own?.choice ?? null);
   const [busy, setBusy] = useState<DemoChoice | null>(null);
   const [problem, setProblem] = useState('');
   const [copied, setCopied] = useState(false);
+  const [keeping, setKeeping] = useState(Boolean(keep));
   const model = findModel(code);
   useEffect(() => { document.documentElement.classList.add('is-demo'); return () => document.documentElement.classList.remove('is-demo'); }, []);
   const chat = whatsappLink(`Halo Ruang Digital, saya cocok dengan demo ${values.name}${own ? ` (nomor ${own.number})` : ''}. ${chosen === 'PAID' ? 'Saya mau lanjut yang berbayar.' : 'Saya mau lanjut yang gratis.'}`);
+
+  const copy = async () => { try { await navigator.clipboard.writeText(location.origin + location.pathname); setCopied(true); setTimeout(() => setCopied(false), 2500); } catch { /* the address bar still has it */ } };
 
   async function choose(choice: DemoChoice) {
     if (!own || busy) return;
@@ -39,10 +42,11 @@ export function DemoRoom({ values, code, hand, own }: Props) {
         <Link href="/demo" className="demo-out" aria-label="Tutup demo" title="Tutup demo"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.400" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></Link>
         <p><strong><span>Demo</span> <span translate="no">{values.name}</span></strong><span>{own ? `Aktif sampai ${own.until}` : 'Dibuat oleh Ruang Digital'}</span></p>
         {own ? <>
-          <button type="button" className="button demo-copy" onClick={async () => { try { await navigator.clipboard.writeText(location.origin + location.pathname); setCopied(true); setTimeout(() => setCopied(false), 2500); } catch { /* the address bar still has it */ } }}>{copied ? 'Tersalin' : 'Salin tautan'}</button>
+          <button type="button" className="button demo-copy" onClick={copy}>{copied ? 'Tersalin' : 'Salin tautan'}</button>
           <button type="button" className="button water button-lime" onClick={() => dialog.current?.showModal()}>Aku cocok</button>
         </> : <Link href={model ? `/demo?model=${model.code}` : '/demo'} className="button water button-lime">Buat punyaku</Link>}
       </div>
+      {own && keeping && <div className="demo-keep" role="status"><p>Simpan tautan ini, supaya demomu bisa dibuka lagi. Kali ini tidak kami kirim lewat email.</p><button type="button" className="button water button-lime" onClick={copy}>{copied ? 'Tersalin' : 'Salin tautan'}</button><button type="button" className="demo-out" aria-label="Tutup pesan" onClick={() => setKeeping(false)}><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.400" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></button></div>}
       <DemoStage code={code} values={values} hand={hand} label={`Demo ${values.name}`} />
       {own && <dialog ref={dialog} className="demo-ask" aria-labelledby="demo-lanjut" onClick={(event) => { if (event.target === dialog.current) dialog.current?.close(); }}>
         <div>

@@ -2,6 +2,7 @@ import { after, type NextRequest } from 'next/server';
 import { callDatabase } from '@/lib/database';
 import { CONTROL_URL, notifyOwner } from '@/lib/notify';
 import { getWorks } from '@/lib/portfolio';
+import { enterForm, turnedAway } from '@/lib/robot';
 import { UUID, anonymous, readOwnJson, reply } from '@/lib/visitor';
 
 export const runtime = 'nodejs';
@@ -17,7 +18,9 @@ export async function POST(request: NextRequest) {
   const name = String(input.name ?? '').replace(/\s+/g, ' ').trim();
   if (message.length < 5 || message.length > 600 || name.length > 60) return reply(422, { message: 'Tulis masukannya 5 sampai 600 huruf.' });
   try {
-    const outcome = await callDatabase<'ACCEPTED' | 'RATE_LIMITED' | 'UNKNOWN'>('submit_work_feedback', { p_submission_id: input.id, p_item: input.item, p_name: name, p_message: message, p_ip_hash: anonymous(request, key).ip });
+    const { ip } = anonymous(request, key), away = turnedAway(await enterForm('FEEDBACK', String(input.id), ip, input.robot));
+    if (away) return away;
+    const outcome = await callDatabase<'ACCEPTED' | 'RATE_LIMITED' | 'UNKNOWN'>('submit_work_feedback', { p_submission_id: input.id, p_item: input.item, p_name: name, p_message: message, p_ip_hash: ip });
     if (outcome === 'RATE_LIMITED') return reply(429, { message: 'Hari ini sudah banyak masukan dari jaringanmu. Coba lagi besok.' });
     if (outcome !== 'ACCEPTED') return reply(404, { message: 'Karya ini sudah tidak menerima masukan.' });
     after(async () => {

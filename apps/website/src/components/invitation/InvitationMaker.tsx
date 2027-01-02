@@ -6,6 +6,7 @@ import { currentModel, emptyEvent, emptyInvitation, firstEvent, freeModel, honor
 import { Was } from '@/components/price/Was';
 import type { LivePrice } from '@/lib/prices';
 import { Hint } from '@/components/layout/Hint';
+import { useRobot } from '@/components/robot/useRobot';
 import { facelessPortrait } from './faceless';
 import { isPaper, PaperFace } from './PaperScenes';
 import { InvitationView, type Photos } from './InvitationView';
@@ -30,6 +31,8 @@ function filled(data: InvitationData, model: InvitationModel): InvitationData {
 export function InvitationMaker({ editing, prices }: { editing?: Editing; prices: LivePrice[] }) {
   const priceOf = priceBook(prices);
   const router = useRouter();
+  // A change through the secret edit link needs no check.
+  const robot = useRobot(!editing);
   const [plan, setPlan] = useState<InvitationPlan>(editing?.wanted ?? 'FREE');
   const [model, setModel] = useState<InvitationModel>(editing ? currentModel(editing.model) : 'jendela');
   const [data, setData] = useState<InvitationData>({ ...emptyInvitation(), ...editing?.data });
@@ -138,11 +141,11 @@ export function InvitationMaker({ editing, prices }: { editing?: Editing; prices
     setProblem(null);
     setState('sending');
     submission.current ||= crypto.randomUUID();
-    const body = JSON.stringify({ token: editing?.token ?? null, submission: submission.current, plan, model, data: read.value });
+    const body = { token: editing?.token ?? null, submission: submission.current, plan, model, data: read.value };
     let answer: { token?: string; slug?: string; field?: string; message?: string } = { message: 'Koneksi terputus. Isianmu masih ada di sini, coba lagi.' };
     let done = false;
     for (let turn = 0; turn < 3 && !done; turn += 1) {
-      const response = await fetch('/api/undangan', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body }).catch(() => null);
+      const response = await robot.send('/api/undangan', body).catch(() => null);
       if (response) answer = (await response.json().catch(() => ({ message: 'Undangan belum tersimpan. Coba lagi sebentar.' }))) as typeof answer;
       if (response && response.status < 500) { done = true; if (!response.ok) { fail(answer.field, answer.message ?? 'Undangan belum tersimpan.'); return; } } else await new Promise((resolve) => setTimeout(resolve, 1200));
     }
@@ -272,6 +275,7 @@ export function InvitationMaker({ editing, prices }: { editing?: Editing; prices
           {tooEarly && <p className="maker-warn" role="status">{`Paket ${chosen.name} tayang ${chosen.life}, sedangkan acaramu ${longDate(first.date)}. Buat mendekati harinya${plan === 'FREE' ? ', atau pilih Basic yang tayang 3 bulan' : ''}.`}</p>}
           <p>Isi undangan, termasuk foto dan nomor WhatsApp, bisa dilihat siapa saja yang punya tautannya.</p>
           {problem && <p role="alert" className="field-error">{problem.message}</p>}
+          {robot.box}
           <button type="submit" className="button water button-dark" disabled={state === 'sending' || busy !== null}>{state === 'sending' ? 'Menyimpan...' : editing ? 'Simpan perubahan' : plan === 'FREE' ? 'Buat undangan' : 'Buat dan lanjut bayar'}</button>
           {editing && state === 'saved' && <p role="status">Tersimpan. Undangannya sudah berubah.</p>}
         </div>

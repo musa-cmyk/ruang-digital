@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import { useRouter } from 'next/navigation';
 import { cheapestTemplate, COMPONENT_PACKS, findModel, HALF_COUNT, priceBook, rupiah, TEMPLATE_CODES, templateOrder, type PurchaseTier } from '@ruang-digital/business';
+import { useRobot } from '@/components/robot/useRobot';
 import { PromoNote, Was } from '@/components/price/Was';
 import type { LivePrice } from '@/lib/prices';
 
@@ -13,6 +14,7 @@ const fresh = () => crypto.randomUUID();
 
 export function BuyForm({ prices }: { prices: LivePrice[] }) {
   const router = useRouter();
+  const robot = useRobot();
   const priceOf = useMemo(() => priceBook(prices), [prices]);
   const [pack, setPack] = useState<PurchaseTier>('ONE');
   const [codes, setCodes] = useState<string[]>([]);
@@ -48,7 +50,7 @@ export function BuyForm({ prices }: { prices: LivePrice[] }) {
     const body = { paket: pack, kode: codes, harga: order.price, nama: name, email, wa: phone }, of = JSON.stringify(body);
     if (submission.current.of !== of) submission.current = { id: fresh(), of };
     try {
-      const response = await fetch('/api/beli', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ submission: submission.current.id, ...body }) });
+      const response = await robot.send('/api/beli', { submission: submission.current.id, ...body });
       const result = (await response.json()) as { token?: string; message?: string; field?: string };
       if (response.ok && result.token) { router.push(`/beli/${result.token}`); return; }
       setSending({ state: 'failed', message: result.message ?? 'Pesanannya belum tersimpan. Coba lagi sebentar.', field: result.field });
@@ -89,6 +91,7 @@ export function BuyForm({ prices }: { prices: LivePrice[] }) {
         <label>Email<input type="email" value={email} onChange={(event) => { setEmail(event.target.value); if (sending.state === 'failed') setSending({ state: 'idle' }); }} autoComplete="email" maxLength={200} required aria-invalid={wrong('email')} aria-describedby="email-guna" /><small id="email-guna">Invoice dan unduhannya dikirim ke sini.</small></label>
         <label>Nomor WhatsApp (boleh kosong)<input value={phone} onChange={(event) => { setPhone(event.target.value); if (sending.state === 'failed') setSending({ state: 'idle' }); }} autoComplete="tel" inputMode="tel" maxLength={24} placeholder="0812 3456 7890" aria-invalid={wrong('wa')} /></label>
         {sending.state === 'failed' && <p role="alert" className="buy-error">{sending.message}</p>}
+        {robot.box}
         <button type="submit" className="button water button-lime" disabled={!order || sending.state === 'busy'}>{sending.state === 'busy' ? 'Menyiapkan...' : 'Lanjut bayar'}</button>
       </form>
       <div className="buy-bar"><span>{order ? <><strong>{rupiah(order.price)}</strong>{`${order.templates} template`}</> : 'Belum ada yang dipilih'}</span><button type="button" className="button water button-lime" disabled={!order} onClick={() => { form.current?.scrollIntoView({ block: 'start' }); form.current?.querySelector('input')?.focus({ preventScroll: true }); }}>Pesan</button></div>

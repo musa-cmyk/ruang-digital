@@ -3,6 +3,7 @@ import { normalizePhone, priceBook, readEmail, rupiah, templateOrder, type Purch
 import { CONTROL_URL, notifyOwner } from '@/lib/notify';
 import { getPrices } from '@/lib/prices';
 import { startPurchase } from '@/lib/purchase';
+import { enterForm, turnedAway } from '@/lib/robot';
 import { UUID, anonymous, readOwnJson, reply } from '@/lib/visitor';
 
 export const runtime = 'nodejs';
@@ -23,7 +24,9 @@ export async function POST(request: NextRequest) {
     const order = templateOrder(input.kode.filter((code) => typeof code === 'string').slice(0, 200) as string[], pack, priceBook(await getPrices()));
     if (!order) return reply(422, { message: 'Pilih templatenya dulu.' });
     if (order.price !== input.harga) return reply(409, { message: `Harganya baru berubah menjadi ${rupiah(order.price)}. Muat ulang halaman, lalu pesan lagi.` });
-    const made = await startPurchase({ submission: String(input.submission), name, phone, email, title: order.title, codes: order.codes, all: order.all, price: order.price, items: order.items, ip: anonymous(request, key).ip });
+    const { ip } = anonymous(request, key), away = turnedAway(await enterForm('PURCHASE', String(input.submission), ip, input.robot));
+    if (away) return away;
+    const made = await startPurchase({ submission: String(input.submission), name, phone, email, title: order.title, codes: order.codes, all: order.all, price: order.price, items: order.items, ip });
     if (made.status !== 'OK') return reply(429, { message: 'Hari ini sudah banyak pesanan dari jaringanmu. Coba lagi besok, atau hubungi kami lewat WhatsApp.' });
     if (made.is_new) after(() => notifyOwner(`Pesanan baru nomor ${made.number} dari ${name}: ${order.title}.\nHarga ${rupiah(order.price)}, belum dibayar.\nLihat di ${CONTROL_URL}/sales/orders`));
     return reply(200, { token: made.token });

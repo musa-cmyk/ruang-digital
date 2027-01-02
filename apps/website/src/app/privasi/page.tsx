@@ -19,7 +19,7 @@ const PARTS = [
   { title: 'Demo gratis', text: 'Untuk demo kami meminta nama usaha, kota, nomor WhatsApp, dan email. Nomormu dipakai di tombol WhatsApp demo itu sendiri, jadi terlihat oleh orang yang kamu beri tautannya. Demo baru dipajang dengan nama usahamu kalau kamu mengizinkan, selalu tanpa nomor dan email. Demo yang tidak dilanjutkan dihapus dari data kami setelah masa aktifnya lewat 30 hari.' },
   { title: 'Pembelian template', text: 'Untuk membeli, kami meminta nama dan email, dan nomor WhatsApp kalau kamu mau mengisinya. Uangnya kamu kirim langsung ke QRIS, e-wallet, atau rekening kami, jadi situs ini tidak pernah melihat data kartu atau rekeningmu. Pesanan yang tidak jadi dibayar dihapus setelah 30 hari. Yang sudah lunas disimpan sebagai catatan penjualan.' },
   { title: 'Bintang, suka, dan masukan', text: 'Kalau kamu memberi bintang atau suka, browsermu menyimpan kode acak supaya satu browser dihitung sekali dan nilainya bisa kamu ubah. Masukan untuk karya gratis hanya dibaca pengelola, dan namanya boleh dikosongkan.' },
-  { title: 'Pencegah spam', text: 'Alamat internet pengirim form, demo, pesanan, undangan, ulasan, nilai, dan masukan diubah menjadi kode acak untuk membatasi kiriman berulang. Situs ini tidak memasang iklan atau pelacak dari pihak lain.' },
+  { title: 'Pencegah spam', text: 'Alamat internet pengirim form, demo, pesanan, undangan, ulasan, nilai, dan masukan diubah menjadi kode acak untuk membatasi kiriman berulang. Form juga memakai Cloudflare Turnstile, yang membaca tanda-tanda teknis browsermu untuk membedakan orang dari robot. Situs ini tidak memasang iklan atau pelacak dari pihak lain.' },
 ];
 
 export default function PrivacyPage() {

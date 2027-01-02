@@ -3473,3 +3473,14 @@ Checks: database tests store-cash 8, finance 13, quotation-link 4, portfolio 7, 
 - First run on 2 January: 283 rows in 47 tables came back the same from the stored file; all 654 files (177 MB) have the fingerprint of the original; one file was put back into the private bucket `uji-pulih`, which exists only for such trials.
 - Migration `backup`; tests `npm run test:backup-db`, `npm run test:website`.
 - Deployed on 2 January from commit 16e498a with these changes laid over the running Worker through the API, because the machine could not reach Cloudflare directly. The next `npm run cf:build` and `cf:deploy` from this branch gives the same result. Way back: version `77081a4f-1911-49c4-aa33-05a35ba2be39`.
+
+## 2 January 2027 — Robot check on the forms, fair shares, and the Gmail password in the vault
+
+- Asked by the OWNER (findings 8, 9 and 4 of the check of 1 January).
+- Cloudflare Turnstile (widget "Form situs Ruang Digital", mode managed) on the six public forms: request, purchase, demo, invitation, review and feedback. `useRobot` loads it with the form and shows nothing unless Cloudflare wants a box ticked. Forms behind a secret link (order form, edit link of an invitation, testimonial) have no check.
+- `enterForm` in `lib/robot.ts` asks Cloudflare and then `enter_form` in the database. A made-up or used answer is refused, and the page tries once more by itself. No answer, or trouble at Cloudflare, still lets the visitor in, from a small share of its own: 3 per network and 10 in all per form per day. So a pest without the check can never use up the places of others.
+- Per network per day: requests 15, purchases 10, demos 10, invitations 6, feedback 5, reviews 3. An IPv6 network counts as one (its first half). Indonesian phone networks put many people behind one address, so the numbers are not lower. The older ceilings in the other functions stay.
+- Automatic emails to an address that a visitor typed (demo link, thank-you for an order): only after the check, 30 a day together, 3 a day to one address; it was 400. Gmail stops at about 500 a day and invoices need that room. Without the email the demo is still made, and its page asks the visitor to keep the link. What the OWNER sends himself is not counted.
+- The app password moved from `private.mail_accounts.secret` to Supabase Vault (`secret_id`). Encrypted in the tables and in any copy of them; somebody who signs in to Supabase as the administrator can still open it, so that account needs two-step sign-in.
+- The marks in `private.form_tries` lose their network code after two days and are left out of the backups.
+- Worker secret `TURNSTILE_SECRET_KEY`. Migrations `form_guard_mail_vault` and, after a letter was sent from the vault, `mail_secret_plain_copy_removed`. Tests `npm run test:form-guard-db`, `npm run test:robot`.

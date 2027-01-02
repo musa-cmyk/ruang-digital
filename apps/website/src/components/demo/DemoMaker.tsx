@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from 
 import { useRouter } from 'next/navigation';
 import { DEMO_LIMIT, DEMO_MODELS, DEMO_MONTHS, demoTitle, FILE_BYTES, FILE_LIMIT, normalizePhone, tidyName } from '@ruang-digital/business';
 import { rememberOrder } from '@/components/order/saved';
+import { useRobot } from '@/components/robot/useRobot';
 import { whatsappLink } from '@/lib/site';
 import { DemoStage, type StageValues } from './DemoStage';
 
@@ -18,6 +19,7 @@ const post = (path: string, body: object) => fetch(path, { method: 'POST', heade
 /** The form on one side, the website itself on the other. What is typed appears in the site a moment later. */
 export function DemoMaker() {
   const router = useRouter();
+  const robot = useRobot();
   const [custom, setCustom] = useState(false);
   const [code, setCode] = useState<string | null>(FIRST);
   const [text, setText] = useState(START);
@@ -66,8 +68,8 @@ export function DemoMaker() {
     if (submission.current.of !== of) submission.current = { id: crypto.randomUUID(), of };
     setSending({ state: 'busy', words: custom ? 'Mengirim…' : 'Menyiapkan…' });
     try {
-      const response = await post('/api/demo', { submission: submission.current.id, ...body });
-      const result = (await response.json().catch(() => ({}))) as { token?: string; message?: string; field?: string };
+      const response = await robot.send('/api/demo', { submission: submission.current.id, ...body });
+      const result = (await response.json().catch(() => ({}))) as { token?: string; message?: string; field?: string; keep?: boolean };
       if (!response.ok || !result.token) { setSending({ state: 'failed', message: result.message ?? 'Demonya belum tersimpan. Coba lagi sebentar.', field: result.field }); if (result.field) document.getElementById(`demo-${result.field}`)?.focus(); return; }
       rememberOrder(result.token, `Demo ${tidyName(text.usaha) ?? ''}`.trim(), 'demo');
       let missed = 0;
@@ -77,7 +79,7 @@ export function DemoMaker() {
         const put = place && await fetch(place.url, { method: 'PUT', headers: { 'Content-Type': place.type }, body: photo }).catch(() => null);
         if (!put?.ok) missed += 1;
       }
-      router.push(`/demo/${result.token}${missed ? `?kurang=${missed}` : ''}`);
+      router.push(`/demo/${result.token}${missed ? `?kurang=${missed}` : result.keep ? '?simpan=1' : ''}`);
     } catch { setSending({ state: 'failed', message: 'Koneksi terputus. Isianmu masih ada, coba tekan lagi.' }); }
   }
 
@@ -111,6 +113,7 @@ export function DemoMaker() {
         <div className="trap" aria-hidden="true"><label htmlFor="situs">Jangan isi kolom ini</label><input id="situs" name="situs" tabIndex={-1} autoComplete="off" /></div>
         <label className="demo-tick"><input type="checkbox" checked={show} onChange={(event) => setShow(event.target.checked)} /><span>Boleh dipajang di Ruang Digital dengan nama usahaku</span></label>
         {sending.state === 'failed' && <p className="field-error" role="alert">{sending.message}</p>}
+        {robot.box}
         <button type="submit" className="button water button-dark" disabled={sending.state === 'busy'}>{sending.state === 'busy' ? sending.words : custom ? 'Minta demo khusus' : 'Buat demoku'}</button>
         <p className="form-note">{`Gratis, paling banyak ${DEMO_LIMIT} demo per orang dalam sebulan. Tautannya aktif ${DEMO_MONTHS} bulan.`} <a href="/privasi">Baca soal privasi</a></p>
       </div>

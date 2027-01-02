@@ -4,13 +4,22 @@ import { useActionState, useEffect, useRef, useState } from 'react';
 import { CHARACTERS, TESTIMONIAL_LIMITS as LIMIT, plainQuote } from '@ruang-digital/business';
 import { Character } from '@ruang-digital/ui/components/character';
 import { Voice } from './Voice';
+import { useRobot } from '@/components/robot/useRobot';
 import { SITE } from '@/lib/site';
 
-export interface SendState { sent: boolean; problem: string | null }
+export interface SendState { sent: boolean; problem: string | null; /** The robot check was used up: a fresh one is worth one more try. */ robot?: boolean }
 
 /** For a client with a secret link (token), or for any visitor. */
 export function VoiceForm({ send, token, recipient = '', visitor }: { send: (state: SendState, form: FormData) => Promise<SendState>; token?: string; recipient?: string; visitor?: boolean }) {
-  const [state, action, pending] = useActionState(send, { sent: false, problem: null });
+  const robot = useRobot(Boolean(visitor));
+  const [state, action, pending] = useActionState(async (before: SendState, form: FormData) => {
+    if (!visitor) return send(before, form);
+    form.set('robot', (await robot.take()) ?? '');
+    const first = await send(before, form);
+    if (!first.robot) return first;
+    form.set('robot', (await robot.take()) ?? '');
+    return send(before, form);
+  }, { sent: false, problem: null });
   const [id, setId] = useState('');
   const [about, setAbout] = useState('');
   useEffect(() => setId(crypto.randomUUID()), []);
@@ -37,6 +46,7 @@ export function VoiceForm({ send, token, recipient = '', visitor }: { send: (sta
         <fieldset><legend>Pilih karaktermu</legend><div className="faces">{Object.entries(CHARACTERS).map(([id, label]) => <label key={id}><input type="radio" name="avatar" value={id} checked={avatar === id} onChange={() => setAvatar(id)} /><Character id={id} /><span className="sr-only">{label}</span></label>)}</div></fieldset>
         <label className="voice-allow"><input type="checkbox" name="allowed" required />Nama dan kalimat ini boleh ditampilkan di situs Ruang Digital.</label>
         {state.problem && <div ref={outcome} tabIndex={-1} role="alert" className="form-failed"><p>{state.problem}</p></div>}
+        {robot.box}
         <div><button type="submit" className="button water button-dark" disabled={pending}>{pending ? 'Mengirim...' : visitor ? 'Kirim ulasan' : 'Kirim testimoni'}</button></div>
       </form>
       <aside aria-hidden="true"><p>Tampilannya di situs</p>{preview}</aside>

@@ -3,6 +3,8 @@ import { serviceLabel, validateWebsiteInquiry } from '@ruang-digital/business';
 import { saveInquiry } from '@/lib/inbound';
 import { getTracking, markSure } from '@/lib/order';
 import { CONTROL_URL, notifyOwner } from '@/lib/notify';
+import { turnedAway } from '@/lib/robot';
+import { anonymous } from '@/lib/visitor';
 
 export const runtime = 'nodejs';
 export const maxDuration = 15;
@@ -28,8 +30,9 @@ export async function POST(request: NextRequest) {
   const sure = Boolean(input && typeof input === 'object' && (input as Record<string, unknown>).sure === true);
   const checked = validateWebsiteInquiry(sure ? { ...(input as object), message: 'Sudah yakin mau pesan. Formulir lengkapnya menyusul.' } : input);
   if (!checked.valid) return reply(422, { message: 'Ada isian yang perlu diperbaiki.', errors: checked.errors });
-  const ip = request.headers.get('x-real-ip') ?? request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ?? 'unknown';
-  const outcome = await saveInquiry(checked.value, ip);
+  const key = process.env.SUPABASE_SECRET_KEY;
+  const outcome = key ? await saveInquiry(checked.value, anonymous(request, key).ip, (input as Record<string, unknown>).robot) : 'unavailable';
+  if (outcome === 'AGAIN' || outcome === 'NETWORK' || outcome === 'UNPROVEN') return turnedAway(outcome)!;
   // Only what is needed to decide to open the inbox. The phone number and the story stay in the database.
   if (outcome === 'accepted') after(() => notifyOwner(`${sure ? 'Ada yang mau pesan dan sedang mengisi formulir lengkap:' : 'Permintaan baru dari'} ${checked.value.name}${checked.value.company ? ` (${checked.value.company})` : ''}.\nKebutuhan: ${serviceLabel(checked.value.service)}\nBuka: ${CONTROL_URL}/inbox`));
   if (outcome === 'accepted') return reply(200, { status: 'accepted', track: await (sure ? markSure : getTracking)(checked.value.submissionId) });

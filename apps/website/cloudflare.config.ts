@@ -26,6 +26,8 @@ export default defineConfig({
       ASSETS: bindings.assets(),
       SUPABASE_URL: bindings.text("https://kvhpmohathulgpqrltrt.supabase.co"),
       SUPABASE_SECRET_KEY: bindings.secret(),
+      // The secret half of the robot check on the forms.
+      TURNSTILE_SECRET_KEY: bindings.secret(),
       // Named on the privacy page.
       SITE_HOST: bindings.text("Cloudflare"),
       OWNER_BOT: bindings.worker({ worker: "ai-factory-telegram-controller", exportName: "SiteNotifier" }),

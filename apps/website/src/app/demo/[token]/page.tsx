@@ -16,7 +16,7 @@ export const dynamic = 'force-dynamic';
 
 const date = (value: string) => new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Jakarta' }).format(new Date(value));
 
-export default async function OwnDemoPage({ params, searchParams }: { params: Promise<{ token: string }>; searchParams: Promise<{ kurang?: string }> }) {
+export default async function OwnDemoPage({ params, searchParams }: { params: Promise<{ token: string }>; searchParams: Promise<{ kurang?: string; simpan?: string }> }) {
   const { token } = await params;
   const demo = isLinkToken(token) ? await getDemo(token) : null;
   if (!demo) notFound();
@@ -43,5 +43,6 @@ export default async function OwnDemoPage({ params, searchParams }: { params: Pr
   }
   after(() => countDemoVisit(token).catch(() => null));
   const price = priceBook(await getPrices().catch(() => []))('JASA-ONE');
-  return <DemoRoom values={{ name: demo.business, town: demo.town, phone: demo.phone, title: demo.headline }} code={demo.model} hand={demo.has_page ? { token } : undefined} own={{ token, number: demo.number, until: date(demo.until), choice: demo.choice, price: rupiah(price.price) }} />;
+  const keep = (await searchParams).simpan === '1';
+  return <DemoRoom keep={keep} values={{ name: demo.business, town: demo.town, phone: demo.phone, title: demo.headline }} code={demo.model} hand={demo.has_page ? { token } : undefined} own={{ token, number: demo.number, until: date(demo.until), choice: demo.choice, price: rupiah(price.price) }} />;
 }

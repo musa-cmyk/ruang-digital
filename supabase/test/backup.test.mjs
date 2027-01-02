@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import { after, test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { PGlite } from '@electric-sql/pglite';
+import { VAULT } from './vault.mjs';
 
 // Isolated PostgreSQL (WASM) with every real migration; not a remote test. Two databases: the one that is backed up, and an empty one it is put back into.
 const dir = new URL('../migrations/', import.meta.url);
@@ -26,6 +27,7 @@ const NEW_PROJECT = `
 const pg = new PGlite();
 await pg.exec(`${NEW_PROJECT} insert into auth.users(id,email) values ('${owner}','pemilik@contoh.test');
   create schema supabase_migrations; create table supabase_migrations.schema_migrations(version text primary key, statements text[], name text);`);
+await pg.exec(VAULT);
 for (const file of readdirSync(dir).filter((name) => name.endsWith('.sql')).sort()) {
   if (file.includes('invoices_payments_gateway')) await pg.exec(`
     insert into public.workspaces(id,name,slug) values ('${ws}','T','t');
@@ -53,7 +55,7 @@ const buy = (n, name, price) => s('select public.start_purchase($1,$2,$3,$4,$5,$
 await buy(1, "Budi O'Neil", 20000); await buy(2, 'Siti', 99000);
 const sold = await one("select id from public.purchases where buyer_name='Siti'");
 await as('authenticated', () => one("select public.confirm_purchase($1,'QRIS')", [sold]));
-await pg.query("insert into private.mail_accounts(workspace_id,address,secret) values ($1,'toko@contoh.test','abcdefghijklmnop')", [ws]);
+await pg.query("insert into private.mail_accounts(workspace_id,address,secret_id) values ($1,'toko@contoh.test',vault.create_secret('abcdefghijklmnop'))", [ws]);
 await pg.query('insert into private.push_keys(workspace_id,public_key,private_key) values ($1,$2,$3)', [ws, 'P'.repeat(87), 'RAHASIA'.repeat(6).slice(0, 43)]);
 await pg.query(`insert into storage.objects(bucket_id,name,metadata) values ('boxqu','a b.zip','{"eTag":"\\"abc\\"","size":12,"mimetype":"application/zip"}')`);
 

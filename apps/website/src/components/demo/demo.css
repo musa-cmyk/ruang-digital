@@ -56,6 +56,8 @@
 .demo-copy:hover{border-color:var(--lime)}
 .demo-out{display:grid;place-items:center;flex:none;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:none;color:inherit}
 .demo-out:hover{background:#8490A333}
+.demo-keep{position:absolute;inset:auto 14px 14px;z-index:1;display:flex;align-items:center;gap:12px;width:fit-content;max-width:min(680px,calc(100% - 28px));margin-inline:auto;padding:12px 12px 12px 20px;border:1px solid #5B6B86;border-radius:18px;background:var(--navy);color:var(--white)}
+.demo-keep .button{flex:none;min-height:42px;padding:0 18px}
 .demo-ask{width:min(820px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 24px);margin:auto;padding:0;border:0;border-radius:24px;background:var(--white);color:var(--navy);overscroll-behavior:contain}
 .demo-ask[open]{animation:demo-in .28s cubic-bezier(.23,1,.32,1)}
 .demo-ask::backdrop{background:#0B1220B3}
